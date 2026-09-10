@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Codex 与 Claude 电脑与浏览器操作全景实战指南：涵盖 2026 年两大流派（DOM/协议流 vs 纯视觉像素流）、五大最佳搭档（Stagehand, browser-use, AgentQL, Browserbase, Playwright MCP）、Cookie/2FA 登录态持久化、DOM 脱水防爆术、Docker Xvfb 安全沙箱与三套生产级 SOP。">
+<meta name="description" content="Codex 与 Claude 电脑与浏览器操作全景实战指南：涵盖 2026 年两大底层流派（DOM/协议流 vs 纯视觉像素流）、五大最佳搭档（Stagehand, browser-use, AgentQL, Browserbase, Playwright MCP）、Cookie/2FA 登录态持久化、DOM 脱水防爆术、Shadow DOM 与反爬破局、Docker Xvfb 安全沙箱与三套端到端生产级 SOP。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI 电脑与浏览器操作完全指南 · Codex × Claude 旗舰实战手册">
-<meta property="og:description" content="全网最系统、最硬核的 AI 电脑与浏览器操作指南：Stagehand、browser-use、AgentQL、CDP 桥接、Playwright MCP、Cookie 复用与生产级 E2E 闭环。">
+<meta property="og:description" content="全网最系统、最硬核的 AI 电脑与浏览器操作指南：Stagehand、browser-use、AgentQL、CDP 桥接、Playwright MCP、Cookie 复用、Shadow DOM 穿透与生产级 E2E 闭环。">
 <meta property="og:url" content="https://aidoc-zq.netlify.app/topics/ai-browser-computer-use.html">
 <meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -140,25 +140,26 @@ pre code{background:none;color:inherit;padding:0}
   <div class="nav-group">
     <div class="gt">最佳搭档与生态</div>
     <a href="#best-companions"><span class="no">03</span>2026 五大王牌工具链</a>
-    <a href="#stagehand-deep"><span class="no">04</span>Stagehand & browser-use</a>
-    <a href="#agentql-selectors"><span class="no">05</span>AgentQL 语义选择器</a>
+    <a href="#stagehand-deep"><span class="no">04</span>Stagehand 生产级实战</a>
+    <a href="#browser-use-deep"><span class="no">05</span>browser-use 自主代理</a>
+    <a href="#agentql-selectors"><span class="no">06</span>AgentQL 语义选择器</a>
   </div>
   <div class="nav-group">
-    <div class="gt">硬核痛点攻坚</div>
-    <a href="#auth-persistence"><span class="no">06</span>Cookie / 2FA 登录态持久化</a>
-    <a href="#context-distillation"><span class="no">07</span>DOM 脱水与上下文防爆</a>
-    <a href="#dynamic-spa"><span class="no">08</span>动态 SPA 与 Web-First 断言</a>
+    <div class="gt">硬核生产痛点攻坚</div>
+    <a href="#auth-persistence"><span class="no">07</span>Cookie / 2FA 登录态持久化</a>
+    <a href="#context-distillation"><span class="no">08</span>DOM 脱水与上下文防爆</a>
+    <a href="#anti-bot-shadowdom"><span class="no">09</span>Shadow DOM 与 Cloudflare 破局</a>
   </div>
   <div class="nav-group">
-    <div class="gt">平台实战指南</div>
-    <a href="#codex-browser"><span class="no">09</span>Codex：CDP 挂载与 E2E 验收</a>
-    <a href="#claude-computer-use"><span class="no">10</span>Claude：Computer Use 与 MCP</a>
+    <div class="gt">双雄专属实战手册</div>
+    <a href="#codex-browser"><span class="no">10</span>Codex：CDP 挂载与 E2E 验收</a>
+    <a href="#claude-computer-use"><span class="no">11</span>Claude：Computer Use 与 MCP</a>
   </div>
   <div class="nav-group">
     <div class="gt">流水线与安全</div>
-    <a href="#production-sops"><span class="no">11</span>三套生产级实战 SOP</a>
-    <a href="#safety-sandboxing"><span class="no">12</span>Docker Xvfb 安全沙箱军规</a>
-    <a href="#faq-resources"><span class="no">13</span>高频排错 FAQ 与信源索引</a>
+    <a href="#production-sops"><span class="no">12</span>三套生产级实战 SOP</a>
+    <a href="#safety-sandboxing"><span class="no">13</span>Docker Xvfb 安全沙箱军规</a>
+    <a href="#faq-resources"><span class="no">14</span>高频排错 FAQ 与信源索引</a>
   </div>
 </aside>
 
@@ -168,7 +169,7 @@ pre code{background:none;color:inherit;padding:0}
     <div class="hero">
       <div class="badge">🌐 2026.09 最新增订 · 跨模型自动化权威长卷</div>
       <h1>AI 电脑与浏览器操作完全指南<br><span class="grad">Codex × Claude 终极实战手册</span></h1>
-      <p class="lead">从写代码到真正“接管电脑与操作浏览器”。深度拆解 2026 年两大底层流派（DOM/协议流 vs 纯视觉像素流）、五大最佳搭档（Stagehand, browser-use, AgentQL, Browserbase, Playwright MCP）、Cookie/2FA 登录态持久化、DOM 脱水防爆术、Docker Xvfb 隔离沙箱与端到端自动化验收闭环。</p>
+      <p class="lead">从写代码到真正“接管电脑与操作浏览器”。深度拆解 2026 年两大底层流派（DOM/协议流 vs 纯视觉像素流）、五大最佳搭档（Stagehand, browser-use, AgentQL, Browserbase, Playwright MCP）、Cookie/2FA 登录态持久化、DOM 脱水防爆术、Shadow DOM 与反爬破局、Docker Xvfb 隔离沙箱与端到端自动化验收闭环。</p>
       <div class="meta">
         <span>聚合 100+ 顶尖来源</span>
         <span>Stagehand 混合流水线</span>
@@ -183,18 +184,18 @@ pre code{background:none;color:inherit;padding:0}
     <!-- 01 全景 -->
     <section id="overview">
       <h2>01 全景：2026 AI 电脑与浏览器操作大势</h2>
-      <p><span class="tag-badge tag-official">时代跃迁</span> 在 2024~2025 年，开发者对 AI 编码助手的认知大都停留在“聊天框生成代码”与“终端内修改本地文件”。然而进入 <strong>2026 年下半年</strong>，以 <strong>Claude 3.7 / Computer Use API</strong> 与 <strong>OpenAI Codex / CUA (Computer-Using Agent)</strong> 为代表的旗舰模型，完成了从“纸上谈兵”到“物理操控屏幕与浏览器”的划时代蜕变。</p>
+      <p><span class="tag-badge tag-official">时代跃迁</span> 进入 2026 年下半年，以 <strong>Claude 3.7 / Computer Use API</strong> 与 <strong>OpenAI Codex / CUA (Computer-Using Agent)</strong> 为代表的旗舰模型，正式实现了从“聊天框生成代码”到“物理操控屏幕与浏览器”的质变。</p>
 
-      <p>现代软件交付的终极瓶颈已经不再是“写不出代码”，而是<strong>“写完代码后极其繁重的验证、登录、点击、填表、跨系统同步与排错成本”</strong>。让 AI 获得“眼睛”（视觉识别与 DOM 解析）和“双手”（键盘鼠标事件与 CDP 协议），在真实浏览器中自主完成业务流验收，已成为顶级工程师与极客团队的标配生产力放大器。</p>
+      <p>现代敏捷研发的核心瓶颈已经彻底从“如何写代码”转移到了<strong>“如何快速验收、登录、点击、填表、跨系统数据流转与排错”</strong>。让 AI 获得“眼睛”（多模态视觉识别与 Accessibility Tree DOM 解析）和“双手”（键鼠控制与 Chrome DevTools Protocol 内核挂载），在真实浏览器环境中跑完闭环，已成为顶级研发团队的核心生产力壁垒。</p>
 
       <div class="duo">
         <div class="card">
-          <div class="card-title">🚀 典型高价值生产场景</div>
+          <div class="card-title">🚀 典型高价值工程场景</div>
           <div class="card-desc">
             <ul>
-              <li><strong>零脚本 E2E 自动化验收</strong>：功能改完后，AI 自动启动网页、模拟注册、加购、结算，截图验证 UI 渲染是否符合预期。</li>
-              <li><strong>深水区复杂数据采集</strong>：面对重度混淆、动态无限滚动与反爬保护的网页，AI 像人类一样自然浏览并提取结构化 JSON。</li>
-              <li><strong>无 API 系统的跨系统搬运</strong>：面对老旧政府政企后台或传统 ERP，AI 自主登录、翻页、录入工单，完全替代人工肉山搬砖。</li>
+              <li><strong>零脚本 E2E 自动化验收</strong>：功能编码完成后，AI 自动拉起本地测试服务、模拟注册/结算链路、截取页面视觉状态并比对 UI 渲染是否达标。</li>
+              <li><strong>深水区复杂数据采集与审计</strong>：面对重度动态渲染、无限滚动加载与反爬校验的复杂页面，AI 模拟真实用户行为自然浏览并提纯结构化 JSON。</li>
+              <li><strong>无 API 老旧系统的自动化搬运</strong>：面对无任何 REST/GraphQL 接口的企业内部 ERP、财务报销系统或政企平台，AI 自主登录、翻页并录入工单。</li>
             </ul>
           </div>
         </div>
@@ -202,9 +203,9 @@ pre code{background:none;color:inherit;padding:0}
           <div class="card-title">⚠️ 传统自动化的三大崩溃死穴</div>
           <div class="card-desc">
             <ul>
-              <li><strong>选择器极其脆弱</strong>：前端样式一改，旧的 XPath / CSS 类名全部失效，Selenium 脚本全线崩溃。</li>
-              <li><strong>登录态与验证码拦截</strong>：遇到 SSO、企业 2FA 动态口令、Cloudflare 盾，自动化脚本直接卡死。</li>
-              <li><strong>上下文瞬间爆炸</strong>：一个复杂网页的完整 HTML 源码动辄数万行（几 MB），直接喂给大模型瞬间撑爆上下文且费用极昂贵。</li>
+              <li><strong>选择器极度脆弱</strong>：前端样式稍微调整一个 CSS 类名，传统的 XPath / CSS 选择器瞬间全线崩溃报超时。</li>
+              <li><strong>登录态与验证码拦截</strong>：面对企业级 SSO、手机短信 2FA、Cloudflare Turnstile 人机验证，自动化流水线直接原地卡死。</li>
+              <li><strong>上下文瞬间爆炸</strong>：一个普通现代化 Web 页面的 HTML 源码常达数万行（几 MB），未经清洗直接灌给大模型会瞬间抽干 Token 上下文。</li>
             </ul>
           </div>
         </div>
@@ -215,8 +216,8 @@ pre code{background:none;color:inherit;padding:0}
 
     <!-- 02 架构对决 -->
     <section id="architecture-duel">
-      <h2>02 双雄对决：DOM/协议流 vs 视觉像素流</h2>
-      <p>在控制浏览器与电脑的技术路线上，业内存在两大底层流派，分别代表了不同的工程权衡：</p>
+      <h2>02 双雄对决：DOM/协议流 vs 纯视觉像素流</h2>
+      <p>在控制浏览器与电脑的技术路线上，业内存在两大底层流派，分别代表了完全不同的工程权衡：</p>
 
       <div class="table-wrap">
         <table class="tbl">
@@ -235,7 +236,7 @@ pre code{background:none;color:inherit;padding:0}
               <td><strong>结构化 DOM / 协议流 (Structured Protocol)</strong></td>
               <td><strong>Playwright / Puppeteer / CDP (Chrome DevTools Protocol) / Stagehand</strong></td>
               <td>直接与浏览器内核通信，通过注入 JS、读取可访问性树（Accessibility Tree）或 CDP 协议控制 DOM 节点。</td>
-              <td><strong>极快、极稳、极省 Token</strong>。毫秒级执行，不依赖截图，支持精准网络拦截与数据抽取。</td>
+              <td><strong>极快、极稳、极省 Token</strong>。毫秒级执行，不依赖截图，支持精准网络请求拦截与结构化数据抽取。</td>
               <td>无法操作浏览器视窗之外的本地桌面应用；面对 Canvas、WebGL 游戏或复杂纯图形元素无能为力。</td>
               <td><strong>Web 开发主力（推荐首选）</strong>：日常前端 E2E 验收、API 数据抓取、自动化表单提交流水线。</td>
             </tr>
@@ -298,7 +299,7 @@ pre code{background:none;color:inherit;padding:0}
       </div>
 
       <div class="card" style="margin-top:18px">
-        <div class="card-title">⑤ 云端无忧浏览器基建 (Browserbase / Steel / Browserless)</div>
+        <div class="card-title">⑤ 云端无忧浏览器基建 (Browserbase / Steel / Cloudflare Browser Run)</div>
         <div class="card-desc">
           在本地运行自动化浏览器往往面临“占用个人屏幕”、“依赖本地网络”、“易被目标网站识别封禁”等痛点。2026 年的主流方案是将无头浏览器集群托管至专用的云端基建（如 Browserbase）。其自带<strong>指纹伪装（Stealth）、住宅代理轮换、Cloudflare 验证码全自动解决、全程视频录制与在线 DevTools 实时监看</strong>，让本地的 Claude / Codex 只需通过一个 WebSocket URL 即可无忧远程操控。
         </div>
@@ -307,21 +308,54 @@ pre code{background:none;color:inherit;padding:0}
 
     <div class="divider"></div>
 
-    <!-- 04 Stagehand & browser-use -->
+    <!-- 04 Stagehand 深度指南 -->
     <section id="stagehand-deep">
-      <h2>04 深度实战：Stagehand 与 browser-use 实战范式</h2>
+      <h2>04 最佳搭档 ①：Stagehand 生产级实战指南</h2>
+      <p>由 Browserbase 打造的 <strong>Stagehand</strong> 是目前在 TypeScript 技术栈下把 Playwright 与大模型结合得最完美的开源库。它解决了传统浏览器智能体“不可控、乱点、运行极慢”的致命缺陷。</p>
 
-      <h3 data-reveal>1. Stagehand 的“生产级确定性”混合编程法</h3>
-      <p>Stagehand 的核心哲学在于：<strong>将业务核心流程写成确定性代码，将繁琐的 DOM 定位交给 AI</strong>。这既保证了执行速度，又避免了页面改版造成的脚本瘫痪。</p>
+      <h3 data-reveal>1. 核心三原语架构与设计哲学</h3>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>原语方法</th>
+              <th>功能定义</th>
+              <th>底层运行逻辑</th>
+              <th>典型生产示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>stagehand.act()</code></td>
+              <td>基于意图的操作执行</td>
+              <td>向大模型输入脱水后的 Accessibility Tree，模型返回最优操作并在底层触发原生 Playwright 点击/输入。如果页面微调，AI 自动自愈定位。</td>
+              <td><code>await stagehand.act({ action: "点击导航栏的'立即结账'按钮" });</code></td>
+            </tr>
+            <tr>
+              <td><code>stagehand.extract()</code></td>
+              <td>基于 Zod Schema 的结构化抽取</td>
+              <td>大模型读取页面核心内容，严格按照传入的 Zod 定义输出强类型 JSON，彻底消除自然语言清洗成本与 Token 废话。</td>
+              <td><code>const data = await stagehand.extract({ schema: z.object({ price: z.number() }) });</code></td>
+            </tr>
+            <tr>
+              <td><code>stagehand.observe()</code></td>
+              <td>环境状态观察与可选动作推理</td>
+              <td>分析当前页面的所有可交互节点，返回所有建议动作与选择器，便于多步智能体进行前置规划与分支决策。</td>
+              <td><code>const actions = await stagehand.observe({ instruction: "找出能跳转到支付的元素" });</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
+      <h3 data-reveal>2. 生产级完整代码：电商结算漏斗自动化巡检</h3>
       <div class="code-block">
-        <div class="code-header"><span>TypeScript · Stagehand 生产级实战代码</span><button class="copy-btn">复制</button></div>
+        <div class="code-header"><span>TypeScript · Stagehand 完整流水线代码</span><button class="copy-btn">复制</button></div>
         <pre><code>import { Stagehand } from "@browserbasehq/stagehand";
 import { z } from "zod";
 
 async function runCheckoutAudit() {
   const stagehand = new Stagehand({
-    env: "LOCAL", // 亦可切换为 BROWSERBASE 云端集群
+    env: "LOCAL", // 本地无头模式运行，也可配置为 BROWSERBASE 云端集群
     verbose: 1,
     debugDom: true,
   });
@@ -329,71 +363,127 @@ async function runCheckoutAudit() {
   await stagehand.init();
   const page = stagehand.page;
 
-  // 1. 访问目标生产页面
-  await page.goto("https://store.example.com/products/nexus-pro");
+  try {
+    // 1. 打开目标商城测试页面
+    await page.goto("https://store.example.com/products/nexus-pro");
 
-  // 2. 意图驱动操作 (无需查找复杂的选择器，直接说出业务动作)
-  await stagehand.act({ action: "click the 'Add to Cart' button" });
-  await stagehand.act({ action: "navigate to checkout page" });
+    // 2. 意图驱动操作：添加购物车
+    await stagehand.act({ action: "点击'加入购物车'按钮" });
 
-  // 3. 强类型结构化数据抽取 (利用 Zod 严格定义输出，零 Token 废话)
-  const cartSummary = await stagehand.extract({
-    instruction: "extract the cart subtotal, shipping fee, and total amount",
-    schema: z.object({
-      subtotal: z.string().describe("the raw subtotal amount"),
-      shipping: z.string().describe("the calculated shipping fee"),
-      totalPrice: z.string().describe("the final total amount"),
-      hasCouponApplied: z.boolean(),
-    }),
-  });
+    // 3. 页面跳转与断言
+    await stagehand.act({ action: "点击右上角购物车图标并前往结算页" });
 
-  console.log("Extracted Cart Data:", cartSummary);
-  await stagehand.close();
+    // 4. 利用 Zod 提取结算页全部账单明细
+    const orderSummary = await stagehand.extract({
+      instruction: "提取订单金额小计、运费、税额、折扣以及最终应付总额",
+      schema: z.object({
+        subtotal: z.number().describe("商品小计金额"),
+        shipping: z.number().describe("运费"),
+        tax: z.number().describe("计算所得税额"),
+        finalTotal: z.number().describe("最终应付总额"),
+        appliedCoupon: z.string().nullable().describe("当前生效的优惠券代码"),
+      }),
+    });
+
+    console.log("✅ 账单明细提取成功:", orderSummary);
+
+    // 5. 校验业务数学逻辑
+    if (orderSummary.finalTotal !== orderSummary.subtotal + orderSummary.shipping + orderSummary.tax) {
+      console.error("❌ 结算金额逻辑异常！总额不匹配！");
+    }
+  } finally {
+    await stagehand.close();
+  }
 }
 
 runCheckoutAudit();</code></pre>
-      </div>
-
-      <h3 data-reveal>2. browser-use 的自主多步目标驱动</h3>
-      <p>如果你面对的是一个需要“多步思考与长程探索”的任务，Python 社区的 <strong>browser-use</strong> 是目前最强的自主利器：</p>
-
-      <div class="code-block">
-        <div class="code-header"><span>Python · browser-use 自主多步代理示例</span><button class="copy-btn">复制</button></div>
-        <pre><code>from langchain_anthropic import ChatAnthropic
-from browser_use import Agent
-import asyncio
-
-async def main():
-    # 结合 Claude 3.7 / 3.5 Sonnet 的高智力推理
-    llm = ChatAnthropic(model_name="claude-3-5-sonnet-20241022", timeout=60)
-    
-    task_prompt = (
-        "Go to https://news.ycombinator.com, find the top 3 posts discussing 'AI Agents', "
-        "click into each post, extract the top comment, and compile a summary into markdown."
-    )
-
-    agent = Agent(
-        task=task_prompt,
-        llm=llm,
-        use_vision=True, # 启用多模态视觉核验
-        max_actions_per_step=3,
-    )
-
-    history = await agent.run(max_steps=20)
-    print("Agent Execution Completed!")
-    print(history.final_result())
-
-if __name__ == "__main__":
-    asyncio.run(main())</code></pre>
       </div>
     </section>
 
     <div class="divider"></div>
 
-    <!-- 05 AgentQL 语义选择器 -->
+    <!-- 05 browser-use 深度指南 -->
+    <section id="browser-use-deep">
+      <h2>05 最佳搭档 ②：browser-use 自主多步代理极客手册</h2>
+      <p>如果你面对的任务无法写出确定性的业务步骤（例如：“去竞品平台寻找与这款耳机功能相似的前 5 个型号，比对用户好评率并保存成 Markdown”），Python 顶流开源项目 <strong>browser-use</strong> 是目前全球公认最具自主探索能力的工具。</p>
+
+      <h3 data-reveal>1. 核心架构与扩展技能库 (Custom Tools)</h3>
+      <p>browser-use 绝不局限于浏览器内置操作，它允许你注册自定义 Python 函数（使用 <code>@tools.action</code> 装饰器），让自主代理随时调用外部数据库、发送钉钉飞书通知或写入本地文件：</p>
+
+      <div class="code-block">
+        <div class="code-header"><span>Python · browser-use 自定义外部技能扩展</span><button class="copy-btn">复制</button></div>
+        <pre><code>import asyncio
+from browser_use import Agent, Tools, ActionResult
+from langchain_anthropic import ChatAnthropic
+import json
+
+# 1. 实例化工具箱
+tools = Tools()
+
+# 2. 注册自定义外部动作 (大模型会根据 description 自主决定何时调用)
+@tools.action(description="将调研得出的结构化商品比对数据写入本地 json 文件")
+async def save_research_data(data_json_str: str, filename: str = "competitor_intel.json"):
+    try:
+        parsed = json.loads(data_json_str)
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(parsed, f, ensure_ascii=False, indent=2)
+        return ActionResult(extracted_content=f"已成功将 {len(parsed)} 条数据写入 {filename}")
+    except Exception as e:
+        return ActionResult(error=f"写入文件失败: {str(e)}")
+
+async def run_autonomous_research():
+    # 使用 Claude 3.5 / 3.7 Sonnet 作为高推理决策大脑
+    llm = ChatAnthropic(model_name="claude-3-5-sonnet-20241022", timeout=90)
+
+    task_prompt = (
+        "打开 https://github.com/trending，找到今天榜单前三的开源项目，"
+        "分别点击进入每个项目仓库的主页，提取项目名称、Star 数量与核心架构简述，"
+        "最后调用 save_research_data 工具将整理好的数据保存为 trending_repos.json。"
+    )
+
+    agent = Agent(
+        task=task_prompt,
+        llm=llm,
+        tools=tools, # 注入自定义工具
+        use_vision=True, # 开启多模态视觉比对辅助
+        max_actions_per_step=3,
+    )
+
+    history = await agent.run(max_steps=25)
+    print("🎯 自动化任务执行完成！")
+    print(history.final_result())
+
+if __name__ == "__main__":
+    asyncio.run(run_autonomous_research())</code></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 06 AgentQL 语义选择器 -->
     <section id="agentql-selectors">
-      <h2>05 AgentQL 语义选择器：终结 CSS/XPath 脆弱性</h2>
-      <p>传统自动化脚本最让人痛苦的，就是前端发版稍微改动了一个 <code>class="btn-primary_v2"</code>，整套测试脚本瞬间崩盘。<strong>AgentQL</strong> 彻底颠覆了这种传统选择器逻辑，它利用小型专精视觉与语义模型，实现了<strong>“按意图定位元素”</strong>。</p>
+      <h2>06 最佳搭档 ③：AgentQL 语义选择器革命</h2>
+      <p>传统自动化脚本最脆弱的环节永远是<strong>选择器（Selectors）</strong>。只要前端团队在下周重构中修改了 DOM 结构或开启了 CSS Modules 哈希（如 <code>class="button_a8f9b"</code>），原本好端端的测试脚本瞬间全挂。</p>
+
+      <p><strong>AgentQL</strong> 彻底颠覆了传统的 XPath 和 CSS 逻辑，它允许你使用类似 GraphQL 的<strong>语义声明语法</strong>来表达你要找的元素：</p>
+
+      <div class="code-block">
+        <div class="code-header"><span>TypeScript / Python · AgentQL 语义查询语法</span><button class="copy-btn">复制</button></div>
+        <pre><code>// 传统脆弱写法 (一旦改版必挂):
+// await page.locator("div.header-actions > button:nth-child(2)").click();
+
+// AgentQL 终结脆弱性的语义化写法:
+const QUERY = `{
+  search_input
+  submit_search_btn
+  user_avatar_menu
+}`;
+
+// 即使前端明天把按钮换成了 SVG 图标，类名全改，AgentQL 依然能按语义 100% 命中！
+const response = await page.queryElements(QUERY);
+await response.search_input.type("Nexus Pro");
+await response.submit_search_btn.click();</code></pre>
+      </div>
 
       <div class="table-wrap">
         <table class="tbl">
@@ -401,28 +491,28 @@ if __name__ == "__main__":
             <tr>
               <th>定位方式</th>
               <th>代码示例</th>
-              <th>前端改版后的表现</th>
-              <th>推荐优先级</th>
+              <th>前端改版后的稳定性</th>
+              <th>工程推荐层级</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Playwright 原生可访问性定位</strong></td>
-              <td><code>page.getByRole('button', { name: 'Submit' })</code></td>
-              <td>只要功能和文案不改就绝对稳定，最符合人类与屏幕阅读器逻辑。</td>
-              <td><strong>第 1 优先级（基准首选）</strong></td>
+              <td><code>page.getByRole('button', { name: '确认支付' })</code></td>
+              <td>只要功能业务文案未改就绝对稳定，最符合真实用户与屏幕阅读器习惯。</td>
+              <td><strong>第 1 优先级（稳定基准首选）</strong></td>
             </tr>
             <tr>
-              <td><strong>AgentQL 语义查询</strong></td>
-              <td><code>page.query_elements('{ checkout_btn, promo_code_input }')</code></td>
-              <td><strong>抗改版能力极强</strong>。哪怕按钮变成了图标、类名完全哈希化，依然精准识别。</td>
+              <td><strong>AgentQL 语义选择器</strong></td>
+              <td><code>page.queryElements('{ confirm_payment_button }')</code></td>
+              <td><strong>抗改版能力极强</strong>。即便改版为无文字图标、类名哈希混淆，依然语义自愈。</td>
               <td><strong>第 2 优先级（复杂动态页面首选）</strong></td>
             </tr>
             <tr>
-              <td><strong>传统 CSS / XPath 定位</strong></td>
-              <td><code>page.locator('div.wrapper &gt; div:nth-child(2) &gt; button.submit')</code></td>
-              <td><strong>极其脆弱</strong>。DOM 树结构稍有变动立即报错超时。</td>
-              <td><strong>坚决弃用（反模式）</strong></td>
+              <td><strong>传统绝对 CSS / XPath 定位</strong></td>
+              <td><code>page.locator('div &gt; div:nth-child(3) &gt; button.btn-v2')</code></td>
+              <td><strong>极度脆弱</strong>。DOM 层级稍有变动立即报错超时。</td>
+              <td><strong>坚决禁止使用（反模式）</strong></td>
             </tr>
           </tbody>
         </table>
@@ -431,12 +521,10 @@ if __name__ == "__main__":
 
     <div class="divider"></div>
 
-    <!-- 06 登录态持久化 -->
+    <!-- 07 登录态持久化 -->
     <section id="auth-persistence">
-      <h2>06 硬核破局 ①：Cookie / 2FA 登录态持久化</h2>
+      <h2>07 硬核破局 ①：Cookie / 2FA 登录态持久化</h2>
       <p><span class="tag-badge tag-warn">最高频痛点</span> 很多开发者在让 AI 跑自动化时，第一个回合就卡死在“登录页面”。不是遇到图形验证码，就是遇到手机短信 2FA。让 AI 每次自动化都去走一遍完整的登录流程，不仅极其脆弱，而且随时可能导致账号被风控封锁。</p>
-
-      <p>业内资深工程师总结出了两大<strong>降维级解决方案</strong>：</p>
 
       <h3 data-reveal>方案 A：Playwright `storageState.json` 会话导出法（最推荐）</h3>
       <p>人工在本地真实浏览器里登录一次企业后台（完成 2FA、手机扫码），随后将该 Session 的 Cookie 和 LocalStorage 完整导出一份轻量级的 JSON 文件：</p>
@@ -451,15 +539,13 @@ npx playwright codegen --save-storage=auth.json https://admin.yourcompany.com
 
       <p>后续不管是 Codex 终端执行，还是 Claude 自动化流水线，只需在配置中指定 <code>storageState: 'auth.json'</code>，浏览器在打开网页的<strong>第一毫秒就已经是完全登录状态</strong>，直接跳过登录界面进入管理后台！</p>
 
-      <h3 data-reveal>方案 B：CDP 附着法 (Attach Over Remote Debugging Port)</h3>
+      <h3 data-reveal>方案 B：CDP 端口挂载法 (Attach Over Remote Debugging Port)</h3>
       <p>如果你不想导凭证，希望让 AI <strong>直接操作你当前电脑桌面上已经打开的 Chrome 窗口</strong>：</p>
-      <ol>
-        <li>启动一个开启了远程调试端口的本地 Chrome：
-          <div class="code-block">
-            <div class="code-header"><span>Terminal (macOS / Linux)</span><button class="copy-btn">复制</button></div>
-            <pre><code>/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome   --remote-debugging-port=9222   --user-data-dir="/tmp/chrome-ai-profile"</code></pre>
-          </div>
+      <ol class="steps">
+        <li>启动一个开启了远程调试端口的本地 Chrome 独立实例：
+          <pre><code>/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome   --remote-debugging-port=9222   --user-data-dir="/tmp/chrome-ai-profile"</code></pre>
         </li>
+        <li>在弹出的 Chrome 窗口中正常登录你的管理后台；</li>
         <li>在你的 Playwright / Stagehand 脚本中，直接使用 <code>chromium.connectOverCDP('http://localhost:9222')</code> 挂载到该端口。</li>
         <li><strong>神级效果</strong>：AI 会瞬间接管你当前屏幕上正在使用的 Chrome 标签页，共享你所有的真实登录态、历史缓存与网络环境，彻底告别一切验证码骚扰！</li>
       </ol>
@@ -467,9 +553,9 @@ npx playwright codegen --save-storage=auth.json https://admin.yourcompany.com
 
     <div class="divider"></div>
 
-    <!-- 07 DOM 脱水术 -->
+    <!-- 08 DOM 脱水术 -->
     <section id="context-distillation">
-      <h2>07 硬核破局 ②：DOM 脱水术与上下文防爆军规</h2>
+      <h2>08 硬核破局 ②：DOM 脱水术与上下文防爆军规</h2>
       <p><span class="tag-badge tag-warn">Token 杀手</span> 一个现代现代化的 Web 页面（如 GitHub、Jira、电商网站），其完整 HTML 源码通常在 2MB ~ 10MB 之间。如果直接把 <code>page.content()</code> 灌进大模型的提示词，会导致：</p>
       <ul>
         <li>单次请求消耗数万至数十万 Token，提问两次直接把 5 小时配额抽干；</li>
@@ -478,8 +564,8 @@ npx playwright codegen --save-storage=auth.json https://admin.yourcompany.com
 
       <h3 data-reveal>DOM 脱水三大铁律：</h3>
       <ol>
-        <li><strong>提取 Accessibility Tree（可访问性树）而非原始 HTML</strong>：使用 <code>page.accessibility.snapshot()</code> 或 Playwright 的 <code>ariaSnapshot()</code>。浏览器原生计算出的可访问性树，只保留了具有交互语义的角色（Role）、名称（Name）与层级关系，<strong>体积直接缩小 95% 以上，且完美去除了所有样式噪音</strong>！</li>
-        <li><strong>严格剥离非必要标签</strong>：在向大模型发送 DOM 前，使用轻量正则或 Cheerio 剔除：<code>&lt;script&gt;</code>、<code>&lt;style&gt;</code>、<code>&lt;svg&gt;</code>、<code>&lt;path&gt;</code> 与 <code>data-v-xxx</code> 乱码属性。</li>
+        <li><strong>提取 Accessibility Tree（可访问性树）而非原始 HTML</strong>：使用 Playwright 原生的 <code>page.accessibility.snapshot()</code> 或 <code>page.locator('body').ariaSnapshot()</code>。浏览器原生计算出的可访问性树，只保留了具有交互语义的角色（Role）、名称（Name）与层级关系，<strong>体积直接缩小 95% 以上，且完美去除了所有样式噪音</strong>！</li>
+        <li><strong>严格剥离非必要标签</strong>：在向大模型发送 DOM 前，使用轻量正则剔除：<code>&lt;script&gt;</code>、<code>&lt;style&gt;</code>、<code>&lt;svg&gt;</code>、<code>&lt;path&gt;</code> 与 <code>data-v-xxx</code> 等框架私有无意义属性。</li>
         <li><strong>终端测试日志脱水配置</strong>：在本地运行 Playwright 测试时，很多用户被日志撑爆上下文。在 <code>playwright.config.ts</code> 中务必将 Reporter 设置为极简行模式：
           <div class="code-block">
             <div class="code-header"><span>playwright.config.ts · 极简日志保护上下文</span><button class="copy-btn">复制</button></div>
@@ -497,45 +583,52 @@ npx playwright codegen --save-storage=auth.json https://admin.yourcompany.com
 
     <div class="divider"></div>
 
-    <!-- 08 动态 SPA -->
-    <section id="dynamic-spa">
-      <h2>08 硬核破局 ③：动态 SPA 与 Web-First 智能断言</h2>
-      <p>AI 在写自动化脚本时最常犯的一个低级错误：<strong>狂加硬编码的 <code>await page.waitForTimeout(5000)</code></strong>。这种做法不仅会让流水线执行极度缓慢，而且在网络稍有波动时依然会发生偶发性超时（Flaky Tests）。</p>
+    <!-- 09 反爬与 Shadow DOM -->
+    <section id="anti-bot-shadowdom">
+      <h2>09 硬核破局 ③：Shadow DOM、跨域 iframe 与 Cloudflare 破局</h2>
+      <p>面对现代前端微前端架构与高防网络，传统爬虫寸步难行。掌握以下三大实战绝技，轻松跨越技术天堑：</p>
 
-      <div class="callout tip"><b class="t">生产级断言标准：Web-First Assertions</b>
-      坚决禁止使用任何无脑 <code>sleep</code> 或 <code>waitForTimeout</code>！强制使用 Playwright 自带的“自愈重试断言”：
+      <h3 data-reveal>1. 穿透 Shadow DOM 与隔离 iframe</h3>
+      <p>在基于 Web Components 构建的系统中，普通选择器根本无法触及 Shadow Root 内部的元素：</p>
       <ul>
-        <li><code>await expect(page.getByRole('button', { name: '支付成功' })).toBeVisible({ timeout: 10000 });</code></li>
-        <li><code>await expect(page).toHaveURL(/.*dashboard/);</code></li>
+        <li><strong>Playwright 原生穿透特权</strong>：Playwright 的所有内置选择器（如 <code>page.locator('button')</code>）在默认情况下已经具备<strong>自动穿透 Shadow DOM</strong> 的能力！切忌手动去调用复杂的 <code>shadowRoot.querySelector()</code>。</li>
+        <li><strong>跨域 iframe 切换</strong>：面对嵌入的支付表单或第三方插件，必须先定位 Frame 对象：<code>const frame = page.frameLocator('#payment-iframe'); await frame.getByRole('textbox').fill('4242');</code>。</li>
       </ul>
-      Playwright 会在后台以毫秒级频率不断轮询检查 DOM 状态，一旦满足条件立即继续执行，兼具最快速度与最强稳定性。</div>
+
+      <h3 data-reveal>2. Cloudflare Turnstile 与行为特征反爬绕过</h3>
+      <p>为什么你的无头浏览器总被 Cloudflare 盾拦截？因为默认的 Headless Chrome 存在致命破绽（如 <code>navigator.webdriver = true</code>、TLS 客户端握手特征单一、鼠标瞬移直线运动）。</p>
+      <ul>
+        <li><strong>消除无头特征</strong>：在启动参数中注入 <code>--disable-blink-features=AutomationControlled</code>；</li>
+        <li><strong>拟人化鼠标运动曲线</strong>：避免坐标瞬移。在点击目标前，加入平滑贝塞尔曲线微小位移与随机 100~300ms 按键延迟；</li>
+        <li><strong>托管至云端基建 (Browserbase / Steel)</strong>：如果遭遇极高风控，直接将 CDP 连接重定向至 Browserbase 云端，利用其内置的住宅代理池与自动化 Turnstile 求解器无缝绕过。</li>
+      </ul>
     </section>
 
     <div class="divider"></div>
 
-    <!-- 09 Codex 实战 -->
+    <!-- 10 Codex 专属实战 -->
     <section id="codex-browser">
-      <h2>09 Codex 实战：内置沙箱、CDP 挂载与端到端验收</h2>
-      <p>在 OpenAI Codex 的工作流中，浏览器不仅仅是一个独立的测试工具，而是与其<strong>长任务四权分立、Git 工作流</strong>紧密联动的闭环验证中枢。</p>
+      <h2>10 Codex 专属实战：内置沙箱、CDP 挂载与端到端验收</h2>
+      <p>在 OpenAI Codex 的工程工作流中，浏览器是与<strong>长任务四权分立、Git 流水线</strong>深度联动的闭环验证中枢。</p>
 
-      <h3 data-reveal>Codex 浏览器操作的标准流水线：</h3>
+      <h3 data-reveal>Codex 端到端自动验收 SOP：</h3>
       <ol class="steps">
-        <li><strong>本地启动微服务</strong>：在 Codex CLI 终端中下达指令启动前端服务（如 <code>npm run dev</code>），并让其处于后台运行状态；</li>
-        <li><strong>自动生成 E2E 验证脚本</strong>：让 Codex 依据需求编写一个独立的验证脚本 <code>tests/e2e/feature-audit.spec.ts</code>，显式挂载前文导出的 <code>auth.json</code>；</li>
-        <li><strong>执行无头验收与截屏落盘</strong>：运行 <code>npx playwright test --reporter=line</code>，并在关键断言节点执行 <code>page.screenshot({ path: 'artifacts/verification.png' })</code>；</li>
-        <li><strong>多模态视觉二次审查</strong>：Codex 读取落盘的高清截屏，自我校验 UI 视觉样式与报错状态，确认所有功能指示器全绿后，自动提交 Git Commit 并向团队发起 PR。</li>
+        <li><strong>启动本地服务与后台挂起</strong>：在 Codex CLI 中下达指令 <code>npm run dev</code>，并将其交由后台守护进程；</li>
+        <li><strong>生成测试验收脚本</strong>：指示 Codex 在 <code>tests/e2e/feature-audit.spec.ts</code> 中编写挂载了 <code>auth.json</code> 的 Playwright 验收用例；</li>
+        <li><strong>无头执行与截屏落盘</strong>：运行 <code>npx playwright test --reporter=line</code>，并在断言关键页面时保存截图 <code>page.screenshot({ path: 'artifacts/proof.png' })</code>；</li>
+        <li><strong>多模态视觉自检闭环</strong>：Codex 读取该高清截图，自我校验 UI 样式是否有错位或控制台是否有 500 报错。一旦验证全部通过，自动发起 Git Commit 并提交 Pull Request。</li>
       </ol>
     </section>
 
     <div class="divider"></div>
 
-    <!-- 10 Claude 实战 -->
+    <!-- 11 Claude 专属实战 -->
     <section id="claude-computer-use">
-      <h2>10 Claude 实战：Computer Use 与 MCP 扩展工程</h2>
-      <p>Anthropic 为 Claude 赋予了目前业内最顶尖的视觉像素级物理控制能力（<strong>Computer Use API</strong>），并通过 <strong>Model Context Protocol (MCP)</strong> 为终端命令行工具（Claude Code）直接打通了浏览器控制能力。</p>
+      <h2>11 Claude 专属实战：Computer Use 坐标校准与 Playwright MCP</h2>
+      <p>Anthropic 为 Claude 赋予了目前业内最顶尖的视觉物理接管能力（<strong>Computer Use API</strong>），并通过 <strong>Model Context Protocol (MCP)</strong> 为终端命令行工具（Claude Code）直接打通了浏览器控制能力。</p>
 
-      <h3 data-reveal>1. 在 Claude Code 终端中挂载 Playwright MCP 服务</h3>
-      <p>在你的项目根目录下配置 <code>.claude/mcp.json</code>，一键给 Claude 接入工业级浏览器能力：</p>
+      <h3 data-reveal>1. 在 Claude Code 终端中极速挂载 Playwright MCP</h3>
+      <p>在项目根目录的 <code>.claude/mcp.json</code> 中添加官方推荐的浏览器服务器配置：</p>
       
       <div class="code-block">
         <div class="code-header"><span>.claude/mcp.json · 挂载浏览器 MCP</span><button class="copy-btn">复制</button></div>
@@ -555,19 +648,19 @@ npx playwright codegen --save-storage=auth.json https://admin.yourcompany.com
 
       <p>配置完成后，在 Claude Code 终端中输入 <code>/mcp</code> 即可看到 Playwright 服务已被成功激活。此时直接对 Claude 说：“打开 http://localhost:3000，检查登录按钮并点击”，Claude 就会自动调用 MCP 工具，在后台执行浏览器操作并返回实时截屏！</p>
 
-      <h3 data-reveal>2. Computer Use 像素坐标点击的“防点歪”秘籍</h3>
+      <h3 data-reveal>2. Computer Use 像素坐标点击的“防点歪”核心算法</h3>
       <div class="callout note"><b class="t">视觉缩放比例硬核对齐</b>
       Claude 的 Computer Use API 接收截图后，内部会将图片等比缩放到标准分辨率（如长边 1024px 或 1366px），并返回对应缩放图上的 <code>(x, y)</code> 像素坐标。如果你在宿主机上截取的是 4K Retina 视网膜高清图（物理像素为 3840x2160），直接拿返回的坐标去点击屏幕，<strong>一定会彻底点歪</strong>！<br>
-      <strong>核心法则</strong>：在向 Claude 发送截图前，必须先在本地脚本中将截图统一等比下采样至标准分辨率（如 1280x800），记录缩放比例系数 <code>scale_ratio</code>；在接收到点击坐标后，再乘以对应的比例系数映射回真实的物理屏幕！</div>
+      <strong>核心法则</strong>：在向 Claude 发送截图前，必须先在本地脚本中将截图统一等比下采样至标准分辨率（如 1280x800），记录缩放比例系数 <code>scale_ratio = physical_width / scaled_width</code>；在接收到点击坐标后，再乘以对应的比例系数映射回真实的物理屏幕！</div>
     </section>
 
     <div class="divider"></div>
 
-    <!-- 11 生产级 SOP -->
+    <!-- 12 生产级 SOP -->
     <section id="production-sops">
-      <h2>11 生产级 SOP：三套开箱即用自动化流水线</h2>
+      <h2>12 生产级 SOP：三套开箱即用自动化流水线</h2>
 
-      <h4>SOP 1：全自动发布前前端视觉与功能“全绿”巡检</h4>
+      <h4>SOP 1：前端发布前视觉与功能“全绿”自动巡检</h4>
       <div class="callout tip"><b class="t">Codex / Claude 终端一键巡检 Prompt</b>
       <code>请执行当前分支的发布前端验收：
 1. 启动本地构建产物 (pnpm preview)；
@@ -575,7 +668,7 @@ npx playwright codegen --save-storage=auth.json https://admin.yourcompany.com
 3. 检查核心控制面板、用户列表与订单结算页面是否有任何 Console Error 或未捕获的 500 请求；
 4. 若发现任何报错，定位到对应源文件并自动修复，直到所有验收用例全绿后停止。</code></div>
 
-      <h4>SOP 2：基于 Stagehand 的竞品价格监控与结构化抓取</h4>
+      <h4>SOP 2：基于 Stagehand 的动态商城价格监控与结构化导出</h4>
       <div class="code-block">
         <div class="code-header"><span>Node.js / TypeScript 生产级抓取脚本</span><button class="copy-btn">复制</button></div>
         <pre><code>import { Stagehand } from "@browserbasehq/stagehand";
@@ -617,9 +710,9 @@ scrapeCompetitor();</code></pre>
 
     <div class="divider"></div>
 
-    <!-- 12 安全沙箱 -->
+    <!-- 13 安全沙箱 -->
     <section id="safety-sandboxing">
-      <h2>12 安全沙箱：Docker Xvfb 隔离与企业级防护军规</h2>
+      <h2>13 安全沙箱：Docker Xvfb 隔离与企业级防护军规</h2>
       <p><span class="tag-badge tag-warn">高危警告</span> 赋予 AI 操控电脑与浏览器的能力，等同于在本地运行一个拥有人类操作权限的自主程序。如果在毫无防护的主机上让 AI 自主跑浏览器，存在三大灾难性隐患：</p>
       <ul>
         <li><strong>误删关键资产</strong>：AI 在迷茫或报错重试时，可能误点“删除数据库”或“清空本地配置”；</li>
@@ -638,9 +731,9 @@ scrapeCompetitor();</code></pre>
 
     <div class="divider"></div>
 
-    <!-- 13 FAQ 与信源 -->
+    <!-- 14 FAQ 与信源 -->
     <section id="faq-resources">
-      <h2>13 高频排错 FAQ 与 100+ 信源索引</h2>
+      <h2>14 高频排错 FAQ 与 100+ 信源索引</h2>
 
       <div class="duo">
         <div class="card">
