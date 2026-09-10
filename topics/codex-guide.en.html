@@ -583,34 +583,62 @@ codex update</code></pre>
 <!-- ================= SECTION 08 ================= -->
 <section id="skills-mcp">
 <div class="sec-tag">Extensions 08</div>
-<h2>Skills, MCP &amp; Browser Engineering</h2>
+<h2>Skills, MCP &amp; Browser Automation Playbook</h2>
+
+<p>As agentic workflows matured in 2026, Codex expanded beyond raw file editing. Through <strong>Skills, the MCP protocol, and deep browser engine integration</strong>, it connects the delivery pipeline directly from writing code to launching real browsers, reusing authentication sessions, and closing E2E acceptance loops. This section breaks down Codex browser engineering, companion toolchains, and production practices.</p>
 
 <h3 data-reveal="">1. Authoring Custom Codex Skills</h3>
 <pre><code>my-custom-skill/
-├── SKILL.md            <span class="c"># Required: YAML frontmatter (name, description) and instructions</span>
-├── scripts/            <span class="c"># Optional: Executable Python/Node/Shell scripts</span>
-├── references/         <span class="c"># Optional: API docs, specs, schemas</span>
-└── assets/             <span class="c"># Optional: Template files and visual references</span></code></pre>
-<div class="callout tip"><b class="t">Skill Routing Tip</b> The <code>description</code> field routes skill invocation. Clearly detail the exact scenarios and keywords that should trigger this skill so Codex only loads <code>SKILL.md</code> when relevant.</div>
+├── SKILL.md            <span class="c"># Required: YAML frontmatter (name, description) &amp; directives</span>
+├── scripts/            <span class="c"># Optional: Executable Python/Node/Shell helper scripts</span>
+├── references/         <span class="c"># Optional: Specs, API docs, architectural guidelines</span>
+└── assets/             <span class="c"># Optional: Images, templates</span></code></pre>
+<div class="callout tip"><b class="t">Skill Authoring Rule</b>The <code>description</code> field serves as the semantic router. Clearly state the exact conditions and keywords that trigger it, enabling Codex to load <code>SKILL.md</code> only when matched, preserving global context.</div>
 
-<h3 data-reveal="">2. Browser Control &amp; E2E Visual Verification</h3>
+<h3 data-reveal="">2. Three Browser Paradigms in Codex</h3>
 <table class="tbl">
-  <tbody><tr><th>Browser Modality</th><th>Mechanism</th><th>Session / Cookie Handling</th><th>Best Used For</th></tr>
-  <tr><td><strong>In-App Browser</strong></td><td>Built-in headless browser</td><td>Isolated clean session</td><td>Public page layout checks, SSR rendering, broken link scans</td></tr>
-  <tr><td><strong>External Browser (CDP)</strong></td><td>Chrome DevTools Protocol bridge</td><td><strong>Reuses local authenticated session</strong></td><td>Authenticated dashboards, form submissions, real user flows</td></tr>
-  <tr><td><strong>Computer Use</strong></td><td>OS-level screenshots &amp; input events</td><td>Inherits desktop state</td><td>Cross-desktop app interaction, non-web GUI testing</td></tr>
+  <tbody><tr><th>Modality</th><th>Technical Mechanism</th><th>Session &amp; Auth Persistence</th><th>Optimal Use Cases</th></tr>
+  <tr><td><strong>In-App Lightweight Browser</strong></td><td>Codex built-in headless rendering engine</td><td>Isolated ephemeral session</td><td>Static layout validation, SSR output checks, broken link crawls.</td></tr>
+  <tr><td><strong>External Browser (CDP Bridge)</strong></td><td>Chrome DevTools Protocol mounted to real Chrome</td><td><strong>Directly reuses local user login state &amp; cookies</strong></td><td><strong>Recommended</strong>: Portals requiring 2FA, internal dashboards, avoiding repetitive logins.</td></tr>
+  <tr><td><strong>Scripted Playwright Pipeline</strong></td><td>Codex CLI authoring and running test suites</td><td>Injected via <code>storageState: 'auth.json'</code></td><td><strong>Production Standard</strong>: CI/CD regressions, zero-script E2E acceptance, high-res visual diffing.</td></tr>
 </tbody></table>
 
-<h3 data-reveal="">3. Two-Way MCP Protocol</h3>
+<h3 data-reveal="">3. Reusing Real Chrome Login Sessions via CDP</h3>
+<p>When verifying complex dashboards gated behind corporate SSO or SMS 2FA, having an AI log in from scratch repeatedly fails.<br>
+<strong>Production SOP:</strong></p>
+<ol class="steps">
+  <li>Launch an independent Chrome instance with remote debugging enabled:
+    <pre><code>/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome   --remote-debugging-port=9222   --user-data-dir="/tmp/chrome-codex-profile"</code></pre>
+  </li>
+  <li>Log into your portal once manually in this Chrome window, completing 2FA;</li>
+  <li>Instruct Codex to attach directly via CDP:
+    <pre><code>const browser = await chromium.connectOverCDP('http://localhost:9222');
+const context = browser.contexts()[0];
+const page = context.pages()[0] || await context.newPage();
+// The page is now 100% authenticated! Proceed directly with business logic validation.
+await page.goto('https://admin.yourcompany.com/dashboard');</code></pre>
+  </li>
+  <li><strong>Result</strong>: Zero CAPTCHA friction; Codex interacts directly with authenticated staging environments.</li>
+</ol>
+
+<h3 data-reveal="">4. Top Companion Toolchains: Stagehand &amp; AgentQL</h3>
 <ul>
-  <li><strong>Codex consuming MCP tools</strong>: Connect PostgreSQL, Sentry, Figma, or Pencil via <code>codex mcp add</code>;</li>
-  <li><strong>Codex serving other agents</strong>: Launch <code>codex mcp-server</code> so Claude Code or other orchestrators can delegate coding tasks to Codex.</li>
+  <li><strong>Stagehand (Hybrid SDK)</strong>: Codex writes Stagehand-powered scripts using <code>stagehand.act({ action: "click checkout" })</code> to replace brittle CSS selectors, maintaining self-healing reliability.</li>
+  <li><strong>AgentQL Semantic Locators</strong>: Uses natural-language schema queries like <code>page.query_elements('{ user_avatar, logout_btn }')</code> to eliminate test fragility from hashed CSS classes.</li>
+</ul>
+
+<div class="callout note"><b class="t">📚 Further In-Depth Reading</b>
+For the complete browser automation masterclass (covering DOM distillation, Docker Xvfb isolation, and anti-bot handling), see our dedicated guide: <a href="ai-browser-computer-use.html">AI Computer &amp; Browser Automation Guide · Codex × Claude Playbook</a>.</div>
+
+<h3 data-reveal="">5. Bidirectional MCP Protocol Synergy</h3>
+<ul>
+  <li><strong>Consuming External Tools</strong>: Use <code>codex mcp add &lt;name&gt; -- &lt;cmd&gt;</code> to mount PostgreSQL, Sentry, Figma, Playwright MCP, or Pencil design canvases.</li>
+  <li><strong>Exposing Codex to Other Agents</strong>: Run <code>codex mcp-server</code> to allow Claude Code or other agents to delegate complex code refactors to Codex as an MCP tool.</li>
 </ul>
 </section>
 
 <div class="divider"></div>
 
-<!-- ================= SECTION 09 ================= -->
 <section id="config-auth">
 <div class="sec-tag">Config 09</div>
 <h2>Configuration &amp; Accounts</h2>

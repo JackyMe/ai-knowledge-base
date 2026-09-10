@@ -711,7 +711,65 @@ claude mcp login api-tool
 
 <div class="divider"></div>
 
-<section id="vision-artifacts-guide"><h2>Artifacts 与电脑操作的边界</h2><p>Artifacts 适合展示文档、代码与可交互结果；不同 Claude 产品和计划的创建、发布及共享权限不同。Computer use 是另一项能力，不能从能生成页面推断已经获得桌面控制权限。连接工具或共享内容前确认实际访问范围。</p><p class="src"><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them" target="_blank" rel="noopener">support.claude.com · 9487310-what-are-artifacts-and-how-do-i-use-them</a> · 2026-09-09</p></section>
+<section id="vision-artifacts-guide">
+<div class="sec-tag">进阶专题</div>
+<h2>Artifacts 交互沙盒、Computer Use 与浏览器操作实战</h2>
+
+<p>在 Anthropic 的智能体设计体系中，<strong>Artifacts 实时沙盒</strong> 与 <strong>Computer Use（计算机操作）</strong> 代表了前端验证与桌面自动化的双重核心能力。结合 2026 年成熟的 <strong>Playwright MCP</strong> 工具链，Claude 能够无缝实现“在右侧即时运行前端原型 -> 终端调度浏览器自主点击验证 -> 接管桌面完成端到端自动化验收”。本节系统拆解 Claude 操作浏览器与电脑的工程范式与避坑军规。</p>
+
+<h3 data-reveal>一、双核驱动：Playwright MCP (DOM流) vs Computer Use (视觉流)</h3>
+<table class="tbl">
+  <thead>
+    <tr>
+      <th>核心形态</th>
+      <th>底层驱动机制</th>
+      <th>Token 消耗与速度</th>
+      <th>最佳适用场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Playwright MCP (首选推荐)</strong></td>
+      <td>通过 Model Context Protocol 向 Claude Code 暴露浏览器 DOM、截图与点击接口。</td>
+      <td><strong>极低 Token、毫秒级响应</strong>。支持直接提取可访问性树（Accessibility Tree）与结构化网络请求。</td>
+      <td>Web 应用端到端 (E2E) 测试、线上控制台巡检、自动化表单录入、高并发数据抓取。</td>
+    </tr>
+    <tr>
+      <td><strong>Computer Use (操作系统级)</strong></td>
+      <td>OS 级屏幕截图输入多模态模型，计算绝对像素坐标 <code>(x, y)</code> 并模拟物理键鼠。</td>
+      <td><strong>Token 消耗高、单步需数秒</strong>。受屏幕分辨率、DPI 缩放与弹窗遮挡影响较大。</td>
+      <td>操作没有 Web 接口的桌面老旧客户端、跨软件协同（如将 Excel 数据导入桌面 ERP）、原生应用验收。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 data-reveal>二、Claude Code 极速挂载 Playwright MCP 教程</h3>
+<p>在项目根目录的 <code>.claude/mcp.json</code> 中添加官方推荐的浏览器服务器配置：</p>
+<pre><code>{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "env": {
+        "HEADLESS": "true",
+        "DEFAULT_TIMEOUT": "15000"
+      }
+    }
+  }
+}</code></pre>
+<p>在终端启动 Claude Code 时输入 <code>/mcp</code>，即可看到 <code>browser_navigate</code>、<code>browser_click</code>、<code>browser_screenshot</code> 工具已就绪。你可以直接下达复合指令：<code>"启动本地 dev 服务，用无头浏览器打开 http://localhost:3000，验证注册表单并在错误时自动修复源码"</code>，Claude 将自主完成闭环！</p>
+
+<h3 data-reveal>三、生产级实操秘籍：登录态复用与安全沙箱</h3>
+<ul>
+  <li><strong>Cookie / Session 一键持久化</strong>：严禁让 Claude 每次自动化都去重新走短信验证码。提前通过 <code>npx playwright codegen --save-storage=auth.json</code> 保存一次登录态，让 Claude 在初始化时直接注入 <code>storageState: 'auth.json'</code>，直接绕过登录页面进入内网核心。</li>
+  <li><strong>Docker Xvfb 虚拟桌面隔离</strong>：使用 Computer Use 操控真实桌面时，<strong>绝不可在个人日常主机上裸奔</strong>！务必将其运行在带有虚拟显存（Xvfb / noVNC）的隔离 Docker 容器内，并硬编码 <code>max_steps=25</code> 步数熔断，彻底杜绝误触误删风险。</li>
+</ul>
+
+<div class="callout note"><b class="t">📚 跨篇联动：全景技术指南</b>
+关于 AI 操作浏览器与电脑的完整百科（涵盖 Stagehand 混合编程、AgentQL 语义选择器、反爬风控与 100+ 来源最佳实践），请查阅本站专属旗舰手册：<a href="ai-browser-computer-use.html">《AI 电脑与浏览器操作完全指南 · Codex × Claude 旗舰实战手册》</a>。</div>
+</section>
+
+<div class="divider"></div>
 
 <section id="playbook">
 <div class="sec-tag">实战 07</div>

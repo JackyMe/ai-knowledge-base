@@ -624,7 +624,9 @@ codex update</code></pre>
 <!-- ================= SECTION 08 ================= -->
 <section id="skills-mcp">
 <div class="sec-tag">扩展 08</div>
-<h2>Skills、MCP 与浏览器工程</h2>
+<h2>Skills、MCP 与浏览器操作实战体系</h2>
+
+<p>随着 2026 年智能体技术演进，Codex 不仅能完成本地代码文件的重构，更能通过 <strong>Skill、MCP 协议以及深度绑定的浏览器引擎</strong>，将交付链路从“写完代码”直接延伸至“打开真实浏览器点击验证、登录态复用与端到端自动化验收”。本节系统拆解 Codex 操作浏览器的底层架构、最佳搭档与生产级操作范式。</p>
 
 <h3 data-reveal="">一、从零开发 Codex Skill 工程规范</h3>
 <p>Skill 是遵循开放标准的能力包，其核心目录结构如下：</p>
@@ -635,24 +637,50 @@ codex update</code></pre>
 └── assets/             <span class="c"># 可选: 图片、模板文件</span></code></pre>
 <div class="callout tip"><b class="t">Skill 编写黄金法则</b><code>description</code> 字段是模型的路由中枢，务必写清“在什么具体场景、遇到什么关键词时触发”，让 Codex 在匹配到需求时才按需加载 <code>SKILL.md</code> 全文，节省全局上下文！</div>
 
-<h3 data-reveal="">二、浏览器操作与端到端 (E2E) 视觉验收</h3>
+<h3 data-reveal="">二、Codex 浏览器操作的三大入口与技术对决</h3>
 <table class="tbl">
-  <tbody><tr><th>浏览器入口形态</th><th>技术实现原理</th><th>登录态 (Cookie/Session) 管理</th><th>适用场景与安全边界</th></tr>
-  <tr><td><strong>内置浏览器 (In-App)</strong></td><td>Codex 内置无头/轻量浏览器渲染</td><td>独立隔离 Session，适合公开页面渲染检查</td><td>静态页面排版、SSR 产物外观回归、外链可达性校验</td></tr>
-  <tr><td><strong>外部浏览器 (CDP 桥接)</strong></td><td>Chrome DevTools Protocol 挂载</td><td><strong>可复用开发者本地真实登录态</strong></td><td>需登录的管理后台、表单提交流程、用户数据流端到端验收</td></tr>
-  <tr><td><strong>Computer Use 桌面操作</strong></td><td>OS 级屏幕截图与键鼠事件驱动</td><td>完全继承当前桌面宿主环境</td><td>跨桌面应用交互、无法通过 Web 接口访问的复杂 GUI 验收</td></tr>
+  <tbody><tr><th>浏览器入口形态</th><th>技术实现原理</th><th>登录态 (Cookie/Session) 管理</th><th>最佳适用场景与瓶颈</th></tr>
+  <tr><td><strong>内置轻量浏览器 (In-App)</strong></td><td>Codex 内置轻量无头渲染引擎</td><td>独立隔离 Session，适合公开静态页面</td><td>静态页面排版检查、SSR 产物外观回归、外链可达性校验。无法持久化复杂 SSO 登录态。</td></tr>
+  <tr><td><strong>外部浏览器 (CDP 桥接)</strong></td><td>通过 Chrome DevTools Protocol (CDP) 挂载本地真实 Chrome</td><td><strong>直接复用开发者本地真实登录态与 Cookie</strong></td><td><strong>强烈推荐</strong>：需要 2FA 登录的管理后台、企业内部复杂系统、避免每次自动化重复登录。</td></tr>
+  <tr><td><strong>脚本化 Playwright 流水线</strong></td><td>Codex 终端编写并执行独立 Playwright 测试套件</td><td>通过 <code>storageState: 'auth.json'</code> 注入</td><td><strong>生产验收标配</strong>：CI/CD 自动化回归、零脚本端到端测试闭环、生成高保真截屏 Diff。</td></tr>
 </tbody></table>
 
-<h3 data-reveal="">三、MCP 协议双向赋能</h3>
+<h3 data-reveal="">三、硬核技巧：复用本地 Chrome 真实登录态 (CDP 挂载)</h3>
+<p>在排查需要企业 SSO 或短信 2FA 认证的复杂后台时，让 AI 从头模拟登录往往极易卡死。<br>
+<strong>神级操作步骤：</strong></p>
+<ol class="steps">
+  <li>在本地终端启动一个开放远程调试端口的 Chrome 独立实例：
+    <pre><code>/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome   --remote-debugging-port=9222   --user-data-dir="/tmp/chrome-codex-profile"</code></pre>
+  </li>
+  <li>在弹出的真实 Chrome 窗口中，人工手动完成一次 SSO 登录与 2FA 验证；</li>
+  <li>让 Codex 编写 Playwright 脚本，直接通过 CDP 端口连接该浏览器：
+    <pre><code>const browser = await chromium.connectOverCDP('http://localhost:9222');
+const context = browser.contexts()[0];
+const page = context.pages()[0] || await context.newPage();
+// 此时 page 已经处于 100% 真实登录状态！直接开始业务流验收
+await page.goto('https://admin.yourcompany.com/dashboard');</code></pre>
+  </li>
+  <li><strong>实战收益</strong>：完全绕过图形验证码与短信拦截，Codex 直接接管真实环境执行业务验证。</li>
+</ol>
+
+<h3 data-reveal="">四、Codex 的最佳浏览器搭档：Stagehand 与 AgentQL</h3>
 <ul>
-  <li><strong>Codex 消费外部工具</strong>：通过 <code>codex mcp add &lt;name&gt; -- &lt;cmd&gt;</code> 挂载 PostgreSQL、Sentry、Figma 或 Pencil 设计画布；</li>
+  <li><strong>Stagehand (混合确定性 SDK)</strong>：让 Codex 编写基于 Stagehand 的自动化代码，使用 <code>stagehand.act({ action: "click the checkout button" })</code> 替代脆弱的选择器，页面改版依然自愈；</li>
+  <li><strong>AgentQL 语义选择器</strong>：使用自然语言语法 <code>page.query_elements('{ user_avatar, logout_btn }')</code> 定位元素，彻底终结 CSS 类名哈希化导致的测试崩溃。</li>
+</ul>
+
+<div class="callout note"><b class="t">📚 进阶延伸阅读</b>
+关于浏览器操作的完整深度专题（涵盖 DOM 脱水防爆术、Docker Xvfb 虚拟屏幕隔离、反爬风控绕过等），请参阅本知识库独立旗舰长卷：<a href="ai-browser-computer-use.html">《AI 电脑与浏览器操作完全指南 · Codex × Claude 旗舰实战手册》</a>。</div>
+
+<h3 data-reveal="">五、MCP 协议双向赋能</h3>
+<ul>
+  <li><strong>Codex 消费外部工具</strong>：通过 <code>codex mcp add &lt;name&gt; -- &lt;cmd&gt;</code> 挂载 PostgreSQL、Sentry、Figma、Playwright MCP 或 Pencil 设计画布；</li>
   <li><strong>Codex 暴露给其他代理</strong>：运行 <code>codex mcp-server</code>，即可让 Claude Code 或其他智能体将复杂代码任务作为 MCP 工具转包给 Codex 执行。</li>
 </ul>
 </section>
 
 <div class="divider"></div>
 
-<!-- ================= SECTION 09 ================= -->
 <section id="config-auth">
 <div class="sec-tag">配置 09</div>
 <h2>配置与账号体系全解</h2>

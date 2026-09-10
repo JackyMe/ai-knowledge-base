@@ -11,17 +11,16 @@
   };
   function getCurrentPageLang() {
     const path = window.location.pathname;
-    if (path.endsWith('.ko.html')) return 'ko';
-    if (path.endsWith('.ja.html')) return 'ja';
-    if (path.endsWith('.en.html')) return 'en';
+    if (/\.ko(?:\.html)?$/.test(path)) return 'ko';
+    if (/\.ja(?:\.html)?$/.test(path)) return 'ja';
+    if (/\.en(?:\.html)?$/.test(path)) return 'en';
     return 'zh';
   }
 
   function getPathForLang(targetLang) {
     let path = window.location.pathname;
-    if (path.endsWith('/') || !path.endsWith('.html')) {
-      path = path.replace(/\/?$/, '/index.html');
-    }
+    if (path.endsWith('/')) path += 'index.html';
+    else if (!path.endsWith('.html')) path += '.html';
     
     // Normalize to base .html
     let basePath = path.replace(/\.(en|ja|ko)\.html$/, '.html');
@@ -51,7 +50,8 @@
   }
 
   function applyLanguageRedirect() {
-    if (window.location.pathname.endsWith('.html')) return;
+    // Only directory entry points auto-select language; clean document URLs are explicit.
+    if (!window.location.pathname.endsWith('/')) return;
     const currentLang = getCurrentPageLang();
     const targetLang = getPreferredLang();
     

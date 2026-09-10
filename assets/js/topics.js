@@ -202,6 +202,28 @@ const TOPICS = [
     ]
   },
   {
+    href: "topics/ai-browser-computer-use.html", icon: "🌐", tag: "自动化与智能体", color: "#2563eb",
+    title: "AI 电脑与浏览器操作完全指南 · Codex × Claude 旗舰实战手册",
+    desc: "深入 2026 年两大流派（DOM/协议流 vs 纯视觉像素流）、五大最佳搭档（Stagehand, browser-use, AgentQL, Browserbase, Playwright MCP）、Cookie/2FA 登录态持久化、DOM 脱水防爆术与生产级 E2E 闭环。",
+    keywords: "浏览器操作 电脑操作 computer use browser automation playwright puppeteer cdp stagehand browser-use agentql browserbase steel cookie session 2fa 自动化 测试 验收 爬虫 抓取 dom 脱水 xvfb docker 沙箱",
+    meta: ["两大底层流派", "5 大最佳搭档", "Cookie/2FA 持久化", "3 套生产 SOP", "核对至 2026-09-10"],
+    sections: [
+      {"id":"overview","label":"2026 电脑操作大势"},
+      {"id":"architecture-duel","label":"双雄对决:DOM流 vs 视觉流"},
+      {"id":"best-companions","label":"五大王牌工具链"},
+      {"id":"stagehand-deep","label":"Stagehand & browser-use"},
+      {"id":"agentql-selectors","label":"AgentQL 语义选择器"},
+      {"id":"auth-persistence","label":"Cookie / 2FA 登录态持久化"},
+      {"id":"context-distillation","label":"DOM 脱水与上下文防爆"},
+      {"id":"dynamic-spa","label":"动态 SPA 与 Web-First 断言"},
+      {"id":"codex-browser","label":"Codex:CDP 挂载与 E2E 验收"},
+      {"id":"claude-computer-use","label":"Claude:Computer Use 与 MCP"},
+      {"id":"production-sops","label":"三套生产级实战 SOP"},
+      {"id":"safety-sandboxing","label":"Docker Xvfb 安全沙箱军规"},
+      {"id":"faq-resources","label":"高频排错 FAQ 与信源索引"}
+    ]
+  },
+  {
     href: "topics/codex-guide.html", icon: "🟢", tag: "编程工具与模型", color: "#0d9373",
     title: "Codex 使用指南",
     desc: "了解 CLI、IDE 与云端任务，掌握沙箱、审批和编码工作流。",

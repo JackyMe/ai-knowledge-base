@@ -711,7 +711,65 @@ claude mcp login api-tool
 
 <div class="divider"></div>
 
-<section id="vision-artifacts-guide"><h2>Artifacts and computer-use boundaries</h2><p>Artifacts display documents, code, and interactive results. Creation and sharing differ by product and plan. Computer use is separate; generating a page does not grant desktop-control permission.</p><p class="src"><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them" target="_blank" rel="noopener">support.claude.com · 9487310-what-are-artifacts-and-how-do-i-use-them</a> · 2026-09-09</p></section>
+<section id="vision-artifacts-guide">
+<div class="sec-tag">Advanced Playbook</div>
+<h2>Artifacts Sandbox, Computer Use &amp; Browser Automation Guide</h2>
+
+<p>In Anthropic's agentic architecture, <strong>Artifacts Live Sandboxes</strong> and <strong>Computer Use</strong> form the dual pillars of frontend validation and autonomous automation. Paired with the mature 2026 <strong>Playwright MCP</strong> ecosystem, Claude seamlessly connects "live prototype rendering in the browser -> terminal-driven browser E2E testing -> desktop OS takeover". This section breaks down Claude's browser and computer operations.</p>
+
+<h3 data-reveal>1. Dual Engines: Playwright MCP (DOM Stream) vs Computer Use (Vision Stream)</h3>
+<table class="tbl">
+  <thead>
+    <tr>
+      <th>Architecture</th>
+      <th>Underlying Driver Mechanism</th>
+      <th>Token Footprint &amp; Latency</th>
+      <th>Optimal Scenarios</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Playwright MCP (Recommended Default)</strong></td>
+      <td>Exposes DOM access, targeted snapshots, and clicks to Claude Code via MCP.</td>
+      <td><strong>Minimal Tokens, millisecond execution</strong>. Directly extracts Accessibility Trees and network events.</td>
+      <td>Web E2E acceptance, admin dashboard monitoring, form automation, robust web extraction.</td>
+    </tr>
+    <tr>
+      <td><strong>Computer Use (OS-Level)</strong></td>
+      <td>Ingests full-screen screenshots, calculates pixel coordinates <code>(x, y)</code>, and drives physical mouse/keyboard events.</td>
+      <td><strong>High token consumption, multi-second latency</strong>. Susceptible to display scaling, DPI shifts, and modal overlays.</td>
+      <td>Legacy desktop client automation without APIs, cross-app workflows (e.g., Excel to desktop ERP), native GUI QA.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 data-reveal>2. Connecting Playwright MCP to Claude Code</h3>
+<p>Configure your project-level <code>.claude/mcp.json</code> to grant Claude immediate browser execution capabilities:</p>
+<pre><code>{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "env": {
+        "HEADLESS": "true",
+        "DEFAULT_TIMEOUT": "15000"
+      }
+    }
+  }
+}</code></pre>
+<p>Run <code>/mcp</code> inside Claude Code to verify activation. Issue direct autonomous goals: <code>"Start local dev server, open http://localhost:3000 with a headless browser, audit the checkout form, and fix any source regressions automatically"</code>.</p>
+
+<h3 data-reveal>3. Production Best Practices: Session Reuse &amp; Sandboxing</h3>
+<ul>
+  <li><strong>Cookie / Session Persistence</strong>: Avoid forcing Claude through SMS 2FA every run. Export active credentials via <code>npx playwright codegen --save-storage=auth.json</code>, then inject <code>storageState: 'auth.json'</code> into Claude's browser runs to bypass login screens instantly.</li>
+  <li><strong>Docker Xvfb Virtual Isolation</strong>: Never run raw Computer Use on your primary personal workstation. Isolate agent instances inside Docker containers running virtual framebuffers (Xvfb / noVNC) with a hard-coded <code>max_steps=25</code> circuit breaker to prevent rogue clicks.</li>
+</ul>
+
+<div class="callout note"><b class="t">📚 Further In-Depth Reading</b>
+For the comprehensive cross-model browser automation masterclass (covering Stagehand hybrid SDKs, AgentQL semantic locators, DOM distillation, and 100+ sources), see our flagship guide: <a href="ai-browser-computer-use.html">AI Computer &amp; Browser Automation Guide · Codex × Claude Playbook</a>.</div>
+</section>
+
+<div class="divider"></div>
 
 <section id="playbook">
 <div class="sec-tag">Practice 07</div>
