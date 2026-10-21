@@ -1,193 +1,120 @@
-import os
-import glob
-import re
+#!/usr/bin/env python3
+"""Accurate integrity audit for the active four-language site."""
+from __future__ import annotations
+
 import json
+import re
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parent.parent
+LANG_SUFFIX = {"zh": ".html", "en": ".en.html", "ja": ".ja.html", "ko": ".ko.html"}
 
-print("==================================================")
-print("1. FILE INTEGRITY & TRILINGUAL SYMMETRY CHECK")
-print("==================================================")
 
-all_html = glob.glob(os.path.join(ROOT, "**/*.html"), recursive=True)
-all_html = [f for f in all_html if "_backup" not in f and "node_modules" not in f]
+def active_html():
+    return sorted(p for p in ROOT.rglob("*.html") if "_backup" not in p.parts and "node_modules" not in p.parts and ".superpowers" not in p.parts)
 
-zh_pages = [f for f in all_html if not f.endswith('.en.html') and not f.endswith('.ja.html')]
-en_pages = [f for f in all_html if f.endswith('.en.html')]
-ja_pages = [f for f in all_html if f.endswith('.ja.html')]
 
-print(f"Total HTML files: {len(all_html)}")
-print(f" - Chinese (ZH): {len(zh_pages)}")
-print(f" - English (EN): {len(en_pages)}")
-print(f" - Japanese (JA): {len(ja_pages)}")
+def language(path):
+    for lang, suffix in (("en", ".en.html"), ("ja", ".ja.html"), ("ko", ".ko.html")):
+        if path.name.endswith(suffix):
+            return lang
+    return "zh"
 
-# Check 1:1:1 mapping
-zh_stems = set(f[:-5] for f in zh_pages)
-en_stems = set(f[:-8] for f in en_pages)
-ja_stems = set(f[:-8] for f in ja_pages)
 
-missing_en = zh_stems - en_stems
-missing_ja = zh_stems - ja_stems
-extra_en = en_stems - zh_stems
-extra_ja = ja_stems - zh_stems
+def stem(path):
+    rel = path.relative_to(ROOT).as_posix()
+    return rel[: -len(LANG_SUFFIX[language(path)])]
 
-if missing_en:
-    print("Missing EN for:", [os.path.relpath(s, ROOT) for s in missing_en])
-if missing_ja:
-    print("Missing JA for:", [os.path.relpath(s, ROOT) for s in missing_ja])
-if extra_en:
-    print("Extra EN for:", [os.path.relpath(s, ROOT) for s in extra_en])
-if extra_ja:
-    print("Extra JA for:", [os.path.relpath(s, ROOT) for s in extra_ja])
 
-if not (missing_en or missing_ja or extra_en or extra_ja):
-    print("✅ All 52 pages have perfect 1:1:1 trilingual counterparts (52 * 3 = 156 files)!")
+def page_issues(files):
+    issues = []
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
+        raw = path.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", raw):
+            issues.append(f"{rel}: control character")
+        redirect = path.name in {f'codex-config{suffix}' for suffix in LANG_SUFFIX.values()} and 'location.replace' in raw and 'rel="canonical"' in raw
+        if not redirect and "i18n.js" not in raw:
+            issues.append(f"{rel}: missing i18n.js")
+        if not redirect and 'class="lang-switcher"' not in raw:
+            issues.append(f"{rel}: missing language switcher")
+        expected = {"zh": "zh-CN", "en": "en", "ja": "ja", "ko": "ko"}[language(path)]
+        if f'lang="{expected}"' not in raw:
+            issues.append(f"{rel}: wrong html lang")
+        ids = re.findall(r'\bid=["\']([A-Za-z0-9_-]+)["\']', raw)
+        if len(ids) != len(set(ids)):
+            issues.append(f"{rel}: duplicate id")
+    return issues
 
-print("\n==================================================")
-print("2. I18N SCRIPT & LANG-SWITCHER AUDIT")
-print("==================================================")
 
-switcher_issues = []
-script_issues = []
-lang_attr_issues = []
+def counterpart_issues(files):
+    by_lang = {lang: {stem(path) for path in files if language(path) == lang} for lang in LANG_SUFFIX}
+    base = by_lang["zh"]
+    issues = []
+    for lang in ("en", "ja", "ko"):
+        issues.extend(f"missing {lang}: {item}" for item in sorted(base - by_lang[lang]))
+        issues.extend(f"extra {lang}: {item}" for item in sorted(by_lang[lang] - base))
+    return issues
 
-for fpath in all_html:
-    rel = os.path.relpath(fpath, ROOT)
-    with open(fpath, "r", encoding="utf-8") as f:
-        c = f.read()
-    
-    # Check i18n.js
-    if "i18n.js" not in c:
-        script_issues.append(rel)
-    
-    # Check lang switcher
-    if 'class="lang-switcher"' not in c:
-        switcher_issues.append(rel)
-        
-    # Check html lang
-    if fpath.endswith('.ja.html'):
-        if 'lang="ja"' not in c and "lang='ja'" not in c:
-            lang_attr_issues.append((rel, "Expected lang=ja"))
-    elif fpath.endswith('.en.html'):
-        if 'lang="en"' not in c and "lang='en'" not in c:
-            lang_attr_issues.append((rel, "Expected lang=en"))
-    else:
-        if 'lang="zh-CN"' not in c and 'lang="zh"' not in c:
-            lang_attr_issues.append((rel, "Expected lang=zh-CN/zh"))
 
-print(f"Missing i18n.js: {len(script_issues)}")
-if script_issues:
-    print(" ", script_issues)
+def link_issues(files):
+    known = {p.relative_to(ROOT).as_posix() for p in files}
+    known.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "assets").rglob("*") if p.is_file())
+    issues = []
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
+        lang = language(path)
+        for target in re.findall(r'(?:href|src)=["\']([^"\']+)["\']', path.read_text(encoding="utf-8", errors="replace")):
+            if target.startswith(("http:", "https:", "mailto:", "javascript:", "data:", "#", "//")):
+                continue
+            target_file = target.split("#", 1)[0]
+            if not target_file:
+                continue
+            resolved = (path.parent / target_file).resolve()
+            try:
+                resolved_rel = resolved.relative_to(ROOT).as_posix()
+            except ValueError:
+                issues.append(f"{rel}: outside-root link {target}")
+                continue
+            if resolved_rel not in known:
+                issues.append(f"{rel}: missing target {target}")
+            elif resolved_rel.endswith(".html") and lang != "zh" and not resolved_rel.endswith(LANG_SUFFIX[lang]):
+                issues.append(f"{rel}: cross-language target {target}")
+    return issues
 
-print(f"Missing lang-switcher: {len(switcher_issues)}")
-if switcher_issues:
-    print(" ", switcher_issues)
 
-print(f"Incorrect <html lang>: {len(lang_attr_issues)}")
-if lang_attr_issues:
-    print(" ", lang_attr_issues)
-
-if not (script_issues or switcher_issues or lang_attr_issues):
-    print("✅ All 156 HTML files have correct i18n script, lang switcher, and <html lang> attributes!")
-
-print("\n==================================================")
-print("3. ANCHOR & INTERNAL LINK TARGET VALIDATION")
-print("==================================================")
-
-# Build a catalog of all valid IDs in all files
-file_ids = {}
-for fpath in all_html:
-    rel = os.path.relpath(fpath, ROOT)
-    with open(fpath, "r", encoding="utf-8") as f:
-        c = f.read()
-    # Find all id="..."
-    ids = set(re.findall(r'id=["\']([a-zA-Z0-9_-]+)["\']', c))
-    file_ids[rel] = ids
-
-link_issues = []
-
-for fpath in all_html:
-    rel = os.path.relpath(fpath, ROOT)
-    dir_rel = os.path.dirname(rel)
-    with open(fpath, "r", encoding="utf-8") as f:
-        c = f.read()
-        
-    # Determine language of this file
-    if rel.endswith('.ja.html'):
-        cur_lang = 'ja'
-    elif rel.endswith('.en.html'):
-        cur_lang = 'en'
-    else:
-        cur_lang = 'zh'
-        
-    hrefs = re.findall(r'href=["\']([^"\']+)["\']', c)
-    for h in hrefs:
-        if h.startswith(('http://', 'https://', 'mailto:', 'javascript:', 'data:')):
+def index_issues():
+    issues = []
+    for lang, name in (("zh", "search-index.js"), ("en", "search-index-en.js"), ("ja", "search-index-ja.js"), ("ko", "search-index-ko.js")):
+        path = ROOT / "assets" / "js" / name
+        if not path.exists():
+            issues.append(f"missing index: {name}")
             continue
-            
-        parts = h.split('#', 1)
-        target_file_rel_raw = parts[0]
-        target_anchor = parts[1] if len(parts) > 1 else None
-        
-        # Internal anchor on same page
-        if not target_file_rel_raw:
-            if target_anchor and target_anchor not in file_ids.get(rel, set()):
-                # Check if it's dynamically generated or section ID
-                pass
+        match = re.search(r"const CONTENT_INDEX=(\[.*\]);\s*$", path.read_text(encoding="utf-8", errors="replace"), re.S)
+        if not match:
+            issues.append(f"unparseable index: {name}")
             continue
-            
-        # Target file resolution
-        if dir_rel:
-            resolved_rel = os.path.normpath(os.path.join(dir_rel, target_file_rel_raw))
-        else:
-            resolved_rel = os.path.normpath(target_file_rel_raw)
-            
-        # 1. Does target file exist?
-        if resolved_rel not in file_ids:
-            # Check if it's an external file or missing
-            link_issues.append((rel, f"Broken link to non-existent file: {h} (resolved: {resolved_rel})"))
-            continue
-            
-        # 2. Does link target match current language?
-        if cur_lang == 'ja' and not resolved_rel.endswith('.ja.html'):
-            link_issues.append((rel, f"JA page links to non-JA file: {h}"))
-        elif cur_lang == 'en' and not resolved_rel.endswith('.en.html'):
-            link_issues.append((rel, f"EN page links to non-EN file: {h}"))
-        elif cur_lang == 'zh' and (resolved_rel.endswith('.en.html') or resolved_rel.endswith('.ja.html')):
-            link_issues.append((rel, f"ZH page links to non-ZH file: {h}"))
-
-print(f"Total Link / Anchor Issues: {len(link_issues)}")
-for l in link_issues[:20]:
-    print(" ", l)
-if len(link_issues) > 20:
-    print(f"  ... and {len(link_issues)-20} more")
-
-if not link_issues:
-    print("✅ All internal links across all 156 pages are 100% valid and language-pure!")
-
-print("\n==================================================")
-print("4. SEARCH INDEX CONSISTENCY CHECK")
-print("==================================================")
-
-search_files = [
-    ("assets/js/search-index.js", "ZH"),
-    ("assets/js/search-index-en.js", "EN"),
-    ("assets/js/search-index-ja.js", "JA")
-]
-
-for s_path, lang_name in search_files:
-    full_p = os.path.join(ROOT, s_path)
-    if not os.path.exists(full_p):
-        print(f"❌ Missing search index: {s_path}")
-        continue
-    with open(full_p, "r", encoding="utf-8") as f:
-        content = f.read()
-    json_str = re.search(r'const CONTENT_INDEX=(\[.*?\]);', content, flags=re.S)
-    if json_str:
         try:
-            data = json.loads(json_str.group(1))
-            print(f"✅ {lang_name} Index ({s_path}): {len(data)} entries, valid JSON ({os.path.getsize(full_p)/1024:.1f} KB)")
-        except Exception as e:
-            print(f"❌ {lang_name} Index JSON parse error: {e}")
-    else:
-        print(f"❌ Could not extract CONTENT_INDEX from {s_path}")
+            data = json.loads(match.group(1))
+        except json.JSONDecodeError as exc:
+            issues.append(f"invalid JSON {name}: {exc}")
+            continue
+        if not isinstance(data, list):
+            issues.append(f"index is not a list: {name}")
+    return issues
+
+
+def main():
+    files = active_html()
+    counts = {lang: sum(language(path) == lang for path in files) for lang in LANG_SUFFIX}
+    issues = page_issues(files) + counterpart_issues(files) + link_issues(files) + index_issues()
+    print("=== Active four-language integrity audit ===")
+    print("pages: " + ", ".join(f"{lang}={counts[lang]}" for lang in ("zh", "en", "ja", "ko")))
+    print(f"issues: {len(issues)}")
+    for issue in issues:
+        print(" - " + issue)
+    raise SystemExit(1 if issues else 0)
+
+
+if __name__ == "__main__":
+    main()

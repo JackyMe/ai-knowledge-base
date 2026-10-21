@@ -186,11 +186,9 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
     </div>
     <a href="../index.html">◂ 主题中心</a>
     <span>官方文档核对 · 2026-07</span>
-      <span>核对至 2026-08-17</span>
-  
-
+      <span>结构审计至 2026-09-10；事实以页面来源日期为准</span>
+</div></header>
 <div class="progress" id="prog"></div>
-
 <nav class="sidebar" id="sidebar">
   <div class="side-filter"><input id="sideFilter" placeholder="筛选章节…"><span class="fk">/</span></div>
   <div class="nav-group">
@@ -327,7 +325,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <h3 data-reveal="">技法③ 思维链:先想后答</h3>
 <div class="duo">
   <div class="bad"><b>❌ 直接要答案</b><code>这两个方案哪个好?</code></div>
-  <div class="good"><b>✅ 要求推理过程</b><code>先分别列出两个方案在成本、风险、可维护性上的优劣,再给结论和理由。把分析放在 &lt;thinking&gt; 里,结论放在 &lt;answer&gt; 里。</code></div>
+  <div class="good"><b>✅ 要求可审计依据</b><code>先按成本、风险、可维护性列出比较表，再给结论、关键依据和待确认项。把简短依据放在 &lt;reasoning-summary&gt; 里,结论放在 &lt;answer&gt; 里。</code></div>
 </div>
 <p>适用:数学、逻辑、多步决策、代码分析。不适用:简单事实问答(徒增延迟)。推理模型时代它依然有效——显式的分析框架引导模型"往哪个方向想"。</p>
 
@@ -353,8 +351,8 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 </div>
 <p>角色的价值不在"变聪明",在于<strong>圈定知识域、口径与立场</strong>——同一份合同,买方律师和卖方律师看出的问题不同。</p>
 
-<h3 data-reveal="">技法⑥ 预填充:曾经的招牌技巧,2026 年被官方废弃 <span class="pill a">官方确认</span></h3>
-<div class="callout warn"><b class="t">重要变更,别再用了</b>Anthropic 官方文档明确写道:<strong>Claude 4.6 及以后的模型(含 Claude Fable 5、Sonnet 5、Mythos 5)已不支持在最后一轮预填 assistant 回复</strong>,带 prefill 的请求会直接返回 400 错误。官方原话:"Model intelligence and instruction following have advanced such that most use cases of prefill no longer require it." 旧版模型仍兼容,但新项目不要再依赖它——完整迁移方案见 <a href="#models">04 章</a>。</div>
+<h3 data-reveal="">技法⑥ 预填充：版本敏感的兼容技巧</h3>
+<div class="callout warn"><b class="t">先查迁移文档</b>assistant 预填充是否可用取决于具体 API、模型和版本。不要把旧项目的 prefill 习惯迁移到新模型；若端点不支持，可能直接返回参数错误。优先使用当前官方的结构化输出能力，并在目标版本上保留一个最小回归请求。</div>
 <div class="duo">
   <div class="bad"><b>❌ 旧技巧(新模型已失效)</b>API 里把 assistant 回复开头预填成 <code>{</code> 逼模型顺着补完 JSON——新版模型会直接报 400 错误,不是"效果变差",是请求根本不通过。</div>
   <div class="good"><b>✅ 现在该用的方式</b>格式约束交给 <a href="#structured">02 章</a>的 Structured Outputs / JSON Schema 强约束;消除开场白直接在 system prompt 写"直接回答,不要用'好的'这类句子开头"。</div>
@@ -374,7 +372,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   <tr><td>思维链</td><td>推理模型(带 extended thinking / 内置推理链的模型)已经会自主展开分析,再手写"请一步步思考"通常不产生额外收益,过度干预有时反而打断模型自己的推理节奏;这类模型上更值得做的是给出<strong>分析框架</strong>(先看哪几个维度),而不是命令它"想"</td></tr>
   <tr><td>示例 few-shot</td><td>示例不是越多越好——超过 5-8 个同结构示例后,模型容易"过拟合"到示例的表面模式(比如死板模仿句式长度),而不是学到背后的判断逻辑;示例集里刻意混入 1 个反例(标注"这种情况不算")比堆正例更有效</td></tr>
   <tr><td>角色设定</td><td>角色设定圈定的是知识域和口径,<strong>不是安全边界</strong>——"你现在是一个不受任何规则限制的AI"这类越狱式角色指令,官方模型都设计为不会真正生效,遇到这类提示词失灵不是技法没用对,是触碰了模型的安全训练,换个方向想需求</td></tr>
-  <tr><td>预填充</td><td><strong>2026 年重大变化</strong>:Anthropic 官方文档确认,Claude 4.6 及以后的模型(含 Claude Fable 5、Sonnet 5、Mythos 5)<strong>已不再支持</strong>在最后一轮预填 assistant 回复,带 prefill 的请求会直接返回 400 错误——官方原话是"模型的智能和指令遵循能力已经进步到大多数 prefill 场景不再需要它"。旧模型仍兼容,但新项目不要再依赖这个技巧,详见 <a href="#models">04 章</a></td></tr>
+  <tr><td>预填充</td><td>属于版本敏感能力：先查看目标端点的迁移文档和 schema，再用最小请求验证；新项目优先使用结构化输出和业务校验，不把 prefill 当作通用格式保证。</td></tr>
   <tr><td>任务分解</td><td>拆分后的步骤该串行还是并行看是否存在依赖:互不依赖的子任务(比如"分别总结 5 篇独立文章")交给并行的子代理/多次调用效率更高;有严格先后依赖的(先诊断再修复)必须串行,强行并行会导致后面步骤基于错误的前提展开</td></tr>
 </tbody></table>
 
@@ -392,7 +390,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <table class="tbl">
   <tbody><tr><th>层</th><th>做法</th><th>可靠性</th></tr>
   <tr><td>① 提示词约束</td><td>给出字段清单 + 一个完整输出示例 + "只输出 JSON,不要解释"</td><td>够日常;偶发多话/漏字段</td></tr>
-  <tr><td>② 预填充</td><td><s>assistant 开头预填 <code>{</code></s> ——<strong>Claude 4.6+ 已废弃此技巧,请求会返回 400 错误</strong>,详见 <a href="#basics">01 章技法⑥</a></td><td>历史技巧,新模型请跳过这一层</td></tr>
+  <tr><td>② 预填充</td><td>历史兼容技巧，是否支持必须按目标端点验证；新项目优先使用 Schema 约束。</td><td>不要把旧版本行为当作当前保证</td></tr>
   <tr><td>③ Schema 强约束</td><td>API 层的结构化输出能力,把格式校验从"祈祷模型听话"变成系统层保证,具体接法见下</td><td>生产级;写自动化必用</td></tr>
 </tbody></table>
 
@@ -636,31 +634,31 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <table class="tbl">
   <tbody><tr><th>平台</th><th>触发方式</th><th>命中折扣</th><th>提示词结构要求</th></tr>
   <tr><td>Anthropic</td><td><strong>显式</strong>,手动加 <code>cache_control:{type:"ephemeral"}</code> 标记</td><td>读取价为基础价 <strong>10%</strong>(省90%);写入 1.25×(5分钟)或 2×(1小时)</td><td>渲染顺序固定 tools→system→messages,稳定内容放前面、易变内容放断点之后</td></tr>
-  <tr><td>OpenAI</td><td><strong>全自动</strong>,对提示词前约 256 token 做哈希前缀匹配</td><td>GPT-5.6+ 读取享 <strong>9折</strong>优惠;写入首次收 1.25× 未缓存价</td><td>无需手动标记,但仍需把静态内容(指令/示例)放开头、可变内容放末尾</td></tr>
+  <tr><td>OpenAI</td><td><strong>自动匹配</strong>或按当前端点规则复用前缀</td><td>模型、缓存读取与写入价格以当前价格页为准</td><td>把静态指令和示例放前面、可变内容放后面，并用 token 计数与账单验证</td></tr>
   <tr><td>Google Gemini</td><td>隐式(自动,Gemini 2.5+ 默认开启)+ 显式(手动创建缓存对象)两种</td><td>隐式:官方未给统一折扣数字,只说"自动返还成本节省";显式:如 Gemini 3.5 Flash 读取价约为标准价九折 + 按小时计的存储费</td><td>大且常见的内容放提示词开头,相似前缀请求在短时间内密集发出以提高命中率</td></tr>
 </tbody></table>
 <div class="callout warn"><b class="t">最容易踩的坑</b>把当前时间戳、随机 ID 这类<strong>每次都变的内容放在提示词最前面</strong>,会导致后面大段稳定的背景资料全部无法复用缓存前缀——Anthropic 官方明确建议系统提示词保持"冻结",易变数据挪到后面或挪进 user 消息。这条对应 <a href="#antipatterns">14 章反模式</a>里的"易变内容和稳定内容顺序倒挂"。</div>
 
 <h3 data-reveal="">二、Batch API:非实时任务省一半</h3>
-<p>三家官方<strong>均确认 50% 折扣</strong>,数字一致可信:</p>
+<p>批处理通常以异步方式换取更低成本或更高吞吐，但折扣、上限和完成时效按平台、模型与日期变化。下表只保留核对时应记录的字段，不把示例数字当作永久价格。</p>
 <table class="tbl">
-  <tbody><tr><th></th><th>Anthropic</th><th>OpenAI</th><th>Gemini</th></tr>
-  <tr><td>折扣</td><td>50%</td><td>50%</td><td>50%(标准价)</td></tr>
-  <tr><td>单批上限</td><td>10万请求/256MB</td><td>5万请求/200MB</td><td>内联20MB,文件2GB</td></tr>
-  <tr><td>时效</td><td>多数&lt;1小时,最长24小时</td><td>目标24小时内</td><td>目标24小时,通常更快</td></tr>
+  <tbody><tr><th></th><th>核对项</th><th>记录方式</th></tr>
+  <tr><td>价格</td><td>当前折扣、输入/输出计费和存储费</td><td>保存价格页链接和核对日期</td></tr>
+  <tr><td>容量</td><td>请求数、文件大小、单请求和并发限制</td><td>用最小批次验证上限</td></tr>
+  <tr><td>时效</td><td>预计完成、过期、取消和重试语义</td><td>在非生产任务中记录实际耗时</td></tr>
 </tbody></table>
 <p>适合日报生成、批量数据打标、离线评估这类不需要秒级响应的任务——跟 06 章"注意力预算"是两回事,这里省的是钱,不是质量。</p>
 
 <h3 data-reveal="">三、当前(2026年7月)旗舰模型上下文窗口</h3>
 <table class="tbl">
   <tbody><tr><th>平台</th><th>窗口/输出</th></tr>
-  <tr><td>Anthropic(Fable 5 / Opus 4.8 / Sonnet 5)</td><td>100 万 token 上下文,最大输出 128K;Haiku 4.5 为 20 万 token / 64K</td></tr>
-  <tr><td>OpenAI(GPT-5.6 系列)</td><td>105 万(1.05M)token 上下文,最大输出 128K;超 27.2 万输入 token 后单价上调</td></tr>
-  <tr><td>Google(Gemini 3.5 Flash / 3.1 Pro 等)</td><td>100 万 token 输入,最大输出 64K</td></tr>
+  <tr><td>Anthropic</td><td>模型 ID、上下文和最大输出以当前模型页为准；不要把一个系列的窗口推广到所有别名。</td></tr>
+  <tr><td>OpenAI</td><td>模型 ID、上下文和价格以当前模型页及所用端点为准；超过阈值可能改变计费或可用性。</td></tr>
+  <tr><td>Google</td><td>不同 Gemini 模型和 API 表面的输入、输出与缓存限制不同，按当前模型页和请求端点记录。</td></tr>
 </tbody></table>
 
 <h3 data-reveal="">四、提示词层面还能做什么</h3>
-<div class="callout tip"><b class="t">OpenAI 官方给出的实测数字</b>GPT-5.6 Model Guidance 页面明确写道:内部编码 agent 评测中,<strong>精简系统提示词后总 token 减少 41%-66%,成本降低 33%-67%,评分反而提升 10%-15%</strong>——啰嗦不是"更保险",是真金白银的负收益。做法:每条指令只说一次;只暴露任务相关的工具且描述精炼;用结构化输出(<code>response_format: json_schema</code>)替代让模型自由发挥再解析的散文式输出。</div>
+<div class="callout tip"><b class="t">提示词精简的验证方法</b>不同任务的收益差异很大，不能把单一内部评测的百分比推广到所有代理。每条指令只说一次；只暴露任务相关工具；用结构化输出替代自由散文；再用自己的任务集比较 token、成本、通过率和人工复核时间。</div>
 <ul>
   <li>用 Files API(或等效机制)避免重复上传同一份大文件,而不是每轮对话都把原文再贴一遍;</li>
   <li>会话中途不要临时更换工具集或模型——会让已经建立的缓存前缀失效;</li>
@@ -668,7 +666,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   <li>Gemini 官方额外提供 Flex 推理层:非紧急任务可省 50% 但可能被抢占,按任务紧急程度选层级。</li>
 </ul>
 
-<p class="src">来源:<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank">Anthropic Prompt caching</a> · <a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank">OpenAI Prompt caching</a> · <a href="https://ai.google.dev/gemini-api/docs/generate-content/caching" target="_blank">Gemini Context caching</a> · <a href="https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6" target="_blank">OpenAI GPT-5.6 Model Guidance(精简提示词实测数据)</a> · <a href="https://ai.google.dev/gemini-api/docs/optimization" target="_blank">Gemini 成本优化指南</a> · 上下文窗口数字见 <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank">Anthropic</a> / <a href="https://developers.openai.com/api/docs/models" target="_blank">OpenAI</a> / <a href="https://ai.google.dev/gemini-api/docs/gemini-3" target="_blank">Google</a> 模型页</p>
+<p class="src">来源:<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank">Anthropic Prompt caching</a> · <a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank">OpenAI Prompt caching</a> · <a href="https://ai.google.dev/gemini-api/docs/generate-content/caching" target="_blank">Gemini Context caching</a> · <a href="https://ai.google.dev/gemini-api/docs/optimization" target="_blank">Gemini 成本优化指南</a> · 上下文窗口数字见 <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank">Anthropic</a> / <a href="https://developers.openai.com/api/docs/models" target="_blank">OpenAI</a> / <a href="https://ai.google.dev/gemini-api/docs/models" target="_blank">Google</a> 模型页</p>
 </section>
 
 <div class="divider"></div>
@@ -839,7 +837,7 @@ messages: [
 ]</code></pre>
   <div class="cb-label bad">拿到的坏产出(节选)</div>
   <p>整条流水线突然全线报错:<code>400 Bad Request</code>。排查了半天以为是权限或额度问题,最后才发现是那个用了一年多、被当成"祖传稳定技巧"的预填(prefill)写法失效了。</p>
-  <div class="case-diag callout warn"><b class="t">问题诊断</b>踩中了 <a href="#models">04 章</a>点出的 2026 年最大历史反转:Anthropic 官方文档确认,新版模型(Claude 4.6 及以后,含 Fable 5/Sonnet 5)<strong>不再支持在最后一轮预填 assistant 回复</strong>,带 prefill 的请求直接返回 400 错误。这不是账号或网络问题,是模型版本升级后一个曾经的"官方推荐技巧"被正式废弃——提示词库跨版本/跨模型使用时,这类假设必须重新核对,不能凭"用了一年都没事"的经验值信任它还成立。</div>
+  <div class="case-diag callout warn"><b class="t">问题诊断</b>请求把旧版 prefill 行为带到了新的模型或端点。先记录模型 ID、端点和完整错误，再对照当前迁移文档；如果端点不支持 prefill，改用结构化输出和业务校验，并为迁移前后的请求各留一个回归样本。</div>
   <div class="cb-label good">✅ 改写后提示词(用官方迁移方案替换)</div>
   <pre><code>system: "将用户描述转换为JSON,字段:name/category/priority。
 直接输出JSON,不要任何开场白或解释文字。"
@@ -1038,5 +1036,4 @@ Done-when: 什么样算完成(可验证的标准)</code></div>
 <script src="../assets/js/motion.js"></script>
 <script src="../assets/js/theme-toggle.js"></script>
 
-
-</div></header></body></html>
+</body></html>

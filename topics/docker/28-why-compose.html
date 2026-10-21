@@ -451,18 +451,18 @@ pre:hover .copy-btn { opacity: 1; }
   </div>
 </div>
 
-<h2>四、历史的小插曲：docker-compose vs docker compose</h2>
+<h2>四、命令与文件名：docker-compose vs docker compose</h2>
 
 <div class="alert note">
   <span class="ic">📚</span>
   <div>
     <span class="tt">少了个横杠的区别</span>
-    <p>如果你在网上搜教程，肯定会看到有人用 <code>docker-compose</code>，有人用 <code>docker compose</code>。这不是写错了！</p>
+    <p>如果你在网上搜教程，会看到有人用 <code>docker-compose</code>，有人用 <code>docker compose</code>。阅读旧项目时要识别这个差异，新项目优先使用当前 Compose 插件和官方文档中的写法。</p>
     <ul>
-      <li><strong>v1 版本：</strong> 叫 <code>docker-compose</code>（有横杠）。它是用 Python 写的独立小工具，需要单独安装。现在<strong>已经废弃停更</strong>。</li>
+      <li><strong>旧版命令：</strong> 叫 <code>docker-compose</code>（有横杠），常见于旧教程和旧脚本；迁移前先在目标机器运行 <code>docker compose version</code>，不要假定两者行为完全一致。</li>
       <li><strong>v2 版本：</strong> 叫 <code>docker compose</code>（没有横杠，作为空格子命令）。它是用 Go 重写的，现在已经作为插件内置在 Docker 引擎里了。装了 Docker 就有它！</li>
     </ul>
-    <p>所以从现在起，请忘记横杠，拥抱 <code>docker compose</code>！</p>
+    <p>新项目优先使用 <code>docker compose</code>，旧脚本迁移前先在目标环境验证命令、Compose 文件和插件版本。</p>
   </div>
 </div>
 
@@ -473,7 +473,7 @@ pre:hover .copy-btn { opacity: 1; }
     <div class="a">A: 在以前的 Compose V1 时代，yml 文件开头必须写 <code>version: '3.8'</code> 这样的声明。但在最新的 Compose V2 规范中，version 字段已经被官方废弃并忽略了。把这行删掉，清爽上阵即可。</div>
   </div>
 </div>
-  
+
   <div class="page-nav">
   <a href="27-container-network.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">27. 容器相亲记：告别 IP</span></a>
   <a href="29-yaml-syntax.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">29. YAML 语法速成班</span></a>
@@ -495,7 +495,7 @@ window.addEventListener('scroll', () => {
   const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
   const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
   document.getElementById('progressBar').style.width = scrolled + '%';
-  
+
   // 回到顶部按钮可见性
   const btt = document.getElementById('backToTop');
   if (winScroll > 300) {
@@ -547,7 +547,7 @@ searchInput.addEventListener('input', (e) => {
   const val = e.target.value.toLowerCase().trim();
   const navItems = document.querySelectorAll('.sidebar .nav-item');
   const groups = document.querySelectorAll('.sidebar .nav-group');
-  
+
   navItems.forEach(item => {
     const text = item.innerText.toLowerCase();
     if (!val || text.includes(val)) {
@@ -571,7 +571,7 @@ searchInput.addEventListener('input', (e) => {
 // 5. 键盘导航
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  
+
   if (e.key === 'ArrowLeft') {
     const prevLink = document.querySelector('.page-nav-link.prev');
     if (prevLink) prevLink.click();

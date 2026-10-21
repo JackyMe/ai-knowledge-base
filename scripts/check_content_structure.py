@@ -18,10 +18,18 @@ class Outline(HTMLParser):
         self.duplicates = []
         self.sections = set()
         self.links = []
+        self.in_header = False
+        self.header_errors = []
         self.feed(text)
+        if self.in_header:
+            self.header_errors.append('unclosed header')
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'header':
+            self.in_header = True
+        elif self.in_header and (tag in {'main', 'section'} or 'sidebar' in attrs.get('class', '').split()):
+            self.header_errors.append('reading content nested inside header')
         if tag == 'a' and attrs.get('href'):
             self.links.append(attrs['href'])
         value = attrs.get('id')
@@ -31,6 +39,10 @@ class Outline(HTMLParser):
             self.ids.add(value)
             if tag == 'section':
                 self.sections.add(value)
+
+    def handle_endtag(self, tag):
+        if tag == 'header':
+            self.in_header = False
 
 cache = {}
 def outline(href):
@@ -86,6 +98,8 @@ for file in ROOT.rglob('*.html'):
         continue
     relative = str(file.relative_to(ROOT))
     doc = outline(relative)
+    for issue in set(doc.header_errors):
+        errors.append(f'{relative}: {issue}')
     for href in doc.links:
         url = urlsplit(href)
         if url.scheme or url.netloc or not url.fragment:

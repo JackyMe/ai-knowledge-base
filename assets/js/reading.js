@@ -1,6 +1,7 @@
 /* Non-invasive reading affordances; original pagination/navigation owns chapter state. */
 (() => {
   const lang=document.documentElement.lang.split('-')[0];
+  if(document.querySelector('.topbar .right')&&document.querySelector('.sidebar a[href^="#"]'))document.body.classList.add('reader-paginated');
   const copy={zh:['跳至正文','切换深色模式','横向滚动阅读表格','打开章节目录'],en:['Skip to content','Toggle dark mode','Scrollable table','Open chapter navigation'],ja:['本文へ移動','ダークモード切替','横スクロールの表','章の目次を開く'],ko:['본문으로 이동','다크 모드 전환','가로 스크롤 표','챕터 목록 열기']}[lang]||['Skip to content','Toggle dark mode','Scrollable table','Open chapter navigation'];
   const main=document.querySelector('main,.main,.main-wrap');
   if(main){if(!main.id)main.id='readerContent';main.tabIndex=-1;const skip=document.createElement('a');skip.className='reader-skip';skip.href='#'+main.id;skip.textContent=copy[0];skip.addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView({block:'start'});});document.body.prepend(skip);}

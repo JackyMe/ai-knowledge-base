@@ -140,14 +140,15 @@ pre code{background:none;color:inherit;padding:0}
     </div>
     <a href="../index.html">◂ 主题中心</a>
 
-      <span>核对至 2026-08-17</span>
-  
+      <span>本轮核对至 2026-09-10；模型、价格和权限以官方页面为准</span>
 
-<aside class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="筛选章节" aria-label="筛选章节"></div><div class="nav-group"><a href="#intro"><span class="no">01</span>按任务选工具</a><a href="#ch1-1"><span class="no">02</span>API 接入与模型选择</a><a href="#ch1-2"><span class="no">03</span>缓存：看命中与总成本</a><a href="#ch1-3"><span class="no">04</span>结构化输出与业务校验</a><a href="#ch2-1"><span class="no">05</span>NotebookLM：引用与核验</a><a href="#ch2-2"><span class="no">06</span>准备可检索的资料</a><a href="#ch2-3"><span class="no">07</span>音频概览与学习闭环</a><a href="#ch3-1"><span class="no">08</span>Canvas 与图像原型</a><a href="#ch4-1"><span class="no">09</span>Antigravity：转入工程实施</a><a href="#ch5-1"><span class="no">10</span>一个完整的资料到代码流程</a></div></aside>
+
+  </div></header>
+<aside class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="筛选章节" aria-label="筛选章节"></div><div class="nav-group"><a href="#intro"><span class="no">01</span>按任务选工具</a><a href="#ch1-1"><span class="no">02</span>API 接入与模型选择</a><a href="#ch1-2"><span class="no">03</span>缓存：看命中与总成本</a><a href="#ch1-3"><span class="no">04</span>结构化输出与业务校验</a><a href="#ch2-1"><span class="no">05</span>NotebookLM：引用与核验</a><a href="#ch2-2"><span class="no">06</span>准备可检索的资料</a><a href="#ch2-3"><span class="no">07</span>音频概览与学习闭环</a><a href="#ch3-1"><span class="no">08</span>Canvas 与图像原型</a><a href="#ch4-1"><span class="no">09</span>Antigravity：转入工程实施</a><a href="#ch-error"><span class="no">10</span>错误处理与数据治理</a><a href="#ch5-1"><span class="no">11</span>一个完整的资料到代码流程</a></div></aside>
 
 <main class="main">
-  <div class="wrap"><div class="hero"><div class="badge">2026-09-09</div><h1>Google AI 生态指南</h1><p class="lead">按用途选择 Gemini API、NotebookLM、Canvas 与 Antigravity。把能力、限制和验证方法放在一起阅读。</p></div><section id="intro"><div class="sec-tag">01</div><h2>按任务选工具</h2><p>程序化调用模型：Gemini API。围绕一组资料阅读和问答：NotebookLM。交互式原型：Canvas。理解和修改代码库：Antigravity。先选一个能完成任务的入口，再考虑组合，避免为了流程复杂而连接所有工具。</p></section>
-<section id="ch1-1"><span id="ch6-2"></span><div class="sec-tag">02</div><h2>API 接入与模型选择</h2><p>AI Studio 用于试验提示词和管理 Gemini API 接入；Vertex AI 面向 Google Cloud 的权限与部署体系。模型名称、上下文长度、地区和额度按对应平台核对，不把不同模型统一写成“2M”。以下为 GenerateContent 接口的最小示例；运行前设置 API Key 与可用模型 ID。</p><pre><code>import os
+  <div class="wrap"><div class="hero"><div class="badge">2026-09-10 · 中文重构版</div><h1>Google AI 生态指南</h1><p class="lead">把 Gemini API、NotebookLM、Canvas 与 Antigravity 放回各自的任务边界：先选入口，再准备资料、权限与验收标准。</p></div><section id="intro"><div class="sec-tag">01</div><h2>按任务选工具</h2><p>先定义交付物，再选择工具。程序需要稳定调用时看 Gemini API；需要围绕一组来源阅读、提问和核验时看 NotebookLM；需要讨论界面方向时看 Canvas；需要读取和修改代码库时转入 Antigravity。</p><h3>选择时先问四个问题</h3><ul><li>输出是程序要消费的数据，还是人要阅读的资料？</li><li>输入是否包含私密、受版权保护或需要区域限制的内容？</li><li>失败时能否回放请求、引用和验证结果？</li><li>需要一次性试验，还是要纳入长期部署、审计和成本控制？</li></ul></section>
+<section id="ch1-1"><span id="ch6-2"></span><div class="sec-tag">02</div><h2>API 接入与模型选择</h2><p>AI Studio 用于试验提示词和管理 Gemini API 接入；Vertex AI 面向 Google Cloud 的权限与部署体系。模型名称、上下文长度、地区和额度按对应平台核对，不把不同模型统一写成“2M”。以下为 GenerateContent 接口的最小示例；运行前设置 API Key 与可用模型 ID。</p><h3>最小可运行请求</h3><pre><code>import os
 from google import genai
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
@@ -156,13 +157,14 @@ response = client.models.generate_content(
     contents="Summarize the supplied requirements and list open questions.",
 )
 print(response.text)</code></pre><p class="src"><a href="https://ai.google.dev/gemini-api/docs/models" target="_blank" rel="noopener">ai.google.dev · models</a> · 2026-09-09</p></section>
-<section id="ch1-2"><div class="sec-tag">03</div><h2>缓存：看命中与总成本</h2><p>隐式缓存依赖可复用前缀；显式缓存需要创建和管理缓存对象。当前 Interactions API 只支持隐式缓存，显式缓存使用 GenerateContent。缓存资源名应传给缓存字段，不能替代 model。收益取决于命中率、输入规模、存储与输出成本，不能承诺总账单固定降低 90%。</p><p class="src"><a href="https://ai.google.dev/gemini-api/docs/caching" target="_blank" rel="noopener">ai.google.dev · caching</a> · 2026-09-09</p></section>
-<section id="ch1-3"><div class="sec-tag">04</div><h2>结构化输出与业务校验</h2><p>为输出指定支持的 JSON Schema，再用程序验证字段值、数值范围和业务约束。结构合法不代表事实正确；还要处理拒绝、截断、空结果和请求失败。不要把旧版 GenerateContent 的配置示例直接套到 Interactions。</p><p class="src"><a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener">ai.google.dev · structured-output</a> · 2026-09-09</p></section>
-<section id="ch2-1"><span id="ch6-1"></span><div class="sec-tag">05</div><h2>NotebookLM：引用与核验</h2><p>把相关资料放入同一笔记本，明确问题和需要对比的来源。回答后点击引用检查原句、日期和适用条件。引用辅助溯源，不保证无幻觉；来源数量、文件大小和生成次数均有计划限制。不要将它描述为无限资料池或已公开的无损检索架构。</p><p class="src"><a href="https://support.google.com/notebooklm/" target="_blank" rel="noopener">support.google.com · notebooklm</a> · 2026-09-09</p></section>
-<section id="ch2-2"><div class="sec-tag">06</div><h2>准备可检索的资料</h2><p>优先保留目录、标题、出处和版本；排除依赖目录、构建产物、重复副本与凭据。代码库先按问题挑选相关文件，记录路径和行号。上传前检查支持的格式与组织的数据政策；对扫描 PDF 先验证文字识别结果。</p></section>
+<section id="ch1-2"><div class="sec-tag">03</div><h2>缓存：看命中与总成本</h2><p>隐式缓存依赖可复用前缀；显式缓存需要创建和管理缓存对象。当前 Interactions API 只支持隐式缓存，显式缓存使用 GenerateContent。缓存资源名应传给缓存字段，不能替代 model。收益取决于命中率、输入规模、存储与输出成本，不能承诺总账单固定降低。</p><h3>用账本验证是否值得</h3><ol><li>记录命中、未命中、存储和输出费用。</li><li>按完整任务计算总成本，不只看一次输入价格。</li><li>缓存内容不放用户凭据、短期规则和未经授权的资料。</li></ol><p class="src"><a href="https://ai.google.dev/gemini-api/docs/caching" target="_blank" rel="noopener">ai.google.dev · caching</a> · 2026-09-10</p></section>
+<section id="ch1-3"><div class="sec-tag">04</div><h2>结构化输出与业务校验</h2><p>为输出指定支持的 JSON Schema，再用程序验证字段值、数值范围和业务约束。结构合法不代表事实正确；还要处理拒绝、截断、空结果和请求失败。不同 API 表面的配置不能直接互换，先按当前端点文档确认参数。</p><h3>四层验收</h3><ol><li>检查响应状态、完成原因和可解析性。</li><li>用 Schema 验证类型、必填字段和枚举。</li><li>执行业务规则，例如金额非负、日期可解析、引用存在。</li><li>记录脱敏请求 ID，保留失败样本用于回归。</li></ol><p class="src"><a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener">ai.google.dev · structured-output</a> · 2026-09-10</p></section>
+<section id="ch2-1"><span id="ch6-1"></span><div class="sec-tag">05</div><h2>NotebookLM：引用与核验</h2><p>把相关资料放入同一笔记本，明确问题和需要对比的来源。回答后点击引用检查原句、日期和适用条件。引用辅助溯源，不保证无幻觉；来源数量、文件大小和生成次数均有计划限制。不要将它描述为无限资料池或已公开的无损检索架构。</p><h3>一个可复用的问答闭环</h3><ol><li>上传去重后的资料，先检查标题、日期和版本。</li><li>先问“结论与证据分别是什么”，再问“来源之间哪里冲突”。</li><li>打开引用回到原文，把无法确认的内容列入待核实清单。</li></ol><p class="src"><a href="https://support.google.com/notebooklm/" target="_blank" rel="noopener">support.google.com · notebooklm</a> · 2026-09-10</p></section>
+<section id="ch2-2"><div class="sec-tag">06</div><h2>准备可检索的资料</h2><p>优先保留目录、标题、出处和版本；排除依赖目录、构建产物、重复副本与凭据。代码库先按问题挑选相关文件，记录路径和行号。上传前检查支持的格式与组织的数据政策；对扫描 PDF 先验证文字识别结果。</p><h3>资料清单</h3><ul><li>来源文件、版本、日期和许可范围。</li><li>需要保留的表格、代码路径和页码。</li><li>不可上传的个人数据、密钥、内部域名和客户资料。</li></ul></section>
 <section id="ch2-3"><div class="sec-tag">07</div><h2>音频概览与学习闭环</h2><p>音频概览用于快速建立背景，不替代原文。先指定听众、范围和关注问题，听完列出待核实要点，再回到来源定位。对专有名词、数字和归因逐项检查；不要把生成对话中的推断当作原作者观点。</p><p class="src"><a href="https://support.google.com/notebooklm/" target="_blank" rel="noopener">support.google.com · notebooklm</a> · 2026-09-09</p></section>
-<section id="ch3-1"><span id="ch3-2"></span><div class="sec-tag">08</div><h2>Canvas 与图像原型</h2><p>先提供页面目标、真实内容、组件约束和目标尺寸，再逐步修改原型。生成图适合讨论视觉方向；正式页面仍需真实文字、语义化结构和交互测试。图像模型与 API 参数以当前目录为准，旧版 Imagen 示例不代表最新能力。</p><p class="src"><a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noopener">ai.google.dev · image-generation</a> · 2026-09-09</p></section>
+<section id="ch3-1"><span id="ch3-2"></span><div class="sec-tag">08</div><h2>Canvas 与图像原型</h2><p>先提供页面目标、真实内容、组件约束和目标尺寸，再逐步修改原型。生成图适合讨论视觉方向；正式页面仍需真实文字、语义化结构和交互测试。图像模型与 API 参数以当前目录为准，旧版 Imagen 示例不代表最新能力。</p><h3>从原型到实现</h3><ol><li>先用真实文案和目标尺寸建立原型。</li><li>逐轮只改一个问题，例如层级、对比度或间距。</li><li>导出后回到代码，补齐语义、键盘操作、响应式和视觉回归。</li></ol><p class="src"><a href="https://ai.google.dev/gemini-api/docs/image-generation" target="_blank" rel="noopener">ai.google.dev · image-generation</a> · 2026-09-10</p></section>
 <section id="ch4-1"><span id="ch4-2"></span><span id="ch4-3"></span><div class="sec-tag">09</div><h2>Antigravity：转入工程实施</h2><p>生态页只负责工具衔接，安装、命令、扩展和权限统一在 Antigravity 专题维护。把经过核对的需求与设计约束交给代理，要求先理解代码，再提供修改与验证证据。</p><p><a href="antigravity-usage.html">Antigravity →</a></p></section>
+<section id="ch-error"><div class="sec-tag">10</div><h2>错误处理与数据治理</h2><h3>错误先分类</h3><p>认证失败、权限不足、参数错误、限流、服务错误和网络超时要分开记录。对瞬态错误采用有上限的退避；参数错误先修请求，避免无意义重试。保留脱敏请求 ID 和模型 ID，便于定位。</p><h3>数据先分级</h3><p>上传或发送前标记个人数据、客户资料、密钥、受版权保护内容和内部规则。确认账号、区域、团队共享范围与保留策略，再决定是否使用云端服务。生成结果仍需按项目的隐私、版权与发布流程复核。</p></section>
 <section id="ch5-1"><span id="ch5-2"></span><div class="sec-tag">10</div><h2>一个完整的资料到代码流程</h2><p>整理可靠资料 → 提取需求与待确认项 → 选择 API 或原型工具 → 在代码库实现 → 运行测试并核对输出。每一步保留输入、产物和验收标准。示例流程不是厂商的固定架构；无需使用全部产品，也不要把模型生成的答案当作已验证事实。</p></section><footer class="footer">基于所列官方来源整理；示例需在实际环境验证。</footer></div>
 </main>
 
@@ -187,6 +189,4 @@ print(response.text)</code></pre><p class="src"><a href="https://ai.google.dev/g
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/theme-toggle.js"></script>
 
-
-</div></header>
 </body></html>

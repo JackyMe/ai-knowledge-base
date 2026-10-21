@@ -28,7 +28,7 @@ deploy(){
   fi
   SITE_ID="$(cat .netlify/site-id 2>/dev/null || echo 24447634-a4c8-4eed-aa3b-32c1e60110ac)"
   TMP="$(mktemp -d)/site.zip"
-  zip -qr "$TMP" . -x ".git/*" ".netlify/*" "*.command" "sync.sh"
+  python3 scripts/package_site.py "$TMP"
   HTTP=$(curl -s -o /tmp/aikb-deploy-resp.json -w "%{http_code}" --max-time 180 \
     -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/zip" \
     --data-binary "@$TMP" "https://api.netlify.com/api/v1/sites/$SITE_ID/deploys" || true)

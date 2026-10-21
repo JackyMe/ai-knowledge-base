@@ -75,11 +75,11 @@ function updatePager(){
   nx.style.visibility=n?'visible':'hidden';
   const pvLabel = isKo ? '← 이전 장' : (isJa ? '← 前の章' : (isEn ? '← Previous' : '← 上一章'));
   const nxLabel = isKo ? '다음 장 →' : (isJa ? '次の章 →' : (isEn ? 'Next →' : '下一章 →'));
-  if(p){pv.innerHTML='<span>'+pvLabel+'</span><b>'+labelOf(p)+'</b>';pv.href='#'+p;pv.onclick=e=>{e.preventDefault();showPage(p)}}
-  if(n){nx.innerHTML='<span>'+nxLabel+'</span><b>'+labelOf(n)+'</b>';nx.href='#'+n;nx.onclick=e=>{e.preventDefault();showPage(n)}}
+  if(p){pv.innerHTML='<span>'+pvLabel+'</span><b>'+labelOf(p)+'</b>';pv.href='#'+p;}
+  if(n){nx.innerHTML='<span>'+nxLabel+'</span><b>'+labelOf(n)+'</b>';nx.href='#'+n;}
 }
 
-function showPage(id,anchor){
+function showPage(id,anchor,historyMode='push'){
   if(!order.length)return;
   if(!pages[id])id=firstId;
   if(curPage!==id){
@@ -93,7 +93,10 @@ function showPage(id,anchor){
       page:location.pathname.split('/').pop(),anchor:id,label:labelOf(id),
       doc:document.title.split('·')[0].trim(),ts:Date.now()}))}catch(e){}
   }
-  history.replaceState(null,'','#'+(anchor||id));
+  const hash='#'+encodeURIComponent(anchor||id);
+  if(historyMode==='replace')history.replaceState(null,'',hash);
+  else if(historyMode==='push'&&location.hash!==hash)history.pushState(null,'',hash);
+  updateChapterNav();
   if(anchor&&anchor!==id){const el=document.getElementById(anchor);
     if(el){setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),40)}}
   else scrollTo({top:0});
@@ -107,15 +110,17 @@ function showPage(id,anchor){
   }, 100);
 }
 /* 任意锚点(含章节内 h3)→ 先切页再定位 */
-function revealAnchor(id){
-  if(pages[id]){showPage(id);return}
+function revealAnchor(id,historyMode='push'){
+  if(pages[id]){showPage(id,null,historyMode);return}
   const el=document.getElementById(id);
-  if(!el){showPage(firstId);return}
+  if(!el){showPage(firstId,null,historyMode);return}
+  for(let node=el;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}
   let p=el;while(p&&p.parentElement&&p.parentElement!==wrap)p=p.parentElement;
-  showPage(elPage.get(p)||firstId,id);
+  showPage(elPage.get(p)||firstId,id,historyMode);
 }
 /* 侧栏点击 = 切页 */
 links.forEach(a=>a.addEventListener('click',e=>{
+  if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
   showPage(a.getAttribute('href').slice(1));
   sidebar&&sidebar.classList.remove('open');
@@ -124,7 +129,7 @@ links.forEach(a=>a.addEventListener('click',e=>{
 /* 正文内部锚点链接(速查卡片、交叉引用)同样切页 */
 wrap&&wrap.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
-  if(!a||!wrap.contains(a))return;
+  if(!a||!wrap.contains(a)||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   e.preventDefault();revealAnchor(a.getAttribute('href').slice(1));
 });
 
@@ -151,11 +156,14 @@ $$('pre').forEach(p=>{const b=document.createElement('button');b.className='copy
   p.appendChild(b)});
 
 /* ---------- 侧栏章节筛选 ---------- */
-sf&&sf.addEventListener('input',()=>{const q=sf.value.trim().toLowerCase();
+const filterStatus=document.createElement('p');filterStatus.className='chapter-filter-status';filterStatus.setAttribute('role','status');
+if(sf)sf.parentElement.after(filterStatus);
+sf&&sf.addEventListener('input',()=>{const q=sf.value.trim().toLowerCase();let count=0;
   $$('.nav-group').forEach(g=>{let vis=0;
     g.querySelectorAll('a').forEach(a=>{const hit=!q||a.textContent.toLowerCase().includes(q);
-      a.style.display=hit?'':'none';if(hit)vis++});
-    g.style.display=vis?'':'none'})});
+      a.style.display=hit?'':'none';if(hit){vis++;count++;}});
+    g.style.display=vis?'':'none'});
+  filterStatus.textContent=q?(count?`${count} / ${order.length}`:emptyText):'';});
 
 /* ---------- ⌘K 快速跳转(自动切页) ---------- */
 function escq(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
@@ -183,17 +191,23 @@ function renderPal(){const q=pin.value.trim().toLowerCase();
   shown=items.filter(it=>!q||(it.label+' '+it.group).toLowerCase().includes(q)).slice(0,40);
   if(sel>=shown.length)sel=Math.max(0,shown.length-1);
   plist.innerHTML=shown.length?shown.map((it,i)=>
-    '<div class="it'+(i===sel?' sel':'')+'" data-i="'+i+'">'+
+    '<div role="option" id="chapter-result-'+i+'" aria-selected="'+(i===sel)+'" class="it'+(i===sel?' sel':'')+'" data-i="'+i+'">'+
     (it.group?escq(it.label):'<b>'+escq(it.label)+'</b>')+
     (it.group?'<span class="g">'+escq(it.group)+'</span>':'')+'</div>').join('')
     :'<div class="empty">'+emptyText+'</div>';
   plist.querySelectorAll('.it').forEach(el=>el.addEventListener('click',()=>go(+el.dataset.i)));
-  const s=plist.querySelector('.it.sel');s&&s.scrollIntoView({block:'nearest'})}
-function openPal(){pal.classList.add('on');pin.value='';sel=0;renderPal();setTimeout(()=>pin.focus(),30)}
-function closePal(){pal.classList.remove('on')}
+  const s=plist.querySelector('.it.sel');if(s){pin.setAttribute('aria-activedescendant',s.id);s.scrollIntoView({block:'nearest'});}else pin.removeAttribute('aria-activedescendant');}
+let paletteOpener=null;
+pal.setAttribute('role','dialog');pal.setAttribute('aria-modal','true');pal.setAttribute('aria-label',palPlaceholder);
+pin.setAttribute('aria-label',palPlaceholder);pin.setAttribute('role','combobox');pin.setAttribute('aria-controls','chapterResults');pin.setAttribute('aria-expanded','true');pin.setAttribute('aria-autocomplete','list');
+plist.id='chapterResults';plist.setAttribute('role','listbox');
+function openPal(){paletteOpener=document.activeElement;pal.classList.add('on');pin.value='';sel=0;renderPal();setTimeout(()=>pin.focus(),30)}
+function closePal(){pal.classList.remove('on');paletteOpener?.focus({preventScroll:true})}
 function go(i){const it=shown[i];if(!it)return;closePal();revealAnchor(it.id)}
 pin.addEventListener('input',()=>{sel=0;renderPal()});
 pin.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(e.key==='Tab'){e.preventDefault();return;}
   if(e.key==='ArrowDown'){e.preventDefault();if(sel<shown.length-1)sel++;renderPal()}
   else if(e.key==='ArrowUp'){e.preventDefault();if(sel>0)sel--;renderPal()}
   else if(e.key==='Enter'){e.preventDefault();go(sel)}});
@@ -214,21 +228,48 @@ addEventListener('keydown',e=>{
     if(pal.classList.contains('on')){closePal();return}
     if(lb.classList.contains('on')){lb.classList.remove('on');return}}
   const t=e.target;
-  const typing=t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable;
-  if(typing||pal.classList.contains('on'))return;
+  const typing=t.closest('input,textarea,select,button,a,summary,pre,.table-scroll,[contenteditable="true"]');
+  if(typing||e.isComposing||e.defaultPrevented||pal.classList.contains('on')||lb.classList.contains('on'))return;
   if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();
     if(sf&&innerWidth>1080)sf.focus();else openPal();return}
   /* ← → 上一章/下一章 */
   if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&order.length&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
     const i=order.indexOf(curPage);
-    if(e.key==='ArrowLeft'&&order[i-1])showPage(order[i-1]);
-    if(e.key==='ArrowRight'&&order[i+1])showPage(order[i+1]);
+    if(e.key==='ArrowLeft'&&order[i-1]){e.preventDefault();showPage(order[i-1]);}
+    if(e.key==='ArrowRight'&&order[i+1]){e.preventDefault();showPage(order[i+1]);}
   }
 });
 
+/* Chapter map: reuse the document's grouping, with the current position in view. */
+let chapterNav=null,chapterDetails=null,chapterSummary=null;
+const chapterText=isKo?'전체 목차':isJa?'すべての章':isEn?'All chapters':'全部章节';
+if(order.length){
+  chapterNav=document.createElement('nav');chapterNav.className='chapter-navigation';chapterNav.setAttribute('aria-label',chapterText);
+  chapterDetails=document.createElement('details');chapterSummary=document.createElement('summary');
+  chapterDetails.append(chapterSummary);const map=document.createElement('div');map.className='chapter-map';
+  sidebar.querySelectorAll('.nav-group').forEach(group=>{
+    const column=document.createElement('div');const title=group.querySelector('.gt,.nav-group-title');
+    if(title){const heading=document.createElement('strong');heading.textContent=title.textContent;column.append(heading);}
+    group.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.hash.slice(1);if(!order.includes(id))return;const link=document.createElement('a');link.href=a.hash;link.textContent=String(order.indexOf(id)+1).padStart(2,'0')+' · '+labelOf(id);column.append(link);});
+    if(column.querySelector('a'))map.append(column);
+  });
+  chapterDetails.append(map);chapterNav.append(chapterDetails);wrap.before(chapterNav);
+  chapterNav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();chapterDetails.open=false;revealAnchor(a.hash.slice(1));chapterSummary.focus({preventScroll:true});});
+}
+function updateChapterNav(){
+  if(!chapterNav)return;
+  const number=order.indexOf(curPage)+1;
+  chapterSummary.textContent=`${number} / ${order.length} · ${labelOf(curPage)}`;
+  chapterSummary.dataset.label=chapterText;
+  chapterSummary.setAttribute('aria-label',`${chapterText} · ${chapterSummary.textContent}`);
+  chapterNav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+curPage)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  const active=links.find(a=>a.hash==='#'+curPage);if(active){const box=sidebar.getBoundingClientRect(),item=active.getBoundingClientRect();if(item.bottom>box.bottom-24)sidebar.scrollTop+=item.bottom-box.bottom+24;else if(item.top<box.top+12)sidebar.scrollTop+=item.top-box.top-12;}
+}
+function restoreChapter(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{id=firstId;}revealAnchor(id||firstId,'none');}
+addEventListener('popstate',restoreChapter);addEventListener('hashchange',restoreChapter);
 /* ---------- 初始化:按 URL 锚点直达对应页 ---------- */
 if(order.length){
-  const hash=decodeURIComponent(location.hash.slice(1));
-  hash?revealAnchor(hash):showPage(firstId);
+  let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash='';}
+  hash?revealAnchor(hash,'replace'):showPage(firstId,null,'replace');
 }
 onScroll();

@@ -15,6 +15,7 @@ OUT_FILE_JA = ROOT / "assets" / "js" / "search-index-ja.js"
 OUT_FILE_KO = ROOT / "assets" / "js" / "search-index-ko.js"
 
 SECTION_RE = re.compile(r'<section id="([a-zA-Z0-9_-]+)">(.*?)</section>', re.S)
+LOOKUP_RE = re.compile(r'<(article|details)\b[^>]*\bid="([a-zA-Z0-9_-]+)"[^>]*\bdata-search-entry[^>]*>(.*?)</\1>', re.S)
 H2_RE = re.compile(r'<h2[^>]*>(.*?)</h2>', re.S)
 H1_RE = re.compile(r'<h1[^>]*>(.*?)</h1>', re.S)
 MAIN_RE = re.compile(r'<main[^>]*>(.*?)</main>', re.S)
@@ -39,6 +40,13 @@ def extract_sections(html_path: Path):
         if len(text) > MAX_TEXT_LEN:
             text = text[:MAX_TEXT_LEN]
         out.append({"id": sec_id, "label": label, "text": text})
+    # Large reference chapters expose individual fields and folded schema groups.
+    # Each result links directly to a visible entry, beyond the chapter text limit.
+    for match in LOOKUP_RE.finditer(raw):
+        _, entry_id, body = match.groups()
+        heading = re.search(r'<(?:h4|summary)[^>]*>(.*?)</(?:h4|summary)>', body, re.S)
+        label = strip_tags(heading[1]) if heading else entry_id
+        out.append({"id": entry_id, "label": label, "text": strip_tags(body)[:MAX_TEXT_LEN]})
     return out
 
 def matches_lang(filename: str, lang: str) -> bool:

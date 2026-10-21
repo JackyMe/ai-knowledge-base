@@ -180,8 +180,11 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
     </div>
     <a href="../index.html">◂ 主题中心</a>
     <span>2026-07</span>
-      <span>核对至 2026-08-17</span>
-  
+      <span>结构审计至 2026-09-10；事实以页面来源日期为准</span>
+
+
+  </div>
+</header>
 
 <div class="progress" id="prog"></div>
 
@@ -232,7 +235,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <div class="sec-tag">认知 00</div>
 <h2>认知框架</h2>
 
-<p>过去,跨出一个陌生技术栈时,真正吃时间的往往不是概念本身,而是<strong>查文档、试错踩坑的过程</strong>——一个报错在论坛里翻半天,一个陌生 API 的参数含义读官方文档三遍才敢下手。AI 把这段时间压缩到接近实时:报错粘进去秒级定位大概率原因,陌生用法一句话问明白,原本要啃一整天的文档十分钟内提炼出可执行结论。<strong>但没有被压缩的是另一头——AI 给出的答案是否真的对,这一步的判断仍然只能靠人。</strong>&nbsp;<span class="pill b">实测共识</span>&nbsp;Google DORA 团队《2025 State of AI-assisted Software Development》报告中一项针对 1,110 份开放式回复的专题分析得出了相近结论:生成阶段省下的时间,相当一部分被重新分配成了验证阶段的开销;该文另引用《2025 DORA report》数据指出,仍有三成开发者对 AI 生成的代码信任度很低——这项数据来自 DORA 另一份报告。换句话说,能力边界扩展路上真正的新瓶颈不是"学不会新语法"——语法这层 AI 基本能包办;卡住人的是"AI 写出来的东西对不对、我能不能判断出来"。</p>
+<p>过去,跨出一个陌生技术栈时,真正吃时间的往往不是概念本身,而是<strong>查文档、试错踩坑的过程</strong>。AI 可以加快检索、解释和脚手架生成，但没有被压缩的是另一头——AI 给出的答案是否真的对,这一步的判断仍然只能靠人。DORA 的开放式回复分析可作为“验证成本会重新出现”的研究线索，不能当作所有团队的固定比例。能力边界扩展路上真正的新瓶颈不是背语法，而是能否判断产出是否可靠。</p>
 <p class="src">核心论点核实自 <a href="https://dora.dev/insights/balancing-ai-tensions/" target="_blank">DORA 官方洞察《Balancing AI tensions》</a>——验证开销结论出自该文中 1,110 份开放式回复的专题分析(非报告整体约 5000 人样本);信任度数据引自该文链接的 <a href="https://dora.dev/research/2025/dora-report/" target="_blank">《2025 DORA report》</a> 官方页面,原文未披露该项数据的具体样本量,2026-07 核实。</p>
 
 <p>但边界扩展不等于无所不能,这条线要诚实划清楚:<strong>如果新领域和你已经掌握的心智模型同构</strong>——比如你已经会一门带类型系统的语言,换一门语法不同但范式相近的语言;你已经理解声明式 UI,换一个框架实现同一套心智模型——AI 提效非常明显,省下来的大部分时间是"记住这门语言/框架具体怎么写",这恰恰是 AI 最擅长补的那块。<strong>但如果新领域你完全陌生,没有任何可迁移的心智模型</strong>——比如你第一次要在一个业务域里做架构决策,判断"这个方案好不好"需要的是踩过坑、扛过后果积累出来的经验,这种判断力 AI 给不了;它能列选项、摆权衡清单,但拍板需要你自己积累到能拍板的地步。不划清这条线,边界扩展很容易被误解成"有了 AI 就无所不能"。</p>
@@ -751,10 +754,10 @@ test('未带鉴权头访问受保护路由应返回 401', async () => {
   <tr><td>5. 头部垄断了吗?</td><td>有 3-5 个活着的小竞品 = 市场验证过且容得下小玩家(完全空白反而危险)</td></tr>
 </table>
 
-<h3 data-reveal>②获客:SEO 是你选 Web 全栈的全部理由,用足它</h3>
+<h3 data-reveal>②获客：SEO 是一种可验证的渠道假设</h3>
 <ul>
   <li><strong>产品即内容</strong>:每个功能页/教程页/对比页都是搜索入口,SSG 天生可收录——技术上要落地的是 <code>generateMetadata</code>/<code>sitemap.ts</code>/<code>robots.ts</code>/JSON-LD 这类站点级 SEO 基建,具体写法查框架官方文档即可,别只记口号不查代码;</li>
-  <li><strong>程序化 SEO</strong>:用数据批量生成长尾页("X vs Y"矩阵、模板库)——靠的是 <code>generateStaticParams</code> 撑着的路由做法,AI + Next.js 的组合技,一人也能做出千页站;</li>
+  <li><strong>程序化 SEO</strong>：用结构化数据生成长尾页，但先验证重复内容、搜索质量、索引率和维护成本，不把页面数量当作流量保证；</li>
   <li><strong>冷启动三渠道</strong>:build in public(独立开发者社区/即刻)、答题式获客(在别人提问处解决真问题顺带露出)、转型复盘本身就是内容(你的迭代过程就是连载素材)。</li>
 </ul>
 <table class="tbl">
@@ -774,14 +777,14 @@ test('未带鉴权头访问受保护路由应返回 401', async () => {
   <tr><td>MoR(Paddle / Lemon Squeezy 等)</td><td>海外收款想省事</td><td>Merchant of Record 替你处理税务合规,抽成略高——一人公司早期非常值</td></tr>
   <tr><td>国内通道(微信/支付宝)</td><td>国内用户</td><td>企业资质基本是硬门槛;决定做国内市场前先查清这条</td></tr>
 </table>
-<div class="callout note"><b class="t">默认建议</b>一人公司常见最优解:英文产品 + 海外市场 + MoR 收款——市场大、客单价高、合规路径最短。平台政策变化快,动手前以官方最新说明为准。</div>
+<div class="callout note"><b class="t">合规边界</b>英文产品、海外市场和 Merchant of Record 只是可比较的实验方案，不是默认最优解。主体所在地、税务、退款、隐私、支付风控和平台政策都要逐项核对；本节不构成法律、税务或支付建议。</div>
 
 <h3 data-reveal>④从 0 到 1000 美元 MRR:里程碑行动表</h3>
 <table class="tbl">
   <tr><th>里程碑</th><th>主要矛盾</th><th>行动重点</th></tr>
   <tr><td>$0 → 第一笔</td><td>"有人要吗"</td><td>上线前:落地页+等待列表验证(50个邮箱>5000行代码);首发:等待列表+社区+限时早鸟;目标是10个付费者的真实反馈,不是收入</td></tr>
   <tr><td>→ $100 MRR</td><td>"续订吗"</td><td>盯三个数:访客→注册、注册→付费、月流失;每周和2个用户真人对话;砍掉没人用的功能</td></tr>
-  <tr><td>→ $1000 MRR</td><td>"可复制吗"</td><td>把有效获客渠道加倍投入;程序化SEO上量;涨价实验(涨价比加功能常常更有效);其余指标此前都是噪音</td></tr>
+  <tr><td>→ 稳定收入假设</td><td>"可复制吗"</td><td>记录获客、激活、留存、退款和支持成本，再决定是否扩大渠道或测试价格；收入目标只是实验指标，不是承诺路径</td></tr>
 </table>
 <p>定价心法:订阅制起步价别定太低(涨价难降价易)、给年付折扣、三档定价造心理锚点。</p>
 

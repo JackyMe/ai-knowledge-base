@@ -415,10 +415,10 @@ pre:hover .copy-btn { opacity: 1; }
   <div style="flex:1; min-width:300px;">
     <h3>❌ 刀耕火种 (手工敲)</h3>
     <pre><code><span class="bash-comment"># 1. 下载基础镜像</span>
-docker pull python:3.9-slim
+docker pull python:3.13-slim
 
 <span class="bash-comment"># 2. 跑一个临时容器进去</span>
-docker run -it python:3.9-slim bash
+docker run -it python:3.13-slim bash
 
 <span class="bash-comment"># 3. 在容器里狂敲命令</span>
 mkdir /app
@@ -435,7 +435,7 @@ docker commit container_id my-app</code></pre>
     <h3>✅ 现代工业 (Dockerfile)</h3>
     <pre><code><span class="bash-comment"># 创建名为 Dockerfile 的文件</span>
 
-<span class="bash-cmd">FROM</span> python:3.9-slim
+<span class="bash-cmd">FROM</span> python:3.13-slim
 
 <span class="bash-cmd">WORKDIR</span> /app
 
@@ -464,7 +464,7 @@ flowchart LR
     B --&gt;|自动一层层构建| D[(Image 镜像)]
     D --&gt;|执行| E(docker run)
     E --&gt; F[运行中的 Container]
-    
+
     style B fill:#f97316,color:#fff
     style D fill:#0ea5e9,color:#fff
 </div>
@@ -472,7 +472,7 @@ flowchart LR
 
 <div class="trouble-box">
   <div class="trouble-title">🚑 踩坑自救室</div>
-  
+
   <div class="trouble-item">
     <div class="q">Q1: 为什么我在 build 时，COPY 报 “no such file or directory” 错误？明明绝对路径是对的！</div>
     <div class="a">A: 这是一个非常经典的坑。命令最后的那个 <code>.</code> 叫做“构建上下文”。Docker Client 会把这个目录下的所有文件打包发送给后端的 Docker Daemon 来构建。<strong>你只能 COPY 构建上下文目录（及其子目录）里的文件！</strong> 如果你在 Dockerfile 里写 <code>COPY /Users/apple/Desktop/file.txt /app</code>，那是绝对找不到的，因为桌面不在你发送的上下文中。</div>
@@ -487,7 +487,7 @@ flowchart LR
     怎么避免？下一章我们将会揭秘 Dockerfile 的最佳拍档——<code>.dockerignore</code> 文件，敬请期待！</p>
   </div>
 </div>
-  
+
   <div class="page-nav">
   <a href="14-healthcheck.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">14. 健康检查：容器自我把脉</span></a>
   <a href="16-dockerfile-syntax.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">16. 语法大扫盲</span></a>
@@ -509,7 +509,7 @@ window.addEventListener('scroll', () => {
   const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
   const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
   document.getElementById('progressBar').style.width = scrolled + '%';
-  
+
   // 回到顶部按钮可见性
   const btt = document.getElementById('backToTop');
   if (winScroll > 300) {
@@ -561,7 +561,7 @@ searchInput.addEventListener('input', (e) => {
   const val = e.target.value.toLowerCase().trim();
   const navItems = document.querySelectorAll('.sidebar .nav-item');
   const groups = document.querySelectorAll('.sidebar .nav-group');
-  
+
   navItems.forEach(item => {
     const text = item.innerText.toLowerCase();
     if (!val || text.includes(val)) {
@@ -585,7 +585,7 @@ searchInput.addEventListener('input', (e) => {
 // 5. 键盘导航
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  
+
   if (e.key === 'ArrowLeft') {
     const prevLink = document.querySelector('.page-nav-link.prev');
     if (prevLink) prevLink.click();

@@ -27,7 +27,7 @@
   grid.innerHTML=topics.map(t=>`<article class="topic" data-tag="${esc(t.tag)}">
     <div class="topic-head"><span class="topic-icon" aria-hidden="true">${icon(t)}</span><span class="topic-tag">${esc(t.tag)}</span><a href="${esc(t.href)}" aria-label="${esc(t.title)}">↗</a></div>
     <h3><a href="${esc(t.href)}">${esc(t.title)}</a></h3><p>${esc(t.desc)}</p>
-    <div class="topic-bottom"><details><summary>${t.sections.length} ${L.chapterUnit}</summary><div class="chapter-links">${t.sections.map(s=>`<a href="${esc(s.href||t.href)}${s.id?"#"+esc(s.id):""}">${esc(s.label)}</a>`).join('')}</div></details><a href="${esc(t.href)}">${L.read} →</a></div></article>`).join('');
+    <div class="topic-bottom"><details><summary>${t.sections.length} ${L.chapterUnit}</summary><div class="chapter-links">${t.sections.map((s,i)=>`${s.group?`<strong class="chapter-group">${esc(s.group)}</strong>`:''}<a href="${esc(s.href||t.href)}${s.id?"#"+esc(s.id):""}"><span class="chapter-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span>${esc(s.label)}</span></a>`).join('')}</div></details><a href="${esc(t.href)}">${L.read} →</a></div></article>`).join('');
   $('#topicCount').textContent=`${topics.length} ${L.topicUnit} / ${topics.reduce((n,t)=>n+t.sections.length,0)} ${L.chapterUnit}`;
   const tags=[...new Set(topics.map(t=>t.tag))];
   const tabs=$('#tabs');
@@ -66,6 +66,8 @@
   LEARN.forEach(t=>index.push({topic:t,label:t.title,id:'',text:`${t.title} ${t.desc} ${t.tag}`.toLowerCase(),isTopic:true}));
   let state='idle',selected=0,shown=[];
   const q=$('#q'),results=$('#results'),browse=$('#browse'),status=$('#searchStatus');
+  results.removeAttribute('aria-live');
+  function saveQuery(){const url=new URL(location.href);const value=q.value.trim();if(value)url.searchParams.set('q',value);else url.searchParams.delete('q');if(url.href!==location.href)history.replaceState(null,'',url);}
   function ensureContent(){
     if(state!=='idle')return;state='loading';status.textContent=L.loading;
     const script=document.createElement('script');script.src=`assets/js/search-index${suffix}.js`;
@@ -81,6 +83,7 @@
   function selectResult(){results.querySelectorAll('.res').forEach((r,i)=>r.classList.toggle('sel',i===selected));const item=results.querySelector('.res.sel');if(item)item.scrollIntoView({block:'nearest'});}
   function search(){
     const query=q.value.trim().toLowerCase();$('#clearSearch').hidden=!q.value;
+    saveQuery();
     document.body.classList.toggle('is-searching',!!query);
     if(!query){results.hidden=true;browse.hidden=false;shown=[];status.textContent='';return;}
     status.textContent=state==='loading'?L.loading:state==='error'?L.error:'';
@@ -98,6 +101,7 @@
       }
     }
     shown=[...matches.values()].sort((a,b)=>b.score-a.score).slice(0,40);selected=Math.min(selected,Math.max(0,shown.length-1));
+    if(state==='ready')status.textContent=`${matches.size} ${L.resultUnit}`;
     results.hidden=false;browse.hidden=true;
     results.innerHTML=`<div class="result-heading"><h2>${L.results} <small>· ${matches.size} ${L.resultUnit}${matches.size>40?' (40)':''}</small></h2><button class="text-button" type="button" data-clear>${L.back} ↗</button></div>`+(shown.length?shown.map((it,i)=>`<a class="res${i===selected?' sel':''}" href="${esc(it.topic.href)}${it.id?'#'+esc(it.id):''}"${attrs(it.topic.href)}><small>${esc(it.topic.tag)} · ${esc(it.topic.title)}${it.related?' · '+L.fuzzy:''}${external(it.topic.href)?' · '+L.external+' ↗':''}</small><h3>${highlight(it.label,terms[0])}</h3>${it.raw?'<p>'+snippet(it.raw,terms[0])+'</p>':''}</a>`).join(''):`<div class="res-empty"><strong>${L.empty}</strong><p>${L.emptyHint}</p><button class="text-button" type="button" data-clear>${L.back} →</button></div>`);
   }
@@ -114,6 +118,9 @@
   $('#hot').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;selected=0;search();q.focus();}});
   document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();q.focus();q.select();}});
   document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{q.value='';search();setActiveNav(a);}));
+  function restoreBrowse(){const url=new URL(location.href);q.value=url.searchParams.get('q')||'';selected=0;const category=Number(url.searchParams.get('category'));filter(Number.isInteger(category)&&category>=0&&category<=tags.length?category:0);search();}
+  window.addEventListener('popstate',restoreBrowse);
+  restoreBrowse();
   const navLinks=[...document.querySelectorAll('.main-nav a')];
   function setActiveNav(active){navLinks.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
   const up=document.createElement('button');up.className='to-top';up.type='button';up.textContent='↑';up.hidden=true;up.setAttribute('aria-label',({zh:'返回顶部',en:'Back to top',ja:'ページ先頭へ',ko:'맨 위로'})[lang]||'Back to top');document.body.append(up);
