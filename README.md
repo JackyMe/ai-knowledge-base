@@ -6,7 +6,7 @@
 
 ## 内容与使用
 
-6 类目录、18 个主题、每种语言 55 个 HTML 文件（含 1 个旧配置地址的跳转页）；中文 284 个章节入口，英文/韩文 284 个、日文 288 个（含日文补充检查章节）。其中 Docker 包含 35 课。首页支持主题筛选、章节展开、全文搜索、快捷键与继续阅读；文章提供目录、分页、深色模式和可滚动表格。
+6 类目录、18 个主题、每种语言 55 个 HTML 文件（含 1 个旧配置地址的跳转页）；中文 305 个章节入口，英文/韩文 284 个、日文 288 个（含日文补充检查章节）。其中 Docker 包含 35 课。首页支持主题筛选、章节展开、全文搜索、快捷键与继续阅读；文章提供目录、分页、深色模式和可滚动表格。
 
 | 分类 | 主题 |
 | --- | --- |
@@ -17,7 +17,9 @@
 | 工程基础 | 服务器与网络、Docker |
 | 更新日志 | 官方更新入口、参数变化、升级检查 |
 
-本次 Codex / Claude Code 更新核对至 2026-10-20。[Codex 指南中的 7 个配置专题](topics/codex-guide.html#config-auth)提供 306 条可搜索的公开配置说明与折叠的 Schema 结构索引；英文、日文、韩文同步关键结论和结构清单，详细解析以中文为准。2026-10-21 完成章节整合与阅读排版修订：Codex / Claude 手机表格按条目显示，代码复制按钮与代码内容分离。
+Codex / Claude Code 中文主题已于 2026-10-23 全面重构，现共 63 个学习单元（2026-10-24 新增两章第三方模型接入）：学习路线、官方方法、社区经验、首次交付练习、配置与换号、故障诊断、设计工具协作及自动化。每章都有学习目标、可执行步骤、过关标准和来源；浏览器保存手动学习进度。英文、日文、韩文仍保留明确标注的旧版，尚未同步新课程。旧 Codex 字段数据仅作为 2026-10-20 历史快照保留。
+
+[本次重构与维护说明](docs/learning-guides-rebuild-2026-10-23.md)。正文来源为 `content/learning-guides/*.json`，使用 `python3 scripts/build-learning-guides.py` 生成页面与中文注册表，再运行搜索索引生成脚本。不要直接修改生成后的两份中文 HTML。
 
 内容包括官方资料摘要和方法示例。产品版本、费用与账号权限应以相应官方页面和实际环境为准；不能把示例视为所有环境都已实测。
 
@@ -43,9 +45,11 @@ npm run dev -- --listen 4173
 
 ```sh
 python3 scripts/build-search-index.py
+python3 scripts/build-sitemap.py
 python3 scripts/check_content_structure.py
 python3 scripts/check_static_links.py
 python3 scripts/check_codex_reference.py
+python3 scripts/check-learning-content.py
 git diff --check
 ```
 
@@ -65,3 +69,5 @@ node scripts/check_site_layout.cjs
 # After committing: package public files from HEAD
 python3 scripts/package_site.py /tmp/ai-knowledge-base.zip
 ```
+
+2026-10-27：Claude Code 补充已有项目修改流程、任务接续、可下载安全修改练习、技能实作与团队质量门槛；提示方法与项目规则融入具体示例。

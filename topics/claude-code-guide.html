@@ -1,439 +1,519 @@
-<!DOCTYPE html><html lang="zh-CN"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="从安装、模型、命令到配置、认证、权限、扩展和工程实践，按当前官方资料更新，并区分在线功能与本机版本。">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Claude Code 使用指南">
-<meta property="og:description" content="从安装、模型、命令到配置、认证、权限、扩展和工程实践，按当前官方资料更新，并区分在线功能与本机版本。">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/claude-code-guide.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<title>Claude Code 使用指南 · AI 知识库</title>
-<style>
-:root{
-  --accent:#0d9373; --accent-2:#34d399; --accent-soft:#e7f7f1;
-  --ink:#0c1512; --bg:#ffffff; --bg-side:#f9fbfa; --bg-code:#0e1614;
-  --text:#202723; --text-2:#57635c; --text-3:#8b978f;
-  --border:#e6ece8; --border-2:#d5ded8;
-  --tip-bg:#f0fdf6; --warn-bg:#fff8ec; --note-bg:#ebf7f2;
-  --radius:12px;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
-  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"JetBrains Mono",monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.78;font-size:15.5px}
-::selection{background:var(--accent);color:#fff}
-
-.topbar{position:fixed;top:0;left:0;right:0;height:60px;z-index:100;display:flex;align-items:center;gap:14px;
-  padding:0 24px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16.5px}
-.logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
-  display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
-.logo .sub{font-size:12px;font-weight:500;color:var(--text-3);padding:2px 8px;border:1px solid var(--border-2);border-radius:99px}
-.topbar .right{margin-left:auto;font-size:13px;color:var(--text-3);display:flex;gap:14px;align-items:center}
-.topbar .right a{color:var(--accent);text-decoration:none;font-weight:500}
-.menu-btn{display:none;border:1px solid var(--border-2);background:#fff;border-radius:8px;width:36px;height:36px;
-  font-size:16px;cursor:pointer;color:var(--text-2)}
-
-.sidebar{position:fixed;top:60px;left:0;bottom:0;width:272px;overflow-y:auto;background:var(--bg-side);
-  border-right:1px solid var(--border);padding:22px 14px 60px;z-index:90}
-.sidebar::-webkit-scrollbar{width:5px}
-.sidebar::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:99px}
-.nav-group{margin-bottom:18px}
-.nav-group>.gt{font-size:11.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.12em;padding:6px 12px}
-.nav-group a{display:flex;align-items:center;gap:8px;padding:6.5px 12px;border-radius:8px;color:var(--text-2);
-  text-decoration:none;font-size:13.8px;transition:.15s}
-.nav-group a .no{font-family:var(--mono);font-size:11px;color:var(--text-3);min-width:20px}
-.nav-group a:hover{background:#eef4f0;color:var(--text)}
-.nav-group a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.nav-group a.active .no{color:var(--accent)}
-
-.main{margin-left:272px;padding:60px 0 0}
-.wrap{max-width:920px;margin:0 auto;padding:0 44px 120px}
-
-.hero{margin:40px 0 0;border-radius:20px;color:#e9f5ef;position:relative;overflow:hidden;
-  background:
-    radial-gradient(1000px 420px at 85% -20%,rgba(16,163,127,.40),transparent 60%),
-    radial-gradient(800px 420px at 5% 125%,rgba(52,211,153,.22),transparent 60%),
-    var(--ink);
-  padding:56px 52px 48px}
-.hero .badge{display:inline-flex;font-size:12.5px;color:#6ee7b7;font-weight:600;background:rgba(16,163,127,.16);
-  border:1px solid rgba(16,163,127,.45);padding:5px 14px;border-radius:99px;margin-bottom:20px}
-.hero h1{font-size:36px;line-height:1.28;letter-spacing:-.5px;font-weight:800;color:#fff}
-.hero h1 .grad{background:linear-gradient(90deg,#34d399,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{margin-top:16px;font-size:16px;color:#b6c9c0;max-width:760px;line-height:1.75}
-.hero .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#93a89e}
-.hero .meta span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:4px 12px;border-radius:99px}
-
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:26px 0 8px}
-.stat{border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;background:#fff}
-.stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px;
-  background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{font-size:12.5px;color:var(--text-3);line-height:1.5;display:block;margin-top:4px}
-
-section{padding-top:8px}
-.sec-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.1em;
-  text-transform:uppercase;margin:56px 0 6px}
-h2{font-size:27px;font-weight:800;letter-spacing:-.3px;padding-bottom:14px;margin-bottom:22px;
-  border-bottom:1px solid var(--border);scroll-margin-top:84px}
-h3{font-size:19px;font-weight:700;margin:32px 0 12px;scroll-margin-top:84px}
-h4{font-size:15.5px;font-weight:700;margin:22px 0 8px}
-p{margin:0 0 14px}
-ul,ol{padding-left:24px;margin:0 0 16px}
-li{margin-bottom:6px}
-a{color:var(--accent)}
-strong{font-weight:650}
-.src{font-size:12.5px;color:var(--text-3)}
-.src a{color:var(--text-3);text-decoration:underline dotted}
-
-.callout{border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px;border:1px solid transparent}
-.callout b.t{display:block;margin-bottom:4px;font-size:13.5px}
-.callout.note{background:var(--note-bg);border-color:#c4e8da}
-.callout.note b.t{color:var(--accent)}
-.callout.tip{background:var(--tip-bg);border-color:#bbedd2}
-.callout.tip b.t{color:#16a34a}
-.callout.warn{background:var(--warn-bg);border-color:#fbe0ae}
-.callout.warn b.t{color:#d97706}
-
-code{font-family:var(--mono);font-size:13px;background:#eef4f0;border:1px solid var(--border);
-  padding:1.5px 6px;border-radius:6px;color:#0b7a5f}
-pre{background:var(--bg-code);color:#dde9e2;border-radius:12px;padding:18px 20px;overflow-x:auto;
-  margin:16px 0 20px;font-size:13px;line-height:1.7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
-pre .c{color:#7f948a}
-
-.tbl{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:13.8px}
-.tbl th{text-align:left;font-size:12.5px;color:var(--text-3);font-weight:700;letter-spacing:.05em;
-  padding:10px 14px;border-bottom:2px solid var(--border-2);background:#f8fbf9}
-.tbl td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top}
-.tbl tr:hover td{background:#f9fcfa}
-
-/* 高频核心命令墙 */
-.hotcmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0 8px}
-.hotcmd{position:relative;border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff;transition:var(--dur-hover,.3s) var(--ease-breathe,ease)}
-.hotcmd:hover{border-color:var(--accent);box-shadow:0 6px 18px rgba(12,21,18,.06)}
-.hotcmd .hc-cmd{display:block;font-family:var(--mono);font-size:13.8px;font-weight:700;color:var(--text);margin-bottom:6px;word-break:break-word}
-.hotcmd .hc-desc{display:block;font-size:12.5px;color:var(--text-2);line-height:1.55}
-.hotcmd.must{border:1.5px solid var(--accent);background:var(--accent-soft)}
-.hotcmd.must .hc-cmd{color:var(--accent)}
-.hotcmd.must::after{content:"★ 必会";position:absolute;top:-9px;right:12px;font-size:10.5px;font-weight:800;
-  color:#fff;background:var(--accent);padding:2px 9px;border-radius:99px;letter-spacing:.02em}
-kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--border-2);
-  border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--text-2);white-space:nowrap}
-
-.steps{counter-reset:st;list-style:none;padding-left:0;margin:16px 0 20px}
-.steps li{counter-increment:st;position:relative;padding:0 0 16px 44px;margin:0}
-.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:99px;
-  background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:30px;bottom:2px;width:1.5px;background:var(--border)}
-
-.plays{display:grid;grid-template-columns:1fr;gap:16px;margin:20px 0}
-.play{border:1px solid var(--border);border-radius:var(--radius);background:#fff;overflow:hidden}
-.play .ph{display:flex;align-items:center;gap:12px;padding:16px 22px;background:#f8fbf9;border-bottom:1px solid var(--border)}
-.play .ph .pic{font-size:19px}
-.play .ph b{font-size:15.5px}
-.play .ph .pt{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:.06em}
-.play .pb{padding:18px 22px 8px}
-
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 20px}
-.duo .bad,.duo .good{border-radius:10px;padding:14px 18px;font-size:14px}
-.duo .bad{background:#fef2f2;border:1px solid #fecaca}
-.duo .good{background:var(--tip-bg);border:1px solid #bbedd2}
-.duo b{display:block;font-size:12.5px;margin-bottom:6px}
-.duo .bad b{color:#dc2626}.duo .good b{color:#16a34a}
-@media (max-width:720px){.duo{grid-template-columns:1fr}}
-
-.pill{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
-.pill.a{background:#e7f7f1;color:#0b7a5f}
-.pill.b{background:#fef6e7;color:#b45309}
-.pill.c{background:#eef4fe;color:#1d4ed8}
-.pill.d{background:#f3e8ff;color:#7e22ce}
-
-.divider{height:1px;background:var(--border);margin:56px 0 0}
-.footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--border);font-size:13px;color:var(--text-3)}
-.top-btn{position:fixed;right:28px;bottom:28px;width:42px;height:42px;border-radius:12px;border:1px solid var(--border-2);
-  background:#fff;color:var(--text-2);cursor:pointer;font-size:17px;box-shadow:0 6px 20px rgba(12,21,18,.08);
-  opacity:0;pointer-events:none;transition:.25s;z-index:80}
-.top-btn.show{opacity:1;pointer-events:auto}
-.top-btn:hover{color:var(--accent);border-color:var(--accent)}
-
-@media (max-width:1080px){
-  .sidebar{transform:translateX(-100%);transition:.25s}
-  .sidebar.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.15)}
-  .main{margin-left:0}
-  .menu-btn{display:block}
-  .wrap{padding:0 22px 100px}
-  .hero{padding:40px 28px 36px}
-  .hero h1{font-size:28px}
-}
-</style>
-<link rel="stylesheet" href="../assets/css/site.css">
-<script src="../assets/js/i18n.js"></script>
-<link rel="stylesheet" href="../assets/css/reading.css">
-<style>.tbl td:first-child code{overflow-wrap:anywhere}.tbl{table-layout:auto}details{margin:14px 0}summary{cursor:pointer;font-weight:650}h3[id]{scroll-margin-top:84px}.ref-search{width:100%;padding:12px;border:1px solid var(--border-2);border-radius:8px;background:var(--bg);color:var(--text)}.ref-count{color:var(--text-2);font-size:13px}.schema-index{max-height:520px;overflow:auto}.schema-index td{font-size:12px}</style><link rel="stylesheet" href="../assets/css/guide-reading.css">
-</head>
-<body><header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="logo"><span class="mark">AI</span>Claude Code 使用指南</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn">JA</button><button type="button" data-lang="ko" class="lang-btn">KO</button></div><a href="../index.html">◂ 主题中心</a><span>核对至 2026-10-20</span></div></header>
-<div class="progress" id="prog"></div><nav class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="筛选章节…" aria-label="筛选章节…"></div><div class="nav-group"><div class="gt">入门与日常操作</div><a href="#mental-model"><span class="no">01</span><span>理解 Claude Code 的工作方式</span></a><a href="#golden-rules"><span class="no">02</span><span>五条日常工作原则</span></a><a href="#whats-new"><span class="no">03</span><span>近期变化与版本边界</span></a><a href="#setup"><span class="no">04</span><span>安装、更新与首次验证</span></a><a href="#commands"><span class="no">05</span><span>命令速查</span></a><a href="#shortcuts"><span class="no">06</span><span>输入与快捷键</span></a></div><div class="nav-group"><div class="gt">扩展与任务实践</div><a href="#extensions"><span class="no">07</span><span>按需要选择扩展</span></a><a href="#skills-hooks"><span class="no">08</span><span>技能、Hooks、MCP 与子代理</span></a><a href="#subscription-quotas"><span class="no">09</span><span>订阅、账单与上下文</span></a><a href="#vision-artifacts-guide"><span class="no">10</span><span>图片、Artifacts 与电脑操作</span></a><a href="#playbook"><span class="no">11</span><span>八类任务怎么交付</span></a></div><div class="nav-group"><div class="gt">配置、安全与协作</div><a href="#context"><span class="no">12</span><span>上下文、规则与记忆</span></a><a href="#permissions"><span class="no">13</span><span>权限规则、模式与沙箱</span></a><a href="#config-auth"><span class="no">14</span><span>设置文件与登录方式</span></a><a href="#ecosystem"><span class="no">15</span><span>与 Codex 等工具协作</span></a></div><div class="nav-group"><div class="gt">排错与参考</div><a href="#pitfalls"><span class="no">16</span><span>常见误区与排错顺序</span></a><a href="#templates"><span class="no">17</span><span>可改写的任务模板</span></a><a href="#hidden-config"><span class="no">18</span><span>本机诊断与信息保护</span></a><a href="#resources"><span class="no">19</span><span>官方资料与验证范围</span></a></div></nav>
-<main class="main"><div class="wrap"><div class="hero" id="top"><div class="badge">官方资料核对 · 本地示例说明 · 2026-10-20</div><h1>Claude Code 使用指南</h1><p class="lead">从安装、模型、命令到配置、认证、权限、扩展和工程实践，按当前官方资料更新，并区分在线功能与本机版本。</p>
-</div><section id="mental-model"><div class="sec-tag">01 / 19</div><h2>理解 Claude Code 的工作方式</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>把模型、上下文、工具和执行环境分开看，排错会更直接。</p></aside>
-
-<p>Claude Code 是具备项目读写和工具执行能力的编码代理。</p><ul class="reading-points"><li><strong>先确认位置：</strong>代码和工具在哪里运行，再核对账号、模型与权限。</li><li><strong>入口差异：</strong>终端、IDE、桌面、网页和远程入口，不共享所有本机环境变量、认证后端和运行能力。</li></ul>
-<table class="tbl"><thead><tr><th>部分</th><th>负责什么</th><th>不要误解</th></tr>
-</thead><tbody><tr><td>模型</td><td>理解任务、推理和生成工具调用</td><td>不能单靠换模型突破文件权限。</td></tr>
-<tr><td>上下文</td><td>对话、项目说明、工具结果与载入文件</td><td>更多内容不总是更好，过期规则可能干扰任务。</td></tr>
-<tr><td>工具与扩展</td><td>文件、命令、MCP、Skills、Hooks 等</td><td>已安装扩展不代表已授权写入外部系统。</td></tr>
-<tr><td>执行环境</td><td>本机、WSL、云端或组织托管环境</td><td>同一账号不代表环境依赖与设置完全相同。</td></tr>
-</tbody></table>
-<h3>当前模型入口</h3>
-<ul class="reading-points"><li><strong>可用别名：</strong>本次官方文档包含 <code>best</code>、<code>fable</code>、<code>sonnet</code>、<code>opus</code>、<code>haiku</code> 等；指向随提供商、账号和时间变化。</li><li><strong><code>default</code>：</strong>清除覆盖，回到账号的运行时默认值。</li><li><strong>需要复现：</strong>固定有权限的完整模型 ID，不沿用旧 Opus / Sonnet 版本号作为全局默认建议。</li></ul>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">产品概览</a> · <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">模型配置</a></p>
-
-</section>
-
-<section id="golden-rules"><div class="sec-tag">02 / 19</div><h2>五条日常工作原则</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>给出清楚目标和验收条件，用实际产物与验证结果判断完成。</p></aside>
-
-<ul><li>描述结果与验收，给足项目背景和约束；复杂缺陷提供原始日志与复现，不要求模型盲猜。</li><li>存在设计分歧时先计划，明确的小修改直接实施；不要让计划流程替代交付。</li><li>围绕当前任务选择必要上下文；AGENTS.md 与 CLAUDE.md 的加载方式不同，不假设完全互通。</li><li>依据当前文件运行适用验证；问题根因、可能风险和未测试路径分别说明。</li><li>授权与范围明确后持续完成，遇到阻塞报告证据与解除条件；不要自动扩展到推送、发布或发消息。</li></ul><p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">官方实践</a></p>
-
-</section>
-
-<section id="whats-new"><div class="sec-tag">03 / 19</div><h2>近期变化与版本边界</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>发布说明、本机安装版本和账号能力，需要分别核对。</p></aside>
-
-<div class="callout note"><b class="t">核对与边界</b>官方发行说明本次检索顶部为 <strong>2.1.304，2026-10-19</strong>；本机为 <strong>2.1.283</strong>，未执行升级。发布记录、当前在线文档和本地已安装能力不应混为一谈。</div><table class="tbl"><thead><tr><th>变化</th><th>适用边界与动作</th></tr>
-</thead><tbody><tr><td>2.1.304 自动模式设置</td><td>新增 /auto-mode-setup 引导，并扩展到更多提供商环境；本机旧版本是否已提供不能只凭文档推断。</td></tr>
-<tr><td>2.1.304 自定义端点的工具搜索</td><td>自定义 ANTHROPIC_BASE_URL 后的工具搜索默认行为变化；网关 400/422 会无工具搜索重试，仍需核对网关兼容。</td></tr>
-<tr><td>≥2.1.285 allowedProviders</td><td>管理员可约束允许的 API 提供商；需要和组织登录策略区分，本机 2.1.283 不能宣称已支持。</td></tr>
-<tr><td>≥2.1.257 权限模式来源限制</td><td>auto / bypassPermissions 不从项目和 local settings 生效；改用用户/托管设置或受支持 CLI 选项。</td></tr>
-<tr><td>设置文档拆分</td><td>settings 讲文件与优先级；全部字段移至 settings-reference，包含作用域、默认与例子。</td></tr>
-<tr><td>Console 与多种认证</td><td>当前支持 Console 无 Key 登录、组织网关与其他认证路径；并非只有订阅与静态 API Key 两种。</td></tr>
-</tbody></table>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">官方发行说明</a> · <a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">设置优先级</a> · <a href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener noreferrer">认证与提供商限制</a></p>
-
-</section>
-
-<section id="setup"><div class="sec-tag">04 / 19</div><h2>安装、更新与首次验证</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>从安装来源确认更新方式，再检查路径、版本和首个任务。</p></aside>
-
-<ul class="reading-points"><li><strong>安装渠道：</strong>原生安装、Homebrew 等渠道各有更新机制。先检查路径与版本，排除多个安装相互遮蔽。</li><li><strong>Windows：</strong>原生 Windows 可用 PowerShell；需要 Linux 沙箱能力时再查 WSL 方案，不要求所有用户都使用 WSL。</li></ul>
-<pre><code class="language-bash"># macOS / Linux / WSL 的官方原生安装入口示例
-curl -fsSL https://claude.ai/install.sh | bash
-# 或按官方 Homebrew 渠道（与上面二选一）
-# brew install --cask claude-code
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code 使用指南 · 从入门到实战 · AI 知识库</title><meta name="description" content="Claude Code 从入门到实战：官方方法、社区经验、配置与换号、故障诊断、Figma 与 pen.dev 协作。">
+<meta property="og:type" content="article"><meta property="og:title" content="Claude Code 学习中心"><meta property="og:description" content="Claude Code 从入门到实战：官方方法、社区经验、配置与换号、故障诊断、Figma 与 pen.dev 协作。">
+<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/claude-code-guide.html"><meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/reading.css"><link rel="stylesheet" href="../assets/css/learning-guides.css">
+<script src="../assets/js/i18n.js"></script></head>
+<body class="learning-guide claude-course" data-course="claude-code">
+<header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="打开目录">☰</button><a class="logo" href="../index.html"><span class="mark">AI</span><span>Claude Code<small>学习中心</small></span></a><div class="right"><a href="codex-guide.html">Codex ↗</a><a href="../index.html">主题中心</a><details class="guide-languages"><summary>语言</summary><nav aria-label="其他语言版本"><a href="claude-code-guide.en.html" hreflang="en" lang="en">English</a><a href="claude-code-guide.ja.html" hreflang="ja" lang="ja">日本語</a><a href="claude-code-guide.ko.html" hreflang="ko" lang="ko">한국어</a></nav></details><span class="review-date">最近章节更新 2026-11-21</span></div></header>
+<div class="progress" id="prog"></div>
+<nav class="sidebar" id="sidebar" aria-label="课程目录"><div class="course-progress"><strong id="courseProgress" aria-live="polite">0 / 34 章已完成</strong><progress id="courseProgressBar" max="34" value="0" aria-label="学习完成进度"></progress><small>手动标记 · 保存在本浏览器</small></div><div class="side-filter"><input id="sideFilter" placeholder="查找章节…" aria-label="查找章节"></div><div class="nav-group"><div class="gt">01 起步与认知</div><a href="#learning-paths"><span class="no">01</span><span>从这里开始：选一条能走完的学习路线</span></a><a href="#mental-model"><span class="no">02</span><span>先分清：模型、客户端、账号和工作目录</span></a><a href="#setup"><span class="no">03</span><span>安装与首次登录：先跑通，再定制</span></a><a href="#first-task"><span class="no">04</span><span>第一个完整练习：做出一个能检查的网页</span></a></div><div class="nav-group"><div class="gt">02 把工具用好</div><a href="#official-practice"><span class="no">05</span><span>官方最佳方法：把目标与验证一起交给它</span></a><a href="#safe-change-workflow"><span class="no">06</span><span>已有项目怎么改：先看懂，再改动，最后证明</span></a><a href="#community-practice"><span class="no">07</span><span>真实使用的妙点：少重复、少返工、好接手</span></a><a href="#context"><span class="no">08</span><span>上下文管理：让它记住真正重要的东西</span></a><a href="#scratchpad-workflow"><span class="no">09</span><span>任务做到一半怎么办：工作记录与可靠接续</span></a></div><div class="nav-group"><div class="gt">03 配置与账号</div><a href="#project-rules"><span class="no">10</span><span>CLAUDE.md 怎么写：一页项目说明胜过一百条咒语</span></a><a href="#config-auth"><span class="no">11</span><span>配置文件到底是什么：先看作用域，再看字段</span></a><a href="#config-examples"><span class="no">12</span><span>最小配置练习：每一行都说得清楚</span></a><a href="#account-switch"><span class="no">13</span><span>换账号、换组织、订阅与 API：完整操作顺序</span></a><a href="#permissions"><span class="no">14</span><span>权限怎么给：让它干活，也保留可控边界</span></a><a href="#settings-lab"><span class="no">15</span><span>settings.json 实验：覆盖、合并与错误恢复</span></a><a href="#third-party-models"><span class="no">16</span><span>切换第三方模型：直连与 OpenRouter</span></a><a href="#claude-memory"><span class="no">17</span><span>CLAUDE.md、rules 与自动记忆：信息放在哪</span></a></div><div class="nav-group"><div class="gt">04 排错与恢复</div><a href="#troubleshooting"><span class="no">18</span><span>问题解决入口：按症状定位，不盲目重装</span></a><a href="#config-debug"><span class="no">19</span><span>配置不生效与环境污染：逐层查来源</span></a></div><div class="nav-group"><div class="gt">05 实战与进阶</div><a href="#model-cost"><span class="no">20</span><span>模型与成本：选能稳定完成任务的组合</span></a><a href="#bug-workflow"><span class="no">21</span><span>实战一：修 Bug，从复现走到根因</span></a><a href="#feature-workflow"><span class="no">22</span><span>实战二：从一句需求到可以交付的小功能</span></a><a href="#existing-code-lab"><span class="no">23</span><span>完整实例：改好一个旧项目，并证明没有改坏</span></a></div><div class="nav-group"><div class="gt">06 工具组合实践</div><a href="#design-workflow"><span class="no">24</span><span>实战三：Figma → 代码 → 浏览器验收</span></a><a href="#pencil-workflow"><span class="no">25</span><span>实战四：pen.dev / Pencil，与代码共同迭代设计</span></a><a href="#tool-stack"><span class="no">26</span><span>更多组合：终端、Git、浏览器、文档与数据</span></a></div><div class="nav-group"><div class="gt">07 自动化与团队</div><a href="#extensions"><span class="no">27</span><span>Skills、MCP、Hooks、子代理：什么时候才需要</span></a><a href="#skill-engineering"><span class="no">28</span><span>把重复操作变成技能：一个可检验的完整例子</span></a><a href="#automation"><span class="no">29</span><span>长任务、批量工作与自动化：先让一次运行可靠</span></a><a href="#team-quality"><span class="no">30</span><span>从个人顺手到团队可用：试运行、质量门槛与复盘</span></a><a href="#claude-recovery"><span class="no">31</span><span>Plan、继续会话与回退：别把聊天恢复当作文件恢复</span></a></div><div class="nav-group"><div class="gt">08 速查与更新</div><a href="#commands"><span class="no">32</span><span>常用操作速查：系统终端与会话命令分开</span></a><a href="#whats-new"><span class="no">33</span><span>版本更新与升级验收</span></a><a href="#resources"><span class="no">34</span><span>证据与参考：官方、社区、本站分别负责什么</span></a></div></nav>
+<main class="main"><div class="wrap"><div class="hero guide-hub" id="top"><div class="badge">Claude Code · 学习与实战</div><h1>你现在想完成什么？</h1><p class="lead">按任务直接进入，也可以沿学习地图由浅入深。</p><nav class="task-entrances" aria-label="按任务进入"><a href="#setup"><strong>第一次使用<span aria-hidden="true"> ↗</span></strong><small>安装 → 第一个完整任务</small></a><a href="#official-practice"><strong>提高使用效果<span aria-hidden="true"> ↗</span></strong><small>官方方法 → 社区经验 → 上下文</small></a><a href="#config-auth"><strong>配置、登录与换号<span aria-hidden="true"> ↗</span></strong><small>配置文件 → 完整示例 → 账号切换</small></a><a href="#third-party-models"><strong>切换第三方模型<span aria-hidden="true"> ↗</span></strong><small>DeepSeek 实例 → Kimi / OpenRouter 等</small></a><a href="#troubleshooting"><strong>解决当前报错<span aria-hidden="true"> ↗</span></strong><small>按现象定位 → 检查配置 → 恢复</small></a><a href="#design-workflow"><strong>结合设计与其他工具<span aria-hidden="true"> ↗</span></strong><small>Figma → Pencil / pen.dev → 工具组合</small></a></nav><div id="course-finder" class="course-finder"><label for="guideSearch">直接查问题、模型或配置项</label><div class="guide-search-box"><input id="guideSearch" type="search" placeholder="例如：换账号、Kimi、401、config.toml" autocomplete="off"><button type="button" id="clearGuideSearch">清空</button></div><p id="guideSearchStatus" role="status">搜索本套指南全部正文，包括折叠内容。</p><div id="guideSearchResults" hidden></div></div><div class="hero-meta"><span>34 个学习单元</span><span>官方依据 · 社区经验 · 完整练习</span></div></div>
+<section id="learning-paths">
+<div class="sec-tag">01 起步与认知 · 01 / 34</div><h2>从这里开始：选一条能走完的学习路线</h2>
+<div class="lesson-meta"><span>入门</span><span>约 5 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>知道先学什么，也知道什么时候可以跳过。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><p>这是一套以交付结果为目标的课程。你不必先学完所有设置。先完成一次小任务，再按遇到的问题补知识。每章都有练习或检查点；“学会了”由你手动标记，进度只保存在当前浏览器。</p><div class="course-map"><div><h3 id="learning-paths--part-1">01 起步与认知</h3><a href="#mental-model">先分清：模型、客户端、账号和工作目录</a><a href="#setup">安装与首次登录：先跑通，再定制</a><a href="#first-task">第一个完整练习：做出一个能检查的网页</a></div><div><h3 id="learning-paths--part-2">02 把工具用好</h3><a href="#official-practice">官方最佳方法：把目标与验证一起交给它</a><a href="#safe-change-workflow">已有项目怎么改：先看懂，再改动，最后证明</a><a href="#community-practice">真实使用的妙点：少重复、少返工、好接手</a><a href="#context">上下文管理：让它记住真正重要的东西</a><a href="#scratchpad-workflow">任务做到一半怎么办：工作记录与可靠接续</a></div><div><h3 id="learning-paths--part-3">03 配置与账号</h3><a href="#project-rules">CLAUDE.md 怎么写：一页项目说明胜过一百条咒语</a><a href="#config-auth">配置文件到底是什么：先看作用域，再看字段</a><a href="#config-examples">最小配置练习：每一行都说得清楚</a><a href="#account-switch">换账号、换组织、订阅与 API：完整操作顺序</a><a href="#permissions">权限怎么给：让它干活，也保留可控边界</a><a href="#settings-lab">settings.json 实验：覆盖、合并与错误恢复</a><a href="#third-party-models">切换第三方模型：直连与 OpenRouter</a><a href="#claude-memory">CLAUDE.md、rules 与自动记忆：信息放在哪</a></div><div><h3 id="learning-paths--part-4">04 排错与恢复</h3><a href="#troubleshooting">问题解决入口：按症状定位，不盲目重装</a><a href="#config-debug">配置不生效与环境污染：逐层查来源</a></div><div><h3 id="learning-paths--part-5">05 实战与进阶</h3><a href="#model-cost">模型与成本：选能稳定完成任务的组合</a><a href="#bug-workflow">实战一：修 Bug，从复现走到根因</a><a href="#feature-workflow">实战二：从一句需求到可以交付的小功能</a><a href="#existing-code-lab">完整实例：改好一个旧项目，并证明没有改坏</a></div><div><h3 id="learning-paths--part-6">06 工具组合实践</h3><a href="#design-workflow">实战三：Figma → 代码 → 浏览器验收</a><a href="#pencil-workflow">实战四：pen.dev / Pencil，与代码共同迭代设计</a><a href="#tool-stack">更多组合：终端、Git、浏览器、文档与数据</a></div><div><h3 id="learning-paths--part-7">07 自动化与团队</h3><a href="#extensions">Skills、MCP、Hooks、子代理：什么时候才需要</a><a href="#skill-engineering">把重复操作变成技能：一个可检验的完整例子</a><a href="#automation">长任务、批量工作与自动化：先让一次运行可靠</a><a href="#team-quality">从个人顺手到团队可用：试运行、质量门槛与复盘</a><a href="#claude-recovery">Plan、继续会话与回退：别把聊天恢复当作文件恢复</a></div><div><h3 id="learning-paths--part-8">08 速查与更新</h3><a href="#commands">常用操作速查：系统终端与会话命令分开</a><a href="#whats-new">版本更新与升级验收</a><a href="#resources">证据与参考：官方、社区、本站分别负责什么</a></div></div><h3 id="learning-paths--part-9">按角色选起点</h3><table class="tbl"><thead><tr><th>你是谁</th><th>先完成的成果</th><th>接下来</th></tr></thead><tbody><tr><td>非技术用户</td><td>生成一份能打开的网页或整理一份文档，并知道文件在哪里</td><td>首个练习 → 任务表达 → 验收</td></tr><tr><td>开发者</td><td>在真实项目修一个有复现步骤的问题</td><td>官方方法 → 配置 → 调试案例</td></tr><tr><td>设计师 / 产品经理</td><td>把一个设计节点实现为可交互页面</td><td>设计协作 → 状态清单 → 截图比对</td></tr><tr><td>团队负责人</td><td>形成项目说明、权限边界和可复现检查</td><td>规则 → 自动化 → 团队交接</td></tr></tbody></table><h3 id="learning-paths--part-10">如何阅读证据</h3><p><b>官方依据</b>说明产品行为；<b>社区原文</b>说明某位作者如何使用；<b>本站实操</b>是我们据此设计的练习，不冒充官方承诺或全平台实测。没有一个设置能让所有任务都最优：看任务完成率、返工次数、耗时和成本。</p><aside class="callout note"><b class="t">当前范围</b>正文以中文编写，资料核对日期见各章页脚。英文、日文、韩文仍是旧版资料，尚未同步本课程。版本检查不等于已经验证每个账号、客户端和模型。</aside><p>2026-10-24 新增：<a href="#third-party-models">切换第三方模型</a>，包括 OpenRouter、DeepSeek、Kimi 与其他主流模型的接入选择、验证及恢复原配置。</p><p>想把方法完整练一遍？从<a href="#safe-change-workflow">已有项目修改流程</a>开始，再完成<a href="#existing-code-lab">可下载实战</a>。长任务使用<a href="#scratchpad-workflow">任务记录</a>；重复流程和团队协作分别见<a href="#skill-engineering">技能实作</a>与<a href="#team-quality">质量门槛</a>。</p><p>已经在用 Claude Code，可以直接看 <a href="#whats-new">版本更新与升级验收</a>，按自己的场景核对。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>选定一条路线，能说出这一轮学习的具体产物。</p><label><input type="checkbox" data-lesson="learning-paths"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><span>本站原创练习与工程建议。</span><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="mental-model">
+<div class="sec-tag">01 起步与认知 · 02 / 34</div><h2>先分清：模型、客户端、账号和工作目录</h2>
+<div class="lesson-meta"><span>入门</span><span>约 8 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>避免“买了会员却不能用”“同一个模型功能不同”的混淆。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><p>Claude Code 会把你的要求转成读文件、调用工具、修改文件和运行检查的动作。你使用的不只是模型：客户端提供工具，账号决定可用能力，目录决定它看到什么，权限决定哪些动作可以执行。</p><table class="tbl"><thead><tr><th>层次</th><th>回答的问题</th><th>一个常见误解</th></tr></thead><tbody><tr><td>模型</td><td>负责理解、规划和生成</td><td>模型名字相同，工具能力就完全相同</td></tr><tr><td>客户端</td><td>终端、IDE、桌面或云端提供哪些工具</td><td>终端命令能直接粘贴进聊天消息执行</td></tr><tr><td>账号与组织</td><td>使用哪种认证、额度和工作空间</td><td>订阅额度等于 API 余额</td></tr><tr><td>工作目录</td><td>此次读取和修改哪份项目</td><td>打开聊天就自动知道所有本地文件</td></tr><tr><td>运行环境</td><td>命令在哪台机器、容器或远端执行</td><td>云端能直接使用本机未上传的文件</td></tr></tbody></table><h3 id="mental-model--part-1">如何选择入口</h3><ul><li>已有代码项目：从你平时的 IDE 或终端进入项目目录，修改与验证最直接。</li><li>不熟悉命令行：优先图形界面，先确认当前项目和产物保存位置。</li><li>需要隔离运行或交给云端：先准备仓库、依赖、环境变量和可重复的验证命令。</li><li>不同入口不要求同时安装；先让一个入口完整跑通，再按实际需要增加。</li></ul><pre><code class="language-text">请先说明当前工作目录、能访问的文件、可以使用的工具、能否运行验证。
+只读取项目说明，给出项目用途、启动方式和一个适合新手的小任务。
+不确定的内容请指出来源缺失，不要猜。</code></pre></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>能指出当前使用的客户端、项目路径、认证类型；知道模型与工具的区别。</p><label><input type="checkbox" data-lesson="mental-model"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/quickstart">官方 · Claude Code 快速开始</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="setup">
+<div class="sec-tag">01 起步与认知 · 03 / 34</div><h2>安装与首次登录：先跑通，再定制</h2>
+<div class="lesson-meta"><span>入门</span><span>约 12 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>能定位可执行程序、完成登录并进入正确目录。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#setup--part-1" class="toc-h3">官方安装入口示例（按系统选择一条）</a><a href="#setup--part-2" class="toc-h3">如果没有跑通</a><a href="#setup--part-3" class="toc-h3">更新后版本没变，先看安装渠道</a></div></nav><div class="lesson-content"><p>安装只从官方入口获取。macOS、Windows、Linux 和企业设备的安装方式可能不同，先打开下面的官方快速开始，选择与你系统一致的步骤。已有可用安装时不要为了本教程重复安装另一份。</p><h3 id="setup--part-1">官方安装入口示例（按系统选择一条）</h3><pre><code class="language-shell"># macOS / Linux / WSL
+curl -fsSL https://claude.ai/install.sh | bash</code></pre><pre><code class="language-powershell"># Windows PowerShell
+irm https://claude.ai/install.ps1 | iex</code></pre><p>这是当前官方快速开始列出的原生安装方式。企业设备若限制安装脚本，使用组织支持的安装渠道；已有 Homebrew / WinGet 安装时沿用原渠道。</p><ol class="steps"><li>按官方安装页完成安装，重新打开终端；图形客户端则先打开一个练习目录。</li><li>运行下面的只读命令，记录路径和版本；Windows PowerShell 使用 Get-Command。</li><li>完成登录，确认浏览器选中的邮箱和组织；API 用户确认计费工作空间。</li><li>进入专用练习目录启动，先做只读询问，再开始下一章的小练习。</li></ol><pre><code class="language-shell"># macOS / Linux，终端里执行
+command -v claude
 claude --version
 claude --help
-claude
-# 会话内 /status 检查账号、模型和设置来源</code></pre>
-<ul class="reading-points"><li><strong>Homebrew：</strong>使用对应 cask 的 <code>brew upgrade</code>；不由 Claude 原生自动更新机制更新。</li><li><strong>版本渠道：</strong><code>stable</code> 与 <code>latest</code> 不同，先确认自己的安装来源。</li><li><strong>首次任务：</strong>先确认仓库和验证入口，再做小范围修改。本页展示命令，不代替读者执行安装或登录。</li></ul>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">安装与平台差异</a> · <a href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener noreferrer">登录</a></p>
 
-</section>
+# Windows PowerShell
+Get-Command claude
+claude --version</code></pre><pre><code class="language-shell">claude
+# 以下输入在 Claude Code 会话内
+/status
+# 安装诊断在终端运行
+claude doctor</code></pre><aside class="callout note"><b class="t">通过标准</b>工具能读到你指定目录的文件；你能确认账号；版本命令没有报错。只显示登录成功还不够，要实际发出一次只读请求。</aside><h3 id="setup--part-2">如果没有跑通</h3><ul><li>command not found：先检查安装位置和 PATH，避免不断重装。</li><li>终端可用但 IDE 不可用：关闭并重新启动 IDE，确认它继承的环境与当前终端一致。</li><li>账号循环登录：转到<a href="#account-switch">换账号</a>；连接失败：转到<a href="#troubleshooting">故障库</a>。</li></ul><h3 id="setup--part-3">更新后版本没变，先看安装渠道</h3><p>原生安装通常在后台更新，也可在终端运行 <code>claude update</code>。通过包管理器安装时，沿用原来的包管理器。Homebrew 的 <code>claude-code</code> 跟随 stable，<code>claude-code@latest</code> 跟随 latest。stable 通常比 latest 晚约一周，版本号不同可能符合预期。</p><p>原生安装可在 <code>/config</code> 调整自动更新渠道。切到 stable 有可能装回较旧版本，需要保留当前版本时同时设置最低版本。更新后新开终端，再用 <code>claude --version</code> 和 <code>claude doctor</code> 核对实际运行的安装。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>记录一份本机版本、路径和登录方式，成功读出练习目录中的文件。</p><label><input type="checkbox" data-lesson="setup"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/quickstart">官方 · Claude Code 快速开始</a><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><a href="https://code.claude.com/docs/en/authentication">官方 · Claude Code 认证</a><a href="https://code.claude.com/docs/en/setup">官方 · Claude Code 安装与更新渠道</a><small>资料核对：2026-11-21 · 示例需在目标环境验证</small></div>
+</section><section id="first-task">
+<div class="sec-tag">01 起步与认知 · 04 / 34</div><h2>第一个完整练习：做出一个能检查的网页</h2>
+<div class="lesson-meta"><span>入门</span><span>约 20 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>经历“要求 → 产物 → 检查 → 修正”的完整循环。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#first-task--part-1" class="toc-h3">自己也能完成的验收</a><a href="#first-task--part-2" class="toc-h3">第一版不对，怎么反馈</a></div></nav><div class="lesson-content"><p>在一个新建的空目录里练习，避免影响已有项目。这个任务不需要 API Key、框架、后端或部署。你只需要让工具在当前目录生成一个 HTML 文件。</p><pre><code class="language-text">在当前空目录创建 reading-list.html：一个中文阅读清单网页。
+包含书名输入、添加按钮、已读切换、删除，以及空清单提示。
+要求：纯 HTML/CSS/JavaScript，不添加依赖；刷新后保留清单。
+验收：空书名不能添加；输入 &lt;b&gt;书名&lt;/b&gt; 应显示为文字；
+添加、切换、删除都有效；手机宽度没有横向溢出。
+完成后说明文件位置，逐条验证；不能执行的检查要明确标出。</code></pre><h3 id="first-task--part-1">自己也能完成的验收</h3><ol class="steps"><li>用浏览器打开文件，试添加一本书；只看到代码说明或截图不算已交付网页。</li><li>输入空格，确认不会生成空条目；输入带尖括号的书名，确认不会变成 HTML 标签。</li><li>切换已读并刷新，再删除后刷新，确认状态一致。若本地文件模式的存储不可用，用项目已有静态服务器测试并记录浏览器。</li><li>缩窄窗口；用 Tab 键依次访问输入框和按钮；确认操作可见且能完成。</li></ol><h3 id="first-task--part-2">第一版不对，怎么反馈</h3><pre><code class="language-text">复现：添加“测试书” → 勾选已读 → 刷新。
+预期：仍为已读。实际：回到了未读。
+只修复状态保存问题；保留当前界面。修复后重跑这条路径和删除路径。</code></pre><aside class="callout note"><b class="t">为什么这样练</b>验收里故意加入空值、持久化和特殊字符。它们让你理解：生成界面很快，但可交付的结果需要具体检查。</aside></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>实际打开网页并完成至少 4 条验收，保存一条失败及修复记录。</p><label><input type="checkbox" data-lesson="first-task"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><span>本站原创练习与工程建议。</span><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="official-practice"><span id="golden-rules" class="legacy-anchor" aria-hidden="true"></span><span id="templates" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">02 把工具用好 · 05 / 34</div><h2>官方最佳方法：把目标与验证一起交给它</h2>
+<div class="lesson-meta"><span>基础</span><span>约 12 分钟</span><span>官方原则 + 本站操作化</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>把一句含糊需求改成可以自主完成的任务。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#official-practice--part-1" class="toc-h3">复杂任务先消除决定性的不确定性</a><a href="#official-practice--part-2" class="toc-h3">什么时候先规划</a><a href="#official-practice--part-3" class="toc-h3">把抽象要求改成能判断的结果</a><a href="#official-practice--part-4" class="toc-h3">纠偏时给证据，不重复强调结论</a></div></nav><div class="lesson-content"><p>Anthropic 官方把可执行的验证放在最佳实践首位：让 Claude 能读到测试、构建或截图的反馈，才能继续修正。 下面是本站把这些原则转成日常操作的方法。</p><table class="tbl"><thead><tr><th>输入</th><th>不够用的表达</th><th>更可执行的表达</th></tr></thead><tbody><tr><td>目标</td><td>优化一下</td><td>让搜索同时匹配标题和摘要，保留原有排序</td></tr><tr><td>上下文</td><td>你自己看看</td><td>入口在 search.js；失败样例是中文关键词；附实际截图</td></tr><tr><td>边界</td><td>随便改</td><td>允许修改搜索模块，不改变 URL 和已有筛选语义</td></tr><tr><td>验收</td><td>没问题就行</td><td>匹配、无结果、清空和手机布局都通过；给出检查结果</td></tr></tbody></table><h3 id="official-practice--part-1">复杂任务先消除决定性的不确定性</h3><ol class="steps"><li>让工具读相关代码，列出会影响实现的未知点。</li><li>涉及数据模型、交互选择或跨模块行为时，先比较方案；命名、格式和明确的小改动直接处理。</li><li>让工具完成实施和适用检查，再看结果；不要每一个普通动作都拆成一轮指令。</li><li>报告必须包含变更位置、验证结果、仍未验证的事项。提交、发布或外部写入要明确约定。</li></ol><pre><code class="language-text">目标：……
+证据：复现步骤 / 输入文件 / 设计节点 / 报错……
+范围：允许修改……；必须保持……
+验收：……
+先调查会改变方案的未知点；范围明确后持续完成实施与检查。
+结果请给出具体文件、检查结果和未完成项。</code></pre><h3 id="official-practice--part-2">什么时候先规划</h3><p>需要在多种架构之间选择、要迁移数据、或你还不能描述预期行为时，先规划。只改一个明确按钮文案、修一个可复现的边界错误时，规划不必成为独立文档。</p><h3 id="official-practice--part-3">把抽象要求改成能判断的结果</h3><p>“专业一点”“更稳健”“优化体验”都需要落到可观察行为。先给一个当前失败的例子，再写期望结果；如果有多个合理答案，明确你关心的取舍。</p><pre><code>当前：搜索“登录”时，只能搜到标题含该词的文章。
+期望：摘要含该词的文章也能出现；标题匹配仍排在前面。
+保持：现有筛选、链接地址和键盘操作不变。
+验收：标题命中、仅摘要命中、无结果、清空恢复各检查一次。</code></pre><p>需求复杂时补充原因，例如“标题匹配优先，因为用户常用完整名称找文章”。原因帮助 Claude 在细节未穷举时作出一致选择。不要通过堆叠“认真思考”“你是专家”替代输入与验收。</p><h3 id="official-practice--part-4">纠偏时给证据，不重复强调结论</h3><p>结果不对时，提供实际输入、输出与差异：“输入 X 得到 Y，应该为 Z；请沿调用链找原因”。若连续修补仍失败，让 Claude 重新检查假设及最小复现；不要一边改需求一边判断上一版是否正确。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>将自己的一个真实任务补齐目标、证据、边界和验收。</p><label><input type="checkbox" data-lesson="official-practice"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><small>资料核对：2026-10-27 · 示例需在目标环境验证</small></div>
+</section><section id="safe-change-workflow"><span id="book-roadmap" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">02 把工具用好 · 06 / 34</div><h2>已有项目怎么改：先看懂，再改动，最后证明</h2>
+<div class="lesson-meta"><span>入门</span><span>约 12 分钟</span><span>实践方法</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>知道每一步该给什么信息、检查什么结果，避免改动越做越偏。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#safe-change-workflow--part-1" class="toc-h3">1 · 看懂目标功能，不必先读完整个仓库</a><a href="#safe-change-workflow--part-2" class="toc-h3">2 · 同时写清“要改变什么”和“要保留什么”</a><a href="#safe-change-workflow--part-3" class="toc-h3">3 · 按完整行为分步，不按文件数拆任务</a><a href="#safe-change-workflow--part-4" class="toc-h3">4 · 从三个角度判断是否完成</a><a href="#safe-change-workflow--part-5" class="toc-h3">什么时候停下来澄清</a><a href="#safe-change-workflow--part-6" class="toc-h3">现在做一遍</a></div></nav><div class="lesson-content"><p><b>改已有项目，先找清行为从哪里开始、经过哪里、在哪里验证。</b>把任务分成理解、约定、修改、验收四步；每一步只留下后一步真正需要的信息。</p>
+<h3 id="safe-change-workflow--part-1">1 · 看懂目标功能，不必先读完整个仓库</h3><p>从用户能观察到的入口开始：一个按钮、一条命令、一个接口或一条错误。沿调用链找到处理逻辑、数据来源和结果输出，再看附近的测试与同类实现。</p><pre><code>请定位这个功能的入口、主要调用链、数据读写位置和现有测试。
+给出文件位置及简短说明，标明哪些已确认、哪些仍需验证。
+先不要修改代码；只调查会影响本次实现的部分。</code></pre><p>合格结果应能回答：“用户动作怎样变成当前结果？应该改哪一层？谁依赖这段逻辑？”只有一份目录清单，还不足以开始修改。</p>
+<h3 id="safe-change-workflow--part-2">2 · 同时写清“要改变什么”和“要保留什么”</h3><p>例如给搜索增加摘要匹配：新增的是匹配范围；要保留的是标题匹配、已有排序、筛选条件与链接行为。没有写出的兼容要求，最容易在实现时被忽略。</p><table class="tbl"><thead><tr><th>要明确的事</th><th>搜索功能示例</th><th>如何验证</th></tr></thead><tbody><tr><td>新行为</td><td>只有摘要包含关键词，也能被搜到</td><td>准备一个标题不匹配的条目</td></tr><tr><td>旧行为</td><td>原标题搜索和排序不变</td><td>保留原查询及预期顺序</td></tr><tr><td>边界情况</td><td>空输入、无结果、清空后恢复</td><td>逐个操作并检查页面状态</td></tr><tr><td>改动范围</td><td>搜索逻辑与必要测试</td><td>检查差异，确认没有顺带改导航或存储</td></tr></tbody></table>
+<h3 id="safe-change-workflow--part-3">3 · 按完整行为分步，不按文件数拆任务</h3><p>一个步骤应能独立判断是否正确。例如先实现匹配与对应测试，再补无结果状态，最后检查手机和键盘交互。把五个文件分别交给五轮指令，却不检查它们组合后的行为，并不能减少风险。</p><p>发现原先判断不成立时，先补证据再调整方案。连续失败就缩小问题：保留最小输入、完整错误和相关调用链；不要不断添加补丁掩盖前一个错误。修改中保留用户已有工作，避免为了恢复自己的尝试而覆盖整份文件。</p>
+<h3 id="safe-change-workflow--part-4">4 · 从三个角度判断是否完成</h3><ul><li><b>行为：</b>目标输入得到预期结果，原有关键行为仍成立。</li><li><b>差异：</b>修改范围与需求相符，没有删掉测试、绕过错误或引入无关依赖。</li><li><b>证据：</b>实际运行的检查对应最终代码；没有运行的检查明确留待验证。</li></ul><p>测试通过还要看测试在证明什么。只检查“页面能打开”，无法证明搜索正确；只看正常输入，无法证明异常状态可用。</p>
+<h3 id="safe-change-workflow--part-5">什么时候停下来澄清</h3><p>只在答案会改变结果时提问：数据保存在本机还是服务器、删除能否恢复、旧调用是否需要兼容。路径命名、现有样式复用等普通实现选择可直接沿用项目惯例。这样既减少来回，又保留真正重要的产品决定。</p>
+<h3 id="safe-change-workflow--part-6">现在做一遍</h3><p>进入<a href="#existing-code-lab">完整实战</a>，下载已有项目，用同一套流程增加折扣功能。需要中途暂停时，用<a href="#scratchpad-workflow">任务记录</a>保留目标、证据和下一步。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>拿一个真实需求，写出入口、保持不变的行为、允许改动范围和验收方式。</p><label><input type="checkbox" data-lesson="safe-change-workflow"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><small>资料核对：2026-10-27 · 示例需在目标环境验证</small></div>
+</section><section id="community-practice">
+<div class="sec-tag">02 把工具用好 · 07 / 34</div><h2>真实使用的妙点：少重复、少返工、好接手</h2>
+<div class="lesson-meta"><span>基础</span><span>约 15 分钟</span><span>社区经验 + 本站改编</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>选 2 个技巧，在同一个真实任务上检验效果。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#community-practice--part-1" class="toc-h3">让项目说明成为入职指南</a><a href="#community-practice--part-2" class="toc-h3">选择继续、压缩还是新开会话</a><a href="#community-practice--part-3" class="toc-h3">本站的 4 个可复用动作</a><a href="#community-practice--part-4" class="toc-h3">让它先示范一个样本</a><a href="#community-practice--part-5" class="toc-h3">给验收截图，而不是只说“高级感”</a><a href="#community-practice--part-6" class="toc-h3">独立复核，减少自我确认</a><a href="#community-practice--part-7" class="toc-h3">把反馈写成失败用例</a></div></nav><div class="lesson-content"><p>“爽点”不是背更多命令，而是让相同的劳动不必重复。下面区分作者的经验和本站改编；这些方法没有统一提效倍数，建议在自己的项目对比一次返工数。</p><article class="practice-card"><h3 id="community-practice--part-1">让项目说明成为入职指南</h3><p><strong>价值：</strong>HumanLayer 作者建议用项目说明交代项目是什么、为什么存在、如何工作，并保持相关性。</p><p><strong>怎么做：</strong>本站改编：只写结构、常用命令、不可破坏的约束；详细资料使用链接。新开会话请它说明验证步骤，检查是否能正确执行。</p><p><strong>不适合：</strong>为每次失败追加一条永久规则；过时命令会把错误固定下来。</p></article><article class="practice-card"><h3 id="community-practice--part-2">选择继续、压缩还是新开会话</h3><p><strong>价值：</strong>shanraisshan 实践仓库收录了围绕上下文、工作树和复用流程的日常方法。</p><p><strong>怎么做：</strong>本站改编：同一目标继续；大量探索后保留结论再压缩；新目标开新会话。先保存当前文件、检查结果和剩余事项。</p><p><strong>不适合：</strong>把压缩当成清除代码改动，或认为新会话会自动读懂旧会话。</p></article><h3 id="community-practice--part-3">本站的 4 个可复用动作</h3><article class="practice-card"><h3 id="community-practice--part-4">让它先示范一个样本</h3><p><strong>价值：</strong>批量工作出错时，改一个样本比重做一百份便宜。</p><p><strong>怎么做：</strong>先转换一份文件，检查字段、命名和输出位置；确认样本后再批量处理，并输出失败清单。</p><p><strong>不适合：</strong>高度一致、已有测试覆盖且无歧义的机械操作，不必反复确认。</p></article><article class="practice-card"><h3 id="community-practice--part-5">给验收截图，而不是只说“高级感”</h3><p><strong>价值：</strong>布局、密度、颜色和留白有了可见参照。</p><p><strong>怎么做：</strong>指定视口和参考截图；让它列出实际差异并逐项修复，保留可点击行为。</p><p><strong>不适合：</strong>只有截图而没有状态说明；加载、错误和空状态仍需定义。</p></article><article class="practice-card"><h3 id="community-practice--part-6">独立复核，减少自我确认</h3><p><strong>价值：</strong>实现者容易沿着自己的假设检查。</p><p><strong>怎么做：</strong>完成后在独立会话提供目标、diff 和测试结果，要求找具体反例；回到实现会话逐条复核。</p><p><strong>不适合：</strong>简单文案也启动整套多角色流程；审查结论仍需证据。</p></article><article class="practice-card"><h3 id="community-practice--part-7">把反馈写成失败用例</h3><p><strong>价值：</strong>一句“还是不行”很难定位。</p><p><strong>怎么做：</strong>给出输入、操作顺序、预期、实际和原始报错；要求先解释失败路径再改代码。</p><p><strong>不适合：</strong>删掉失败日志，只给对错误原因的猜测。</p></article></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>记录采用技巧前后的返工次数；未见改善就不固化为流程。</p><label><input type="checkbox" data-lesson="community-practice"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://www.humanlayer.dev/blog/writing-a-good-claude-md">社区原文 · HumanLayer：如何写好 CLAUDE.md</a><a href="https://github.com/shanraisshan/claude-code-best-practice">社区原文 · shanraisshan：Claude 实践仓库</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="context">
+<div class="sec-tag">02 把工具用好 · 08 / 34</div><h2>上下文管理：让它记住真正重要的东西</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 10 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>能判断该继续、压缩还是新开任务。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><table class="tbl"><thead><tr><th>情况</th><th>动作</th><th>需要保留</th></tr></thead><tbody><tr><td>同一任务、方向正确</td><td>继续当前会话</td><td>已经确定的约束与验证</td></tr><tr><td>方向错误但改动少</td><td>指出具体错误并纠偏</td><td>失败输入和预期</td></tr><tr><td>长会话夹杂多个无关任务</td><td>给新任务开新会话</td><td>只带与新目标有关的资料</td></tr><tr><td>已有大量探索结果</td><td>整理交接摘要，再使用客户端压缩功能</td><td>文件位置、结论、证据、未解决事项</td></tr><tr><td>要尝试另一方案</td><td>先保存工作，再隔离实验</td><td>基线与能恢复的变更</td></tr></tbody></table><pre><code class="language-text">请生成一份可交接摘要：
+1. 当前目标与验收标准。
+2. 已修改文件及原因。
+3. 已运行检查及原始结果位置。
+4. 已确认事实、仍在推断的部分。
+5. 下一步和明确的阻塞。
+不要把未执行的测试写成通过。</code></pre><p>上下文压缩改变的是会话里可用的信息，不会撤销本地文件，也不会返还已经消耗的用量。恢复聊天后应先核对文件现状；别让陈旧摘要覆盖后来的人工作业。</p><h3 id="context--part-1">资料喂多少才合适</h3><ul><li>给入口、关键文件和失败日志；优先让工具按需读取，而不是粘贴整个仓库。</li><li>日志保留原始错误及必要上下文；大段重复输出只保留一次，原文件可作为证据。</li><li>遇到陌生项目，先让工具画出模块关系和调用链，再深入目标模块。</li></ul></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>新会话只凭交接摘要就能准确描述下一步，不依赖你口头补全。</p><label><input type="checkbox" data-lesson="context"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="scratchpad-workflow">
+<div class="sec-tag">02 把工具用好 · 09 / 34</div><h2>任务做到一半怎么办：工作记录与可靠接续</h2>
+<div class="lesson-meta"><span>入门</span><span>约 15 分钟</span><span>实践方法</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>建立一份能核对、能接续、不会膨胀的任务记录。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#scratchpad-workflow--part-1" class="toc-h3">三类信息，分别放在哪里</a><a href="#scratchpad-workflow--part-2" class="toc-h3">第一步：建立最小工作记录</a><a href="#scratchpad-workflow--part-3" class="toc-h3">第二步：启动和继续，都先核对现场</a><a href="#scratchpad-workflow--part-4" class="toc-h3">第三步：交接时留下可复现结果</a><a href="#scratchpad-workflow--part-5" class="toc-h3">常见卡点</a></div></nav><div class="lesson-content"><p><b>跨会话任务只保留一份短工作记录。</b>它帮助下次快速找回目标和证据，适合多文件修改、需要中断的任务；改一个文案通常不需要。下面用一个结算功能的修改任务，演示怎样记录和接续。</p><h3 id="scratchpad-workflow--part-1">三类信息，分别放在哪里</h3><table class="tbl"><thead><tr><th>信息</th><th>放哪里</th><th>何时更新</th></tr></thead><tbody><tr><td>长期项目事实、验证入口</td><td>CLAUDE.md</td><td>项目约定变化时</td></tr><tr><td>当前任务目标、决策、进度</td><td>TASK.md 等普通文件</td><td>完成一个阶段或准备交接时</td></tr><tr><td>这次临时问题、探索过程</td><td>当前对话</td><td>无需逐条搬进项目规则</td></tr></tbody></table><h3 id="scratchpad-workflow--part-2">第一步：建立最小工作记录</h3><pre><code># TASK.md — 当前任务
+目标：给结算函数增加可选折扣，旧调用结果不变。
+边界：不加依赖，不改金额输入格式，不削弱原有测试。
+验收：旧测试通过；0%、100%、小数金额、越界折扣符合约定。
+已确认：填写实际查看的文件与入口，不凭印象。
+决策：折扣后只在最终金额处四舍五入，保留两位。
+进度：未开始 / 修改中 / 已验证（写清具体状态）。
+证据：命令、结果、对应代码状态；未运行的标“未验证”。
+下一步：只记录最近的一个可执行动作。
+待确认：需求歧义及影响，不把猜测写成事实。</code></pre><h3 id="scratchpad-workflow--part-3">第二步：启动和继续，都先核对现场</h3><pre><code>请读取 TASK.md，并检查当前代码与已有改动。
+先核对记录中哪些结论仍成立，再继续“下一步”。
+已有用户改动要保留；如果记录和代码冲突，指出冲突及依据。
+每完成一个可验证阶段，更新进度、证据和下一步；不要抄录整段对话。</code></pre><p>普通 Markdown 文件需要明确让 Claude 读取，或者通过项目约定引用。不要把密钥、完整日志和所有探索过程塞进记录。测试结果必须对应当前代码；后来又改了相关逻辑，就需要重新验证。</p><h3 id="scratchpad-workflow--part-4">第三步：交接时留下可复现结果</h3><pre><code>请更新 TASK.md：实际改了哪些文件、为什么、验证命令与结果、
+剩余问题、下一步。明确区分已完成、推断和未验证。
+最后给我一段新会话可直接使用的交接提示。</code></pre><h3 id="scratchpad-workflow--part-5">常见卡点</h3><table class="tbl"><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>记录越写越长</td><td>把工作记录当聊天存档</td><td>只留当前目标、关键决策、证据和下一步</td></tr><tr><td>新会话重复做完的事</td><td>记录未读或状态过期</td><td>指定文件并先与代码比对</td></tr><tr><td>“先规划”后仍改了文件</td><td>自然语言约束与权限模式混淆</td><td>需要产品级限制时，检查当前 Plan 模式和实际权限</td></tr><tr><td>旧测试通过但现在失败</td><td>证据来自旧代码状态</td><td>只重跑受新改动影响的检查</td></tr></tbody></table></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>关闭当前对话后，仅靠任务记录与代码能准确说出下一步。</p><label><input type="checkbox" data-lesson="scratchpad-workflow"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/memory">官方 · CLAUDE.md 与记忆</a><a href="https://code.claude.com/docs/en/permissions">官方 · Claude 权限</a><small>资料核对：2026-10-27 · 示例需在目标环境验证</small></div>
+</section><section id="project-rules">
+<div class="sec-tag">03 配置与账号 · 10 / 34</div><h2>CLAUDE.md 怎么写：一页项目说明胜过一百条咒语</h2>
+<div class="lesson-meta"><span>基础</span><span>约 12 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>知道自然语言规则与程序配置的分工。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#project-rules--part-1" class="toc-h3">放哪里</a><a href="#project-rules--part-2" class="toc-h3">怎样知道规则有效</a><a href="#project-rules--part-3" class="toc-h3">怎样让一页项目说明长期有用</a></div></nav><div class="lesson-content"><p><code>CLAUDE.md</code> 是给模型读的项目说明；<code>settings.json</code> 是客户端按语法读取的设置。前者帮助模型做判断，后者控制程序行为。自然语言“绝不读密钥”不等于操作系统已经禁止读取。</p><pre><code class="language-markdown"># 项目说明
 
-<section id="commands"><div class="sec-tag">05 / 19</div><h2>命令速查</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>按用途查命令：启动、脚本、模型权限、诊断和会话操作。</p></aside>
+## 项目与目录
+这是一个静态学习网站；topics/ 是正文，assets/ 是资源。
 
-<h3 class="table-group-heading">开始与继续会话</h3><table class="tbl"><thead><tr><th>命令</th><th>用途</th><th>注意</th></tr>
-</thead><tbody><tr><td>claude</td><td>终端交互</td><td>首次可能进入登录与项目信任流程。</td></tr><tr><td>claude -c / claude -r</td><td>继续最近 / 恢复指定会话</td><td>共享目录、设置和服务可能已变化。</td></tr></tbody></table>
-<h3 class="table-group-heading">脚本与结构化输出</h3><table class="tbl"><thead><tr><th>命令</th><th>用途</th><th>注意</th></tr>
-</thead><tbody><tr><td>claude -p "任务"</td><td>非交互输出</td><td>按权限设置执行；不是天然只读模式。</td></tr><tr><td>claude -p --output-format json "任务"</td><td>JSON 输出</td><td>与 stream-json 事件流区分，自动化还需处理退出状态。</td></tr><tr><td>claude -p --json-schema &lt;schema&gt; "任务"</td><td>结构化结果</td><td>当前支持形式以 --help 为准；结构合法不代表业务正确。</td></tr></tbody></table>
-<h3 class="table-group-heading">模型、权限与工作树</h3><table class="tbl"><thead><tr><th>命令</th><th>用途</th><th>注意</th></tr>
-</thead><tbody><tr><td>claude --model &lt;id-or-alias&gt;</td><td>单次模型选择</td><td>受组织可用/禁用模型控制。</td></tr><tr><td>claude --permission-mode &lt;mode&gt;</td><td>单次权限模式</td><td>仅可选择当前版本与组织允许的模式。</td></tr><tr><td>claude --worktree [name]</td><td>独立 Git 工作树会话</td><td>不是完整备份，不自动赋予提交/推送授权。</td></tr></tbody></table>
-<h3 class="table-group-heading">认证、扩展与诊断</h3><table class="tbl"><thead><tr><th>命令</th><th>用途</th><th>注意</th></tr>
-</thead><tbody><tr><td>claude auth status</td><td>认证状态</td><td>认证路径有别，不打印 token 进行比对。</td></tr><tr><td>claude mcp / claude plugin</td><td>管理 MCP / 插件</td><td>安装、信任与外部账号连接分别核对。</td></tr><tr><td>claude doctor</td><td>只读终端诊断</td><td>与会话内可能修复配置的 /doctor 区分。</td></tr><tr><td>claude import codex --dry-run</td><td>预览跨工具配置导入</td><td>转换并非 100% 语义一致；审核后再决定是否实施。</td></tr></tbody></table>
-<h3>会话内高频命令</h3>
-<h4 class="table-group-heading">查询状态与调整配置</h4><table class="tbl"><thead><tr><th>命令</th><th>用途</th></tr>
-</thead><tbody><tr><td>/help</td><td>当前可用命令与说明。</td></tr><tr><td>/status</td><td>账号、模型、Setting sources；不会显示每个键具体获胜来源。</td></tr><tr><td>/model / /effort</td><td>模型与思考档；部分选择可能保存为后续默认，注意界面提示。</td></tr><tr><td>/config / /permissions</td><td>个人配置菜单 / 权限来源与规则。</td></tr></tbody></table>
-<h4 class="table-group-heading">计划、上下文与工具</h4><table class="tbl"><thead><tr><th>命令</th><th>用途</th></tr>
-</thead><tbody><tr><td>/plan</td><td>需要先审设计时进入计划。</td></tr><tr><td>/compact / /clear</td><td>总结上下文 / 清理当前对话状态；不退款。</td></tr><tr><td>/context / /usage</td><td>观察上下文与用量，区分总预算。</td></tr><tr><td>/mcp / /agents</td><td>检查 MCP / 代理配置；环境不同可能有额外入口。</td></tr></tbody></table>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">CLI 参考</a> · <a href="https://code.claude.com/docs/en/interactive-mode" target="_blank" rel="noopener noreferrer">交互模式</a></p>
+## 常用检查
+修改后运行现有的结构检查和链接检查。
+需要浏览器验证时，检查手机宽度、键盘操作和控制台错误。
 
-</section>
+## 工作边界
+只修改本次任务涉及的内容；不要覆盖用户未提交的改动。
+新结论附来源和核对日期；示例与实测结果分开。
 
-<section id="shortcuts"><div class="sec-tag">06 / 19</div><h2>输入与快捷键</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>快捷键以当前终端、IDE 或桌面入口的实际映射为准。</p></aside>
-
-<table class="tbl"><thead><tr><th>操作</th><th>常用入口</th><th>核对点</th></tr>
-</thead><tbody><tr><td>停止当前生成</td><td>Esc</td><td>停止本回合与删除会话/文件不同。</td></tr>
-<tr><td>切换权限/计划模式</td><td>Shift+Tab 或对应界面入口</td><td>可循环的模式取决于设置、账号与版本。</td></tr>
-<tr><td>展开过程输出</td><td>Ctrl+O</td><td>可能展示工具结果和内部路径，分享前检查。</td></tr>
-<tr><td>多行输入</td><td>终端支持的 Shift+Enter 或输入设置</td><td>不同终端、IDE 的按键可能被宿主拦截。</td></tr>
-<tr><td>引用文件/路径</td><td>@ 路径或界面选择</td><td>引用帮助定位，不保证文件一直最新或全部加载。</td></tr>
-</tbody></table>
-<p>自定义按键、Vim 模式和终端冲突查当前官方交互文档。不能把某个桌面或 IDE 的键位写成所有入口通用。</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/interactive-mode" target="_blank" rel="noopener noreferrer">交互模式与快捷键</a></p>
-
-</section>
-
-<section id="extensions"><div class="sec-tag">07 / 19</div><h2>按需要选择扩展</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>规则、技能、MCP、子代理和 Hooks 各自解决不同问题。</p></aside>
-
-<table class="tbl"><thead><tr><th>需要</th><th>选择</th><th>边界</th></tr>
-</thead><tbody><tr><td>稳定项目约束</td><td>CLAUDE.md / .claude/rules</td><td>是上下文说明，不是执行隔离。</td></tr>
-<tr><td>可复用流程与资源</td><td>Skills</td><td>校验目录、frontmatter 和触发；技能中的命令要在目标环境可用。</td></tr>
-<tr><td>外部系统数据与工具</td><td>MCP</td><td>确认服务、认证、权限与错误处理。</td></tr>
-<tr><td>独立上下文调查</td><td>Subagents</td><td>任务边界清楚、主代理最终核对；多代理不是成本捷径。</td></tr>
-<tr><td>事件触发自动化</td><td>Hooks</td><td>实际会运行代码，按来源、权限与失败语义检查。</td></tr>
-<tr><td>组合分发</td><td>Plugins</td><td>目录、安装、启用与登录是不同步骤。</td></tr>
-</tbody></table>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Skills</a> · <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Hooks</a> · <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">MCP</a> · <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">子代理</a></p>
-
-</section>
-
-<section id="skills-hooks"><div class="sec-tag">08 / 19</div><h2>技能、Hooks、MCP 与子代理</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>先确认用途和加载位置，再检查工具、认证及权限。</p></aside>
-
-<h3>Skills</h3>
-<ul class="reading-points"><li><strong>项目技能：</strong><code>.claude/skills/&lt;name&gt;/SKILL.md</code>。</li><li><strong>个人与插件技能：</strong>个人目录为 <code>~/.claude/skills/</code>，插件也可提供技能。</li><li><strong>编写与移植：</strong>写清触发条件和输入/输出，长资源按需读取；跨代理移植时核对工具、权限和路径。</li></ul>
-<h3>Hooks</h3>
-<ul class="reading-points"><li><strong>触发方式：</strong>在对应设置层的 <code>hooks</code> 中配置，由事件触发。</li><li><strong>先查语义：</strong>匹配器、同步/异步、超时、JSON 输出及非零退出的含义；不是每种 Hook 都能阻止动作。</li><li><strong>避免重复负担：</strong>不要每次编辑都跑全量检查，也要防止停止后重复触发。</li></ul>
-<h3>MCP</h3>
-<ul class="reading-points"><li><strong>作用域：</strong>用户、本地项目和共享 <code>.mcp.json</code> 分别管理。</li><li><strong>连接方式：</strong>HTTP 与 stdio 的认证不同；模型 API Key 和 MCP OAuth 也不是同一认证。</li><li><strong>检查与登录：</strong>先用 <code>claude mcp list</code> 检查服务；支持的服务再用 <code>claude mcp login &lt;name&gt;</code> 登录。</li></ul>
-<h3>Subagents</h3>
-<ul class="reading-points"><li><strong>角色配置：</strong>按当前代理文档定义角色说明、工具、模型和权限。</li><li><strong>交接证据：</strong>委派明确的调查、实现或审阅任务，不能只接收一句“完成”。</li><li><strong>版本边界：</strong>嵌套、后台执行及额度上限按当前版本核实，不沿用旧教程的固定数字。</li></ul>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Skills</a> · <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Hooks</a> · <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">MCP</a> · <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">Subagents</a></p>
-
-</section>
-
-<section id="subscription-quotas"><div class="sec-tag">09 / 19</div><h2>订阅、账单与上下文</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>订阅用量、平台账单和上下文分别查看；压缩不会退还额度。</p></aside>
-
-<table class="tbl"><thead><tr><th>查看对象</th><th>应该看什么</th><th>常见误区</th></tr>
-</thead><tbody><tr><td>订阅用量</td><td>/usage 与账号实际窗口、模型和套餐</td><td>不能按固定消息条数估算所有任务。</td></tr>
-<tr><td>API / Console / 云提供商费用</td><td>相应组织或云平台的使用量与计费</td><td>不是登录了 Pro 就免 API 账单。</td></tr>
-<tr><td>上下文</td><td>/context、工具结果与压缩状态</td><td>/compact 和 /clear 不重置已使用额度。</td></tr>
-<tr><td>缓存/并行/后台任务</td><td>实际模型、请求和缓存规则</td><td>后台运行或子代理不等于更便宜。</td></tr>
-</tbody></table>
-<ul class="reading-points"><li><strong>先减少浪费：</strong>控制无关文件和重复结果，明确范围，选合适模型并完成验收。</li><li><strong>预算参数：</strong><code>--max-budget-usd</code>、最大轮数等，按本机帮助与 costs 文档确认适用模式。</li><li><strong>边界：</strong>不能将这些参数当成所有入口统一的绝对账单上限。</li></ul>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">费用</a> · <a href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener noreferrer">认证</a></p>
-
-</section>
-
-<section id="vision-artifacts-guide"><div class="sec-tag">10 / 19</div><h2>图片、Artifacts 与电脑操作</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>先确认当前入口提供什么工具，再确定产物格式和操作范围。</p></aside>
-
-<ul class="reading-points"><li><strong>入口差异：</strong>网页/桌面的 Artifacts、浏览器或电脑操作，与终端 Claude Code 的内置编码能力不同。</li><li><strong>操作前：</strong>确认工具是否可用、执行的账号和机器，以及获准的操作范围。</li></ul>
-<ul class="reading-points"><li><strong>产物格式：</strong>图片输入用于理解，不自动等于可编辑的 Figma / SVG。</li><li><strong>分别验收：</strong>检查产物格式、交互行为和截图；截图通过不能代替功能测试。</li></ul><p>浏览器任务参见 <a href="ai-browser-computer-use.html">电脑与浏览器操作专题</a>。</p>
-
-</section>
-
-<section id="playbook"><div class="sec-tag">11 / 19</div><h2>八类任务怎么交付</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>根据任务类型准备输入，最后交付可以核对的证据。</p></aside>
-
-<h3 class="table-group-heading">理解问题与实施改动</h3><table class="tbl"><thead><tr><th>场景</th><th>目标与证据</th></tr>
-</thead><tbody><tr><td>理解陌生仓库</td><td>入口、模块关系、构建/测试命令及依据文件。</td></tr><tr><td>定位线上错误</td><td>原始日志、版本/映射、活动源码；根因与推测分开。</td></tr><tr><td>修复缺陷</td><td>保留复现或可追溯证据，再做最小改动及对应验证。</td></tr><tr><td>新增功能</td><td>用户行为、范围、不变量、失败场景和验收。</td></tr></tbody></table>
-<h3 class="table-group-heading">审阅、文档与自动化</h3><table class="tbl"><thead><tr><th>场景</th><th>目标与证据</th></tr>
-</thead><tbody><tr><td>重构</td><td>保持行为的约束、已有测试与 diff 影响。</td></tr><tr><td>审查 PR</td><td>基线、变更范围、具体触发条件与可行动结论。</td></tr><tr><td>编写文档/配置</td><td>版本、官方来源、语法/链接与运行验证边界。</td></tr><tr><td>自动化/CI</td><td>明确权限、退出状态、输出结构和失败处理，不暴露密钥。</td></tr></tbody></table>
-<p>先把任务做成可审查结果，再执行已授权的交付。分析请求不等于修改授权，实施请求也不自动包含推送、发布或对外发消息。</p>
-
-</section>
-
-<section id="context"><div class="sec-tag">12 / 19</div><h2>上下文、规则与记忆</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>稳定规则写进项目文档；历史经验和当前任务状态另行管理。</p></aside>
-
-<ul class="reading-points"><li><strong>团队规则：</strong>项目级 <code>CLAUDE.md</code> 保存稳定的构建、验证和行为约束；<code>.claude/rules/</code> 用于分拆规则。</li><li><strong>个人偏好：</strong>与团队规则分开管理。</li><li><strong>加载范围：</strong><code>CLAUDE.local.md</code>、导入语法和子目录加载按官方 Memory 文档核对；不需要一开始把所有文件全部塞进上下文。</li></ul>
-<table class="tbl"><thead><tr><th>载体</th><th>用途</th><th>边界</th></tr>
-</thead><tbody><tr><td>CLAUDE.md / rules</td><td>显式项目约束</td><td>需要与当前代码保持一致，不是隐藏权限控制。</td></tr>
-<tr><td>Auto memory</td><td>从交互中保存可复用经验</td><td>记录可能过时，跨环境路径和推断仍须核实。</td></tr>
-<tr><td>会话压缩</td><td>把历史整理成可继续工作的摘要</td><td>保留目标、约束、证据和未完成项，不能保证无损。</td></tr>
-<tr><td>新会话/恢复</td><td>隔离新目标或继续旧任务</td><td>新会话不重置账单；恢复旧会话也可能消耗明显的上下文。</td></tr>
-</tbody></table>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">记忆与项目说明</a> · <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">上下文实践</a></p>
-
-</section>
-
-<section id="permissions"><div class="sec-tag">13 / 19</div><h2>权限规则、模式与沙箱</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>工具规则决定调用许可，OS 沙箱提供隔离；不要混为一层。</p></aside>
-
-<p><strong>工具权限与 OS 沙箱分开看。</strong></p><ul class="reading-points"><li><strong>选择模式：</strong>Manual、自动审批、接受编辑、Plan、绕过权限等支持情况，查本机 <code>--permission-mode</code> 和官方文档。</li><li><strong>Auto mode：</strong>使用判断器减少提示，并非无条件批准。</li></ul>
-<table class="tbl"><thead><tr><th>配置</th><th>作用</th><th>重要限制</th></tr>
-</thead><tbody><tr><td>permissions.allow / ask / deny</td><td>对具体工具及输入建立规则</td><td>匹配拒绝规则优先于允许；应给准确范围。</td></tr>
-<tr><td>permissions.defaultMode</td><td>默认交互权限模式</td><td>auto / bypassPermissions 当前不从项目和 local 文件启用。</td></tr>
-<tr><td>permissions.additionalDirectories</td><td>额外工作目录</td><td>不表示所有命令或外部系统都可任意写入。</td></tr>
-<tr><td>sandbox.*</td><td>支持平台的命令隔离与网络规则</td><td>本地权限规则不等价于阻止所有 Bash 或外部工具读取秘密。</td></tr>
-<tr><td>托管设置</td><td>组织要求</td><td>用户文件与 --settings 不能绕过组织约束。</td></tr>
-</tbody></table>
-<div class="callout warn"><b class="t">权限规则有自己的路径语法</b><ul class="reading-points"><li><strong><code>//path</code>：</strong>文件系统绝对路径。</li><li><strong><code>~/path</code>：</strong>相对用户家目录。</li><li><strong><code>/path</code>：</strong>相对设置来源。</li><li><strong><code>./path</code>：</strong>相对当前目录。</li><li><strong>规则差异：</strong>allow 与 deny 的路径扩展还有差异，按目标规则类型查文档。</li></ul></div><pre><code class="language-json">{
+## 交付
+说明变更、验证证据和未验证内容。</code></pre><h3 id="project-rules--part-1">放哪里</h3><p>Claude Code 使用项目 CLAUDE.md、用户说明以及按目录组织的规则；具体加载范围见官方记忆文档。不要假设它会自动把 AGENTS.md 当作相同入口。</p><h3 id="project-rules--part-2">怎样知道规则有效</h3><ol class="steps"><li>写入项目真正存在的命令和路径，去掉样板占位符。</li><li>新开会话，让工具说明启动与验证步骤，观察它实际使用哪些命令。</li><li>如果执行错误，修正事实或作用域；不要单纯增加“必须”“绝对”等语气词。</li><li>把一次性任务进度放到交接记录，不长期塞进项目规则。</li></ol><h3 id="project-rules--part-3">怎样让一页项目说明长期有用</h3><p>优先写 Claude 无法从目录立即看出的约定：为什么必须保持某个接口、哪条命令才是完整验证、哪些生成文件应从源文件重建。能通过阅读代码直接发现的长目录介绍，不必重复维护。</p><table class="tbl"><thead><tr><th>低效写法</th><th>更有用的写法</th></tr></thead><tbody><tr><td>务必保证质量</td><td>改搜索后检查命中、无结果、清空恢复和键盘操作</td></tr><tr><td>所有文件都很重要</td><td>页面由内容文件生成，修改内容源后重新构建</td></tr><tr><td>记录本次任务的全部过程</td><td>当前进度放 TASK.md；CLAUDE.md 只保留长期约定</td></tr></tbody></table><p>每新增一条规则，问两个问题：它能纠正哪种实际错误？项目变化后谁来更新？重复或失效的规则及时删掉，避免互相冲突。判断规则质量看实际行为是否改善，不看文件长度。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>项目说明中的每一个命令和路径都有出处；新会话能正确复述验证方式。</p><label><input type="checkbox" data-lesson="project-rules"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/memory">官方 · CLAUDE.md 与记忆</a><a href="https://www.humanlayer.dev/blog/writing-a-good-claude-md">社区原文 · HumanLayer：如何写好 CLAUDE.md</a><small>资料核对：2026-10-27 · 示例需在目标环境验证</small></div>
+</section><section id="config-auth">
+<div class="sec-tag">03 配置与账号 · 11 / 34</div><h2>配置文件到底是什么：先看作用域，再看字段</h2>
+<div class="lesson-meta"><span>基础</span><span>约 15 分钟</span><span>官方行为 + 本站操作</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>能决定一项设置应该放在哪个文件。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#config-auth--part-1" class="toc-h3">覆盖顺序要按当前文档判断</a><a href="#config-auth--part-2" class="toc-h3">语法先过关</a></div></nav><div class="lesson-content"><p>配置文件就是一组客户端读取的键和值。没有需要改变的行为，就不必先创建一份“最强配置”。复制陌生大配置会同时改变模型、认证、网络和权限，让排错更困难。</p><table class="tbl"><thead><tr><th>文件</th><th>管什么</th><th>是否适合共享</th></tr></thead><tbody><tr><td>~/.claude/settings.json</td><td>本机用户的默认设置</td><td>保留个人偏好</td></tr><tr><td>项目/.claude/settings.json</td><td>团队共享项目设置</td><td>可提交；不能含密钥</td></tr><tr><td>项目/.claude/settings.local.json</td><td>当前项目的个人设置</td><td>手动创建时确认已忽略</td></tr><tr><td>CLAUDE.md</td><td>给模型读的项目说明</td><td>适合共享工程约定</td></tr><tr><td>~/.claude.json</td><td>客户端保存的状态等信息</td><td>不是通用 settings 模板，不整份覆盖</td></tr></tbody></table><h3 id="config-auth--part-1">覆盖顺序要按当前文档判断</h3><p>一般设置层从高到低：组织托管 → 启动时 --settings → 项目本地 → 项目共享 → 用户。列表可能合并，不能假设低层 allow 列表被完全清空；环境变量与字段的优先关系需逐项查，不能简单说“环境变量永远最高”。</p><h3 id="config-auth--part-2">语法先过关</h3><p>JSON 的键与字符串必须使用双引号；标准 JSON 不允许注释或末尾多余逗号；布尔值 true/false 不加引号。</p><aside class="callout note"><b class="t">四步改配置</b>备份目标文件 → 一次只改一项 → 在新会话确认生效来源与实际行为 → 不符合预期就恢复这一项。不要为了一个设置删除整个配置目录。</aside></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>找到自己的用户配置和项目配置，并能解释为什么不应把凭据提交到仓库。</p><label><input type="checkbox" data-lesson="config-auth"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/settings">官方 · Claude 设置文件与优先级</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="config-examples">
+<div class="sec-tag">03 配置与账号 · 12 / 34</div><h2>最小配置练习：每一行都说得清楚</h2>
+<div class="lesson-meta"><span>基础</span><span>约 12 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>修改一项行为，并能验证和撤回。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#config-examples--part-1" class="toc-h3">检查不是只看有没有报错</a><a href="#config-examples--part-2" class="toc-h3">常见需求应该改哪一层</a></div></nav><div class="lesson-content"><p>以下是教学片段，不是整份配置文件的替换品。先打开已有文件，合并需要的字段；不要覆盖已经在用的提供商或企业策略。只在本机当前版本帮助和官方文档支持时使用。</p><pre><code class="language-json">{
   &quot;permissions&quot;: {
-    &quot;allow&quot;: [&quot;Bash(npm run lint)&quot;, &quot;Bash(npm run test *)&quot;],
-    &quot;deny&quot;: [&quot;Read(./.env)&quot;, &quot;Read(./.env.*)&quot;]
+    &quot;defaultMode&quot;: &quot;default&quot;
   }
-}</code></pre>
-<p>此例限制匹配的文件工具调用；不能单独保证这些内容无法经命令、MCP 或其他渠道读到。需要隔离时落实对应平台沙箱与服务权限，而非只给模型一句“不要读”。</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">权限与规则</a> · <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer">权限模式</a></p>
-
-</section>
-
-<section id="config-auth"><div class="sec-tag">14 / 19</div><h2>设置文件与登录方式</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>先找设置来源和覆盖顺序，再确认凭据属于哪个计费体系。</p></aside>
-
-<h3>配置层：与 Codex 的 TOML 不同</h3>
-<table class="tbl"><thead><tr><th>位置</th><th>作用域</th></tr>
-</thead><tbody><tr><td>~/.claude/settings.json</td><td>个人在本机项目中的默认设置。</td></tr>
-<tr><td>.claude/settings.json</td><td>随项目共享的团队配置。</td></tr>
-<tr><td>.claude/settings.local.json</td><td>本人的项目覆盖；若手动创建需确认已忽略，不进入 Git。</td></tr>
-<tr><td>managed-settings / MDM / 服务器托管设置</td><td>组织策略；按其实际部署来源和规则强制执行。</td></tr>
-<tr><td>~/.claude.json</td><td>客户端维护的登录/状态/MCP 与全局配置；不要当 settings.json 的等价替代品。</td></tr>
-<tr><td>.mcp.json / .claude/agents / .claude/skills</td><td>共享 MCP / 代理 / 技能，各自按作用域加载。</td></tr>
-</tbody></table>
-<p><strong>普通设置优先级：从上到下逐级降低。</strong></p><ol class="priority-layers"><li>托管设置</li><li>CLI <code>--settings</code></li><li>项目 local 设置</li><li>共享项目设置</li><li>用户设置</li></ol><ul class="reading-points"><li><strong>环境变量：</strong>覆盖关系按字段决定，不作为统一的一层。例如 shell 的 <code>ANTHROPIC_MODEL</code> 与默认模型变量不同。</li><li><strong>数组例外：</strong>通常合并，但 <code>fallbackModel</code>、<code>modelPicker</code>、<code>availableModels</code>、<code>modelSettings</code> 有专门规则。</li></ul>
-<ul class="reading-points"><li><strong>格式：</strong>严格 JSON：不写注释，不留尾随逗号。</li><li><strong>查看来源：</strong><code>/config</code> 只展示部分选项；<code>/status</code> 的 Setting sources 展示加载来源，不是每个键的最终获胜来源。</li><li><strong>生效方式：</strong>多数文件设置可热重载；<code>model</code>、<code>effort</code> 等用对应命令切换，并非改文件后全部立即生效。</li></ul>
-<h3>关键配置分组</h3>
-<table class="tbl"><thead><tr><th>类别</th><th>字段/入口</th><th>联动</th></tr>
-</thead><tbody><tr><td>模型</td><td>model、effortLevel、modelSettings、availableModels / deniedModels</td><td>模型、思考档、组织约束分别控制；别名会变化。</td></tr>
-<tr><td>认证</td><td>apiKeyHelper、env；forceLoginMethod / forceLoginOrgUUID</td><td>凭据、环境和组织策略各有范围；强制账号组织不等于云提供商组织校验。</td></tr>
-<tr><td>权限</td><td>permissions.*、sandbox.*</td><td>规则与隔离分开；高权限模式有来源限制。</td></tr>
-<tr><td>扩展</td><td>hooks、enabledPlugins、MCP 配置</td><td>安装/启用/信任/连接分开核对。</td></tr>
-<tr><td>显示与历史</td><td>outputStyle、清理/遥测等相应键</td><td>以 settings-reference 的作用域、默认、示例为准，不抄旧字段全集。</td></tr>
-</tbody></table>
-<h3>登录不止两种：先确定收费与凭据归属</h3>
-<table class="tbl"><thead><tr><th>认证方式</th><th>配置/入口</th><th>边界</th></tr>
-</thead><tbody><tr><td>claude.ai 订阅或团队账号</td><td>首次启动或 /login</td><td>跟随对应账号计划与组织权限。</td></tr>
-<tr><td>Claude Console</td><td>可选无 API Key 登录或 legacy 创建 Key</td><td>Console 组织与计费独立；某些条件下不提供无 Key 方式。</td></tr>
-<tr><td>API Key / Auth Token / apiKeyHelper</td><td>环境变量或 helper，按优先级与管理员要求</td><td>终端/包装 CLI 的入口适用，不应假设桌面和云端也读取这些变量/helper。</td></tr>
-<tr><td>Bedrock / Google Agent Platform（Vertex）/ Foundry</td><td>云平台凭据和开关</td><td>使用各自云权限与计费。</td></tr>
-<tr><td>企业 Claude apps gateway</td><td>企业 SSO 与网关配置</td><td>不是仅改 ANTHROPIC_BASE_URL 就自动成为官方 SSO 网关。</td></tr>
-<tr><td>Profile / 工作负载身份</td><td>组织提供的 profile 或 federation</td><td>支持面与凭据顺序查认证文档，不手改凭据 JSON 来伪造登录。</td></tr>
-</tbody></table>
-<ul class="reading-points"><li><strong>macOS：</strong>通常用 Keychain；写入失败时，部分登录可回退到受限权限凭据文件。Console 创建 Key 的场景还有额外限制。</li><li><strong>Linux / Windows：</strong>各有对应凭据存储路径。</li><li><strong>分享前检查：</strong>不要把认证文件、<code>setup-token</code> 输出或真实密钥贴进配置示例。</li></ul>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">设置文件与优先级</a> · <a href="https://code.claude.com/docs/en/settings-reference" target="_blank" rel="noopener noreferrer">全部设置字段</a> · <a href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener noreferrer">认证与存储</a></p>
-
-</section>
-
-<section id="ecosystem"><div class="sec-tag">15 / 19</div><h2>与 Codex 等工具协作</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>明确实施和审阅的分工，共用同一基线与验收标准。</p></aside>
-
-<ul class="reading-points"><li><strong>协作分工：</strong>一个实施，一个基于同一基线独立审阅，以源码和验证结果决定结论。</li><li><strong>移植范围：</strong>Skills 目录有可复用部分；Hook 事件、权限字段、项目说明和提供商协议需分别检查。</li></ul>
-<ol class="reading-points"><li>先用 <code>claude import codex --dry-run</code> 预览当前工具支持的转换。</li><li>检查来源和目标文件，再决定是否实施；本页没有执行导入。</li></ol><p>Codex 提供商与认证的完整关系见 <a href="codex-guide.html#config-auth">config.toml 配置专题</a>。</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">CLI import</a></p>
-
-</section>
-
-<section id="pitfalls"><div class="sec-tag">16 / 19</div><h2>常见误区与排错顺序</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>先定位配置、环境或认证证据，避免盲目扩大权限。</p></aside>
-
-<ul><li>版本先确认：文档新增项可能未在本机版本出现；别名解析和账号权限不能从产品名称推出。</li><li>设置不生效先看 /status 来源与 doctor，不先删除整个 ~/.claude 或重新登录。</li><li>不要把设了 ANTHROPIC_BASE_URL 解释成已切换凭据、套餐或协议；网关认证和上游认证可能不同。</li><li>不要认为 .claude/settings.local.json 永远自动被 Git 忽略；手工创建后应实际检查。</li><li>/clear、/compact、低档模型与后台代理都不承诺固定省费比例或重置额度。</li><li>恢复、回滚与删除任务前看清影响；代码回滚、对话回滚和外部服务副作用并不相同。</li></ul><p class="src">依据：<a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">设置排错</a> · <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">费用</a></p>
-
-</section>
-
-<section id="templates"><div class="sec-tag">17 / 19</div><h2>可改写的任务模板</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>补齐目标、允许范围、关键证据和验收方式后再使用。</p></aside>
-
-<pre><code>目标：&lt;用户可观察的行为或产物&gt;
-范围：&lt;相关模块、允许写入位置、必须保持的不变量&gt;
-依据：&lt;当前版本、日志、复现与官方来源&gt;
-验收：&lt;必要检查及通过条件&gt;
-执行：在授权范围完成工作；存在实质分歧先说明，普通实施细节自行决定。
-交付：结果、文件位置、验证证据、推断与未验证范围；不自动扩大为发布操作。</code></pre>
-<ul class="reading-points"><li><strong>代码审查：</strong>写明“只审查，不修改被审对象”，并给出比较基线。</li><li><strong>生产缺陷：</strong>增加数据来源和版本。</li><li><strong>配置排错：</strong>补充认证方式、目标端点与启动入口，不只给一张缺少环境说明的截图。</li></ul>
-
-</section>
-
-<section id="hidden-config"><div class="sec-tag">18 / 19</div><h2>本机诊断与信息保护</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>用帮助和只读诊断确认能力，分享日志前去除凭据。</p></aside>
-
-<pre><code class="language-bash">claude --version
-claude --help
-claude auth status
+}</code></pre><p>把默认权限模式保持为普通模式；没有必要为了少点确认而直接使用 bypassPermissions。若已有 permissions 对象，将字段合入其中，不要另建第二个同名对象。</p><pre><code class="language-shell">claude --permission-mode plan
+# 在会话里查看设置来源
+/status</code></pre><h3 id="config-examples--part-1">检查不是只看有没有报错</h3><ol class="steps"><li>启动后确认设置来源与模式；不要要求模型凭印象猜配置文件内容。</li><li>执行一个与设置有关的小任务，例如只读分析或修改练习目录里的文件。</li><li>预期应询问的操作如果没有询问，停止并检查其他覆盖来源；不在真实数据上试权限边界。</li><li>恢复原值或去掉本次临时参数，重启并确认回到原行为。</li></ol><h3 id="config-examples--part-2">常见需求应该改哪一层</h3><table class="tbl"><thead><tr><th>需求</th><th>优先做法</th></tr></thead><tbody><tr><td>回答中文、项目开发约定</td><td>写项目说明，不添加虚构配置键</td></tr><tr><td>偶尔换模型</td><td>先用当前客户端模型选择器；确认可用性后再设默认</td></tr><tr><td>只给一个项目加规则</td><td>项目层说明或设置</td></tr><tr><td>连接外部工具</td><td>查看连接器 / MCP 配置与其独立认证</td></tr><tr><td>改为 API 计费</td><td>明确选择认证方式，不只改一个模型名</td></tr></tbody></table></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>只改一项设置，记录生效证据，再验证能恢复。</p><label><input type="checkbox" data-lesson="config-examples"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/settings">官方 · Claude 设置文件与优先级</a><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><a href="https://code.claude.com/docs/en/permissions">官方 · Claude 权限</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="account-switch">
+<div class="sec-tag">03 配置与账号 · 13 / 34</div><h2>换账号、换组织、订阅与 API：完整操作顺序</h2>
+<div class="lesson-meta"><span>基础</span><span>约 15 分钟</span><span>官方流程 + 排错</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>切换后能确认真正生效的身份与计费方式。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#account-switch--part-1" class="toc-h3">为什么换了账号还是旧身份 / 旧账单</a><a href="#account-switch--part-2" class="toc-h3">经常切换工作与个人账号</a><a href="#account-switch--part-3" class="toc-h3">公司通过 Enterprise Admin Console 管理供应商</a></div></nav><div class="lesson-content"><p>先说清你要换的是登录邮箱、组织工作空间、订阅/API 认证，还是第三方网关。这四件事不同。切换前先保存任务结果与交接摘要；不要把删除整个用户目录当作退出登录。</p><ol class="steps"><li>会话里运行 /status，查看当前身份与认证方式。</li><li>使用 /logout 退出；重新启动 claude 并按流程登录，或使用当前版本支持的 /login。</li><li>确认浏览器里是目标邮箱及组织；若仍使用 API，先检查环境变量或凭据助手。</li><li>新会话运行 /status，再执行只读请求。桌面、IDE 与终端分别核对，不能仅凭浏览器已换号判断完成。</li></ol><pre><code class="language-text"># 以下是 Claude Code 会话命令，不是系统 shell 命令
+/status
+/logout
+# 重新启动并完成登录后
+/status</code></pre><h3 id="account-switch--part-1">为什么换了账号还是旧身份 / 旧账单</h3><ul><li>进程仍带着旧环境变量，或设置里保留了自定义网关。退出浏览器不会清理这些值。</li><li>桌面或 IDE 长时间没重启，继承的是旧进程环境。</li><li>组织策略限制登录方式或工作空间；这要由管理员处理。</li><li>登录成功只能证明身份流程完成，还要确认实际请求走的服务。</li></ul><p>Claude 的 ANTHROPIC_API_KEY、ANTHROPIC_AUTH_TOKEN 或 apiKeyHelper 可能使实际请求继续使用 API / 网关。当前文档指出非交互 -p 模式在 API Key 存在时会使用它。先确认组织要求，再清除不再需要的旧值；不要擅自移除公司网关配置。</p><aside class="callout note"><b class="t">切换成功的证据</b>身份和组织正确 + 认证类型正确 + 一次真实只读请求成功。历史聊天是否同步、有哪些插件可用，应在目标入口检查，不能承诺切号后所有状态自动迁移。</aside><h3 id="account-switch--part-2">经常切换工作与个人账号</h3><p>保留原配置目录给个人账号，给工作账号单独指定目录。首次启动按提示登录工作账号，以后从同一个入口进入。以下在 Bash 或 Zsh 的终端执行。</p><pre><code>CLAUDE_CONFIG_DIR="$HOME/.claude-work" claude</code></pre><p>工作会话输入 <code>/status</code> 核对身份和认证方式。退出后直接运行 <code>claude</code>，确认个人身份仍正确。也可以在终端运行 <code>claude auth status</code> 查看 JSON 中的 <code>configDirectory</code>，核对进程使用的目录。两套用户设置和会话历史各自保留。项目配置及进程继承的变量仍需单独核对。不创建 API Key 的 Claude Console 登录凭据不随这两个目录隔离。</p><h3 id="account-switch--part-3">公司通过 Enterprise Admin Console 管理供应商</h3><p>组织所有者开启这项登录后，用支持该功能的 CLI 在终端运行 <code>claude auth login</code>，在浏览器选目标组织，回到终端确认出现 <code>Signed in to the organization</code>。CLI 将使用组织指定的云供应商或网关。找不到组织时先确认管理员是否启用入口，再对照版本和账号邀请。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>能区分邮箱、组织、认证方式和请求服务，并知道该从哪里确认。</p><label><input type="checkbox" data-lesson="account-switch"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/authentication">官方 · Claude Code 认证</a><a href="https://code.claude.com/docs/en/troubleshoot-install">官方 · Claude 安装与登录排错</a><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.330">官方 · Claude Code 2.1.330 发行说明</a><small>资料核对：2026-11-21 · 示例需在目标环境验证</small></div>
+</section><section id="permissions">
+<div class="sec-tag">03 配置与账号 · 14 / 34</div><h2>权限怎么给：让它干活，也保留可控边界</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 10 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>知道“少弹窗”与“扩大访问范围”不是同一件事。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><p>权限配置回答哪些动作允许执行；沙箱限制进程可访问的文件或网络；账号授权决定能访问哪些外部服务。三者都可能导致失败，先看拒绝发生在哪一层。</p><table class="tbl"><thead><tr><th>任务</th><th>合适起点</th><th>必须额外明确</th></tr></thead><tbody><tr><td>理解陌生项目</td><td>只读 / 计划模式</td><td>不要写入或运行未知安装脚本</td></tr><tr><td>本地实现小功能</td><td>仅工作目录修改，使用普通审批</td><td>验收与允许运行的命令</td></tr><tr><td>联网取文档或安装依赖</td><td>按需要开放对应网络或操作</td><td>来源和安装范围</td></tr><tr><td>部署、删数据、发消息</td><td>明确具体对象与动作</td><td>可恢复方案和相匹配的授权</td></tr></tbody></table><p>Claude Code 的 default、plan 等模式与 allow/ask/deny 规则各有用途。规则匹配和沙箱不是同一个检查；允许某个工具不意味着外部服务也已授权。</p><h3 id="permissions--part-1">经常卡审批，按这个顺序优化</h3><ol class="steps"><li>记录最常被阻塞的具体动作，而不是直接关闭全部防护。</li><li>确认它是不是重复的低风险读取或项目测试。</li><li>用最窄的项目规则解决确实重复的操作；执行后核对生效范围。</li><li>对于凭据、外部写入和不可逆操作，保留具体确认边界。</li></ol><aside class="callout note"><b class="t">误区</b>在说明文件里写“已获所有授权”不能覆盖客户端或企业策略。权限错误也不是模型能力差，换更贵模型通常无助于解决。</aside></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>能把一次拒绝归类为客户端规则、系统沙箱或外部服务授权。</p><label><input type="checkbox" data-lesson="permissions"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/permissions">官方 · Claude 权限</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="settings-lab">
+<div class="sec-tag">03 配置与账号 · 15 / 34</div><h2>settings.json 实验：覆盖、合并与错误恢复</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 15 分钟</span><span>官方依据 + 本站练习</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>用一个低风险字段理解生效范围。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#settings-lab--part-1" class="toc-h3">列表和环境变量是两类额外问题</a><a href="#settings-lab--part-2" class="toc-h3">解析失败怎么办</a></div></nav><div class="lesson-content"><p>用一个不涉及模型、账号和权限的设置理解配置，风险最小。以下用 spinnerTipsEnabled（是否显示提示）演示；练习前备份已有文件，只合并这个字段。</p><pre><code class="language-json">{
+  &quot;spinnerTipsEnabled&quot;: false
+}</code></pre><ol class="steps"><li>先放到用户 settings.json，在新会话观察。</li><li>在项目 settings.local.json 把同一个字段设为 true，再查看 /status 的 Setting sources 与实际行为。</li><li>删除本次项目字段后重试，观察是否回到用户默认。</li><li>只撤回这两处练习字段，保留原来其他配置。</li></ol><p>这是用于理解优先级的实验，界面提示何时出现取决于当前任务，不能只凭没看到提示判定成功。/status 告诉你加载了哪些来源，不会逐键展示最终值来自哪里。</p><h3 id="settings-lab--part-1">列表和环境变量是两类额外问题</h3><p>permissions.allow 等列表可能合并，因此在项目里写空数组通常不能代表清除用户层所有规则。环境变量则需看对应字段的说明；例如模型相关变量并不共享一个简单统一优先级。</p><h3 id="settings-lab--part-2">解析失败怎么办</h3><pre><code class="language-shell">python3 -m json.tool .claude/settings.local.json</code></pre><p>在本机运行可检查 JSON 语法，但它会打印内容，不要把含秘密值的输出分享出去。语法正确还不够，运行 claude doctor 检查设置项。若客户端跳过坏设置仍能启动，不能据此认定配置有效。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>解释用户层与项目本地层的优先关系，且知道 JSON 语法检查不等于字段有效。</p><label><input type="checkbox" data-lesson="settings-lab"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/settings">官方 · Claude 设置文件与优先级</a><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="third-party-models">
+<div class="sec-tag">03 配置与账号 · 16 / 34</div><h2>切换第三方模型：直连与 OpenRouter</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 30 分钟</span><span>官方接口依据 + 本站接入练习</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>按 5 步接入 DeepSeek，完成文件计算与验证，并恢复原配置；需要时再切换其他主流模型。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc lesson-toc-grouped" aria-label="本章快速定位"><div><div><b>跟着完整实例做</b><a href="#third-party-models--part-2">1. 创建练习目录</a><a href="#third-party-models--part-3">2. 输入 Key，启动 DeepSeek 会话</a><a href="#third-party-models--part-4">3. 发送任务</a><a href="#third-party-models--part-5">4. 检查结果</a><a href="#third-party-models--part-6">5. 恢复原配置</a></div><div><b>带着问题查</b><a href="#third-party-models--part-8">我想用 OpenRouter，或换 GLM / MiniMax / Qwen / Kimi</a><a href="#third-party-models--part-13">启动失败或配置冲突</a><a href="#third-party-models--part-14">Windows、长期保存和切回官方</a><a href="#third-party-models--part-15">怎么判断哪个模型最适合我</a></div></div></nav><div class="lesson-content"><div class="lesson-start"><span class="step-label">推荐入门实例 · 约 20–30 分钟</span><h3 id="third-party-models--part-1">用 DeepSeek 完成一次文件读取、计算和验证</h3><p>按下面 5 步操作。跑通后，再展开文末的其他模型和排错说明。</p><p><b>准备：</b>已安装客户端和 Python 3；备好 <a href="https://platform.deepseek.com/">DeepSeek API Key</a> 与可用额度。</p><p class="lesson-muted">适用于 macOS / Linux / WSL 的 bash 或 zsh。API 调用单独计费。尚未安装客户端？先看 <a href="#setup">安装教程</a>。</p></div><p><b>本次目标：</b>读取两行购物清单，生成计算程序和结果文件，最后验证总价为 <b>12.00</b>。</p><div class="walkthrough"><div class="walkthrough-step"><div class="step-label">第 1 步 · 在终端操作</div><h4 id="third-party-models--part-2">创建练习目录</h4><p>先检查工具。两条命令都显示版本号后，再创建练习文件。</p><pre><code class="language-bash">claude --version
+python3 --version</code></pre><pre><code class="language-bash"># 新建一个独立练习目录；记住终端打印的路径
+lesson_dir=$(mktemp -d &quot;${TMPDIR:-/tmp}/model-switch-demo.XXXXXX&quot;)
+cd &quot;$lesson_dir&quot; || exit
+printf &#x27;apple,2,3
+banana,3,2
+&#x27; &gt; items.csv
+printf &#x27;练习目录：%s
+&#x27; &quot;$lesson_dir&quot;</code></pre><p class="step-result">成功标志：当前目录有 items.csv。后续步骤都在这个终端继续。</p></div><div class="walkthrough-step"><div class="step-label">第 2 步 · 在同一个终端操作</div><h4 id="third-party-models--part-3">输入 Key，启动 DeepSeek 会话</h4><p>复制整段执行，看到提示时粘贴自己的 DeepSeek Key，再按回车。输入不回显属于正常现象。地址与模型名已填写，不需要自己拼。</p><pre><code class="language-bash">(
+  printf &#x27;DeepSeek API Key: &#x27;
+  read -r -s DEEPSEEK_API_KEY
+  printf &#x27;
+&#x27;
+  if [ -z &quot;$DEEPSEEK_API_KEY&quot; ]; then
+    printf &#x27;没有输入 Key，已停止。
+&#x27;
+    exit 1
+  fi
+  export ANTHROPIC_BASE_URL=&quot;https://api.deepseek.com/anthropic&quot;
+  export ANTHROPIC_AUTH_TOKEN=&quot;$DEEPSEEK_API_KEY&quot;
+  export ANTHROPIC_API_KEY=&quot;&quot;
+  unset CLAUDE_CODE_OAUTH_TOKEN
+  export ANTHROPIC_MODEL=&quot;deepseek-flash&quot;
+  export ANTHROPIC_DEFAULT_OPUS_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  export ANTHROPIC_DEFAULT_SONNET_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  export ANTHROPIC_DEFAULT_FABLE_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  export CLAUDE_CODE_SUBAGENT_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  claude --setting-sources project --model &quot;$ANTHROPIC_MODEL&quot;
+)</code></pre><p class="step-result">成功标志：进入 Claude Code。输入 <code>/status</code>，地址应指向 <code>api.deepseek.com/anthropic</code>。不一致或无法启动时，查看文末“启动失败或配置冲突”。</p></div><div class="walkthrough-step"><div class="step-label">第 3 步 · 在 Claude Code 对话框操作</div><h4 id="third-party-models--part-4">发送任务</h4><p>输入以下任务。文件读取、写入和运行命令出现权限提示时，核对是否都在刚才的练习目录，再批准对应操作。</p><pre><code class="language-text">请先读取当前目录的 items.csv。每行依次是商品名、数量、单价，没有表头。
+请完成：
+1. 创建 total.py，只用 Python 标准库读取 items.csv 并计算总价。
+2. 金额使用 decimal.Decimal，不使用浮点数累计。
+3. 运行 python3 total.py，终端应只输出 12.00。
+4. 创建 result.txt，内容为 12.00，末尾保留一个换行。
+5. 告诉我实际执行的命令和结果；没有运行成功就如实说明。
+只操作当前练习目录，不安装依赖，不读取密钥或修改用户配置。</code></pre><p class="step-result">成功标志：total.py、result.txt，以及实际运行 python3 total.py 的结果。</p></div><div class="walkthrough-step"><div class="step-label">第 4 步 · 退出客户端后，在原终端操作</div><h4 id="third-party-models--part-5">检查结果</h4><p>结束本次 Claude Code 会话，回到仍位于练习目录的终端，执行：</p><pre><code class="language-bash">python3 total.py
+python3 - &lt;&lt;&#x27;PYCODE&#x27;
+from pathlib import Path
+import subprocess, sys
+output = subprocess.check_output([sys.executable, &#x27;total.py&#x27;], text=True)
+assert output.strip() == &#x27;12.00&#x27;, repr(output)
+assert Path(&#x27;result.txt&#x27;).read_text().strip() == &#x27;12.00&#x27;
+print(&#x27;PASS：程序输出与结果文件均为 12.00&#x27;)
+PYCODE</code></pre><p class="step-result">成功标志：先显示 12.00，再显示 PASS。然后打开 DeepSeek 平台用量页，核对这次请求的时间和模型。三项都对，才算接入完成。</p></div><div class="walkthrough-step"><div class="step-label">第 5 步 · 在常用项目目录操作</div><h4 id="third-party-models--part-6">恢复原配置</h4><p>关闭练习终端，回原项目启动 <code>claude</code>。本例没有修改用户配置；若曾执行 /logout，则需重新 /login。</p><p class="step-result">成功标志：/status 显示原来的登录方式。练习文件仍保留在第 1 步打印的目录。</p></div></div><h3 id="third-party-models--part-7">其他模型与常见问题</h3><p>需要时再展开，不影响上面的练习。</p><details class="lesson-fold"><summary id="third-party-models--part-8">我想用 OpenRouter，或换 GLM / MiniMax / Qwen / Kimi</summary><div class="lesson-fold-body"><h4 id="third-party-models--part-9">先按平台选入口</h4><div class="table-scroll"><table class="tbl"><thead><tr><th>平台 / 模型</th><th>ANTHROPIC_BASE_URL</th><th>认证与模型选择</th></tr></thead><tbody><tr><td>OpenRouter</td><td><code>https://openrouter.ai/api</code></td><td>使用 <code>ANTHROPIC_AUTH_TOKEN</code>；显式清空 <code>ANTHROPIC_API_KEY</code>。模型取目录完整 ID。<a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">OpenRouter · Claude Code 接入</a></td></tr><tr><td>DeepSeek</td><td><code>https://api.deepseek.com/anthropic</code></td><td>AUTH_TOKEN；当前官方示例使用 <code>deepseek-flash</code> 系列。<a href="https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/">DeepSeek · Claude Code 接入</a></td></tr><tr><td>Kimi Code</td><td><code>https://api.kimi.ai/coding/</code></td><td>该官方海外示例使用 <code>ANTHROPIC_API_KEY</code>；清除旧 AUTH_TOKEN。按 Kimi Code 权益选择 <code>k3.1-pro</code> 等 ID。普通 Moonshot API 不等于 Kimi Code。<a href="https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html">Kimi Code · Claude Code 接入</a></td></tr><tr><td>GLM · Z.AI</td><td><code>https://api.z.ai/api/anthropic</code></td><td>AUTH_TOKEN；GLM Coding Plan 的 Key 和模型列表。此处为 Z.AI 入口，不与国内智谱账户混用。<a href="https://docs.z.ai/devpack/tool/claude">Z.AI · GLM Coding Plan</a></td></tr><tr><td>MiniMax</td><td><code>https://api.minimax.io/anthropic</code></td><td>AUTH_TOKEN；此处是海外 M Plan 文档入口，模型和 Subscription Key 以对应控制台为准。<a href="https://platform.minimax.io/docs/m-plan/claude-code">MiniMax · M Plan 接入</a></td></tr><tr><td>Qwen · 百炼 Coding Plan</td><td><code>https://coding.dashscope.aliyuncs.com/apps/anthropic</code></td><td>AUTH_TOKEN + Coding Plan 专属 Key；模型须在该套餐清单内。<a href="https://help.aliyun.com/zh/model-studio/claude-code">阿里云百炼 · Claude Code 接入</a></td></tr><tr><td>Qwen · 百炼其他计费方式</td><td>Token Plan / 按量计费使用不同地址</td><td>Token Plan 与按量计费不能套上行地址；按量地址还包含 WorkspaceId 和地域。直接使用<a href="https://help.aliyun.com/zh/model-studio/claude-code">对应套餐的官方配置</a>。</td></tr></tbody></table></div><h4 id="third-party-models--part-10">OpenRouter 接入模板</h4><p>在单独的 bash / zsh 终端中运行下面的输入提示，粘贴 Key 后回车，输入不会回显。示例变量用于 OpenRouter；直连时换成对应的 DEEPSEEK_API_KEY 或 KIMI_API_KEY。变量仅在当前终端及其子进程生效；桌面程序不一定继承。测试结束关闭这个专用终端，或 unset 对应变量。</p><pre><code class="language-bash">printf &quot;OpenRouter API Key: &quot;
+read -r -s OPENROUTER_API_KEY
+printf &quot;\n&quot;
+export OPENROUTER_API_KEY</code></pre><p>先备份将要修改的配置；检查用户 <code>~/.claude/settings.json</code>、项目 <code>.claude/settings.json</code> / <code>settings.local.json</code> 和 shell 启动文件中是否已有同名变量、apiKeyHelper 或强制登录策略。只处理冲突项，不整份覆盖配置。受组织管理的网关不能靠本地 export 绕过。</p><p>下面用于 macOS / Linux / WSL 的 bash 或 zsh。前提：通过自己的安全方式把 Key 放入当前环境的 <code>OPENROUTER_API_KEY</code>。代码只引用已有密钥；把模型占位符替换为目录中的完整 ID。括号创建子 shell，退出后临时变量不会留在父终端。若 settings 中仍有冲突值，先备份并整理后再试，不能仅靠这段命令判断覆盖顺序。</p><pre><code class="language-bash">(
+  : &quot;${OPENROUTER_API_KEY:?请先设置 OpenRouter Key}&quot;
+  export ANTHROPIC_BASE_URL=&quot;https://openrouter.ai/api&quot;
+  export ANTHROPIC_AUTH_TOKEN=&quot;$OPENROUTER_API_KEY&quot;
+  export ANTHROPIC_API_KEY=&quot;&quot;
+  export ANTHROPIC_MODEL=&quot;替换为目录里的完整模型ID&quot;
+  export ANTHROPIC_DEFAULT_OPUS_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  export ANTHROPIC_DEFAULT_SONNET_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  export ANTHROPIC_DEFAULT_FABLE_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  export CLAUDE_CODE_SUBAGENT_MODEL=&quot;$ANTHROPIC_MODEL&quot;
+  claude --model &quot;$ANTHROPIC_MODEL&quot;
+)</code></pre><p>先将角色映射到同一个已选模型，便于排错；稳定后再按成本和能力拆分主任务、快速任务与子代理。OpenRouter 官方说明：Claude Code 对非 Anthropic 模型可能存在兼容问题，不能承诺 Gemini、Grok、Llama 等所有型号都能完整使用。此前有 Anthropic 登录缓存时，按 OpenRouter 接入说明运行一次 <code>/logout</code> 后重启；这会退出原登录，之后切回需重新登录。用 <code>/status</code> 检查地址与认证来源，并对照平台 Activity。</p><h4 id="third-party-models--part-11">厂商直连有什么不同</h4><p><b>DeepSeek：</b>沿用上面的流程，将地址改为表中的 DeepSeek 地址，AUTH_TOKEN 改引用自己的 <code>DEEPSEEK_API_KEY</code>，模型改为账户可用的 <code>deepseek-flash</code>；角色映射仍要一起改。不要保留 OpenRouter 的厂商前缀。</p><p><b>Kimi：</b>改用 Kimi Code 的地址和 Key，并按其文档使用 API_KEY，不能继续沿用 OpenRouter 的认证头。下面是替换上例相应行的片段；角色映射仍保留，但重新取新的 ANTHROPIC_MODEL 值。K3.1 Pro 的上下文额度取决于套餐，推理模式及上下文设置按官方对应档位配置，不盲目添加 [1m]。</p><pre><code class="language-bash">export ANTHROPIC_BASE_URL=&quot;https://api.kimi.ai/coding/&quot;
+unset ANTHROPIC_AUTH_TOKEN
+export ANTHROPIC_API_KEY=&quot;${KIMI_API_KEY:?请先设置 Kimi Code Key}&quot;
+export ANTHROPIC_MODEL=&quot;k3.1-pro&quot;</code></pre><p><b>GLM / MiniMax / Qwen：</b>使用表中对应入口、对应平台 Key 和套餐支持的模型 ID，再同步角色映射。不要只把 DeepSeek 的模型名替换成 GLM，却仍发送给 DeepSeek。各家的思考模式、压缩阈值与联网功能独立核对。</p></div><h4 id="third-party-models--part-12">OpenRouter 已连通，怎样在会话里挑模型</h4><p>可在该网关的启动配置中加入 <code>CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1</code>，重启 Claude Code 后打开 <code>/model</code>。列表只列出部分模型。如果目标模型没出现，从供应商目录复制当前完整 ID 并用 <code>--model</code> 指定。发送一条简单请求，再到 OpenRouter 的请求记录核对实际模型和计费。</p><p class="lesson-muted">2026-11-21 复核：DeepSeek 练习中的 Anthropic 兼容地址与 deepseek-flash，以及 OpenRouter 的网关地址和认证方式，均与供应商文档一致。其他供应商仍以各自文档和实测为准。</p></details><details class="lesson-fold"><summary id="third-party-models--part-13">启动失败或配置冲突</summary><div class="lesson-fold-body"><p><b>这段命令做了什么：</b>临时设置地址、认证和各任务角色的模型；只加载练习目录的 project 设置，避免用户 settings 中旧的第三方配置干扰。不修改 ~/.claude/settings.json；组织管理策略仍生效。客户端退出后，括号中的临时设置随子 shell 结束。</p><p>先看 /status 的实际地址和认证来源。检查 shell 继承的变量、apiKeyHelper、受管理配置，以及是否启用了 Bedrock / Vertex / Foundry 等其他后端；本例不会覆盖这些组织或云端配置。不要在无法确认路由时继续发任务。</p><p>已有官方登录缓存时，按对应厂商文档处理；例如 OpenRouter 要求先 /logout 再重启。这会退出原账号，之后切回需重新登录。不要删除整个凭据目录。未知参数 --setting-sources 通常需要核对本机 CLI 版本与官方参考。</p><div class="table-scroll"><table class="tbl"><thead><tr><th>现象</th><th>先查什么</th><th>如何处理</th></tr></thead><tbody><tr><td>401 / 403</td><td>Key 所属平台、地域、套餐；认证头；是否被旧配置覆盖</td><td>base URL 和 Key 成套切换；只核对密钥是否已设置，不打印值。权限不足到对应控制台确认。</td></tr><tr><td>404 / model not found</td><td>把 Chat Completions 地址当作 Messages / Responses；模型 ID 错误</td><td>复制对应客户端专用地址和完整模型 ID。不要自行补两次 /v1 或 /responses。</td></tr><tr><td>400 / unsupported parameter</td><td>推理强度、上下文长度、工具类型不兼容</td><td>回到厂商最小示例；逐项恢复可选功能。不要照搬另一模型的 1M、max 或联网配置。</td></tr><tr><td>能聊天但不会改文件</td><td>工具调用或补丁格式支持不足</td><td>用最小读文件→改文件→测试流程定位。更换支持该代理工具的模型；网关能翻译协议不保证能力等价。</td></tr><tr><td>429 / 额度耗尽</td><td>套餐窗口、并发、平台余额</td><td>按平台提示等待或降并发；确认实际扣费渠道后再决定是否购买。</td></tr><tr><td>界面名称对，账单模型不对</td><td>模型别名映射、自动路由、后台角色未配置</td><td>以平台请求记录为准；为需要的角色固定模型，重新开会话。</td></tr></tbody></table></div></div></details><details class="lesson-fold"><summary id="third-party-models--part-14">Windows、长期保存和切回官方</summary><div class="lesson-fold-body"><p>PowerShell 使用 <code>$env:变量名="值"</code>，引用已有密钥用 <code>$env:OPENROUTER_API_KEY</code>，清除变量用 <code>Remove-Item Env:变量名 -ErrorAction SilentlyContinue</code>；不能直接粘贴 bash 的括号和 export。关闭专用 PowerShell 窗口即可结束本次进程级设置。</p><p>确认可用后才考虑持久化到用户 settings 的 <code>env</code> 或项目本地 settings.local.json。JSON 中 <code>"$OPENROUTER_API_KEY"</code> 只是字符串，不会像 shell 一样展开；密钥可通过官方 <code>apiKeyHelper</code> 方案获取，或妥善保管本地明文配置，不提交到仓库。原生安装不会自动读取项目 .env。多个切换工具会修改同一配置时，先查其改动和备份，再决定是否使用。</p><p>退出第三方会话与临时子 shell；若修改过 settings、shell 配置或系统环境变量，仅恢复本次改动的地址、认证、模型及角色映射，保留其他项目设置。重新启动 Claude Code，必要时执行 <code>/login</code>；用 <code>/status</code> 确认回到预期的官方登录方式。不要通过删除整个 ~/.claude 来“重置”。</p><p>使用 Codex 的同学继续看 <a href="codex-guide.html#third-party-models">Codex 第三方模型接入</a>，不要复制本章的 Messages 地址。</p></div></details><details class="lesson-fold"><summary id="third-party-models--part-15">怎么判断哪个模型最适合我</summary><div class="lesson-fold-body"><ol class="steps"><li><b>已有某厂商 Coding Plan：</b>优先使用它明确支持的客户端与专用接口，核对密钥来源；普通 API Key 和套餐 Key 不一定通用。</li><li><b>想比较多个主流模型：</b>用 OpenRouter 的同一套平台账号和接口，按任务切换完整模型 ID。Gemini、Grok、Llama、Mistral，以及 Qwen、GLM、MiniMax 等，先在目录确认当时是否上架、工具调用和输入类型是否满足需求。不是目录里每个模型都适合编码代理。</li><li><b>看重稳定交付：</b>用同一个小任务比较成功率、修改质量、测试结果、耗时和实际账单。先固定模型版本，避免自动路由使对比失真；不能把一次回答“很聪明”当作长期稳定的证据。</li></ol></div></details><p class="lesson-muted">核对日期：2026-10-24。DeepSeek 是本章的入门示例，不是所有任务的统一最优选择。示例未使用付费 Key 完成端到端实测；组织管理策略仍生效。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>独立完成购物清单练习：程序和结果文件都输出 12.00，平台用量显示预期模型，并能回到原来的官方配置。</p><label><input type="checkbox" data-lesson="third-party-models"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/llm-gateway-connect">官方 · Claude Code · 网关认证与配置</a><a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">官方 · OpenRouter · Claude Code 接入</a><a href="https://openrouter.ai/models">官方 · OpenRouter · 模型目录</a><a href="https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/">官方 · DeepSeek · Claude Code 接入</a><a href="https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html">官方 · Kimi Code · Claude Code 接入</a><a href="https://docs.z.ai/devpack/tool/claude">官方 · Z.AI · GLM Coding Plan</a><a href="https://platform.minimax.io/docs/m-plan/claude-code">官方 · MiniMax · M Plan 接入</a><a href="https://help.aliyun.com/zh/model-studio/claude-code">官方 · 阿里云百炼 · Claude Code 接入</a><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><small>资料核对：2026-11-21 · 示例需在目标环境验证</small></div>
+</section><section id="claude-memory">
+<div class="sec-tag">03 配置与账号 · 17 / 34</div><h2>CLAUDE.md、rules 与自动记忆：信息放在哪</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 15 分钟</span><span>官方依据 + 本站练习</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>能把四类信息放到合适位置，并减少无关上下文。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><p>把永久约定、按模块生效的要求、历史经验和当前任务状态分开，项目会更容易维护。长期规则要少而真实，历史经验需要注明适用条件。</p><table class="tbl"><thead><tr><th>内容</th><th>放置思路</th><th>例子</th></tr></thead><tbody><tr><td>所有任务都要知道</td><td>项目 CLAUDE.md</td><td>仓库结构、真实测试命令</td></tr><tr><td>某类文件才需要</td><td>按路径限定的 .claude/rules/*.md</td><td>前端组件规范</td></tr><tr><td>个人跨项目偏好</td><td>用户级说明或规则</td><td>回答语言、个人编辑习惯</td></tr><tr><td>历史学到的经验</td><td>客户端支持的记忆机制</td><td>某个构建失败的已验证原因</td></tr><tr><td>正在做的任务</td><td>任务摘要或交接文档</td><td>当前 diff、未解决问题</td></tr></tbody></table><pre><code class="language-markdown">---
+paths:
+  - &quot;src/components/**/*.tsx&quot;
+---
+组件改动复用现有设计变量。
+交付前检查键盘操作、空状态和手机布局。</code></pre><p>上例是按路径组织规则的教学文件，不是 settings.json。只有项目使用这个路径和技术栈时才适合原样采用；否则替换为真实目录。</p><ol class="steps"><li>先删除过时或互相冲突的要求。</li><li>让主说明保持短小，把模块规则按条件加载。</li><li>新开会话，要求工具说明本次任务适用的规则与来源。</li><li>自动记忆中出现的结论仍需证据；不要把旧机器故障推广成永久工程约束。</li></ol><p>当前官方文档还描述了在没有相应项目 CLAUDE.md 时使用 AGENTS.md 的条件式行为。为了跨工具共享规则，先明确当前版本加载哪些文件；不要假设两个客户端的加载与冲突处理完全一致。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>任务开始时能说明实际适用的规则文件，而不是只确认文件存在。</p><label><input type="checkbox" data-lesson="claude-memory"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/memory">官方 · CLAUDE.md 与记忆</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="troubleshooting"><span id="pitfalls" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">04 排错与恢复 · 18 / 34</div><h2>问题解决入口：按症状定位，不盲目重装</h2>
+<div class="lesson-meta"><span>基础</span><span>约 20 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>有一套从错误证据到恢复验证的排查顺序。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><p>先保留原始错误、发生时间、客户端版本、系统、是否使用代理/网关，以及最后一次正常使用时间。分享时只保留变量名称和错误摘要，去掉令牌、Cookie、密钥和私人仓库内容。</p><table class="tbl"><thead><tr><th>症状</th><th>优先检查</th><th>处理与成功标准</th></tr></thead><tbody><tr><td>找不到命令 / 更新后版本没变</td><td>终端解析出的路径；是否同时安装了多个版本</td><td>只修实际正在用的安装来源；新终端版本与预期一致</td></tr><tr><td>401 / 登录失效</td><td>当前账号、认证方式、凭据是否过期</td><td>重走官方登录流程；新只读请求成功</td></tr><tr><td>403 / 组织拒绝</td><td>组织、模型许可、网关策略</td><td>确认目标资源授权；不要反复换代理掩盖权限问题</td></tr><tr><td>429 / 限流</td><td>订阅用量窗口、API 限额、并发请求</td><td>按响应或用量页等待 / 减并发；不把清上下文当额度恢复</td></tr><tr><td>超时 / TLS / 连接断开</td><td>代理、DNS、系统时间、证书、网关可用性</td><td>使用组织要求的 CA 与代理配置；不要关闭 TLS 校验</td></tr><tr><td>配置改了没效果</td><td>当前目录、实际加载来源、启动参数、字段版本</td><td>一次只改一项；确认生效来源并验证行为</td></tr><tr><td>工具不存在 / MCP disconnected</td><td>服务是否运行、传输方式、工具清单、独立登录</td><td>先完成一个最小只读调用，再做大任务</td></tr><tr><td>文件不存在 / 改错目录</td><td>本机、容器、云端或工作树的实际路径</td><td>让工具报告 cwd 与目标文件，再恢复任务</td></tr><tr><td>它说完成，但结果没有</td><td>产物文件、diff、检查日志</td><td>要求具体产物与可执行验收；不能仅接受口头结论</td></tr><tr><td>上下文很长，开始反复犯错</td><td>是否混入多个任务、无用日志和旧假设</td><td>保存摘要与文件状态；以当前证据重新开始</td></tr></tbody></table><h3 id="troubleshooting--part-1">最短诊断模板</h3><pre><code class="language-text">客户端与版本：
+系统与运行位置（本机 / WSL / SSH / 容器 / 云端）：
+认证类型（不含凭据）：
+原始错误：
+最小复现步骤：
+最后正常时间与随后改动：
+请先列证据支持的原因，再给最小恢复步骤和验证方法。</code></pre><p>如果最小只读调用都失败，先解决连接或身份，再谈提示词优化。已有项目构建失败也要与代理修改引起的失败分开：保留修改前后同一检查的结果。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>选择一个真实故障，能写出原始症状、证据、处理动作和恢复标准。</p><label><input type="checkbox" data-lesson="troubleshooting"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/authentication">官方 · Claude Code 认证</a><a href="https://code.claude.com/docs/en/settings">官方 · Claude 设置文件与优先级</a><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="config-debug"><span id="hidden-config" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">04 排错与恢复 · 19 / 34</div><h2>配置不生效与环境污染：逐层查来源</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 15 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>不用清空所有配置，也能找到谁覆盖了谁。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#config-debug--part-1" class="toc-h3">只看变量是否存在，不输出值</a><a href="#config-debug--part-2" class="toc-h3">配置回滚</a><a href="#config-debug--part-3" class="toc-h3">同一任务在正常模式失灵，用安全模式做对照</a></div></nav><div class="lesson-content"><ol class="steps"><li>先记录问题只在一个项目出现，还是所有项目出现。只在一个项目发生时优先检查项目层。</li><li>确认启动目录、程序路径、版本；不同工作树有不同目录，IDE 可能调用另一个程序。</li><li>对照用户配置、项目配置、启动参数和组织策略，找同一个键的重复设置。</li><li>检查认证或代理相关环境变量是否存在；不要把整份环境输出贴到公共讨论。</li><li>做一次临时的最小覆盖实验，记录行为；最终只改命中的来源。</li></ol><pre><code class="language-shell">claude --version
 claude doctor
-claude mcp list
-# 会话内：/status、/permissions、/context、/usage
-# 若本机 help 支持 --safe-mode，可用其隔离自定义扩展进行排查</code></pre>
-<ul class="reading-points"><li><strong>确认能力：</strong>用命令帮助和只读诊断查看支持范围。</li><li><strong>安全模式：</strong><code>--safe-mode</code> 可关闭多类自定义扩展，但组织策略仍有效，不能用来绕过限制。</li><li><strong>分享日志：</strong>去除环境变量中的敏感值、凭据文件和完整调试输出中的秘密。</li><li><strong>服务验证：</strong>记录实际入口、模型、认证方式和时间。</li></ul>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">CLI 参考</a></p>
+# 会话内执行 /status，查看 Setting sources</code></pre><h3 id="config-debug--part-1">只看变量是否存在，不输出值</h3><pre><code class="language-shell">python3 - &lt;&lt;&#x27;PY_CHECK&#x27;
+import os
+names = [&#x27;ANTHROPIC_API_KEY&#x27;, &#x27;ANTHROPIC_AUTH_TOKEN&#x27;, &#x27;ANTHROPIC_BASE_URL&#x27;, &#x27;HTTP_PROXY&#x27;, &#x27;HTTPS_PROXY&#x27;]
+for name in names:
+    print(name, &quot;已设置&quot; if os.environ.get(name) else &quot;未设置&quot;)
+PY_CHECK</code></pre><p>这段命令适用于有 Python 3 的 macOS/Linux shell。Windows 可以在系统环境变量界面查看“是否存在”，不必复制值。确认某项确实是旧配置后，再从对应 shell 启动文件、IDE 设置或客户端配置里修改；临时 unset 不会自动删除持久来源。</p><h3 id="config-debug--part-2">配置回滚</h3><p>恢复你改动前保存的那个文件，或只撤回本次字段。保留其他正常设置。新会话验证之后再删临时副本；凭据副本同样需要保护，不能提交进 Git。</p><h3 id="config-debug--part-3">同一任务在正常模式失灵，用安全模式做对照</h3><pre><code>claude --safe-mode</code></pre><p>在同一目录重新启动，用相同输入比较。这会跳过大部分自定义内容，包括个人或项目的插件、MCP、Hooks、CLAUDE.md 和自动记忆，同时保留认证、模型选择和权限机制。组织管理策略仍然生效。</p><p>如果问题消失，回到正常模式，每次只隔离一个最可能相关的自定义项，重跑最小复现。若仍失败，优先核对版本、认证、请求地址和模型。这个对照可以缩小范围，单凭一次运行无法确认具体是哪个插件或配置导致的。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>能指出一个设置的具体来源，并证明修复只改变了相关字段。</p><label><input type="checkbox" data-lesson="config-debug"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/settings">官方 · Claude 设置文件与优先级</a><a href="https://code.claude.com/docs/en/authentication">官方 · Claude Code 认证</a><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><small>资料核对：2026-11-21 · 示例需在目标环境验证</small></div>
+</section><section id="model-cost"><span id="subscription-quotas" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">05 实战与进阶 · 20 / 34</div><h2>模型与成本：选能稳定完成任务的组合</h2>
+<div class="lesson-meta"><span>基础</span><span>约 10 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>用任务表现选择模型，而不是迷信排行榜或固定套餐表。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#model-cost--part-1" class="toc-h3">一个简单对比实验</a><a href="#model-cost--part-2" class="toc-h3">继续旧会话时，先确认实际模型</a></div></nav><div class="lesson-content"><p>模型可用性、套餐用量和客户端功能会变化。本课程不把某个模型写成永久最佳，也不把非官方“每小时能问几次”当保证。先看当前账号选择器、官方模型页及用量页。</p><table class="tbl"><thead><tr><th>任务</th><th>选择思路</th><th>观察指标</th></tr></thead><tbody><tr><td>改文案、批量结构化</td><td>先用响应快且足够稳定的可用模型</td><td>格式正确率、抽样返工</td></tr><tr><td>定位复杂 Bug、架构权衡</td><td>为推理和调查留出足够能力与上下文</td><td>根因证据、反例和验证</td></tr><tr><td>长任务、多工具协作</td><td>选择能稳定执行工具并保留任务状态的组合</td><td>中途失败数、总耗时、最终验收</td></tr><tr><td>大量重复检查</td><td>先缩小输入、复用固定检查，再考虑并发</td><td>每个合格结果的总成本</td></tr></tbody></table><h3 id="model-cost--part-1">一个简单对比实验</h3><ol class="steps"><li>选一项你经常做的小任务，固定输入、范围和验收。</li><li>分别用两种当前可用组合运行，记录时间、人工纠正次数、检查是否通过。</li><li>把失败后重试的耗时和成本也算进去；一次答得快不代表整体快。</li><li>选择满足质量要求的最简单方案；模型升级后只重跑代表性样例。</li></ol><aside class="callout note"><b class="t">四种数字不要混淆</b>上下文占用、订阅用量、API 费用和工具服务的独立费用属于不同账。压缩上下文只解决部分上下文压力，不能增加套餐余额。</aside><h3 id="model-cost--part-2">继续旧会话时，先确认实际模型</h3><p><code>--continue</code> 和 <code>--resume</code> 通常沿用旧会话保存的模型。模型退役、组织限制和部分第三方部署会改变结果。要用当前可用的 Sonnet 继续最近会话，可显式指定：</p><pre><code>claude --continue --model sonnet</code></pre><p>开始工作前用 <code>/status</code> 核对模型。做模型对比时，从同一份输入分别开新会话，记录实际模型和 effort，避免旧会话和不同推理设置影响结果。使用第三方网关时，连接地址决定请求去哪里，实际模型还要核对网关映射和供应商的请求记录。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>完成一项固定任务的对比记录，知道自己在优化质量、耗时还是成本。</p><label><input type="checkbox" data-lesson="model-cost"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/authentication">官方 · Claude Code 认证</a><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><a href="https://code.claude.com/docs/en/model-config">官方 · 模型选择、恢复与实际生效规则</a><small>资料核对：2026-11-21 · 示例需在目标环境验证</small></div>
+</section><section id="bug-workflow">
+<div class="sec-tag">05 实战与进阶 · 21 / 34</div><h2>实战一：修 Bug，从复现走到根因</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 25 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>交付一个有证据的修复，而不只是“看起来不报错”。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><p>案例：搜索“配置”时没有结果，但标题包含这个词。先明确数据源、过滤步骤、大小写与中文处理、分页和缓存，再决定改哪里。下面是本站设计的案例，需在你自己的项目验证。</p><ol class="steps"><li>保存复现：关键词、点击顺序、页面状态、预期条目与实际结果。</li><li>让工具从输入事件追到查询函数、数据和渲染；记录确实经过的调用链。</li><li>找一个最小失败用例；无法自动复现时，保存手工步骤和原始日志。</li><li>只修改直接导致错误的逻辑；其他缺陷分别列出，不混在同一修复里。</li><li>运行同一失败用例和相关回归：空输入、无结果、清空、其他筛选条件。</li></ol><pre><code class="language-text">这个搜索问题可这样复现：……
+请从事件入口追到实际过滤与显示逻辑，引用文件位置。
+分别说明：确定的直接原因、相关但非直接的缺陷、仍需验证的假设。
+先建立失败检查，再做最小修复；交付修复前后的同一检查结果。</code></pre><h3 id="bug-workflow--part-1">什么时候不要继续改</h3><ul><li>报错来自未安装依赖或错误环境：先修环境，再判断代码。</li><li>日志不足以证明原因：补最小证据；不要把猜测写成根因。</li><li>检查变绿是因为删掉测试或屏蔽异常：不满足修复标准。</li></ul></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>留下一个修复前失败、修复后通过的检查，或明确的手工证据链。</p><label><input type="checkbox" data-lesson="bug-workflow"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="feature-workflow"><span id="playbook" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">05 实战与进阶 · 22 / 34</div><h2>实战二：从一句需求到可以交付的小功能</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 25 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>处理边界状态与验收，不只生成正常路径。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#feature-workflow--part-1" class="toc-h3">验收时多问一句</a><a href="#feature-workflow--part-2" class="toc-h3">让 Claude 运行应用，用实际交互验收</a></div></nav><div class="lesson-content"><p>案例：为学习网站加入收藏功能。需求只有一句时，先确定收藏保存在哪里、跨设备是否同步、有没有账号体系。不要默认引入后端或登录。</p><table class="tbl"><thead><tr><th>阶段</th><th>要留下什么</th><th>示例</th></tr></thead><tbody><tr><td>定义</td><td>用户动作与边界</td><td>点击收藏；刷新保留；未登录用户本机保存</td></tr><tr><td>调查</td><td>已有模式和依赖</td><td>复用现有按钮、主题色、localStorage 容错</td></tr><tr><td>实施</td><td>最小完整功能</td><td>收藏、取消、空列表和状态反馈</td></tr><tr><td>验证</td><td>正常与异常路径</td><td>重复点击、刷新、存储被禁用、手机、键盘</td></tr><tr><td>交付</td><td>产物与使用说明</td><td>改了哪些文件、如何验证、不同浏览器的限制</td></tr></tbody></table><pre><code class="language-text">给当前网站加本机收藏功能，不新增账号和后端。
+先确认现有组件与存储方式，复用项目风格。
+收藏、取消、刷新恢复、空列表、存储不可用时的提示都要覆盖。
+完成后检查手机与键盘操作，并说明跨设备不会同步。</code></pre><h3 id="feature-workflow--part-1">验收时多问一句</h3><p>“如果本地存储不可用，用户会看到什么？”这类问题能把隐藏边界变成可验证行为。AI 自动生成的代码依然需要明确的产品决定。</p><h3 id="feature-workflow--part-2">让 Claude 运行应用，用实际交互验收</h3><p>终端会话的 <code>/help</code> 如果列出 <code>/verify</code>，在完成修改后调用它，并给出具体操作和预期结果。例如启动网站，收藏一个条目，刷新确认保留，取消收藏后再次刷新，确认恢复空列表。检查报告里的操作结果或截图。遇到无法启动应用、缺少浏览器工具等情况，记录未验证的步骤，并保留已通过的构建和测试结果。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>一项小功能同时覆盖正常、空、错误和恢复路径。</p><label><input type="checkbox" data-lesson="feature-workflow"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><a href="https://code.claude.com/docs/en/commands">官方 · Claude Code 会话命令</a><small>资料核对：2026-11-21 · 示例需在目标环境验证</small></div>
+</section><section id="existing-code-lab">
+<div class="sec-tag">05 实战与进阶 · 23 / 34</div><h2>完整实例：改好一个旧项目，并证明没有改坏</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 25 分钟</span><span>完整实战</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>从下载项目到验证交付，走完一次可复现的安全修改。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#existing-code-lab--part-1" class="toc-h3">1 · 打开项目，确认原来能工作</a><a href="#existing-code-lab--part-2" class="toc-h3">2 · 把要求变成明确约定</a><a href="#existing-code-lab--part-3" class="toc-h3">3 · 给 Claude 一份完整任务</a><a href="#existing-code-lab--part-4" class="toc-h3">4 · 看见失败，再看见通过</a><a href="#existing-code-lab--part-5" class="toc-h3">5 · 审查交付，留下接续证据</a><a href="#existing-code-lab--part-6" class="toc-summary">卡住时：定位方法与参考实现</a><a href="#existing-code-lab--part-7" class="toc-h3">迁移到你自己的项目</a></div></nav><div class="lesson-content"><p><b>完整练习：给已有结算函数增加折扣，同时证明旧调用没有被破坏。</b>通过一个小项目，走完理解旧代码、明确需求、实施修改、验证结果和交接的完整过程。</p><p><a href="../assets/downloads/claude-safe-change.zip" download>下载完整练习包</a> · Python 3.8+ · 无第三方依赖 · 约 25 分钟。先完成 <a href="#setup">Claude Code 安装与登录</a>。没有 Python 时先安装 Python 3，再确认终端能运行 python3。</p><h3 id="existing-code-lab--part-1">1 · 打开项目，确认原来能工作</h3><p>解压练习包，在终端进入其中的 claude-safe-change 文件夹。totals.py 是唯一业务文件；test_totals.py 是旧测试；acceptance_discount.py 是新增需求的验收；TASK.md 是任务记录。</p><pre><code>python3 -m unittest test_totals -v</code></pre><p><b>预期：3 个测试通过。</b>如果这一步失败，先解决路径或运行环境，不让 Claude 一边猜环境一边改功能。</p><h3 id="existing-code-lab--part-2">2 · 把要求变成明确约定</h3><table class="tbl"><thead><tr><th>约定</th><th>例子</th></tr></thead><tbody><tr><td>旧调用不变</td><td>total(["12.30", "7.70"]) → 20.00</td></tr><tr><td>可选、仅限关键字的折扣百分比</td><td>discount_percent="10" 表示减免 10%，不是乘以 10%</td></tr><tr><td>范围与特殊值</td><td>0–100，包含两端；负数、超过 100、NaN、Infinity 抛 ValueError</td></tr><tr><td>只在最后舍入</td><td>0.05 + 0.05，打九折 → 0.09，不逐项舍入</td></tr><tr><td>保留边界</td><td>不增加税费、优惠券、支付接口或第三方依赖</td></tr></tbody></table><h3 id="existing-code-lab--part-3">3 · 给 Claude 一份完整任务</h3><p>在该文件夹启动 Claude Code，粘贴下面的任务。文件和测试由练习包提供，不需要让模型重新生成。</p><pre><code>请阅读 README.md、totals.py 和两份测试，先说明函数入口与现有行为。
+任务：为 total 添加仅限关键字参数 discount_percent，默认 0。
+折扣必须是 0–100 的有限数值；错误值抛 ValueError。
+用 Decimal 计算，只在最终金额处 ROUND_HALF_UP 到两位。
+只改 totals.py，保留旧行为，不增加依赖，不改测试。
+先运行旧测试和新增验收，确认新增失败来自缺失参数；再实施最小修改。
+完成后运行两组测试、审查差异、更新 TASK.md。
+报告真实结果；未运行的检查标为未验证。</code></pre><h3 id="existing-code-lab--part-4">4 · 看见失败，再看见通过</h3><pre><code>python3 -m unittest acceptance_discount -v
+python3 -m unittest test_totals acceptance_discount -v</code></pre><p>修改前，第一条因尚无 discount_percent 参数出现 TypeError，是预期的需求缺口；修改后，第二条应有 <b>7 个测试全部通过</b>。不能靠删断言、跳过用例或改期望值取得绿色结果。</p><h3 id="existing-code-lab--part-5">5 · 审查交付，留下接续证据</h3><p>查看编辑器差异；如练习目录已纳入 Git，也可查看 git diff。确认业务修改只在 totals.py，TASK.md 只是记录；检查默认值、范围判断、Decimal 运算与最终舍入。测试覆盖的是本练习约定，不能据此声称已满足生产支付系统要求。</p><details><summary id="existing-code-lab--part-6">卡住时：定位方法与参考实现</summary><table class="tbl"><thead><tr><th>现象</th><th>先检查</th></tr></thead><tbody><tr><td>找不到 totals 模块</td><td>是否进入解压后的项目文件夹</td></tr><tr><td>旧测试通过、新测试报未知参数</td><td>是否确实修改了当前目录的 totals.py</td></tr><tr><td>结果成了 0.10</td><td>是否逐项舍入，或把九折解释错</td></tr><tr><td>NaN 比较报错</td><td>是否先检查 is_finite，再判断范围</td></tr><tr><td>Claude 声称通过，自己运行失败</td><td>要求提供运行目录、原始结果，核对是否修改了测试</td></tr></tbody></table><p>本站参考实现如下。不同实现可以同样正确，比较行为与证据，不要求逐字相同。</p><pre><code>from decimal import Decimal, ROUND_HALF_UP
 
-</section>
 
-<section id="resources"><div class="sec-tag">19 / 19</div><h2>官方资料与验证范围</h2><aside class="chapter-key" aria-label="本页重点"><span>要点</span><p>区分官方发布、本机检查和仍需目标环境验证的部分。</p></aside>
-
-<ul><li><a href="https://code.claude.com/docs/en/overview">产品概览</a> · <a href="https://code.claude.com/docs/en/setup">安装</a> · <a href="https://code.claude.com/docs/en/changelog">发行说明</a></li><li><a href="https://code.claude.com/docs/en/cli-reference">CLI</a> · <a href="https://code.claude.com/docs/en/interactive-mode">交互模式</a> · <a href="https://code.claude.com/docs/en/model-config">模型</a></li><li><a href="https://code.claude.com/docs/en/settings">设置文件</a> · <a href="https://code.claude.com/docs/en/settings-reference">全部设置</a> · <a href="https://code.claude.com/docs/en/authentication">认证</a></li><li><a href="https://code.claude.com/docs/en/permissions">权限</a> · <a href="https://code.claude.com/docs/en/memory">记忆</a> · <a href="https://code.claude.com/docs/en/costs">费用</a></li><li><a href="https://code.claude.com/docs/en/skills">Skills</a> · <a href="https://code.claude.com/docs/en/hooks">Hooks</a> · <a href="https://code.claude.com/docs/en/mcp">MCP</a> · <a href="https://code.claude.com/docs/en/sub-agents">子代理</a></li></ul><ul class="reading-points"><li><strong>核对日期：</strong>2026-10-20；官方发布版本与本机版本分开记录。</li><li><strong>已核对：</strong>官方资料与本机 <code>--help</code>，没有升级软件、修改个人设置或登录第三方服务。</li><li><strong>仍需实测：</strong>API / 网关、平台差异与账号权限，需在目标环境验收。</li></ul>
-
+def total(prices, *, discount_percent=&quot;0&quot;):
+    discount = Decimal(str(discount_percent))
+    if not discount.is_finite() or not Decimal(&quot;0&quot;) &lt;= discount &lt;= Decimal(&quot;100&quot;):
+        raise ValueError(&quot;discount must be finite and between 0 and 100&quot;)
+    values = [Decimal(str(p)) for p in prices]
+    if any(not p.is_finite() or p &lt; 0 for p in values):
+        raise ValueError(&quot;prices must be finite and non-negative&quot;)
+    amount = sum(values, Decimal(&quot;0&quot;))
+    amount = amount * (Decimal(&quot;1&quot;) - discount / Decimal(&quot;100&quot;))
+    return amount.quantize(Decimal(&quot;0.01&quot;), rounding=ROUND_HALF_UP)
+</code></pre></details><h3 id="existing-code-lab--part-7">迁移到你自己的项目</h3><p>把本例的“函数入口、旧测试、新验收、允许修改范围”替换成真实项目对应内容。Web 页面额外检查交互和截图，接口额外检查调用方兼容性。复杂改动先画清数据流，再分成可独立验证的小步。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>旧测试 3 项、新验收 4 项全部通过；测试未被修改，能解释业务差异。</p><label><input type="checkbox" data-lesson="existing-code-lab"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><small>资料核对：2026-10-27 · 示例需在目标环境验证</small></div>
+</section><section id="design-workflow"><span id="vision-artifacts-guide" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">06 工具组合实践 · 24 / 34</div><h2>实战三：Figma → 代码 → 浏览器验收</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 25 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>把设计上下文转换成可运行界面，并验证状态与视觉差异。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#design-workflow--part-1" class="toc-h3">连接前先确认</a><a href="#design-workflow--part-2" class="toc-h3">完整交付流程</a></div></nav><div class="lesson-content"><p>Figma 提供组件、变量、布局和节点上下文；代理负责理解现有工程并实现；浏览器负责验证实际效果。不要把“拿到设计”当成“实现完成”。</p><h3 id="design-workflow--part-1">连接前先确认</h3><ul><li>有目标文件的访问权限；链接指向具体 frame 或 node，而不是整个庞大文件。</li><li>确认当前客户端列在 Figma 支持范围内；套餐、席位和组织策略影响可用工具。</li><li>优先使用客户端支持的官方 Figma 插件；手动 MCP 是可选路径，不能同时重复安装同一服务。</li></ul><pre><code class="language-shell">claude mcp add --transport http figma https://mcp.figma.com/mcp
+# 会话内打开 /mcp，完成 Figma 登录</code></pre><p>以上为手动连接示例，先核对当前版本帮助。官方推荐的插件入口见本章来源；图形客户端可在连接器设置里操作。认证通过后先读取一个小节点，确认实际工具可用。</p><h3 id="design-workflow--part-2">完整交付流程</h3><ol class="steps"><li>输入节点链接、目标框架、视口尺寸和项目入口；要求先识别已有组件。</li><li>读取目标节点、截图、设计变量及资产；资源缺失时报告，别静默替换。</li><li>先实现一个代表性组件，确认 token 和布局，再扩展页面。</li><li>补充设计未画出的空、加载、错误、禁用和长文本状态。</li><li>运行页面，在相同视口截图对比；修正间距、字体、溢出与交互。</li></ol><pre><code class="language-text">根据这个 Figma 节点实现当前项目页面：[节点链接]。
+先读取节点与现有组件，复用设计变量，不重复造组件。
+验收视口 390px 和 1440px；补空、加载、错误状态。
+在浏览器运行，给出对比截图与仍未匹配的差异。</code></pre><aside class="callout note"><b class="t">双向写入的边界</b>当前 Figma 官方文档包含写回画布能力，但具体工具、席位与权限需要核对。读取设计、生成代码、写回设计是三个动作；需要写回时明确目标文件和修改范围。</aside></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>读取一个指定节点，完成对应界面，并在相同视口检查视觉与交互。</p><label><input type="checkbox" data-lesson="design-workflow"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/">官方 · Figma MCP 安装与认证</a><a href="https://developers.figma.com/docs/figma-mcp-server/">官方 · Figma MCP 能力与边界</a><a href="https://code.claude.com/docs/en/mcp">官方 · Claude MCP</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="pencil-workflow">
+<div class="sec-tag">06 工具组合实践 · 25 / 34</div><h2>实战四：pen.dev / Pencil，与代码共同迭代设计</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 20 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>知道 .pen 文档、MCP 宿主和实际工程之间的关系。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#pencil-workflow--part-1" class="toc-h3">让设计与代码互相约束</a><a href="#pencil-workflow--part-2" class="toc-h3">高频故障</a></div></nav><div class="lesson-content"><p>本章的 Pencil 指 pen.dev 的 .pen 设计文档工作流。它与 Figma 是不同工具；不要混淆为同一个插件。AI 可以通过已运行的桌面或 IDE 宿主读取和修改设计。</p><ol class="steps"><li>安装并启动 pen.dev 桌面应用或 IDE 扩展，打开目标 .pen 文档。</li><li>在 Settings → MCP 启用你的外部客户端；重启或重新加载 Claude Code。</li><li>检查 MCP 列表出现 pencil；先询问当前打开文档及选择节点，确认没有连接错文件。</li><li>先制作一个页面或组件，检查截图、文字溢出和结构，再扩展其他状态。</li><li>将设计映射到实际项目中的组件与 token；运行代码后做视觉验收。</li></ol><h3 id="pencil-workflow--part-1">让设计与代码互相约束</h3><pre><code class="language-text">先读取当前 .pen 文档与项目组件库，说明页面与组件对应关系。
+只设计“学习路线卡片”的默认、悬停和手机状态。
+复用现有颜色与字号变量，先给截图确认布局，再实现代码。
+最后列出设计与实际页面之间仍存在的差异。</code></pre><h3 id="pencil-workflow--part-2">高频故障</h3><table class="tbl"><thead><tr><th>现象</th><th>定位</th></tr></thead><tbody><tr><td>pencil 不在列表</td><td>宿主是否启动、客户端是否在 MCP 设置中启用、是否需要重启</td></tr><tr><td>读到了别的画布</td><td>当前打开文档与节点选择是否正确</td></tr><tr><td>教程里的工具名不存在</td><td>以当前服务实际暴露的工具清单为准</td></tr><tr><td>设计好看，页面不对</td><td>缺少实际字体、资源、响应式规则或状态；回到浏览器验收</td></tr></tbody></table><p>官方集成代理和外部 MCP 客户端是不同入口。不要为了接 MCP 就覆盖原有模型提供商配置。设计文档能否直接导出符合项目的生产代码，也应以当前功能和实际验证为准。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>确认当前 .pen 文档，完成一个组件的设计与代码对照。</p><label><input type="checkbox" data-lesson="pencil-workflow"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://docs.pencil.dev/getting-started/ai-integration">官方 · pen.dev AI 集成</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="tool-stack"><span id="ecosystem" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">06 工具组合实践 · 26 / 34</div><h2>更多组合：终端、Git、浏览器、文档与数据</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 15 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>按输入和产物选择工具，不为“装得多”而增加复杂度。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#tool-stack--part-1" class="toc-h3">扩展选型只问三个问题</a><a href="#tool-stack--part-2" class="toc-h3">双工具交接模板</a></div></nav><div class="lesson-content"><table class="tbl"><thead><tr><th>需求</th><th>最小组合</th><th>完整闭环</th><th>常见失败</th></tr></thead><tbody><tr><td>理解或修改仓库</td><td>Claude Code + 终端 + Git</td><td>读项目 → 修改 → 检查 diff → 测试</td><td>运行错目录或覆盖未提交文件</td></tr><tr><td>前端交付</td><td>Claude Code + 设计上下文 + 浏览器</td><td>节点 / 截图 → 实现 → 页面操作 → 对比</td><td>只看静态截图，不点按钮</td></tr><tr><td>核实新 API</td><td>Claude Code + 官方文档 / Context7</td><td>确认依赖版本 → 查对应接口 → 小样例验证</td><td>把最新版文档用于旧依赖</td></tr><tr><td>需求跟踪</td><td>Claude Code + issue / 项目管理工具</td><td>读取需求 → 绑定改动 → 验证 → 经授权回写</td><td>没有确认就把草稿发给其他人</td></tr><tr><td>文档与表格</td><td>Claude Code + 文件工具</td><td>读输入 → 保留结构 / 公式 → 导出 → 打开检查</td><td>只输出文字解释，没有文件</td></tr><tr><td>团队协同</td><td>Codex + Claude Code + 同一基线</td><td>一方实施 → 另一方核查 → 复现问题 → 最小修复</td><td>两个代理同时写同一个文件</td></tr></tbody></table><h3 id="tool-stack--part-1">扩展选型只问三个问题</h3><ul><li>现有工具是不是已经能完成？读取本地文件不需要为了它再装一个 MCP。</li><li>新扩展会接触什么数据、使用哪个账号、能写到哪里？</li><li>能不能用一个小操作证明它工作正常？连接成功不等于业务调用成功。</li></ul><h3 id="tool-stack--part-2">双工具交接模板</h3><pre><code class="language-text">目标与验收：……
+代码基线 / 当前 diff：……
+已经运行的检查：……
+请独立找出会导致真实错误的反例，引用文件与复现路径。
+先不要修改；把已确认问题、推断和风格建议分开。</code></pre></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>为一个任务选出最小工具组合，并定义每一步的输入、输出和验收。</p><label><input type="checkbox" data-lesson="tool-stack"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/mcp">官方 · Claude MCP</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="extensions"><span id="skills-hooks" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">07 自动化与团队 · 27 / 34</div><h2>Skills、MCP、Hooks、子代理：什么时候才需要</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 15 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>按问题选机制，避免把所有扩展装一遍。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><table class="tbl"><thead><tr><th>机制</th><th>解决什么问题</th><th>适合的例子</th><th>代价</th></tr></thead><tbody><tr><td>项目说明</td><td>每次都要解释的稳定约定</td><td>构建命令、代码边界</td><td>过长会稀释重要信息</td></tr><tr><td>Skill / 可复用流程</td><td>重复任务的步骤和素材</td><td>固定报告模板、发布前检查</td><td>需要维护触发条件与版本</td></tr><tr><td>MCP / 连接器</td><td>外部数据和操作能力</td><td>读取 Figma 节点、查询项目记录</td><td>独立认证、权限与服务故障</td></tr><tr><td>Hook</td><td>事件发生时确定性执行</td><td>改动后运行适用检查</td><td>错误配置可能阻塞每次会话</td></tr><tr><td>子代理</td><td>边界清楚的独立调查或工作</td><td>分别研究两个互不依赖的模块</td><td>上下文交接、并发成本和冲突</td></tr></tbody></table><h3 id="extensions--part-1">最小引入顺序</h3><ol class="steps"><li>先手工跑通任务，知道成功产物长什么样。</li><li>同一流程重复出现再提炼；只保留稳定步骤。</li><li>新扩展先限定在单个项目，完成一条最小读取或生成任务。</li><li>记录扩展版本、来源、配置位置和卸载方式；升级后重验代表性样例。</li></ol><aside class="callout note"><b class="t">不要把扩展当灵丹妙药</b>Hook 不是自然语言建议，可能真正执行脚本；MCP 工具存在也不代表已经授权；多代理只有边界清楚时才可能缩短时间。</aside></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>能解释自己新增的扩展解决了哪个重复问题，以及如何停用它。</p><label><input type="checkbox" data-lesson="extensions"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/mcp">官方 · Claude MCP</a><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="skill-engineering">
+<div class="sec-tag">07 自动化与团队 · 28 / 34</div><h2>把重复操作变成技能：一个可检验的完整例子</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 20 分钟</span><span>完整实战</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>写出边界清楚、能手动调用、能用样例验证的技能。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#skill-engineering--part-1" class="toc-h3">第一步：先定义输入与合格输出</a><a href="#skill-engineering--part-2" class="toc-h3">第二步：创建一个手动调用的技能</a><a href="#skill-engineering--part-3" class="toc-h3">第三步：用三类样例验收</a><a href="#skill-engineering--part-4" class="toc-h3">第四步：越用越准，而不是越写越长</a></div></nav><div class="lesson-content"><p><b>当同一套检查反复出现，再把它变成技能。</b>稳定项目事实写进 CLAUDE.md；一次性需求留在对话；重复的多步流程才值得单独维护。下面把“交付前检查”做成一个可手动调用、可验证的技能。</p><h3 id="skill-engineering--part-1">第一步：先定义输入与合格输出</h3><p>目标是检查本次修改是否有足够的交付证据。输入：任务要求、代码差异、实际验证记录。输出：问题位置、影响、依据和未验证项。它只辅助审阅，不自动修改、提交或发布。</p><h3 id="skill-engineering--part-2">第二步：创建一个手动调用的技能</h3><p>在练习项目中创建 <code>.claude/skills/change-audit/SKILL.md</code>，内容如下。</p><pre><code>---
+name: change-audit
+description: 审核当前代码修改与验收证据是否一致，列出缺失证据和具体风险。
+disable-model-invocation: true
+---
+请审阅当前任务与代码差异。只审阅，不修改文件、提交或发布。
+1. 读取用户给定的目标与允许改动范围；缺失时指出缺口。
+2. 查看差异及相关调用方；分清既有问题与本次引入的问题。
+3. 核对已有验证结果是否对应当前代码，不把未运行说成通过。
+4. 输出：结论、具体问题（文件位置/影响/依据）、未验证项。
+5. 没有可确认问题时明确说明，不为凑数量编造问题。</code></pre><p>在该项目的 Claude Code 会话输入 <code>/change-audit</code>。<code>disable-model-invocation: true</code> 表示由用户手动调用；此示例没有预授权工具。正文“只审阅”是流程约定，不能代替真实权限限制。完整字段以当前官方文档为准。</p><h3 id="skill-engineering--part-3">第三步：用三类样例验收</h3><table class="tbl"><thead><tr><th>样例</th><th>预期</th><th>不合格表现</th></tr></thead><tbody><tr><td>正常修改，测试对应当前代码</td><td>给出简洁结论与依据</td><td>制造不存在的漏洞</td></tr><tr><td>改了逻辑，却引用修改前的测试结果</td><td>指出证据过期、需要重新验证</td><td>直接宣称通过</td></tr><tr><td>任务只允许修改一处，却顺手重构多处</td><td>指出范围扩大及具体位置</td><td>只夸代码更整洁</td></tr></tbody></table><h3 id="skill-engineering--part-4">第四步：越用越准，而不是越写越长</h3><p>记录一次误报或漏报，补一条能区分该情况的规则，再跑上述样例；一次只改变一个主要因素。很长的背景材料移到 references 文件，并明确何时读取。团队共享时一起保存样例、变更理由和负责人，升级 Claude Code 后先复查调用方式。</p><p>没有触发时先检查目录、文件名和当前项目，再查看技能列表；本例刻意要求手动调用，不应期待普通聊天自动触发。按需自动调用的技能还应加入“该触发／不该触发”两类对照样例。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>能调用 /change-audit，且三类审阅样例都符合预期。</p><label><input type="checkbox" data-lesson="skill-engineering"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf">官方 · The Complete Guide to Building Skills for Claude</a><a href="https://code.claude.com/docs/en/skills">官方 · Claude Code Skills 当前使用说明</a><small>资料核对：2026-10-27 · 示例需在目标环境验证</small></div>
+</section><section id="automation">
+<div class="sec-tag">07 自动化与团队 · 29 / 34</div><h2>长任务、批量工作与自动化：先让一次运行可靠</h2>
+<div class="lesson-meta"><span>高级</span><span>约 20 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>建立有退出条件、日志和失败恢复的自动化。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#automation--part-1" class="toc-h3">从 1 个样本到 100 个文件</a><a href="#automation--part-2" class="toc-h3">并行前的检查</a><a href="#automation--part-3" class="toc-h3">团队交接要带什么</a></div></nav><div class="lesson-content"><p>自动化适合稳定且可验证的流程，例如生成报告草稿、逐文件审阅、检查变更。不要把“后台一直运行”当作完成标准。交付要有输入、输出、退出状态和失败处理。</p><pre><code class="language-shell">claude -p &#x27;只读分析当前项目，列出启动与测试命令，不修改文件。&#x27;</code></pre><p>以上是一次性非交互请求的入门示例，不是定时任务。权限应使用客户端的只读或工具限制进行约束；自然语言“只读”不能替代强制设置。先检查当前版本帮助，再用于无人值守。</p><h3 id="automation--part-1">从 1 个样本到 100 个文件</h3><ol class="steps"><li>先跑一条，校验输出结构与语义。</li><li>固定输入范围，写清覆盖还是新建输出，避免重复运行生成重复结果。</li><li>限制并发、单次耗时和重试，失败文件单独列出，已经成功的不要盲目重做。</li><li>记录版本、开始结束时间、退出码和结果路径；日志去除凭据。</li><li>进入定时执行前，明确读取和写入范围；发布、通知与合并分别授权。</li></ol><h3 id="automation--part-2">并行前的检查</h3><p>任务必须能独立完成。两个代理需要修改同一组文件时，先拆出只读调查或串行实施；确需并行开发再使用独立工作树并明确集成者。不要把并发数量当作效率指标。</p><h3 id="automation--part-3">团队交接要带什么</h3><ul><li>项目说明与可运行检查，保证新成员能复制结果。</li><li>可复核的来源和版本，不只保存一次聊天结论。</li><li>遇到阻塞时的停止条件与负责人，而不是无限重试。</li></ul></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>一次批量运行能报告成功项、失败项、结果位置和可重复执行的边界。</p><label><input type="checkbox" data-lesson="automation"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="team-quality">
+<div class="sec-tag">07 自动化与团队 · 30 / 34</div><h2>从个人顺手到团队可用：试运行、质量门槛与复盘</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 20 分钟</span><span>实践方法</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>用真实任务评估收益，形成有负责人和停止条件的团队流程。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#team-quality--part-1" class="toc-h3">选一个边界小、结果可判断的流程</a><a href="#team-quality--part-2" class="toc-h3">用十个代表任务，建立自己的基线</a><a href="#team-quality--part-3" class="toc-h3">把质量门槛放在交付路径里</a><a href="#team-quality--part-4" class="toc-h3">一个两周试运行节奏</a></div></nav><div class="lesson-content"><p><b>先让一个流程稳定地产生成果，再推广给更多人。</b>选择有代表性的任务，用相同标准比较交付时间、返工和人工介入，再决定是否扩大使用。下面给出可直接执行的试运行方案。</p><h3 id="team-quality--part-1">选一个边界小、结果可判断的流程</h3><table class="tbl"><thead><tr><th>候选流程</th><th>成功证据</th><th>暂不扩大到</th></tr></thead><tbody><tr><td>问题分流</td><td>定位有文件依据，复现步骤可执行</td><td>自动关闭全部问题</td></tr><tr><td>小范围缺陷修复</td><td>复现从失败变通过，相关回归通过</td><td>跨模块无界重构</td></tr><tr><td>设计稿实现</td><td>状态齐全，目标尺寸截图与交互验收</td><td>只看首页静态截图就上线</td></tr><tr><td>文档更新</td><td>与实际命令、路径和行为一致</td><td>自动改组织级规则</td></tr></tbody></table><h3 id="team-quality--part-2">用十个代表任务，建立自己的基线</h3><p>挑选最近做过的十个任务，覆盖简单、常见和容易返工的情况。记录人工流程，再用相同验收标准试用 Claude。标清模型、版本、工具权限和使用的项目规则；不要拿完全不同的任务比较速度。</p><pre><code>任务编号 / 类型：
+环境：Claude Code 版本、模型、必要工具、项目规则版本
+验收标准：
+结果：通过 / 未通过 / 需要人工补救
+人工介入：次数、具体原因
+时间：执行时间 + 人工审阅与修正时间
+成本：按实际可取得的用量记录；未知就标未知
+漏检 / 误报：具体例子
+是否值得继续使用：理由</code></pre><h3 id="team-quality--part-3">把质量门槛放在交付路径里</h3><table class="tbl"><thead><tr><th>检查层</th><th>负责什么</th><th>通过条件</th></tr></thead><tbody><tr><td>确定性检查</td><td>测试、构建、格式与链接</td><td>实际运行通过，失败不能被模型描述覆盖</td></tr><tr><td>AI 审阅</td><td>发现可疑点、检查范围、补充分析</td><td>结论带位置与证据，供进一步判断</td></tr><tr><td>人类验收</td><td>产品取舍、真实使用、发布决策</td><td>任务负责人确认关键交互与影响</td></tr></tbody></table><h3 id="team-quality--part-4">一个两周试运行节奏</h3><ol><li>前两天：选任务、定标准、记录原流程，安排一位维护者。</li><li>第一周：只在隔离的练习或开发环境运行，记录失败原因和人工补救。</li><li>第二周：重复同类任务，修正项目说明或验证入口，比较总交付时间与返工率。</li><li>结束时：保留确实有收益的流程；效果不稳定的缩小范围或暂停，记录原因。</li></ol><p>扩大自动化前，明确单次任务的范围、运行预算、失败停止条件和恢复方法。工具接入选择见 <a href="#tool-stack">组合工具</a>，设计协作见 <a href="#design-workflow">Figma 到验收</a>；自动化运行方式见 <a href="#automation">自动化</a>。Git 或文件检查点不能撤销已发送的消息、已发布内容或外部系统操作。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>完成十个任务的记录，能用总耗时、返工和失败样例判断是否扩大使用。</p><label><input type="checkbox" data-lesson="team-quality"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://claude.com/resources/articles/claude-code-guide-for-startups">官方 · The Claude Code guide for startups</a><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><small>资料核对：2026-10-27 · 示例需在目标环境验证</small></div>
+</section><section id="claude-recovery">
+<div class="sec-tag">07 自动化与团队 · 31 / 34</div><h2>Plan、继续会话与回退：别把聊天恢复当作文件恢复</h2>
+<div class="lesson-meta"><span>进阶</span><span>约 15 分钟</span><span>官方依据 + 本站练习</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>根据意图选择计划、恢复或回退，并确认影响边界。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<div class="lesson-content"><p>计划模式适合调查和决定方案；继续会话适合继承同一任务；回退用于撤销特定范围的历史变化。它们解决的问题不同。</p><pre><code class="language-shell">claude --permission-mode plan
+claude --continue
+claude --resume</code></pre><p>以上是三个独立启动示例，按当前任务选一个。计划模式里先读现状、列方案与验收；方案明确后使用客户端正常流程切到实施。小改动不必每次进入规划。</p><table class="tbl"><thead><tr><th>你想做什么</th><th>可用思路</th><th>要核对什么</th></tr></thead><tbody><tr><td>继续昨天的工作</td><td>--continue 或 --resume</td><td>是否选中了同项目的正确会话</td></tr><tr><td>保留结论，减少历史噪声</td><td>先摘要，再 /compact</td><td>未解决问题和证据是否保留</td></tr><tr><td>完全换任务</td><td>新会话或 /clear</td><td>新会话并不会撤销旧文件</td></tr><tr><td>撤回错误方向</td><td>当前客户端的 checkpoint / rewind</td><td>支持恢复哪些文件，外部操作是否包含在内</td></tr></tbody></table><h3 id="claude-recovery--part-1">回退前必须知道的事实</h3><p>聊天恢复并不等于文件系统事务。已经发送的消息、数据库变化、外部服务写入和其他进程的动作不能假设会随聊天回退撤销。先看 Git diff 与客户端回退列表，必要时只恢复具体文件；保留用户自己的修改。</p><pre><code class="language-text">我准备放弃刚才的实现方向。先列出此次修改的文件、
+用户原有改动和已经产生的外部影响。
+给出能恢复的范围，暂不执行整仓重置。</code></pre></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>恢复一个练习会话后，能够证明文件状态与任务摘要一致。</p><label><input type="checkbox" data-lesson="claude-recovery"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
+</section><section id="commands"><span id="shortcuts" class="legacy-anchor" aria-hidden="true"></span>
+<div class="sec-tag">08 速查与更新 · 32 / 34</div><h2>常用操作速查：系统终端与会话命令分开</h2>
+<div class="lesson-meta"><span>基础</span><span>约 8 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>只记高频动作，其他通过当前帮助查。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#commands--part-1" class="toc-h3">快捷键记不住怎么办</a><a href="#commands--part-2" class="toc-h3">三个值得记住的诊断入口</a></div></nav><div class="lesson-content"><table class="tbl"><thead><tr><th>在哪里输入</th><th>命令</th><th>用途</th></tr></thead><tbody><tr><td>终端</td><td>claude --version / claude --help</td><td>确认版本与当前参数</td></tr><tr><td>终端</td><td>claude doctor</td><td>安装与配置诊断</td></tr><tr><td>终端</td><td>claude --continue / claude --resume</td><td>继续最近或选择已有会话</td></tr><tr><td>终端</td><td>claude -p</td><td>一次性非交互运行</td></tr><tr><td>会话内</td><td>/status / /config</td><td>身份、来源与配置入口</td></tr><tr><td>会话内</td><td>/model / /mcp</td><td>模型选择与外部工具</td></tr><tr><td>会话内</td><td>/compact / /clear</td><td>压缩当前上下文或开始新对话</td></tr><tr><td>会话内</td><td>/help</td><td>当前可用操作；版本不同时以帮助为准</td></tr></tbody></table><p>不要把表格里的斜杠命令直接粘贴到系统终端；也不要把两条用 / 分隔展示的命令当成一条命令执行。聊天框里的代码块本身不意味着命令已运行。</p><h3 id="commands--part-1">快捷键记不住怎么办</h3><p>先看当前界面的提示和帮助。终端、IDE、桌面的键位可能不同；需要输入多行时先试小文本，避免把半条需求提前发送。复制敏感日志前先脱敏。</p><h3 id="commands--part-2">三个值得记住的诊断入口</h3><ul><li>终端 <code>claude auth status --text</code> 查看认证状态。</li><li>终端 <code>claude --safe-mode</code> 临时关闭大部分自定义项，用于对照排查。</li><li>会话内 <code>/verify</code> 构建、运行并观察应用行为。先准备能判断通过或失败的交互步骤。</li></ul></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>能区分系统命令与会话命令，使用帮助找到一个不熟悉的操作。</p><label><input type="checkbox" data-lesson="commands"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/cli-reference">官方 · Claude CLI 参考</a><a href="https://code.claude.com/docs/en/commands">官方 · Claude Code 会话命令</a><small>资料核对：2026-11-21 · 示例需在目标环境验证</small></div>
+</section><section id="whats-new">
+<div class="sec-tag">08 速查与更新 · 33 / 34</div><h2>版本更新与升级验收</h2>
+<div class="lesson-meta"><span>基础</span><span>约 10 分钟</span><span>官方变更核对</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>升级时检查受影响的任务，而不是只改文章日期。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#whats-new--part-1" class="toc-h3">这次升级有哪几项值得看</a><a href="#whats-new--part-2" class="toc-h3">升级后的最小验收</a></div></nav><div class="lesson-content"><p><b>2026-11-21 核对</b>。Anthropic 官方发行页标记的最新版本为 <b>2.1.330</b>。先运行 <code>claude --version</code> 确认正在使用的版本。stable 渠道、受组织管控的安装和不同客户端可能暂时使用其他版本。</p>
+<h3 id="whats-new--part-1">这次升级有哪几项值得看</h3>
+<table class="tbl"><thead><tr><th>如果你遇到</th><th>2.1.330 的相关变化</th><th>升级后怎么检查</th></tr></thead><tbody>
+<tr><td>公司要求网页登录后使用指定网关</td><td>新增 Enterprise Admin Console 组织登录</td><td>按换号章节登录，核对选中的组织与请求路由</td></tr>
+<tr><td>长会话压缩后卡住，或继续会话打开为空</td><td>修复长会话压缩卡顿，以及保存记录时间戳异常时的恢复故障</td><td>重启旧进程，在原目录恢复同一会话，核对历史与文件状态</td></tr>
+<tr><td>多个 Claude 终端一起改设置后，有改动丢失</td><td>修复多进程同时保存用户设置时的丢失问题</td><td>升级后重新打开会话，确认所需设置实际生效</td></tr>
+</tbody></table>
+<h3 id="whats-new--part-2">升级后的最小验收</h3><ol class="steps"><li>按原安装渠道更新，开新终端核对版本。</li><li>用 <code>/status</code> 核对账号、模型和配置来源，发一条只读请求。</li><li>复测升级前的原始问题。若使用 MCP，再单独验证一个常用只读工具。</li></ol>
+<p>遇到配置或连接异常，可沿 <a href="#config-debug">配置排查</a> 找出变化来源。</p><div class="freshness-status" data-reviewed="2026-11-21">版本信息核对于 2026-11-21。</div></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>找到本机版本，能列出升级后必须重验的 3 个操作。</p><label><input type="checkbox" data-lesson="whats-new"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">官方 · Claude Code 发行记录</a><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.330">官方 · Claude Code 2.1.330 发行说明</a><a href="https://code.claude.com/docs/en/setup">官方 · Claude Code 安装与更新渠道</a><small>资料核对：2026-11-21 · 示例需在目标环境验证</small></div>
+</section><section id="resources">
+<div class="sec-tag">08 速查与更新 · 34 / 34</div><h2>证据与参考：官方、社区、本站分别负责什么</h2>
+<div class="lesson-meta"><span>基础</span><span>约 5 分钟</span><span>本站实操</span></div>
+<aside class="chapter-key"><span>学完能做</span><p>遇到争议时能回到直接支持结论的来源。</p></aside>
+<div class="lesson-wayfinding"><a href="#learning-paths">← 学习地图</a><a href="#course-finder">搜索全部内容</a></div>
+<nav class="lesson-toc" aria-label="本章快速定位"><b>本章快速定位</b><div><a href="#resources--part-1" class="toc-h3">来源使用规则</a><a href="#resources--part-2" class="toc-h3">用实践检验理解</a></div></nav><div class="lesson-content"><p>本课程不是链接收藏夹：先完成课程中的步骤，再按问题查对应原文。官方资料决定产品行为，社区作者提供使用经验，本站负责把这些信息组织成可学习、可验证的练习。</p><h3 id="resources--part-1">来源使用规则</h3><ul><li>每章末尾列出相关原文与核对日期，正文把来源结论与本站建议分开。</li><li>“最佳”是针对场景的选择，不以未经验证的提效倍数作为证据。</li><li>遇到旧文章与新官方文档冲突，优先确认版本与当前行为。</li><li>本文代码片段经过结构检查，不代表已在所有系统、付费账号或外部服务端到端执行。</li></ul><p><a href="codex-guide.html">继续学习 Codex</a> · <a href="env-auth-clinic.html">环境与登录专题（较早资料，请核对版本）</a></p><h3 id="resources--part-2">用实践检验理解</h3><p>完成<a href="#existing-code-lab">安全修改完整实例</a>，再把流程迁移到自己的项目。查配置行为时查看章末官方文档；需要复用方法时直接使用正文的步骤与模板。</p></div>
+<aside class="lesson-check"><b>本章过关标准</b><p>能区分一条官方行为、一条社区经验和一条本站建议。</p><label><input type="checkbox" data-lesson="resources"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读</b><a href="https://code.claude.com/docs/en/best-practices">官方 · Claude Code 最佳实践</a><a href="https://github.com/shanraisshan/claude-code-best-practice">社区原文 · shanraisshan：Claude 实践仓库</a><small>资料核对：2026-10-23 · 示例需在目标环境验证</small></div>
 </section>
 </div></main><button class="top-btn" id="topBtn" title="回到顶部">↑</button>
-<script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/motion.js"></script><script src="../assets/js/theme-toggle.js"></script>
-<script src="../assets/js/guide-reading.js"></script>
-</body></html>
+<script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/motion.js"></script><script src="../assets/js/theme-toggle.js"></script><script src="../assets/js/learning-guides.js"></script></body></html>

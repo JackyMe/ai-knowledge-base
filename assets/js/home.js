@@ -71,11 +71,13 @@
   function ensureContent(){
     if(state!=='idle')return;state='loading';status.textContent=L.loading;
     const script=document.createElement('script');script.src=`assets/js/search-index${suffix}.js`;
+    const markUnavailable=()=>{state='error';if(q.value.trim())search();};
     script.onload=()=>{
-      if(typeof CONTENT_INDEX!=='undefined')CONTENT_INDEX.forEach(c=>{const topic=byHref.get(c.href);if(topic)index.push({topic,label:c.label,id:c.id,raw:c.text,text:`${c.label} ${c.text}`.toLowerCase()});});
+      if(typeof CONTENT_INDEX==='undefined'||!Array.isArray(CONTENT_INDEX)){markUnavailable();return;}
+      CONTENT_INDEX.forEach(c=>{const topic=byHref.get(c.href);if(topic)index.push({topic,label:c.label,id:c.id,raw:c.text,text:`${c.label} ${c.text}`.toLowerCase()});});
       state='ready';status.textContent='';if(q.value.trim())search();
     };
-    script.onerror=()=>{state='error';status.textContent=L.error;};document.body.appendChild(script);
+    script.onerror=markUnavailable;document.body.appendChild(script);
   }
   function highlight(text,term){const pos=text.toLowerCase().indexOf(term);return pos<0?esc(text):esc(text.slice(0,pos))+'<mark>'+esc(text.slice(pos,pos+term.length))+'</mark>'+esc(text.slice(pos+term.length));}
   function snippet(text,term){const pos=text.toLowerCase().indexOf(term);const start=Math.max(0,pos-45);const end=Math.min(text.length,Math.max(0,pos)+110);return (start?'…':'')+highlight(text.slice(start,end),term)+(end<text.length?'…':'');}
@@ -103,7 +105,7 @@
     shown=[...matches.values()].sort((a,b)=>b.score-a.score).slice(0,40);selected=Math.min(selected,Math.max(0,shown.length-1));
     if(state==='ready')status.textContent=`${matches.size} ${L.resultUnit}`;
     results.hidden=false;browse.hidden=true;
-    results.innerHTML=`<div class="result-heading"><h2>${L.results} <small>· ${matches.size} ${L.resultUnit}${matches.size>40?' (40)':''}</small></h2><button class="text-button" type="button" data-clear>${L.back} ↗</button></div>`+(shown.length?shown.map((it,i)=>`<a class="res${i===selected?' sel':''}" href="${esc(it.topic.href)}${it.id?'#'+esc(it.id):''}"${attrs(it.topic.href)}><small>${esc(it.topic.tag)} · ${esc(it.topic.title)}${it.related?' · '+L.fuzzy:''}${external(it.topic.href)?' · '+L.external+' ↗':''}</small><h3>${highlight(it.label,terms[0])}</h3>${it.raw?'<p>'+snippet(it.raw,terms[0])+'</p>':''}</a>`).join(''):`<div class="res-empty"><strong>${L.empty}</strong><p>${L.emptyHint}</p><button class="text-button" type="button" data-clear>${L.back} →</button></div>`);
+    results.innerHTML=`<div class="result-heading"><h2>${L.results} <small>· ${matches.size} ${L.resultUnit}${matches.size>40?' (40)':''}</small></h2><button class="text-button" type="button" data-clear>${L.back} ↗</button></div>`+(shown.length?shown.map((it,i)=>`<a class="res${i===selected?' sel':''}" href="${esc(it.topic.href)}${it.id?'#'+esc(it.id):''}"${attrs(it.topic.href)}><small>${esc(it.topic.tag)} · ${esc(it.topic.title)}${it.related?' · '+L.fuzzy:''}${external(it.topic.href)?' · '+L.external+' ↗':''}</small><h3>${highlight(it.label,terms[0])}</h3>${it.raw?'<p>'+snippet(it.raw,terms[0])+'</p>':''}</a>`).join(''):`<div class="res-empty"><strong>${state==='loading'?L.loading:L.empty}</strong><p>${L.emptyHint}</p><button class="text-button" type="button" data-clear>${L.back} →</button></div>`);
   }
   function clear(){q.value='';selected=0;search();q.focus();}
   $('#clearSearch').addEventListener('click',clear);results.addEventListener('click',e=>{if(e.target.closest('[data-clear]'))clear();});

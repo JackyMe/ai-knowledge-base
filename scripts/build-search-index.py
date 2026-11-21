@@ -36,8 +36,10 @@ def extract_sections(html_path: Path):
         sec_id, body = m.group(1), m.group(2)
         h2m = H2_RE.search(body)
         label = strip_tags(h2m.group(1)) if h2m else sec_id
-        text = strip_tags(body)
-        if len(text) > MAX_TEXT_LEN:
+        lesson = re.search(r'<div class="lesson-content">(.*?)<aside class="lesson-check">', body, re.S)
+        text = strip_tags(lesson[1] if lesson else body)
+        # The curated courses include long, searchable troubleshooting sections.
+        if not lesson and len(text) > MAX_TEXT_LEN:
             text = text[:MAX_TEXT_LEN]
         out.append({"id": sec_id, "label": label, "text": text})
     # Large reference chapters expose individual fields and folded schema groups.

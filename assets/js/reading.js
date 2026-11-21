@@ -7,6 +7,8 @@
   if(main){if(!main.id)main.id='readerContent';main.tabIndex=-1;const skip=document.createElement('a');skip.className='reader-skip';skip.href='#'+main.id;skip.textContent=copy[0];skip.addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView({block:'start'});});document.body.prepend(skip);}
   const tools=document.querySelector('.topbar .right,.topbar-right');
   if(tools&&!document.getElementById('themeToggle')){const b=document.createElement('button');b.id='themeToggle';b.type='button';b.className='reader-theme';b.textContent='◐';b.setAttribute('aria-label',copy[1]);tools.append(b);}
+  // Keep horizontal code scrolling reachable without triggering chapter shortcuts.
+  document.querySelectorAll('pre:not([tabindex])').forEach(block => { block.tabIndex = 0; });
   document.querySelectorAll('table').forEach(table=>{if(table.parentElement.classList.contains('table-scroll'))return;const scroller=document.createElement('div');scroller.className='table-scroll';scroller.tabIndex=0;scroller.setAttribute('role','region');scroller.setAttribute('aria-label',copy[2]);table.before(scroller);scroller.append(table);});
   if(location.pathname.includes('/topics/docker/')){
     const title=document.querySelector('h1')?.textContent.trim();

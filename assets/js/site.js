@@ -270,6 +270,7 @@ addEventListener('popstate',restoreChapter);addEventListener('hashchange',restor
 /* ---------- 初始化:按 URL 锚点直达对应页 ---------- */
 if(order.length){
   let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash='';}
-  hash?revealAnchor(hash,'replace'):showPage(firstId,null,'replace');
+  if(hash)revealAnchor(hash,'replace');
+  else showPage(firstId,null,document.body.dataset.course?'none':'replace');
 }
 onScroll();

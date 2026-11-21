@@ -42,14 +42,20 @@ checked = 0
 for suffix in ('', '.en', '.ja', '.ko'):
     page = ROOT / f'topics/codex-guide{suffix}.html'
     raw = page.read_text()
-    assert all(html.escape(key, quote=True) in raw for key in keys), f'Missing public key in {page.name}'
-    assert all(f'<code>{html.escape(key)}</code>' in raw for key in schema['properties']), f'Missing schema root in {page.name}'
-    index = json.loads((ROOT / f'assets/js/search-index{suffix.replace(".", "-")}.js').read_text().split('const CONTENT_INDEX=', 1)[1].removesuffix(';\n'))
-    searchable = ' '.join(item['text'] for item in index if item['href'] == f'topics/codex-guide{suffix}.html')
-    assert all(key in searchable for key in keys), f'Unsearchable public key in {page.name}'
-    assert raw.count('class="config-field"') == 306, f'Missing field cards in {page.name}'
-    assert raw.count('class="reference-group"') == 13, f'Missing field groups in {page.name}'
-    assert raw.count('<section id=') == 23, f'Expected 16 original chapters plus 7 configuration chapters in {page.name}'
+    if suffix:
+        assert all(html.escape(key, quote=True) in raw for key in keys), f'Missing public key in {page.name}'
+        assert all(f'<code>{html.escape(key)}</code>' in raw for key in schema['properties']), f'Missing schema root in {page.name}'
+        index = json.loads((ROOT / f'assets/js/search-index{suffix.replace(".", "-")}.js').read_text().split('const CONTENT_INDEX=', 1)[1].removesuffix(';\n'))
+        searchable = ' '.join(item['text'] for item in index if item['href'] == f'topics/codex-guide{suffix}.html')
+        assert all(key in searchable for key in keys), f'Unsearchable public key in {page.name}'
+        assert raw.count('class="config-field"') == 306, f'Missing field cards in {page.name}'
+        assert raw.count('class="reference-group"') == 13, f'Missing field groups in {page.name}'
+        assert raw.count('<section id=') == 23, f'Expected 16 original chapters plus 7 configuration chapters in {page.name}'
+    else:
+        # Chinese course now links dated reference data instead of teaching the snapshot as current.
+        assert 'codex-config-reference-2026-10-20.json' in raw
+        assert 'codex-config-schema-2026-10-20.json' in raw
+        assert '历史对照' in raw
     for snippet in re.findall(r'<code class="language-toml">(.*?)</code>', raw, re.S):
         value = tomllib.loads(html.unescape(snippet))
         if validator:
@@ -71,5 +77,5 @@ for page in (ROOT / 'topics/claude-code-guide.html',):
         if validator:
             validator.validate(value)
         checked += 1
-print(f'PASS: 306 public paths, 103 schema roots, {len(reference["schema_paths"])} structural paths; four-language coverage and search; {checked} TOML examples and strict JSON')
+print(f'PASS: 306 public paths, 103 schema roots, {len(reference["schema_paths"])} structural paths; historical translations and Chinese snapshot links; {checked} TOML examples and strict JSON')
 print('Draft 7 example validation:', 'PASS' if validator else 'not requested (use --json-schema with jsonschema available)')

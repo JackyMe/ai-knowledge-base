@@ -73,8 +73,8 @@ const PATHS = [
     icon: "⚙️", color: "#d9634a", title: "工具精通",
     desc: "把 Claude Code 与 Codex 用到专业水准,双代理协同",
     steps: [
-      { label: "Claude Code 指南 · 干货版", href: "topics/claude-code-guide.html", note: "五条黄金法则 → 八大场景实战" },
-      { label: "Codex 指南 · CLI × IDE × Cloud", href: "topics/codex-guide.html", note: "沙箱审批、云端任务、双代理协同" },
+      { label: "Claude Code · 从入门到实战", href: "topics/claude-code-guide.html", note: "官方方法 → 社区技巧 → 配置与换号 → 项目实战" },
+      { label: "Codex · 从入门到实战", href: "topics/codex-guide.html", note: "首次交付 → 配置排错 → 工具协作 → 自动化" },
       { label: "pen.dev × Claude Code 实践", href: "topics/pencil-claude-code-best-practices.html", note: "设计到代码的完整流水线" },
       { label: "AI × UI 设计协同全景(新)", href: "topics/ai-ui-design-collab.html", note: "Figma + pen.dev + Material 3 + 视觉回归,Android 端到端" },
       { label: "上下文工程与反模式(内功)", href: "topics/prompt-context-engineering.html#context", note: "注意力预算、长任务三板斧、安全与成本、鉴别偏方" }
@@ -312,91 +312,159 @@ const TOPICS = [
   {
     href: "topics/claude-code-guide.html", icon: "⛏️", tag: "编程工具与模型", color: "#d9634a",
     title: "Claude Code 使用指南",
-    desc: "按当前官方资料更新模型、命令、配置、认证、权限与工程实践。",
-    keywords: "claude code settings.json authentication permissions model skills hooks MCP",
-    meta: ["2026-10-20", "settings.json", "Official sources"],
+    desc: "Claude Code 从入门到实战：官方方法、社区经验、配置与换号、故障诊断、Figma 与 pen.dev 协作。",
+    keywords: "Claude Code 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
+    meta: ["2026-10-23", "34 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
+    "id": "learning-paths",
+    "label": "从这里开始：选一条能走完的学习路线",
+    "group": "01 起步与认知"
+  },
+  {
     "id": "mental-model",
-    "label": "理解 Claude Code 的工作方式",
-    "group": "入门与日常操作"
-  },
-  {
-    "id": "golden-rules",
-    "label": "五条日常工作原则"
-  },
-  {
-    "id": "whats-new",
-    "label": "近期变化与版本边界"
+    "label": "先分清：模型、客户端、账号和工作目录"
   },
   {
     "id": "setup",
-    "label": "安装、更新与首次验证"
+    "label": "安装与首次登录：先跑通，再定制"
   },
   {
-    "id": "commands",
-    "label": "命令速查",
-    "quick": true,
-    "quickLabel": "命令速查"
+    "id": "first-task",
+    "label": "第一个完整练习：做出一个能检查的网页"
   },
   {
-    "id": "shortcuts",
-    "label": "输入与快捷键"
+    "id": "official-practice",
+    "label": "官方最佳方法：把目标与验证一起交给它",
+    "group": "02 把工具用好"
   },
   {
-    "id": "extensions",
-    "label": "按需要选择扩展",
-    "group": "扩展与任务实践"
+    "id": "safe-change-workflow",
+    "label": "已有项目怎么改：先看懂，再改动，最后证明"
   },
   {
-    "id": "skills-hooks",
-    "label": "技能、Hooks、MCP 与子代理"
-  },
-  {
-    "id": "subscription-quotas",
-    "label": "订阅、账单与上下文"
-  },
-  {
-    "id": "vision-artifacts-guide",
-    "label": "图片、Artifacts 与电脑操作"
-  },
-  {
-    "id": "playbook",
-    "label": "八类任务怎么交付"
+    "id": "community-practice",
+    "label": "真实使用的妙点：少重复、少返工、好接手"
   },
   {
     "id": "context",
-    "label": "上下文、规则与记忆",
-    "group": "配置、安全与协作"
+    "label": "上下文管理：让它记住真正重要的东西"
   },
   {
-    "id": "permissions",
-    "label": "权限规则、模式与沙箱"
+    "id": "scratchpad-workflow",
+    "label": "任务做到一半怎么办：工作记录与可靠接续"
+  },
+  {
+    "id": "project-rules",
+    "label": "CLAUDE.md 怎么写：一页项目说明胜过一百条咒语",
+    "group": "03 配置与账号"
   },
   {
     "id": "config-auth",
-    "label": "设置文件与登录方式"
+    "label": "配置文件到底是什么：先看作用域，再看字段",
+    "quick": true,
+    "quickLabel": "配置入门"
   },
   {
-    "id": "ecosystem",
-    "label": "与 Codex 等工具协作"
+    "id": "config-examples",
+    "label": "最小配置练习：每一行都说得清楚"
   },
   {
-    "id": "pitfalls",
-    "label": "常见误区与排错顺序",
-    "group": "排错与参考"
+    "id": "account-switch",
+    "label": "换账号、换组织、订阅与 API：完整操作顺序",
+    "quick": true,
+    "quickLabel": "换账号"
   },
   {
-    "id": "templates",
-    "label": "可改写的任务模板"
+    "id": "permissions",
+    "label": "权限怎么给：让它干活，也保留可控边界"
   },
   {
-    "id": "hidden-config",
-    "label": "本机诊断与信息保护"
+    "id": "settings-lab",
+    "label": "settings.json 实验：覆盖、合并与错误恢复"
+  },
+  {
+    "id": "third-party-models",
+    "label": "切换第三方模型：直连与 OpenRouter"
+  },
+  {
+    "id": "claude-memory",
+    "label": "CLAUDE.md、rules 与自动记忆：信息放在哪"
+  },
+  {
+    "id": "troubleshooting",
+    "label": "问题解决入口：按症状定位，不盲目重装",
+    "group": "04 排错与恢复",
+    "quick": true,
+    "quickLabel": "故障排查"
+  },
+  {
+    "id": "config-debug",
+    "label": "配置不生效与环境污染：逐层查来源"
+  },
+  {
+    "id": "model-cost",
+    "label": "模型与成本：选能稳定完成任务的组合",
+    "group": "05 实战与进阶"
+  },
+  {
+    "id": "bug-workflow",
+    "label": "实战一：修 Bug，从复现走到根因"
+  },
+  {
+    "id": "feature-workflow",
+    "label": "实战二：从一句需求到可以交付的小功能"
+  },
+  {
+    "id": "existing-code-lab",
+    "label": "完整实例：改好一个旧项目，并证明没有改坏"
+  },
+  {
+    "id": "design-workflow",
+    "label": "实战三：Figma → 代码 → 浏览器验收",
+    "group": "06 工具组合实践"
+  },
+  {
+    "id": "pencil-workflow",
+    "label": "实战四：pen.dev / Pencil，与代码共同迭代设计"
+  },
+  {
+    "id": "tool-stack",
+    "label": "更多组合：终端、Git、浏览器、文档与数据"
+  },
+  {
+    "id": "extensions",
+    "label": "Skills、MCP、Hooks、子代理：什么时候才需要",
+    "group": "07 自动化与团队"
+  },
+  {
+    "id": "skill-engineering",
+    "label": "把重复操作变成技能：一个可检验的完整例子"
+  },
+  {
+    "id": "automation",
+    "label": "长任务、批量工作与自动化：先让一次运行可靠"
+  },
+  {
+    "id": "team-quality",
+    "label": "从个人顺手到团队可用：试运行、质量门槛与复盘"
+  },
+  {
+    "id": "claude-recovery",
+    "label": "Plan、继续会话与回退：别把聊天恢复当作文件恢复"
+  },
+  {
+    "id": "commands",
+    "label": "常用操作速查：系统终端与会话命令分开",
+    "group": "08 速查与更新"
+  },
+  {
+    "id": "whats-new",
+    "label": "版本更新与升级验收"
   },
   {
     "id": "resources",
-    "label": "官方资料与验证范围"
+    "label": "证据与参考：官方、社区、本站分别负责什么"
   }
 ]
   },
@@ -490,111 +558,139 @@ const TOPICS = [
   {
     href: "topics/codex-guide.html", icon: "🟢", tag: "编程工具与模型", color: "#0d9373",
     title: "Codex 使用指南",
-    desc: "按当前官方资料更新模型、命令、配置、认证、权限与工程实践。",
-    keywords: "codex config.toml model_provider requires_openai_auth base_url env_key responses profile permissions MCP",
-    meta: ["2026-10-20", "config.toml", "Official sources"],
+    desc: "Codex 从入门到实战：官方方法、社区经验、配置与换号、故障诊断、Figma 与 pen.dev 协作。",
+    keywords: "Codex 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
+    meta: ["2026-10-23", "29 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
-    "id": "overview",
-    "label": "先选入口，再选模型",
-    "group": "开始使用"
+    "id": "learning-paths",
+    "label": "从这里开始：选一条能走完的学习路线",
+    "group": "01 起步与认知"
   },
   {
-    "id": "learning-paths",
-    "label": "选择你的学习路线"
+    "id": "overview",
+    "label": "先分清：模型、客户端、账号和工作目录"
   },
   {
     "id": "setup",
-    "label": "安装、登录与首次验证"
+    "label": "安装与首次登录：先跑通，再定制"
   },
   {
-    "id": "whats-new",
-    "label": "版本变化与适用范围"
+    "id": "first-task",
+    "label": "第一个完整练习：做出一个能检查的网页"
   },
   {
-    "id": "commands",
-    "label": "命令速查",
-    "quick": true,
-    "quickLabel": "命令速查"
+    "id": "official-practice",
+    "label": "官方最佳方法：把目标与验证一起交给它",
+    "group": "02 把工具用好"
   },
   {
-    "id": "sandbox",
-    "label": "沙箱与审批怎么配",
-    "group": "能力与工作方法"
+    "id": "community-practice",
+    "label": "真实使用的妙点：少重复、少返工、好接手"
   },
   {
-    "id": "methodology",
-    "label": "日常任务怎么做"
+    "id": "context",
+    "label": "上下文管理：让它记住真正重要的东西"
   },
   {
-    "id": "long-tasks",
-    "label": "长任务与交接"
-  },
-  {
-    "id": "memory-system",
-    "label": "规则、记忆与会话"
-  },
-  {
-    "id": "skills-mcp",
-    "label": "Skills、MCP 与扩展"
+    "id": "project-rules",
+    "label": "AGENTS.md 怎么写：一页项目说明胜过一百条咒语",
+    "group": "03 配置与账号"
   },
   {
     "id": "config-auth",
-    "label": "配置一 · 文件、优先级与语法",
-    "group": "config.toml 配置专题"
-  },
-  {
-    "id": "config-provider",
-    "label": "配置二 · 提供商与请求地址",
+    "label": "配置文件到底是什么：先看作用域，再看字段",
     "quick": true,
-    "quickLabel": "配置二 · 提供商与请求地址"
-  },
-  {
-    "id": "config-login",
-    "label": "配置三 · 登录、凭据与认证"
+    "quickLabel": "配置入门"
   },
   {
     "id": "config-examples",
-    "label": "配置四 · 七种场景配置示例"
+    "label": "最小配置练习：每一行都说得清楚"
   },
   {
-    "id": "config-behavior",
-    "label": "配置五 · 模型、权限与扩展"
-  },
-  {
-    "id": "config-reference",
-    "label": "配置六 · 全量字段速查",
+    "id": "account-switch",
+    "label": "换账号、换组织、订阅与 API：完整操作顺序",
     "quick": true,
-    "quickLabel": "配置六 · 全量字段速查"
+    "quickLabel": "换账号"
+  },
+  {
+    "id": "permissions",
+    "label": "权限怎么给：让它干活，也保留可控边界"
+  },
+  {
+    "id": "config-provider",
+    "label": "提供商与网关：读懂 model、base_url、env_key"
+  },
+  {
+    "id": "third-party-models",
+    "label": "切换第三方模型：直连与 OpenRouter"
+  },
+  {
+    "id": "profiles",
+    "label": "多个任务配置：用 profile，而不是反复覆盖主文件"
+  },
+  {
+    "id": "troubleshooting",
+    "label": "问题解决入口：按症状定位，不盲目重装",
+    "group": "04 排错与恢复",
+    "quick": true,
+    "quickLabel": "故障排查"
   },
   {
     "id": "config-debug",
-    "label": "配置七 · 排错、迁移与来源"
+    "label": "配置不生效与环境污染：逐层查来源"
   },
   {
-    "id": "best-practices",
-    "label": "五类任务提示模板",
-    "group": "实践与参考"
+    "id": "model-cost",
+    "label": "模型与成本：选能稳定完成任务的组合",
+    "group": "05 实战与进阶"
   },
   {
-    "id": "subscription-quotas",
-    "label": "订阅、API 与上下文"
+    "id": "bug-workflow",
+    "label": "实战一：修 Bug，从复现走到根因"
   },
   {
-    "id": "image-guide",
-    "label": "图像任务与产物验收"
+    "id": "feature-workflow",
+    "label": "实战二：从一句需求到可以交付的小功能"
   },
   {
-    "id": "playbook",
-    "label": "四类工程工作流"
+    "id": "design-workflow",
+    "label": "实战三：Figma → 代码 → 浏览器验收",
+    "group": "06 工具组合实践"
   },
   {
-    "id": "hidden-config",
-    "label": "环境检查与常见误区"
+    "id": "pencil-workflow",
+    "label": "实战四：pen.dev / Pencil，与代码共同迭代设计"
+  },
+  {
+    "id": "tool-stack",
+    "label": "更多组合：终端、Git、浏览器、文档与数据"
+  },
+  {
+    "id": "extensions",
+    "label": "Skills、MCP、Hooks、子代理：什么时候才需要",
+    "group": "07 自动化与团队"
+  },
+  {
+    "id": "automation",
+    "label": "长任务、批量工作与自动化：先让一次运行可靠"
+  },
+  {
+    "id": "remote-work",
+    "label": "本机、工作树、SSH 与云端：不要改错那份代码"
+  },
+  {
+    "id": "commands",
+    "label": "常用操作速查：系统终端与会话命令分开",
+    "group": "08 速查与更新"
+  },
+  {
+    "id": "whats-new",
+    "label": "版本雷达：知道什么变了，也知道什么没验证"
   },
   {
     "id": "resources",
-    "label": "资料来源与验证范围"
+    "label": "证据与参考：官方、社区、本站分别负责什么"
   }
 ]
   },
