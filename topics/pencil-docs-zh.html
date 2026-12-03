@@ -295,20 +295,7 @@ chmod +x pencil-*.AppImage
 <h4>Windows</h4>
 <p>pen.dev 可在 Windows 上运行;Windows 用户也可以直接使用 VS Code 或 Cursor 扩展,安装步骤与 macOS/Linux 完全一致。</p>
 
-<h3 data-reveal>Claude Code CLI</h3>
-<p>pen.dev 的 AI 功能依赖已安装并完成认证的 Claude Code:</p>
-<pre><code><span class="c"># 安装 Claude Code CLI</span>
-npm install -g @anthropic-ai/claude-code-cli
-
-<span class="c"># 或使用官方安装脚本</span>
-curl https://claude.ai/cli/install.sh | sh
-
-<span class="c"># 登录(跟随浏览器认证流程)</span>
-claude
-
-<span class="c"># 验证登录状态</span>
-claude --version</code></pre>
-<div class="callout note"><b class="t">编者注</b>以上为 pen.dev 官方文档原文的写法;Claude Code 官方当前的 npm 包名为 <code>@anthropic-ai/claude-code</code>,安装脚本为 <code>curl -fsSL https://claude.ai/install.sh | bash</code>。以 <a href="https://code.claude.com/docs" target="_blank">Claude Code 官方文档</a>为准,详见本库<a href="claude-code-guide.html#setup">《Claude Code 使用指南》安装章</a>。</div>
+<h3 data-reveal>连接你的编程助手</h3><p>使用 Claude Code 时，先按<a href="claude-code-guide.html#setup">安装章</a>完成安装和登录。打开 .pen 文件，在 Settings → MCP 启用 Claude Code CLI。重启 Claude Code 后，用 <code>/mcp</code> 确认 <code>pencil</code>。用 Codex 时启用 Codex CLI，再重启对应客户端。</p>
 
 <h3 data-reveal>MCP 服务器</h3>
 <p>pen.dev 的 MCP(Model Context Protocol)服务器会在你使用 pen.dev 时<strong>自动启动、本地运行</strong>,为 AI 助手提供读写 <code>.pen</code> 文件的工具,基础使用无需任何额外配置。</p>
@@ -320,7 +307,7 @@ claude --version</code></pre>
 <h3 data-reveal>安装完成后</h3>
 <ol class="steps">
   <li><strong>完成激活</strong> — 使用邮箱激活 pen.dev</li>
-  <li><strong>登录 Claude Code</strong> — AI 功能必需</li>
+  <li><strong>连接选用的代理</strong> — 在 Settings → Agents 核对供应商，或在 Settings → MCP 连接外部客户端</li>
   <li><strong>打开欢迎文件</strong> — 画布右键 → Open Welcome File</li>
   <li><strong>创建第一个设计</strong> — 参见 <a href="#pen-files">.pen 文件</a></li>
 </ol>
@@ -346,7 +333,7 @@ claude --version</code></pre>
 <h2>认证与激活</h2>
 <p class="origin">原文:<a href="https://docs.pencil.dev/getting-started/authentication" target="_blank">Getting Started / Authentication</a></p>
 
-<p>pen.dev 需要两层身份验证:<strong>激活</strong>(使用 pen.dev 本身)+ <strong>Claude Code 认证</strong>(使用 AI 功能)。</p>
+<p>先登录 pen.dev。在 <b>Settings → Agents</b> 连接画布里使用的供应商，例如复用本机 Codex 或 Claude Code 设置，或按供应商支持方式单独授权。画布选择器里标有 pen.dev Pro 的模型使用 pen.dev 账号。</p>
 
 <h3 data-reveal>pen.dev 激活</h3>
 <ol class="steps">
@@ -366,7 +353,7 @@ claude --version</code></pre>
 <p>推荐通过 CLI 登录:</p>
 <pre><code><span class="c"># 启动 Claude Code,跟随浏览器认证流程</span>
 claude</code></pre>
-<p>该流程会打开浏览器 → 使用 Anthropic 账号登录 → 将凭证保存在本地。验证方式:运行 <code>claude --version</code>,或在 pen.dev 中确认没有 "Claude Code not connected" 警告、AI 面板(<kbd>Cmd/Ctrl + K</kbd>)可正常使用。</p>
+<p>该流程会打开浏览器 → 使用 Anthropic 账号登录 → 将凭证保存在本地。使用 <code>claude auth status --text</code> 核对登录，再在 pen.dev 的 Settings → Agents 中检查连接。若走外部 MCP，重启 Claude Code 后另在 <code>/mcp</code> 确认。</p>
 
 <h3 data-reveal>常见认证问题</h3>
 <h4>"Claude Code isn't connected / not logged in"</h4>
@@ -1229,7 +1216,7 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
 <h3 data-reveal>安装</h3>
 <pre><code>npm install -g @pen.dev/cli
 
-<span class="c"># 验证安装(需要 Node.js 18+)</span>
+<span class="c"># 验证安装(需要 Node.js 22.19+)</span>
 pen version</code></pre>
 
 <h3 data-reveal>认证</h3>

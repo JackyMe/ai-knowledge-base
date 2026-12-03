@@ -93,7 +93,16 @@ const {chromium}=require('playwright');
  const denied=await browser.newContext();await denied.addInitScript(()=>{Storage.prototype.getItem=()=>{throw new DOMException('Denied','SecurityError')};Storage.prototype.setItem=()=>{throw new DOMException('Denied','SecurityError')}});
  const blocked=await denied.newPage();blocked.on('pageerror',e=>errors.push(String(e)));await blocked.goto(base+'/topics/codex-guide.html#setup');await blocked.locator('[data-lesson="setup"]').check();assert.match(await blocked.locator('#courseProgress').innerText(),/本次会话/);
  // Future visitors must see a stale-content notice, not a freshly reset date.
- const future=await browser.newContext();await future.addInitScript(()=>{Date.now=()=>new Date('2027-01-01T00:00:00Z').getTime()});const fp=await future.newPage();await fp.goto(base+'/topics/codex-guide.html#whats-new');assert.match(await fp.locator('[data-reviewed]').innerText(),/距今/);
+ const published=await browser.newPage();
+ await published.goto(base+'/topics/codex-guide.html#whats-new');
+ const reviewed=await published.locator('[data-reviewed]').getAttribute('data-reviewed');
+ assert.match(reviewed,/^\d{4}-\d{2}-\d{2}$/);
+ const later=Date.parse(reviewed+'T00:00:00+08:00')+45*86400000;
+ const future=await browser.newContext();
+ await future.addInitScript(now=>{Date.now=()=>now},later);
+ const fp=await future.newPage();
+ await fp.goto(base+'/topics/codex-guide.html#whats-new');
+ assert.match(await fp.locator('[data-reviewed]').innerText(),/距今 45 天/);
  const report={courses:2,lessons,layouts,failures,errors,checks:['task entrances and complete learning map','full-text search including collapsed content','search result deep links survive reload','empty search and reset','chapter navigation and back','chapter isolation','mobile and desktop overflow','deep links and historic aliases','browser back','progress persistence','mobile menu','dark mode','blocked storage','stale-content warning']};
  if(process.env.GUIDE_REPORT)fs.writeFileSync(process.env.GUIDE_REPORT,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report,null,2));await browser.close();if(failures.length||errors.length)process.exitCode=1;

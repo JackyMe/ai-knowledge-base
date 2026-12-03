@@ -1003,7 +1003,7 @@ const TOPICS = [
   },
   {
     "id": "breaking",
-    "label": "Verified Codex flag behavior",
+    "label": "Current updates and migrations",
     "quick": true,
     "quickLabel": "Breaking Changes Lookup"
   },

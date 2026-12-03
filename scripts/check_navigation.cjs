@@ -19,7 +19,7 @@ const base=process.env.SITE_BASE_URL||'http://127.0.0.1:4173';
   await page.goForward();await page.waitForFunction(()=>document.querySelector('#config-provider').checkVisibility());
   assert.equal(await page.evaluate(()=>history.length),initial+2);
   await page.locator('.chapter-navigation summary').click();
-  assert.equal(await page.locator('.chapter-map a').count(),suffix?23:29);
+  assert.equal(await page.locator('.chapter-map a').count(),suffix?23:30);
   await page.locator('.chapter-map a[href="#'+reference+'"]').click();
   assert(await page.locator('#'+reference).isVisible());
   assert.equal(await page.locator('.chapter-navigation details').getAttribute('open'),null);

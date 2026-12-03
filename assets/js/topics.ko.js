@@ -999,7 +999,7 @@ const TOPICS = [
   },
   {
     "id": "breaking",
-    "label": "확인된 Codex 옵션 동작",
+    "label": "최신 업데이트와 마이그레이션",
     "quick": true,
     "quickLabel": "브레이킹 체인지 확인"
   },

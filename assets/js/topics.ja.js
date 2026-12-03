@@ -1011,7 +1011,7 @@ const TOPICS = [
   },
   {
     "id": "breaking",
-    "label": "確認済みの Codex オプション",
+    "label": "最近の更新と移行",
     "quick": true,
     "quickLabel": "破壊的変更の確認"
   },

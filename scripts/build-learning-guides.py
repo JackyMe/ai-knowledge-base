@@ -73,7 +73,7 @@ for slug in ('codex','claude-code'):
 <link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/reading.css"><link rel="stylesheet" href="../assets/css/learning-guides.css">
 <script src="../assets/js/i18n.js"></script></head>
 <body class="learning-guide {'claude-course' if slug=='claude-code' else 'codex-course'}" data-course="{slug}">
-<header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="打开目录">☰</button><a class="logo" href="../index.html"><span class="mark">AI</span><span>{name}<small>学习中心</small></span></a><div class="right"><a href="{('claude-code' if slug=='codex' else 'codex')}-guide.html">{'Claude Code' if slug=='codex' else 'Codex'} ↗</a><a href="../index.html">主题中心</a>{language_menu}<span class="review-date">{f"最近章节更新 {latest_review}" if slug=="claude-code" else f"核对至 {date}"}</span></div></header>
+<header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="打开目录">☰</button><a class="logo" href="../index.html"><span class="mark">AI</span><span>{name}<small>学习中心</small></span></a><div class="right"><a href="{('claude-code' if slug=='codex' else 'codex')}-guide.html">{'Claude Code' if slug=='codex' else 'Codex'} ↗</a><a href="../index.html">主题中心</a>{language_menu}<span class="review-date">最近章节更新 {latest_review}</span></div></header>
 <div class="progress" id="prog"></div>
 <nav class="sidebar" id="sidebar" aria-label="课程目录"><div class="course-progress"><strong id="courseProgress" aria-live="polite">0 / {len(chapters)} 章已完成</strong><progress id="courseProgressBar" max="{len(chapters)}" value="0" aria-label="学习完成进度"></progress><small>手动标记 · 保存在本浏览器</small></div><div class="side-filter"><input id="sideFilter" placeholder="查找章节…" aria-label="查找章节"></div>{''.join(links)}</nav>
 <main class="main"><div class="wrap"><div class="hero guide-hub" id="top"><div class="badge">{name} · 学习与实战</div><h1>你现在想完成什么？</h1><p class="lead">按任务直接进入，也可以沿学习地图由浅入深。</p><nav class="task-entrances" aria-label="按任务进入">{task_links}</nav>{finder}<div class="hero-meta"><span>{len(chapters)} 个学习单元</span><span>官方依据 · 社区经验 · 完整练习</span></div></div>
@@ -87,6 +87,7 @@ for slug in ('codex','claude-code'):
  for c in chapters:
   item={'id':c['id'],'label':c['title']}
   if c['group']!=last:item['group']=c['group'];last=c['group']
+  if c['id']=='dots':item.update(quick=True,quickLabel='Your dot 实战')
   if c['id'] in ('troubleshooting','config-auth','account-switch'):item.update(quick=True,quickLabel={'troubleshooting':'故障排查','config-auth':'配置入门','account-switch':'换账号'}[c['id']])
   entries.append(item)
  def replace(m):

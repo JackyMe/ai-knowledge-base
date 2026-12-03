@@ -560,7 +560,7 @@ const TOPICS = [
     title: "Codex 使用指南",
     desc: "Codex 从入门到实战：官方方法、社区经验、配置与换号、故障诊断、Figma 与 pen.dev 协作。",
     keywords: "Codex 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
-    meta: ["2026-10-23", "29 个学习单元", "官方 × 社区 × 实操"],
+    meta: ["2026-10-23", "30 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
     "id": "learning-paths",
@@ -678,6 +678,12 @@ const TOPICS = [
   {
     "id": "remote-work",
     "label": "本机、工作树、SSH 与云端：不要改错那份代码"
+  },
+  {
+    "id": "dots",
+    "label": "Your dot：持续跟进工作，再交给 Codex 实施",
+    "quick": true,
+    "quickLabel": "Your dot 实战"
   },
   {
     "id": "commands",
@@ -1100,7 +1106,7 @@ const TOPICS = [
   },
   {
     "id": "breaking",
-    "label": "已核对的 Codex 参数变化",
+    "label": "本轮更新与迁移",
     "quick": true,
     "quickLabel": "破坏性变更速查"
   },
