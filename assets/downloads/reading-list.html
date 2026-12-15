@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>阅读清单 · 练习成品</title>
+<style>
+  :root { color-scheme:light dark; --paper:#fff; --bg:#f1f5f2; --ink:#172c24; --accent:#126348; --line:#d7e2dc; --muted:#4b655c; }
+  @media(prefers-color-scheme:dark) {
+    :root { --paper:#192b23; --bg:#0e1d17; --ink:#e7f5ed; --line:#355447; --accent:#8ddfbe; --muted:#bdd0c7; }
+  }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); margin:0; font:16px/1.6 system-ui,sans-serif; }
+  main { width:min(100%,660px); margin:7vh auto; padding:0 18px; }
+  h1 { font-size:34px; margin:0; }
+  p { color:var(--muted); }
+  form, li, label, .controls { display:flex; align-items:center; gap:10px; }
+  .controls, li { justify-content:space-between; }
+  .controls { margin:16px 0; flex-wrap:wrap; }
+  input, button { font:inherit; color:inherit; }
+  button, label { cursor:pointer; min-height:44px; }
+  button { background:var(--paper); border:1px solid var(--line); border-radius:9px; padding:8px 14px; }
+  form button { background:var(--accent); color:var(--paper); }
+  input[type=text] { width:0; flex:1; min-width:0; padding:10px 14px; background:var(--paper); border:1px solid var(--line); border-radius:9px; }
+  input[type=checkbox] { width:19px; height:19px; flex:none; accent-color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  ul { padding:0; margin:0; list-style:none; background:var(--paper); border-radius:12px; }
+  li { padding:11px 14px; }
+  li+li { border-top:1px solid var(--line); }
+  li label { flex:1; overflow-wrap:anywhere; min-width:0; }
+  li input:checked+span { color:var(--muted); text-decoration:line-through; }
+  #warning { border-left:3px solid #bd752c; padding-left:12px; }
+  #empty { border:1px dashed var(--line); text-align:center; padding:32px 14px; border-radius:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>阅读清单</h1>
+  <p>试着添加《月亮》和《海边》，勾选第一本，再切换到未读列表。记录保存在当前浏览器。</p>
+  <form>
+    <input id="book" type="text" aria-label="书名" placeholder="输入书名" required>
+    <button>添加</button>
+  </form>
+  <p id="warning" role="alert" hidden></p>
+  <div class="controls">
+    <output id="counts" aria-live="polite"></output>
+    <label><input id="unread" type="checkbox">只看未读</label>
+  </div>
+  <ul aria-label="书目"></ul>
+  <p id="empty"></p>
+</main>
+<script>
+  const storageKey = 'ai-workshop.reading-list.v1';
+  const title = document.querySelector('#book');
+  const filter = document.querySelector('#unread');
+  const list = document.querySelector('ul');
+  const empty = document.querySelector('#empty');
+  const warning = document.querySelector('#warning');
+  let books = [];
+  let canSave = true;
+
+  function warn(message) {
+    warning.textContent = message;
+    warning.hidden = false;
+  }
+
+  try {
+    const raw = localStorage.getItem(storageKey);
+    const saved = raw === null ? [] : JSON.parse(raw);
+    if (!Array.isArray(saved) || !saved.every(book =>
+      book && typeof book.title === 'string' && typeof book.read === 'boolean' &&
+      typeof book.id === 'string' && book.id
+    ) || new Set(saved.map(book => book.id)).size !== saved.length) {
+      throw new Error('无法验证已有清单');
+    }
+    books = saved;
+  } catch {
+    canSave = false;
+    warn('无法读取原有清单。本次只能临时使用，原记录不会被覆盖。');
+  }
+
+  function save() {
+    if (canSave) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(books));
+        warning.hidden = true;
+      } catch {
+        warn('保存失败，刷新后本次更改可能丢失。');
+      }
+    }
+    render();
+  }
+
+  function render() {
+    const visible = books.filter(book => !filter.checked || !book.read);
+    list.replaceChildren();
+    document.querySelector('#counts').textContent =
+      '共 ' + books.length + ' 本 · 已读 ' + books.filter(book => book.read).length + ' 本';
+    empty.hidden = visible.length !== 0;
+    empty.textContent = books.length ? '没有未读书目。取消筛选即可查看全部。' : '清单是空的，添加第一本书吧。';
+
+    for (const book of visible) {
+      const item = document.createElement('li');
+      const label = document.createElement('label');
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = book.read;
+      const name = document.createElement('span');
+      name.textContent = book.title;
+      const remove = document.createElement('button');
+      remove.textContent = '删除';
+      remove.setAttribute('aria-label', '删除 ' + book.title);
+      check.addEventListener('change', () => {
+        book.read = check.checked;
+        const place = visible.indexOf(book);
+        save();
+        (list.children[place]?.querySelector('input') || filter).focus();
+      });
+      remove.addEventListener('click', () => {
+        const place = visible.indexOf(book);
+        // The displayed row number may differ from its position in the full list.
+        books = books.filter(entry => entry.id !== book.id);
+        save();
+        const next = list.children[place] || list.lastElementChild;
+        (next?.querySelector('button') || title).focus();
+      });
+      label.append(check, name);
+      item.append(label, remove);
+      list.append(item);
+    }
+  }
+  document.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const value = title.value.trim();
+    if (!value) {
+      title.value = '';
+      title.focus();
+      title.reportValidity();
+      return;
+    }
+    const id = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+    books.push({id, title:value, read:false});
+    save();
+    title.value = '';
+    title.focus();
+  });
+  filter.addEventListener('change', render);
+  render();
+</script>
+</body>
+</html>

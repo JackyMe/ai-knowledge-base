@@ -11,22 +11,26 @@
    featured: true 的条目置顶通栏突出显示。
    ------------------------------------------------------------ */
 const LEARN = [
+  {"href": "https://learn.chatgpt.com/training/walkthroughs/create-slides-and-docs", "tag": "OpenAI", "title": "写文档与幻灯片", "desc": "把会议材料整理成文档和演示稿，检查结构与可编辑性。"},
+  {"href": "https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/", "tag": "Government Analysis Function", "title": "图表验收清单", "desc": "核对单位、坐标、配色、标签和替代文本，避免图表误导读者。"},
+  {"href": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents", "tag": "Anthropic", "title": "怎样评估 AI 助手", "desc": "选择有代表性的任务，用实际结果检查工具调用和交付质量。"},
+
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "中文 · 系统教程", color: "#f59e0b", featured: true,
-    title: "AI 编程指南(stormzhang)",
+    title: "AI 编程指南 · stormzhang",
     desc: "从安装、登录到第一个编程任务的中文分步教程。",
     links: [
       { label: "GitHub 仓库", href: "https://github.com/stormzhang/ai-coding-guide" }
     ]
   },
   {
-    href: "https://code.claude.com/docs", icon: "📖", tag: "官方 · 第一信源", color: "#d9634a",
+    href: "https://code.claude.com/docs", icon: "📖", tag: "官方 · 产品文档", color: "#d9634a",
     title: "Claude Code 官方文档",
     desc: "按场景查找安装、权限、项目记忆与自动化配置。",
     links: [ { label: "Best Practices →", href: "https://code.claude.com/docs/en/best-practices" } ]
   },
   {
-    href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "官方 · 第一信源", color: "#0d9373",
+    href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "官方 · 产品文档", color: "#0d9373",
     title: "Codex 官方文档",
     desc: "CLI / IDE / Cloud 全形态权威参考;Config 与 Authentication 两章最常回查。",
     links: [ { label: "Best Practices →", href: "https://learn.chatgpt.com/guides/best-practices" } ]
@@ -56,133 +60,282 @@ const LEARN = [
    ------------------------------------------------------------ */
 const PATHS = [
   {
-    "title": "第一次使用 AI",
-    "desc": "从一条可执行的需求开始，交付一个能打开的小作品。",
+    "id": "start",
+    "title": "第一次用 AI",
+    "desc": "把零散记录变成能核对、能执行的清单。",
     "steps": [
       {
-        "label": "先判断任务是否合适",
-        "href": "topics/ai-leverage-guide.html",
-        "note": "明确交付物、可用材料和判断标准"
+        "href": "topics/ai-leverage-guide.html#map",
+        "label": "整理一份记录",
+        "note": "找出已经决定的事和未定项"
       },
       {
-        "label": "写好第一条提示",
-        "href": "topics/prompt-context-engineering.html",
-        "note": "把目标和约束写成几个可验证的动作"
+        "href": "topics/prompt-context-engineering.html#overview",
+        "label": "改好一句需求",
+        "note": "补充读者、范围和格式"
       },
       {
-        "label": "完成阅读清单网页",
+        "href": "topics/workshop.html#sources",
+        "label": "查证冲突",
+        "note": "比较 60 人与 42 人的出处"
+      },
+      {
+        "href": "topics/workshop.html#email",
+        "label": "写好对外邮件",
+        "note": "保留事实，避免意外承诺"
+      }
+    ]
+  },
+  {
+    "id": "report",
+    "title": "数据与汇报",
+    "desc": "从一张含重复行的 CSV，到三页有证据的汇报。",
+    "steps": [
+      {
+        "href": "topics/workshop.html#clean",
+        "label": "清洗报名表",
+        "note": "下载原表，核对 7 行变 4 条"
+      },
+      {
+        "href": "topics/workshop.html#metrics",
+        "label": "复算到场率",
+        "note": "改数字，比较 56% 和 65%"
+      },
+      {
+        "href": "topics/workshop.html#charts",
+        "label": "选图和单位",
+        "note": "分开人数和百分比"
+      },
+      {
+        "href": "topics/workshop.html#slides",
+        "label": "做三页 PPT",
+        "note": "一句判断配一项证据"
+      },
+      {
+        "href": "topics/workshop.html#review",
+        "label": "交付前找错",
+        "note": "查数字、样本和承诺"
+      }
+    ]
+  },
+  {
+    "id": "research",
+    "title": "调研与学习",
+    "desc": "练习核对材料、比较方案，最后用新问题检验理解。",
+    "steps": [
+      {
+        "href": "topics/google-ai-ecosystem.html#ch2-2",
+        "label": "准备资料",
+        "note": "标明版本和来源"
+      },
+      {
+        "href": "topics/google-ai-ecosystem.html#ch2-1",
+        "label": "回到原文",
+        "note": "在笔记本里核对依据"
+      },
+      {
+        "href": "topics/workshop.html#decision",
+        "label": "比较三个方案",
+        "note": "先筛硬条件，再看成本"
+      },
+      {
+        "href": "topics/workshop.html#study",
+        "label": "闭卷自测",
+        "note": "换一组数字，看能否解释"
+      }
+    ]
+  },
+  {
+    "id": "code",
+    "title": "做一个网页",
+    "desc": "从阅读清单到可复现的缺陷，走完开发与验收。",
+    "steps": [
+      {
+        "href": "topics/codex-guide.html#setup",
+        "label": "准备工作区",
+        "note": "确认安装、账号与目录"
+      },
+      {
         "href": "topics/codex-guide.html#first-task",
-        "note": "在浏览器里添加、删除并刷新检查"
+        "label": "做阅读清单",
+        "note": "添加、删除、刷新"
       },
       {
-        "label": "复查实际操作",
+        "href": "topics/codex-guide.html#feature-workflow",
+        "label": "增加筛选",
+        "note": "保留原有记录"
+      },
+      {
+        "href": "topics/codex-guide.html#bug-workflow",
+        "label": "定位并修复",
+        "note": "用原始输入复测"
+      },
+      {
         "href": "topics/ai-browser-computer-use.html#overview",
-        "note": "用另一组输入复测，记录失效环节"
+        "label": "练习浏览器验收",
+        "note": "再用本站练一次真实交互"
       }
     ]
   },
   {
-    "title": "接手已有项目",
-    "desc": "先理解旧行为，再做一次有证据的修改。",
+    "id": "design",
+    "title": "设计与创作",
+    "desc": "把设计要求交给 AI，再检查视觉与使用状态。",
     "steps": [
       {
-        "label": "读懂已有代码",
-        "href": "topics/claude-code-guide.html#safe-change-workflow",
-        "note": "找入口、调用链和需要保留的行为"
+        "href": "topics/ai-ui-design-collab.html#cases",
+        "label": "定义页面状态",
+        "note": "找出缺失的交互"
       },
       {
-        "label": "下载练习项目",
-        "href": "topics/claude-code-guide.html#existing-code-lab",
-        "note": "用已有测试和新增验收检查改动"
+        "href": "topics/gpt-image-guide.html#prompt-framework",
+        "label": "写图像需求",
+        "note": "说明构图、文字与约束"
       },
       {
-        "label": "让复杂任务持续到验收",
-        "href": "topics/codex-guide.html#automation",
-        "note": "写清完成条件，了解 Persistent 的适用范围"
+        "href": "topics/pencil-docs-zh.html#components",
+        "label": "复用组件",
+        "note": "看懂实例与源组件"
       },
       {
-        "label": "跨会话交接",
-        "href": "topics/claude-code-guide.html#scratchpad-workflow",
-        "note": "让下一次工作从已核实的结果接着走"
-      }
-    ]
-  },
-  {
-    "title": "从设计稿到发布",
-    "desc": "用真实设计验证布局，再检查发布环境。",
-    "steps": [
-      {
-        "label": "设计协作",
-        "href": "topics/ai-ui-design-collab.html",
-        "note": "确认状态、尺寸和组件约束"
-      },
-      {
-        "label": "用 Figma 节点实现页面",
         "href": "topics/codex-guide.html#design-workflow",
-        "note": "对照参考图检查间距、字体与交互"
+        "label": "从 Figma 落地",
+        "note": "按节点实现界面"
       },
       {
-        "label": "用 pen.dev 调整组件",
-        "href": "topics/claude-code-guide.html#pencil-workflow",
-        "note": "有 .pen 文件时按此分支操作"
-      },
-      {
-        "label": "验证浏览器行为",
-        "href": "topics/ai-browser-computer-use.html#production-sops",
-        "note": "检查窄屏、刷新和返回路径"
-      },
-      {
-        "label": "部署与回退",
-        "href": "topics/ops-basics.html#stage4",
-        "note": "核对目标环境、发布结果和恢复方法"
-      },
-      {
-        "label": "用 Docker 统一运行环境",
-        "href": "topics/docker/01-intro.html",
-        "note": "按需学习镜像、容器、存储和部署"
+        "href": "topics/ai-ui-design-collab.html#verify",
+        "label": "验证视觉效果",
+        "note": "比较目标尺寸与不同状态"
       }
     ]
   },
   {
-    "title": "升级和排错",
-    "desc": "从症状出发，区分版本、账号、模型和项目配置。",
+    "id": "fix",
+    "title": "排错与恢复",
+    "desc": "从错误现象查到配置来源，再复测原来的任务。",
     "steps": [
       {
-        "label": "核对版本变化",
-        "href": "topics/toolchain-changelog.html#breaking",
-        "note": "找出当前工作流真正受影响的部分"
+        "href": "topics/env-auth-clinic.html#overview",
+        "label": "按症状选入口",
+        "note": "区分安装、登录与连接"
       },
       {
-        "label": "排查环境与登录",
-        "href": "topics/env-auth-clinic.html",
-        "note": "确认在哪个客户端、哪个账号出现错误"
+        "href": "topics/env-auth-clinic.html#diagnose",
+        "label": "查环境与路径",
+        "note": "找到实际生效的客户端"
       },
       {
-        "label": "确认第三方模型是否生效",
-        "href": "topics/codex-guide.html#third-party-models",
-        "note": "按五步练习核验文件读取、计算和实际用量"
+        "href": "topics/env-auth-clinic.html#cases",
+        "label": "读一份排查记录",
+        "note": "比较原因与表象"
       },
       {
-        "label": "排查 Claude Code 自定义配置",
-        "href": "topics/claude-code-guide.html#config-debug",
-        "note": "用同一输入比较普通启动与安全模式"
+        "href": "topics/env-auth-clinic.html#reset",
+        "label": "恢复与复测",
+        "note": "只改已确认的原因"
+      }
+    ]
+  },
+  {
+    "id": "ship",
+    "title": "从项目到上线",
+    "desc": "接手现有项目，练习改动、检查和上线后跟进。",
+    "steps": [
+      {
+        "href": "topics/claude-code-guide.html#existing-code-lab",
+        "label": "修改旧项目",
+        "note": "下载练习，验证新旧行为"
       },
       {
-        "label": "跟踪后续变化",
+        "href": "topics/ai-browser-computer-use.html#production-sops",
+        "label": "编写回归检查",
+        "note": "重跑一个操作流程"
+      },
+      {
+        "href": "topics/ops-basics.html#stage4",
+        "label": "了解部署",
+        "note": "核对环境与恢复方式"
+      },
+      {
         "href": "topics/codex-guide.html#dots",
-        "note": "设置有期限和通知条件的跟进任务"
+        "label": "安排后续跟进",
+        "note": "限定周期、来源和停止条件"
       }
     ]
   }
 ];
 
 const TOPICS = [
+  /* workshop:start */
+  {
+    "href": "topics/workshop.html",
+    "title": "AI 办公与学习实战",
+    "desc": "从原始材料到可核查的报告。练习表格清洗、调研、邮件、PPT 和错题复习。",
+    "tag": "办公与学习",
+    "keywords": "Excel CSV 数据分析 百分点 笔记 决策 选型 复盘 写作 制图",
+    "sections": [
+      {
+        "id": "brief",
+        "label": "把模糊需求变成可以交付的任务",
+        "group": "理清需求和证据"
+      },
+      {
+        "id": "sources",
+        "label": "核对多份资料，解决数字冲突"
+      },
+      {
+        "id": "clean",
+        "label": "清洗 Excel 或 CSV，找出重复和缺失",
+        "group": "整理与分析数据",
+        "quick": true,
+        "quickLabel": "清洗表格"
+      },
+      {
+        "id": "metrics",
+        "label": "算对到场率，识别平均数陷阱"
+      },
+      {
+        "id": "feedback",
+        "label": "分析用户反馈，保留少数意见"
+      },
+      {
+        "id": "charts",
+        "label": "选对图表，让标题、数据和坐标一致"
+      },
+      {
+        "id": "decision",
+        "label": "比较报价，写一页决策备忘",
+        "group": "从分析到交付"
+      },
+      {
+        "id": "email",
+        "label": "把内部讨论改成对外邮件",
+        "quick": true,
+        "quickLabel": "写邮件"
+      },
+      {
+        "id": "slides",
+        "label": "做三页 PPT，先把结论写成页标题",
+        "quick": true,
+        "quickLabel": "做 PPT"
+      },
+      {
+        "id": "study",
+        "label": "让 AI 当教练，检查自己是否真的会了",
+        "group": "复习与验收"
+      },
+      {
+        "id": "review",
+        "label": "验收整份报告，留下下次能复用的检查"
+      }
+    ]
+  },
+  /* workshop:end */
   {
     href: "topics/pencil-docs-zh.html", icon: "📘", tag: "设计与创作", color: "#5b5bf6",
-    title: "Pencil 文档指南",
+    title: "pen.dev（Pencil）操作手册",
     desc: "查阅 Pencil 的界面、设计文件与常用操作。",
     keywords: "pencil 设计 pen 文件 组件 变量 快捷键 安装 激活 导入 导出 cli 画布",
-    meta: ["16 个页面", "含官方视频", "基于 2026-07-27 版"],
     sections: [
   {
     "id": "installation",
@@ -199,12 +352,12 @@ const TOPICS = [
   },
   {
     "id": "pen-files",
-    "label": ".pen 文件",
+    "label": ".pen 文件、草稿与恢复",
     "group": "核心概念"
   },
   {
     "id": "design-as-code",
-    "label": "设计即代码 Design as Code"
+    "label": "把设计与代码放在同一次评审里"
   },
   {
     "id": "interface",
@@ -212,15 +365,17 @@ const TOPICS = [
   },
   {
     "id": "variables",
-    "label": "变量 Variables"
+    "label": "变量与主题：同一个按钮切换两套颜色"
   },
   {
     "id": "components",
-    "label": "组件 Components"
+    "label": "组件实操：两个按钮共享样式，各自保留文案",
+    "quick": true,
+    "quickLabel": "复用组件"
   },
   {
     "id": "slots",
-    "label": "插槽 Slots"
+    "label": "插槽：同一张卡片里放不同操作"
   },
   {
     "id": "code-on-canvas",
@@ -228,7 +383,7 @@ const TOPICS = [
   },
   {
     "id": "design-libraries",
-    "label": "设计库 Design Libraries"
+    "label": "跨文件复用与库更新"
   },
   {
     "id": "import-export",
@@ -246,7 +401,9 @@ const TOPICS = [
   {
     "id": "troubleshooting",
     "label": "故障排查",
-    "group": "疑难解答"
+    "group": "疑难解答",
+    "quick": true,
+    "quickLabel": "连接排错"
   },
   {
     "id": "pen-format",
@@ -261,33 +418,36 @@ const TOPICS = [
   },
   {
     href: "topics/pencil-claude-code-best-practices.html", icon: "⚡", tag: "设计与创作", color: "#0ea5e9",
-    title: "Pencil × Claude Code 实践",
+    title: "pen.dev × Claude Code 实战",
     desc: "从设计稿到代码，了解 Pencil 与 Claude Code 的协作流程。",
     keywords: "pencil claude 工作流 提示词 prompt 设计系统 避坑 案例 最佳实践",
-    meta: ["9+ 来源", "16 张实测截图", "2026-07 聚合"],
     sections: [
   {
     "id": "intro",
-    "label": "为什么是 pen.dev + Claude Code",
+    "label": "先拿到可以验收的三个结果",
     "group": "导读"
   },
   {
     "id": "setup",
     "label": "环境搭建标准流程",
-    "group": "上手"
+    "group": "上手",
+    "quick": true,
+    "quickLabel": "连接工具"
   },
   {
     "id": "workflows",
-    "label": "四种核心工作流"
+    "label": "四步实战：商品卡片从画布到运行页面"
   },
   {
     "id": "prompts",
     "label": "实战提示词范例集",
-    "group": "实战"
+    "group": "实战",
+    "quick": true,
+    "quickLabel": "实操模板"
   },
   {
     "id": "design-system",
-    "label": "设计系统工程化"
+    "label": "从第二处复用开始建组件库"
   },
   {
     "id": "prompt-patterns",
@@ -300,11 +460,11 @@ const TOPICS = [
   },
   {
     "id": "pitfalls",
-    "label": "避坑清单"
+    "label": "从实际症状找到出错的那一层"
   },
   {
     "id": "cases",
-    "label": "真实案例研究"
+    "label": "项目复盘：筛选效率和组件复用"
   },
   {
     "id": "resources",
@@ -318,61 +478,64 @@ const TOPICS = [
     title: "AI 与 UI 设计协作",
     desc: "串联设计工具、组件规范与实现验收，建立完整的 UI 工作流。",
     keywords: "figma pencil.dev stitch galileo v0 claude code codex mcp 设计 token variables compose material3 配色 主题 android 视觉回归 paparazzi roborazzi 截图 协同 设计系统 双向同步 配色 字体 间距 圆角 暗色 dynamic color material you auto layout dev mode code connect style dictionary",
-    meta: ["3 入口", "5 步 Android 流水线", "Paparazzi/Roborazzi 双回归", "2026-08 核对"],
     sections: [
   {
     "id": "intro",
-    "label": "全景:为什么 2026 年这件事突然变得\"非做不可\"",
+    "label": "从一个按钮判断设计是否交付",
     "group": "导读"
   },
   {
     "id": "map",
-    "label": "设计端工具地图:五种角色,不要选错",
+    "label": "按现有材料选择协作方式",
     "group": "工具地图"
   },
   {
     "id": "consume",
-    "label": "AI 编码代理如何\"看到\"设计:三种通道"
+    "label": "节点、文件、截图分别能证明什么"
   },
   {
     "id": "pipeline",
-    "label": "Android 端到端:五步流水线",
+    "label": "Android 项目从接稿到交付的五步",
     "group": "Android 端到端"
   },
   {
     "id": "tokens",
-    "label": "Figma → Material 3 Token:一条标准桥"
+    "label": "把设计变量映射到项目主题"
   },
   {
     "id": "compose",
-    "label": "Compose 代码生成与回写:AI 改 UI 的纪律"
+    "label": "Compose 实现：显示状态，向上交付点击"
   },
   {
     "id": "verify",
-    "label": "真机/虚拟截图回归:AI 改 UI 后的保险栓",
-    "group": "质量与回归"
+    "label": "验收清单：截图、点击与无障碍",
+    "group": "质量与回归",
+    "quick": true,
+    "quickLabel": "截图验收"
   },
   {
     "id": "sync",
-    "label": "双向同步:让设计系统真正\"活\"起来"
+    "label": "设计变更后，怎样让实现跟上"
   },
   {
     "id": "cases",
-    "label": "示例：商品详情页的设计到实现",
-    "group": "实战"
+    "label": "完整案例：商品详情页的加购按钮",
+    "group": "实战",
+    "quick": true,
+    "quickLabel": "工程案例"
   },
   {
     "id": "antipatterns",
-    "label": "反模式与避坑清单"
+    "label": "返工时先查什么"
   },
   {
     "id": "prompts",
-    "label": "提示词模板库(可直接复制)",
+    "label": "可复制的设计交接与纠偏任务",
     "group": "附录"
   },
   {
     "id": "ios-web",
-    "label": "跨端落地:iOS × Web(把正文 Android 那条流水线照搬)"
+    "label": "同一个加购动作，怎样迁移到 iOS 和 Web"
   },
   {
     "id": "resources",
@@ -389,24 +552,24 @@ const TOPICS = [
     sections: [
   {
     "id": "learning-paths",
-    "label": "从任务选起点，按需补齐步骤",
+    "label": "按目标选课：第一次交付、排错与进阶",
     "group": "01 起步与认知"
   },
   {
     "id": "mental-model",
-    "label": "先分清：模型、客户端、账号和工作目录"
+    "label": "我在哪台电脑、哪个文件夹里工作？"
   },
   {
     "id": "setup",
-    "label": "安装与首次登录：先跑通，再定制"
+    "label": "安装、登录，在自己的电脑上跑通第一条请求"
   },
   {
     "id": "first-task",
-    "label": "第一个完整练习：做出一个能检查的网页"
+    "label": "第一份作品：做出阅读清单，刷新后还能用"
   },
   {
     "id": "official-practice",
-    "label": "官方最佳方法：把目标与验证一起交给它",
+    "label": "官方方法实操：把一句需求变成可验收的任务",
     "group": "02 把工具用好"
   },
   {
@@ -419,7 +582,7 @@ const TOPICS = [
   },
   {
     "id": "context",
-    "label": "上下文管理：让它记住真正重要的东西"
+    "label": "任务太长或中断：压缩、重开与继续的选择"
   },
   {
     "id": "scratchpad-workflow",
@@ -427,7 +590,7 @@ const TOPICS = [
   },
   {
     "id": "project-rules",
-    "label": "CLAUDE.md：写清项目约定、入口与验证命令",
+    "label": "CLAUDE.md 怎么写：用一份真实项目说明做验证",
     "group": "03 配置与账号"
   },
   {
@@ -438,7 +601,7 @@ const TOPICS = [
   },
   {
     "id": "config-examples",
-    "label": "最小配置练习：每一行都说得清楚"
+    "label": "三次启动看懂配置：默认、临时调整、恢复"
   },
   {
     "id": "account-switch",
@@ -475,16 +638,16 @@ const TOPICS = [
   },
   {
     "id": "model-cost",
-    "label": "模型与成本：选能稳定完成任务的组合",
+    "label": "选模型与推理强度：用同一个任务比较总成本",
     "group": "05 实战与进阶"
   },
   {
     "id": "bug-workflow",
-    "label": "实战一：修 Bug，从复现走到根因"
+    "label": "复现实验：为什么点删除却删了另一本书？"
   },
   {
     "id": "feature-workflow",
-    "label": "实战二：从一句需求到可以交付的小功能"
+    "label": "给阅读清单加筛选：从需求到四步验收"
   },
   {
     "id": "existing-code-lab",
@@ -503,7 +666,7 @@ const TOPICS = [
   },
   {
     "id": "tool-stack",
-    "label": "更多组合：终端、Git、浏览器、文档与数据"
+    "label": "终端、Git 与浏览器：怎样独立复查交付"
   },
   {
     "id": "extensions",
@@ -528,7 +691,7 @@ const TOPICS = [
   },
   {
     "id": "commands",
-    "label": "命令速查：终端与会话分别怎么用",
+    "label": "命令速查：每行一条，按输入位置查找",
     "group": "08 速查与更新"
   },
   {
@@ -550,7 +713,9 @@ const TOPICS = [
   {
     "id": "overview",
     "label": "先做一次搜索验收",
-    "group": "开始一次验收"
+    "group": "开始一次验收",
+    "quick": true,
+    "quickLabel": "首次验收"
   },
   {
     "id": "architecture-duel",
@@ -614,12 +779,14 @@ const TOPICS = [
   },
   {
     "id": "production-sops",
-    "label": "完整练习：自动检查搜索与返回"
+    "label": "完整练习：自动检查搜索与返回",
+    "group": "完整练习与排错",
+    "quick": true,
+    "quickLabel": "完整脚本"
   },
   {
     "id": "safety-sandboxing",
-    "label": "隔离测试数据与重复执行",
-    "group": "完整练习与排错"
+    "label": "隔离测试数据与重复执行"
   },
   {
     "id": "faq-resources",
@@ -636,24 +803,24 @@ const TOPICS = [
     sections: [
   {
     "id": "learning-paths",
-    "label": "从任务选起点，按需补齐步骤",
+    "label": "按目标选课：第一次交付、排错与进阶",
     "group": "01 起步与认知"
   },
   {
     "id": "overview",
-    "label": "先分清：模型、客户端、账号和工作目录"
+    "label": "我在哪台电脑、哪个文件夹里工作？"
   },
   {
     "id": "setup",
-    "label": "安装与首次登录：先跑通，再定制"
+    "label": "安装、登录，在自己的电脑上跑通第一条请求"
   },
   {
     "id": "first-task",
-    "label": "第一个完整练习：做出一个能检查的网页"
+    "label": "第一份作品：做出阅读清单，刷新后还能用"
   },
   {
     "id": "official-practice",
-    "label": "官方最佳方法：把目标与验证一起交给它",
+    "label": "官方方法实操：把一句需求变成可验收的任务",
     "group": "02 把工具用好"
   },
   {
@@ -662,11 +829,11 @@ const TOPICS = [
   },
   {
     "id": "context",
-    "label": "上下文管理：让它记住真正重要的东西"
+    "label": "任务太长或中断：压缩、重开与继续的选择"
   },
   {
     "id": "project-rules",
-    "label": "AGENTS.md：写清项目约定、入口与验证命令",
+    "label": "AGENTS.md 怎么写：用一份真实项目说明做验证",
     "group": "03 配置与账号"
   },
   {
@@ -677,7 +844,7 @@ const TOPICS = [
   },
   {
     "id": "config-examples",
-    "label": "最小配置练习：每一行都说得清楚"
+    "label": "三次启动看懂配置：默认、临时调整、恢复"
   },
   {
     "id": "account-switch",
@@ -699,7 +866,7 @@ const TOPICS = [
   },
   {
     "id": "profiles",
-    "label": "多个任务配置：用 profile，而不是反复覆盖主文件"
+    "label": "配置两种工作方式：只读审阅与日常开发"
   },
   {
     "id": "troubleshooting",
@@ -719,11 +886,11 @@ const TOPICS = [
   },
   {
     "id": "bug-workflow",
-    "label": "实战一：修 Bug，从复现走到根因"
+    "label": "复现实验：为什么点删除却删了另一本书？"
   },
   {
     "id": "feature-workflow",
-    "label": "实战二：从一句需求到可以交付的小功能"
+    "label": "给阅读清单加筛选：从需求到四步验收"
   },
   {
     "id": "design-workflow",
@@ -736,7 +903,7 @@ const TOPICS = [
   },
   {
     "id": "tool-stack",
-    "label": "更多组合：终端、Git、浏览器、文档与数据"
+    "label": "终端、Git 与浏览器：怎样独立复查交付"
   },
   {
     "id": "extensions",
@@ -759,7 +926,7 @@ const TOPICS = [
   },
   {
     "id": "commands",
-    "label": "命令速查：终端与会话分别怎么用",
+    "label": "命令速查：每行一条，按输入位置查找",
     "group": "08 速查与更新"
   },
   {
@@ -775,71 +942,69 @@ const TOPICS = [
   {
     href: "topics/gpt-image-guide.html", icon: "🎨", tag: "设计与创作", color: "#7c3aed",
     title: "GPT 图像生成指南",
-    desc: "学习图像生成、编辑与提示词组织，查阅常见问题和使用边界。",
+    desc: "从构图草案到局部编辑，检查中文文字、版式、一致性与交付规格。",
     keywords: "图像生成 image generation dall-e gpt-4o 提示词 prompt 风格 style 文字渲染 text rendering 图片编辑 editing 透明背景 png 吉卜力 ghibli 像素画 pixel art logo 设计 ui 电商 产品图 信息图 infographic 社交媒体 表情包 贴纸 版权 copyright 安全 safety midjourney stable diffusion 对比 comparison 角色一致性 character consistency seed custom gpt image 2.0 2.5",
-    meta: ["模型与接口边界", "六要素框架", "15+ 场景模板", "交付前检查", "核对至 2026-09-10"],
     sections: [
   {
     "id": "evolution",
-    "label": "图像模型与接口选择",
-    "group": "认知与进化"
-  },
-  {
-    "id": "subscription",
-    "label": "用量与费用如何核对"
+    "label": "从一张活动海报开始",
+    "group": "从第一张图到交付"
   },
   {
     "id": "prompt-framework",
-    "label": "六要素提示词框架",
-    "group": "提示词工程"
-  },
-  {
-    "id": "prompt-advanced",
-    "label": "提示词进阶心法"
-  },
-  {
-    "id": "style-control",
-    "label": "风格控制与视觉词汇表",
-    "quick": true,
-    "quickLabel": "风格词汇速查",
-    "group": "风格与控制"
+    "label": "三轮做完一张可交付的海报"
   },
   {
     "id": "text-rendering",
-    "label": "文字渲染攻略"
+    "label": "中文、数字、图表：怎样避免成片出错",
+    "quick": true,
+    "quickLabel": "文字排版"
   },
   {
     "id": "image-editing",
-    "label": "图像编辑与多轮迭代",
-    "group": "图像编辑"
+    "label": "局部重绘：如何减少改一处、坏三处",
+    "quick": true,
+    "quickLabel": "局部修改"
+  },
+  {
+    "id": "prompt-advanced",
+    "label": "如何把“高级一点”改成能执行的要求",
+    "group": "按问题查方法"
+  },
+  {
+    "id": "style-control",
+    "label": "风格词典：同一构图，比较四种视觉语言"
   },
   {
     "id": "consistency",
-    "label": "角色与风格一致性"
+    "label": "系列图如何保持主体和风格一致"
   },
   {
     "id": "scenarios",
-    "label": "15+ 实战场景 Prompt 模板",
+    "label": "16 个可复制的场景模板",
     "quick": true,
-    "quickLabel": "场景 Prompt 模板",
-    "group": "实战场景"
+    "quickLabel": "图像模板"
   },
   {
     "id": "expert-tricks",
-    "label": "提高可控性的实用方法"
-  },
-  {
-    "id": "comparison",
-    "label": "用同一任务比较工具",
-    "group": "对比与合规"
-  },
-  {
-    "id": "safety-copyright",
-    "label": "交付前检查"
+    "label": "按失败现象改提示词"
   },
   {
     "id": "resources",
-    "label": "资源索引与延伸阅读"
+    "label": "开发接入：模型、参数与请求样例",
+    "group": "选型、开发与验收"
+  },
+  {
+    "id": "subscription",
+    "label": "一张可用图片到底花了多少"
+  },
+  {
+    "id": "comparison",
+    "label": "同一份素材，怎样比较不同模型"
+  },
+  {
+    "id": "safety-copyright",
+    "label": "发布前的最后一次检查"
   }
 ]
   },
@@ -848,87 +1013,92 @@ const TOPICS = [
     title: "环境与登录排查",
     desc: "按症状查找 CLI 安装、认证、网络与环境配置问题。",
     keywords: "登录 报错 环境 变量 换电脑 多账号 共用 会员 订阅 invalid api key 401 403 429 529 限流 额度 usage limit 计费 auth 认证 凭证 重置 修复 排查 诊断 keychain 钥匙串 代理 proxy ssh 容器 ci token vs code 扩展 windows node 版本 案例 复盘 credit balance wsl econnreset 超时",
-    meta: ["对症快查", "五层诊断法", "3 级重置", "2026-07-18 核对"],
     sections: [
   {
     "id": "overview",
-    "label": "对症快查 + 问题地图",
-    "group": "方法论"
+    "label": "从第一条报错选检查入口",
+    "group": "先定位"
   },
   {
     "id": "diagnose",
-    "label": "五层诊断：先确认来源，再做最小修改"
+    "label": "先确认运行位置、实际程序和设置来源",
+    "quick": true,
+    "quickLabel": "自查环境"
   },
   {
     "id": "claude-cred",
-    "label": "Claude Code · 认证与凭据入口",
+    "label": "Claude Code 换号后，为什么还在走 API",
     "group": "Claude Code"
   },
   {
     "id": "claude-config",
-    "label": "Claude Code · 设置文件与字段入口"
+    "label": "Claude Code 设置不生效：找到覆盖它的文件"
   },
   {
     "id": "claude-er",
-    "label": "Claude Code · 分层排错入口"
+    "label": "Claude Code 401、403、429 和插件失灵",
+    "quick": true,
+    "quickLabel": "Claude 报错"
   },
   {
     "id": "codex-cred",
-    "label": "Codex · 认证与凭据入口",
+    "label": "Codex 已登录，为什么请求仍走别处",
     "group": "Codex"
   },
   {
     "id": "codex-config",
-    "label": "Codex · config.toml 配置专题"
+    "label": "Codex 配置不生效：项目、profile 和用户默认"
   },
   {
     "id": "codex-er",
-    "label": "Codex · 分层排错入口"
+    "label": "Codex 启动失败、协议错误或连接中断",
+    "quick": true,
+    "quickLabel": "Codex 报错"
   },
   {
     "id": "shared",
-    "label": "剧本 A · 共用电脑 / 接手\"别人配置过\"的电脑",
-    "group": "场景剧本"
+    "label": "使用共享电脑：确认身份后再开始任务",
+    "group": "不同环境"
   },
   {
     "id": "machines",
-    "label": "剧本 B · 换电脑 / 多机漫游"
+    "label": "换电脑：哪些内容可以复用，哪些要重建"
   },
   {
     "id": "headless",
-    "label": "剧本 C · SSH / 容器 / 无头机 / CI"
+    "label": "SSH、容器和 CI：先分清登录发生在哪里"
   },
   {
     "id": "cases",
-    "label": "案例复盘:从症状到根因",
-    "group": "实战复盘"
+    "label": "四个排查示例：什么证据能缩小范围",
+    "group": "修复与复核"
   },
   {
     "id": "reset",
-    "label": "可恢复的排查与重置",
-    "group": "终极方案"
+    "label": "只撤销出错的那一项"
   },
   {
     "id": "map",
-    "label": "双工具概念对照 + 资源索引"
+    "label": "双工具命令与配置位置速查"
   }
 ]
   },
   {
     href: "topics/android-crash-anr.html", icon: "⚡", tag: "问题排查", color: "#65a30d",
     title: "Android Crash 与 ANR 排查",
-    desc: "结合日志、源码与 AI 辅助，定位 Android 崩溃和无响应问题。",
+    desc: "用原始日志、版本、堆栈和时间线验证闪退与无响应的真实触发条件。",
     keywords: "android anr crash 崩溃 卡顿 稳定性 firebase play console native 堆栈 日志 排查",
-    meta: ["12 章渐进式", "20+ 崩溃图鉴", "原创 AI Skill", "2026-07 核对"],
     sections: [
   {
     "id": "overview",
-    "label": "全景与方法论",
+    "label": "先判断事件类型，再选证据",
     "group": "入门 · 建立地图"
   },
   {
     "id": "read-crash",
-    "label": "第一课:读懂一次崩溃"
+    "label": "第一课:读懂一次崩溃",
+    "quick": true,
+    "quickLabel": "读崩溃栈"
   },
   {
     "id": "crash-catalog",
@@ -937,7 +1107,9 @@ const TOPICS = [
   },
   {
     "id": "anr",
-    "label": "ANR 深入：从主线程快照追到阻塞源"
+    "label": "ANR 排查：从超时类型追到阻塞源",
+    "quick": true,
+    "quickLabel": "ANR 分析"
   },
   {
     "id": "native",
@@ -946,7 +1118,7 @@ const TOPICS = [
   {
     "id": "toolbox",
     "label": "工具箱与用法：先问证据在哪",
-    "group": "武器库"
+    "group": "取证工具"
   },
   {
     "id": "consoles",
@@ -959,11 +1131,13 @@ const TOPICS = [
   {
     "id": "detective",
     "label": "疑难杂症侦查术：把不可观测变成可验证",
-    "group": "大神 · 疑难与AI"
+    "group": "疑难问题与 AI 复核"
   },
   {
     "id": "ai-method",
-    "label": "AI 结合：证据质量决定排查上限"
+    "label": "AI 结合：证据质量决定排查上限",
+    "quick": true,
+    "quickLabel": "AI 辅助排查"
   },
   {
     "id": "ai-workflow",
@@ -978,199 +1152,209 @@ const TOPICS = [
   {
     href: "topics/ai-leverage-guide.html", icon: "🧭", tag: "AI 入门与方法", color: "#7c3aed",
     title: "AI 入门与应用方法",
-    desc: "认识 AI 的适用场景与能力边界，从具体任务建立使用方法。",
+    desc: "把五条会议记录改成行动清单，再学习如何查证、写通知和安排时间。",
     keywords: "ai 能干什么 有什么用 提效 效率 场景 用法 写作 文档 周报 调研 学习 入门 数据 分析 自动化 生活 心法 提示词 prompt 误区 新手 学ai 怎么学 选工具 对比 gemini chatgpt claude codex deep research 深度调研 vibe coding",
-    meta: ["8 大场景", "7 条心法", "7 个实例", "2026-07 调研"],
     sections: [
   {
     "id": "map",
-    "label": "全景地图:AI 擅长什么、不擅长什么",
-    "group": "认知"
+    "label": "第一次试用：把五句话整理成行动清单",
+    "group": "动手起步",
+    "quick": true,
+    "quickLabel": "会议纪要"
   },
   {
     "id": "matrix",
-    "label": "场景 × 收益矩阵:哪里提效最猛"
-  },
-  {
-    "id": "coding",
-    "label": "编程场景最佳范式(Claude Code / Codex)",
-    "group": "场景范式"
-  },
-  {
-    "id": "writing",
-    "label": "写作与文档场景范式"
-  },
-  {
-    "id": "research",
-    "label": "调研与学习场景范式"
-  },
-  {
-    "id": "data-auto",
-    "label": "数据与自动化场景范式"
-  },
-  {
-    "id": "life",
-    "label": "生活与自我管理场景范式"
+    "label": "挑任务：先选你能检查对错的事"
   },
   {
     "id": "tools",
-    "label": "按任务和环境选工具",
-    "group": "选型"
+    "label": "怎么选工具：聊天、联网、文件还是编程助手"
+  },
+  {
+    "id": "writing",
+    "label": "写通知和周报：同一组事实，写给不同的人",
+    "group": "常用工作",
+    "quick": true,
+    "quickLabel": "通知与周报"
+  },
+  {
+    "id": "research",
+    "label": "做调研：用原文解决相互冲突的答案"
+  },
+  {
+    "id": "data-auto",
+    "label": "分析表格：去重、取消与人数对账"
+  },
+  {
+    "id": "life",
+    "label": "做计划：用时间和资源检验可行性",
+    "quick": true,
+    "quickLabel": "排计划"
+  },
+  {
+    "id": "coding",
+    "label": "做第一个网页：先让一个动作跑通"
   },
   {
     "id": "principles",
-    "label": "通用心法七条(跨场景通用)",
-    "group": "内功"
+    "label": "回答不对，怎样只纠正出错的那一步",
+    "group": "复核与复用"
   },
   {
     "id": "cases",
-    "label": "真实实例集:每个场景一个可复刻模板"
+    "label": "组合练习：用三份材料做一项决定"
   },
   {
     "id": "learning-path",
-    "label": "普通人学习路径:从零到熟练",
-    "group": "上手"
+    "label": "把第一次成功变成下次还能用的流程"
   },
   {
     "id": "resources",
-    "label": "资源索引（按来源类型与使用场景）"
+    "label": "按卡点继续学：从模板到可运行项目"
   }
 ]
   },
   {
     href: "topics/prompt-context-engineering.html", icon: "🎯", tag: "AI 入门与方法", color: "#0891b2",
     title: "提示词与上下文工程",
-    desc: "组织任务目标、约束与上下文，借助模板和案例改善输出。",
+    desc: "用具体错例练习改写，按交付物查找 12 种提示模板和对应检查方法。",
     keywords: "提示词 prompt 上下文 context 工程 写提示 怎么问 few-shot 示例 思维链 cot xml 角色 预填充 json 结构化 输出 系统提示 system claude.md agents.md 压缩 子代理 模板 幻觉 评估 反模式 玄学 注意力 多模态 图片 pdf 截图 视觉 vision rag 检索增强 引用 citations gpt gemini 模型差异 token 经济学 缓存 caching 成本 注入 injection 安全 owasp 案例 版本管理 a/b测试 模型路由 routing 自动切换 路由器 router litellm routellm 级联 cascade",
-    meta: ["7 大技法对照", "12 式模板", "6 个完整案例", "模型路由现状核查", "2026-07 官方核对"],
     sections: [
   {
     "id": "overview",
-    "label": "全景:从提示词工程到上下文工程",
-    "group": "认知"
+    "label": "先改一条提示词，看看结果为什么变了",
+    "group": "把需求说准"
   },
   {
     "id": "basics",
-    "label": "基础七技法(每个配 ❌/✅ 对照)",
-    "group": "技法"
-  },
-  {
-    "id": "structured",
-    "label": "结构化输出与格式控制"
-  },
-  {
-    "id": "multimodal",
-    "label": "多模态提示词:图片/文档/截图怎么喂"
-  },
-  {
-    "id": "models",
-    "label": "不同模型的提示词适配",
-    "group": "场景与模型差异"
-  },
-  {
-    "id": "rag",
-    "label": "RAG 场景提示词:让模型老实基于检索材料回答"
-  },
-  {
-    "id": "context",
-    "label": "上下文工程核心:注意力是稀缺资源",
-    "group": "工程"
-  },
-  {
-    "id": "agentic",
-    "label": "智能体上下文:让长任务不\"失忆\""
-  },
-  {
-    "id": "cost",
-    "label": "Token 经济学与成本控制:怎么组织上下文能省钱"
-  },
-  {
-    "id": "routing",
-    "label": "模型路由：先评估，再自动化"
-  },
-  {
-    "id": "security",
-    "label": "Prompt 注入与安全防御"
-  },
-  {
-    "id": "cases",
-    "label": "案例研究:6 个完整改写全过程",
-    "group": "实战"
+    "label": "七种改写，分别解决七类偏差"
   },
   {
     "id": "templates",
-    "label": "逐字模板库(12 式,复制改词即用)"
+    "label": "12 份可复制模板，按交付物选择",
+    "quick": true,
+    "quickLabel": "提示词模板"
+  },
+  {
+    "id": "multimodal",
+    "label": "截图、表格和 PDF：先核对助手实际看到了什么",
+    "group": "准备材料"
+  },
+  {
+    "id": "context",
+    "label": "上下文取舍：长资料该给哪几段"
+  },
+  {
+    "id": "rag",
+    "label": "知识库问答：分清没找到、没读对和没说清",
+    "quick": true,
+    "quickLabel": "知识库问答"
+  },
+  {
+    "id": "structured",
+    "label": "让程序接得住：JSON、空值和业务校验"
+  },
+  {
+    "id": "cases",
+    "label": "六组改写：从坏结果倒推缺失条件",
+    "group": "验证与排错"
   },
   {
     "id": "eval",
-    "label": "评估、迭代与版本管理:别凭感觉改提示词"
+    "label": "提示词评估：拿五个样本做一次对照",
+    "quick": true,
+    "quickLabel": "测试提示词"
   },
   {
     "id": "antipatterns",
-    "label": "反模式图鉴:流传最广的提示词偏方"
+    "label": "为什么加了很多要求，答案反而更差"
+  },
+  {
+    "id": "agentic",
+    "label": "跨会话继续：怎样交接已做的工作",
+    "group": "跨会话与工具"
   },
   {
     "id": "tools",
-    "label": "在 Claude Code / Codex 里的承载:什么内容放哪层",
-    "group": "落地"
+    "label": "项目说明、对话和配置，分别放什么"
+  },
+  {
+    "id": "security",
+    "label": "外部资料里夹着指令，如何稳妥处理"
+  },
+  {
+    "id": "models",
+    "label": "换模型或换客户端，怎样公平比较",
+    "group": "模型与成本"
+  },
+  {
+    "id": "cost",
+    "label": "算清一次合格交付到底花了多少"
+  },
+  {
+    "id": "routing",
+    "label": "设计分流规则：什么任务值得升级处理"
   },
   {
     "id": "resources",
-    "label": "资源索引"
+    "label": "查原文：按问题找对应的技术说明",
+    "group": "常用查阅"
   }
 ]
   },
   {
     href: "topics/ai-capability-expansion.html", icon: "🧗", tag: "AI 入门与方法", color: "#ea580c",
-    title: "AI 能力拓展实践",
-    desc: "用跨领域思考与任务拆解，探索更复杂的 AI 应用场景。",
+    title: "用 AI 学会一项新技能",
+    desc: "从已有经验出发，用项目练习迁移技能，验证自己能独立完成下一次任务。",
     keywords: "全栈 转型 扩展 边界 移动端 android ios web 后端 服务端 独立开发 一人公司 学习方法 方法论 跨域 映射",
-    meta: ["五步方法论", "2 条端到端案例", "跨域映射技法", "2026-07"],
     sections: [
   {
     "id": "mindset",
-    "label": "认知框架",
-    "group": "认知与方法"
+    "label": "选一个能独立验收的小项目",
+    "group": "从已有经验出发"
   },
   {
     "id": "engine",
-    "label": "通用方法论:五步扩展引擎"
+    "label": "从模仿到独立完成的五次练习"
   },
   {
     "id": "mapping",
-    "label": "跨域映射技法"
+    "label": "迁移旧经验：先说相似处，再找会失效的地方"
   },
   {
     "id": "case-studies",
-    "label": "端到端深度案例",
-    "group": "端到端案例"
+    "label": "实战：页面保存与数据库更新",
+    "group": "两份可运行项目",
+    "quick": true,
+    "quickLabel": "动手做项目"
   },
   {
     "id": "indie",
-    "label": "技术型一人公司 / 独立开发",
-    "group": "深化"
+    "label": "独立开发：先验证别人是否真的需要它",
+    "group": "把项目交给别人"
   },
   {
     "id": "learning-system",
-    "label": "AI 辅助学习系统"
+    "label": "检验是否学会：换输入、换场景、独立重做",
+    "quick": true,
+    "quickLabel": "学习与复盘"
   },
   {
     "id": "pitfalls",
-    "label": "陷阱与心法"
+    "label": "程序跑起来了，为什么换输入就错",
+    "group": "复盘与迁移"
   },
   {
     "id": "resources",
-    "label": "资源库",
-    "group": "资源"
+    "label": "按能力缺口选下一门练习"
   }
 ]
   },
   {
     href: "topics/toolchain-changelog.html", icon: "📅", tag: "更新日志", color: "#b45309",
     title: "AI 工具更新日志",
-    desc: "查看官方更新入口、已核对的参数变化，以及升级与回退方法。",
+    desc: "核对版本差异、迁移影响和生效日期，找出升级后需要复测的操作。",
     keywords: "更新 变化 版本 changelog 发布 release notes 升级 破坏性变更 breaking change 新功能 新版本 弃用 deprecated 迁移 opus 5 sonnet 5 gpt-5.6 subtask fork 权限模式 manual 新特性 最新 时效",
-    meta: ["破坏性变更索引", "按产品归档", "迁移检查清单", "核对至 2026-12-15"],
     sections: [
   {
     "id": "how-to-read",
@@ -1180,7 +1364,7 @@ const TOPICS = [
     "id": "breaking",
     "label": "本轮更新与迁移",
     "quick": true,
-    "quickLabel": "破坏性变更速查"
+    "quickLabel": "本轮变化"
   },
   {
     "id": "m2026-09",
@@ -1188,21 +1372,24 @@ const TOPICS = [
   },
   {
     "id": "method",
-    "label": "升级与回退检查"
+    "label": "升级与回退检查",
+    "quick": true,
+    "quickLabel": "升级复查"
   }
 ]
   },
   {
     href: "topics/ops-basics.html", icon: "🛠️", tag: "工程基础", color: "#a16207",
     title: "服务器、网络与部署",
-    desc: "建立 Linux、网络与部署基础，并按故障现象查阅处理方法。",
+    desc: "从一个本机网页开始，看懂连接失败、404、域名和部署回退。",
     keywords: "服务器 运维 部署 网络 linux vps ssh systemd nginx 反向代理 https tls ssl certbot let's encrypt dns 防火墙 ufw 安全组 github actions ci cd 进程托管 端口 包管理器 apt dnf apk 权限 sudo chmod chown docker 容器 密钥 env 环境变量 故障 502 504 ssh 连不上 磁盘满 oom ssl 过期 挖坑 独立开发者 全栈 扫盲 入门 基础 基座",
-    meta: ["5 阶段路线", "3 模块 24 节", "网络 13 节详尽版", "5 类故障对症表", "结构审计至 2026-09-10"],
     sections: [
   {
     "id": "intro",
-    "label": "为什么要学这个",
-    "group": "引子"
+    "label": "第一次预览：看懂正常、404 和连接失败",
+    "group": "引子",
+    "quick": true,
+    "quickLabel": "本地预览"
   },
   {
     "id": "roadmap",
@@ -1211,23 +1398,25 @@ const TOPICS = [
   },
   {
     "id": "stage1",
-    "label": "R1 · 现状盘点"
+    "label": "R1 · 先判断项目需要哪种托管"
   },
   {
     "id": "stage2",
-    "label": "R2 · Linux 基座"
+    "label": "R2 · 确认运行目录、用户与进程"
   },
   {
     "id": "stage3",
-    "label": "R3 · 网络骨干"
+    "label": "R3 · 从浏览器核对域名、HTTPS 与资源路径"
   },
   {
     "id": "stage4",
-    "label": "R4 · 部署链路"
+    "label": "R4 · 发布一个能确认版本、能回退的网页",
+    "quick": true,
+    "quickLabel": "发布与回退"
   },
   {
     "id": "stage5",
-    "label": "R5 · 故障排查"
+    "label": "R5 · 从一次失败请求定位发布问题"
   },
   {
     "id": "m1-1",
@@ -1257,7 +1446,7 @@ const TOPICS = [
   },
   {
     "id": "m2-2",
-    "label": "2.2 DNS 完整图景:114 查号台是怎么工作的"
+    "label": "2.2 DNS 如何找到服务地址"
   },
   {
     "id": "m2-3",
@@ -1265,7 +1454,7 @@ const TOPICS = [
   },
   {
     "id": "m2-4",
-    "label": "2.4 反向代理:Nginx 为什么是瑞士军刀"
+    "label": "2.4 Nginx 怎样转发请求"
   },
   {
     "id": "m2-5",
@@ -1277,24 +1466,24 @@ const TOPICS = [
   },
   {
     "id": "m2-7",
-    "label": "2.7 端口号详解:小区门牌号",
+    "label": "2.7 端口和监听地址",
     "group": "模块 2b · 工作流"
   },
   {
     "id": "m2-8",
-    "label": "2.8 本地服务与 loopback:你跟自己说话"
+    "label": "2.8 localhost 指向哪台机器"
   },
   {
     "id": "m2-9",
-    "label": "2.9 VPN 与代理:四种\"过墙\"姿势辨析"
+    "label": "2.9 VPN 与代理:识别请求经过哪一层"
   },
   {
     "id": "m2-10",
-    "label": "2.10 公网 / 私网 / NAT:小区传达室的活儿"
+    "label": "2.10 公网、私网与 NAT 的地址转换"
   },
   {
     "id": "m2-11",
-    "label": "2.11 网络调试命令全家福:排障工具箱",
+    "label": "2.11 连接、响应和延迟的检查方法",
     "group": "模块 2c · 工具演进"
   },
   {
@@ -1303,16 +1492,16 @@ const TOPICS = [
   },
   {
     "id": "m2-13",
-    "label": "2.13 IPv6 扫盲:128 位地址够给每粒沙子分一个"
+    "label": "2.13 IPv6 地址与双栈连接"
   },
   {
     "id": "m3-1",
-    "label": "3.1 部署 7 步流水线",
+    "label": "3.1 发布前后要核对的七步",
     "group": "模块 3 · 部署"
   },
   {
     "id": "m3-2",
-    "label": "3.2 systemd 进程托管:让 Node 不再\"关 SSH 就挂\""
+    "label": "3.2 systemd 如何管理 Node 服务"
   },
   {
     "id": "m3-3",
@@ -1320,22 +1509,22 @@ const TOPICS = [
   },
   {
     "id": "m3-4",
-    "label": "3.4 Docker 最小必要集"
+    "label": "3.4 何时需要容器化"
   },
   {
     "id": "m3-5",
-    "label": "3.5 GitHub Actions 自动部署"
+    "label": "3.5 用 GitHub Actions 检查并发布静态产物"
   },
   {
     "id": "m3-6",
-    "label": "3.6 环境变量 / 密钥管理 / .env 的正确打开方式"
+    "label": "3.6 区分本地变量、构建配置与服务端密钥"
   },
   {
     "id": "appA",
-    "label": "5 类故障 30 秒对症表",
+    "label": "5 类常见故障与复查方法",
+    "group": "附录",
     "quick": true,
-    "quickLabel": "故障 30 秒对症表",
-    "group": "附录"
+    "quickLabel": "查故障"
   },
   {
     "id": "appB",
@@ -1350,181 +1539,188 @@ const TOPICS = [
   {
     href: "topics/google-ai-ecosystem.html", icon: "🌐", tag: "编程工具与模型", color: "#1a73e8",
     title: "Google AI 生态指南",
-    desc: "了解 Gemini、NotebookLM 与 Google AI 工具之间的使用关系。",
+    desc: "用 Gemini Notebook（原 NotebookLM）核对资料，用 Gemini API 和 Antigravity 制作任务看板。",
     keywords: "google antigravity agy notebooklm ai studio gemini canvas sketch 智能体 agentic cli ide sdk slash commands subagent planning mode sandbox python sdk source grounding 2m 上下文 播客 生成 流程",
-    meta: ["4 大交互形态", "12 个章节", "API/资料/原型边界", "资料到代码流程", "核对至 2026-09-10"],
     sections: [
   {
     "id": "intro",
-    "label": "按任务选工具"
-  },
-  {
-    "id": "ch1-1",
-    "label": "API 接入与模型选择"
-  },
-  {
-    "id": "ch1-2",
-    "label": "缓存：看命中与总成本"
-  },
-  {
-    "id": "ch1-3",
-    "label": "结构化输出与业务校验",
-    "quick": true,
-    "quickLabel": "Structured Outputs 实战"
-  },
-  {
-    "id": "ch2-1",
-    "label": "NotebookLM：引用与核验"
-  },
-  {
-    "id": "ch2-2",
-    "label": "准备可检索的资料"
-  },
-  {
-    "id": "ch2-3",
-    "label": "音频概览与学习闭环"
-  },
-  {
-    "id": "ch3-1",
-    "label": "Canvas 与图像原型"
-  },
-  {
-    "id": "ch4-1",
-    "label": "Antigravity：转入工程实施"
-  },
-  {
-    "id": "ch-error",
-    "label": "错误处理与数据治理"
+    "label": "先选入口，做一张可核查的任务表",
+    "group": "开始与练习"
   },
   {
     "id": "ch5-1",
-    "label": "一个完整的资料到代码流程"
+    "label": "完整实战：从三份会议记录到可筛选的看板",
+    "quick": true,
+    "quickLabel": "会议看板"
+  },
+  {
+    "id": "ch2-2",
+    "label": "整理来源，让旧稿和改版都能追溯",
+    "group": "资料与原型"
+  },
+  {
+    "id": "ch2-1",
+    "label": "Gemini Notebook（原 NotebookLM）如何核对引用",
+    "quick": true,
+    "quickLabel": "Gemini Notebook"
+  },
+  {
+    "id": "ch2-3",
+    "label": "把录音变成可复查的摘要或音频概览"
+  },
+  {
+    "id": "ch3-1",
+    "label": "Canvas 原型：让错误的状态一眼可见"
+  },
+  {
+    "id": "ch4-1",
+    "label": "把已确认的交互交给 Antigravity"
+  },
+  {
+    "id": "ch1-1",
+    "label": "Gemini API：跑通第一条请求并检查模型迁移",
+    "group": "程序接入与排错",
+    "quick": true,
+    "quickLabel": "API 接入"
+  },
+  {
+    "id": "ch1-3",
+    "label": "结构化输出：给错误答案设一道检查"
+  },
+  {
+    "id": "ch1-2",
+    "label": "重复长资料时，怎样判断缓存省了多少"
+  },
+  {
+    "id": "ch-error",
+    "label": "请求失败、答非所问或成本暴涨"
   }
 ]
   },
   {
     href: "topics/antigravity-usage.html", icon: "🛸", tag: "编程工具与模型", color: "#8b5cf6",
     title: "Antigravity 使用指南",
-    desc: "集中查阅 Antigravity 的工作环境、任务流程、扩展与排错章节。",
+    desc: "通过可复现的代码练习，掌握项目检查、交互命令、任务管理和排错。",
     keywords: "antigravity agy ide cli sdk google gemini subagents mcp custom skill rule plugin sandbox bypass reactive wakeup",
-    meta: ["4 大形态", "8 个核心章节", "权限与排障清单", "核对至 2026-09-10"],
     sections: [
   {
     "id": "sec1",
-    "label": "先区分使用形态"
+    "label": "先选工作环境，再开始第一个任务",
+    "group": "首次使用"
   },
   {
     "id": "sec2",
-    "label": "安装与登录"
-  },
-  {
-    "id": "sec3",
-    "label": "CLI 常用操作",
-    "quick": true,
-    "quickLabel": "AGY 常用命令速查"
-  },
-  {
-    "id": "sec4",
-    "label": "设置与扩展"
-  },
-  {
-    "id": "sec5",
-    "label": "后台任务与非交互运行"
-  },
-  {
-    "id": "sec7",
-    "label": "权限、沙箱与额度"
-  },
-  {
-    "id": "sec8",
-    "label": "按症状排查",
-    "quick": true,
-    "quickLabel": "AGY 避坑急救表"
+    "label": "安装、登录与确认当前目录"
   },
   {
     "id": "sec9",
-    "label": "一个可验证的任务流程"
+    "label": "完整实战：清空搜索后保留分类",
+    "quick": true,
+    "quickLabel": "代码练习"
+  },
+  {
+    "id": "sec3",
+    "label": "操作速查：在终端还是会话里输入",
+    "group": "日常操作",
+    "quick": true,
+    "quickLabel": "常用命令"
+  },
+  {
+    "id": "sec4",
+    "label": "配置和扩展：一次只改一件事"
+  },
+  {
+    "id": "sec7",
+    "label": "计划、权限、上下文和额度分别看哪里"
+  },
+  {
+    "id": "sec5",
+    "label": "把一次任务改成可以反复执行的检查",
+    "group": "自动化与排错"
+  },
+  {
+    "id": "sec8",
+    "label": "从第一条错误找到下一步"
   }
 ]
   },
   {
     href: "topics/grok-ecosystem-guide.html", icon: "𝕏", tag: "编程工具与模型", color: "#d97706",
     title: "Grok 与 xAI 使用指南",
-    desc: "查阅 Grok 应用、API 接入、提示词实践与常见问题。",
+    desc: "从 X 原帖核查到自动跟进，按来源、时间、用量和交付证据排查问题。",
     keywords: "xai grok grok3 grok4 grokbot bot 数字员工 grokbuild build colossus x search grounding think deepsearch reasoning function calling prompt 缓存 智能体 提示词 模板 agent swarm memphis",
-    meta: ["四个产品入口", "X Search 证据流程", "Bot/Build/API 边界", "核对至 2026-09-10"],
     sections: [
   {
     "id": "intro",
-    "label": "四个入口与适用任务"
-  },
-  {
-    "id": "ch1-1",
-    "label": "模型选择与验证"
-  },
-  {
-    "id": "ch1-2",
-    "label": "X 检索与事实核查",
-    "quick": true,
-    "quickLabel": "实时 X 检索实战"
+    "label": "要核实消息、写代码，还是持续跟进",
+    "group": "先核实一条消息"
   },
   {
     "id": "ch1-3",
-    "label": "调研任务的输入与验收"
+    "label": "完整实战：四条消息能证明全量发布吗"
   },
   {
-    "id": "ch2-1",
-    "label": "Grok Bot：持续任务与角色"
-  },
-  {
-    "id": "ch2-3",
-    "label": "共享电脑与授权边界"
-  },
-  {
-    "id": "ch2-4",
-    "label": "技能与定时任务",
+    "id": "ch1-2",
+    "label": "X Search：找原帖、去重，别漏掉最后一天",
     "quick": true,
-    "quickLabel": "定时任务防错 7 律"
-  },
-  {
-    "id": "ch3-1",
-    "label": "Grok Build：终端编码代理"
-  },
-  {
-    "id": "ch3-3",
-    "label": "API 接入、缓存与计费"
-  },
-  {
-    "id": "ch4-2",
-    "label": "工具调用：模型提议，程序校验"
+    "quickLabel": "核实 X 消息"
   },
   {
     "id": "ch4-4",
-    "label": "协作示例：资料整理与复核"
+    "label": "两轮复核：挑出标题里多说的那句话"
   },
   {
     "id": "ch5-3",
-    "label": "可复用任务模板",
-    "quick": true,
-    "quickLabel": "Grok 提示词模板库"
+    "label": "可复制模板：核查、更新、复盘"
   },
   {
-    "id": "ch6-1",
-    "label": "错误与排查顺序",
-    "quick": true,
-    "quickLabel": "Grok API 急救表"
+    "id": "ch2-1",
+    "label": "把一次核查变成 Bot 的长期职责",
+    "group": "持续跟进"
+  },
+  {
+    "id": "ch2-4",
+    "label": "设好 Routine，确认它确实会按时运行"
+  },
+  {
+    "id": "ch2-3",
+    "label": "连接与共享：谁能看到工作成果"
+  },
+  {
+    "id": "ch3-1",
+    "label": "Grok Build：从变更通知找到受影响代码",
+    "group": "编程与接入"
+  },
+  {
+    "id": "ch1-1",
+    "label": "模型选择：用一份试卷比较质量和用量"
+  },
+  {
+    "id": "ch3-3",
+    "label": "API 实战：确认工具真的被调用"
+  },
+  {
+    "id": "ch4-2",
+    "label": "工具调用：让程序拒绝有歧义的参数"
   },
   {
     "id": "sub-quotas",
-    "label": "订阅与用量"
+    "label": "用量怎么算：比较每条合格结果",
+    "group": "成本、故障与交付"
+  },
+  {
+    "id": "ch6-1",
+    "label": "429、缺少引用和模型不可用怎么查",
+    "quick": true,
+    "quickLabel": "排查报错"
   },
   {
     "id": "grok-imagine",
-    "label": "图像与视频创作"
+    "label": "把已核实的结论做成发布配图"
   },
   {
     "id": "ch7-1",
-    "label": "来源与学习顺序"
+    "label": "结课练习：把结论交给下一位同事"
   }
 ]
   },
@@ -1533,182 +1729,188 @@ const TOPICS = [
     title: "Docker 从入门到部署",
     desc: "35 课循序学习容器、镜像、数据持久化、网络与 Compose 部署。",
     keywords: "docker 容器 container 镜像 image 仓库 registry dockerfile compose 部署 微服务 环境 入门 零基础 教程 volume wsl2 network cgroups healthcheck multi-stage",
-    meta: ["35 节干货专栏", "Mermaid 图解", "踩坑自救室", "核对至 2026-08-17"],
     sections: [
   {
     "id": "",
     "href": "topics/docker/01-intro.html",
-    "label": "01. 楔子：小明的世纪难题"
+    "label": "第一次用 Docker：跑通最小练习",
+    "group": "选对运行环境"
   },
   {
     "id": "",
     "href": "topics/docker/02-what-is-docker.html",
-    "label": "02. 用“搬家”讲透 Docker"
+    "label": "镜像和容器分别保存了什么"
   },
   {
     "id": "",
     "href": "topics/docker/03-vm-vs-container.html",
-    "label": "03. 降维打击：VM vs 容器"
+    "label": "需要虚拟机，还是只用容器"
   },
   {
     "id": "",
     "href": "topics/docker/04-core-components.html",
-    "label": "04. 图解三剑客架构"
+    "label": "命令发到哪台机器：客户端、引擎与仓库"
   },
   {
     "id": "",
     "href": "topics/docker/05-windows-setup.html",
-    "label": "05. Windows 玩家避坑指南"
+    "label": "Windows：安装 Docker Desktop 并核对 WSL 2",
+    "group": "安装与首次运行"
   },
   {
     "id": "",
     "href": "topics/docker/06-mac-linux-setup.html",
-    "label": "06. Mac & Linux 通关密码"
+    "label": "macOS 与 Linux：安装后确认服务端"
   },
   {
     "id": "",
     "href": "topics/docker/07-registry-mirror.html",
-    "label": "07. 换源提速：告别蜗牛网速"
+    "label": "拉取镜像失败：区分网络、仓库与登录"
   },
   {
     "id": "",
     "href": "topics/docker/08-hello-world.html",
-    "label": "08. 第一行魔法背后的秘密"
+    "label": "hello-world 打印后退出，怎样确认成功"
   },
   {
     "id": "",
     "href": "topics/docker/09-run-detached.html",
-    "label": "09. 后台跑一个 Nginx 网站"
+    "label": "把 Nginx 只发布到本机 8080 端口",
+    "group": "服务运行与排错"
   },
   {
     "id": "",
     "href": "topics/docker/10-lifecycle-cmds.html",
-    "label": "10. 掌控生杀大权 (状态机)"
+    "label": "停止、重启与删除：保留哪些状态"
   },
   {
     "id": "",
     "href": "topics/docker/11-exec-into.html",
-    "label": "11. 破门而入：钻进容器内部"
+    "label": "进入运行中的容器，检查配置与进程"
   },
   {
     "id": "",
     "href": "topics/docker/12-logs-detective.html",
-    "label": "12. 侦探视角：怎么查日志"
+    "label": "从日志判断请求有没有到达服务"
   },
   {
     "id": "",
     "href": "topics/docker/13-resource-limits.html",
-    "label": "13. 资源枷锁：防 OOM 宕机"
+    "label": "限制 CPU 和内存，核查异常退出"
   },
   {
     "id": "",
     "href": "topics/docker/14-healthcheck.html",
-    "label": "14. 健康检查：容器自我把脉"
+    "label": "健康检查：区分进程在跑和服务可用"
   },
   {
     "id": "",
     "href": "topics/docker/15-why-dockerfile.html",
-    "label": "15. 告别人工配环境"
+    "label": "为什么把安装步骤写进 Dockerfile",
+    "group": "制作与优化镜像"
   },
   {
     "id": "",
     "href": "topics/docker/16-dockerfile-syntax.html",
-    "label": "第16集：Dockerfile 核心语法大扫盲"
+    "label": "读懂 FROM、COPY、RUN 和 CMD"
   },
   {
     "id": "",
     "href": "topics/docker/17-dockerignore.html",
-    "label": "第17集：.dockerignore 避坑指南"
+    "label": "用 .dockerignore 缩小构建上下文"
   },
   {
     "id": "",
     "href": "topics/docker/18-build-practice.html",
-    "label": "第18集：实战打包 Web 项目"
+    "label": "实战：把静态网页打包成可访问的镜像"
   },
   {
     "id": "",
     "href": "topics/docker/19-layer-caching.html",
-    "label": "第19集：图解分层缓存魔法 (重要!)"
+    "label": "构建慢：先看哪一层失去缓存"
   },
   {
     "id": "",
     "href": "topics/docker/20-frontend-deploy.html",
-    "label": "第20集：优雅上线 Vue / React"
+    "label": "部署 Vue 或 React 静态站，解决刷新 404"
   },
   {
     "id": "",
     "href": "topics/docker/21-multi-stage.html",
-    "label": "21. 终极瘦身：多阶段构建"
+    "label": "多阶段构建：只带运行需要的文件"
   },
   {
     "id": "",
     "href": "topics/docker/22-ephemeral-data.html",
-    "label": "22. 短命容器与消失的数据"
+    "label": "停止和删除容器，数据分别会怎样",
+    "group": "数据存储与恢复"
   },
   {
     "id": "",
     "href": "topics/docker/23-volumes.html",
-    "label": "23. 终极保命符：数据卷 Volumes"
+    "label": "用命名卷跨容器保留数据"
   },
   {
     "id": "",
     "href": "topics/docker/24-bind-mounts.html",
-    "label": "24. 开发神技：绑定挂载"
+    "label": "绑定宿主目录，修改网页后立即预览"
   },
   {
     "id": "",
     "href": "topics/docker/25-volume-backup.html",
-    "label": "25. 保险箱搬家：数据备份"
+    "label": "卷备份：先恢复到新卷再验证"
   },
   {
     "id": "",
     "href": "topics/docker/26-network-types.html",
-    "label": "26. 网络探秘：Bridge 与 Host"
+    "label": "Bridge 和 Host 网络怎样选",
+    "group": "网络与服务编排"
   },
   {
     "id": "",
     "href": "topics/docker/27-container-network.html",
-    "label": "27. 容器相亲记：告别 IP，用名字呼唤你"
+    "label": "用服务名互访，避免写死容器 IP"
   },
   {
     "id": "",
     "href": "topics/docker/28-why-compose.html",
-    "label": "28. 为什么需要 Compose？告别千行命令噩梦"
+    "label": "把一条 run 命令转成 Compose"
   },
   {
     "id": "",
     "href": "topics/docker/29-yaml-syntax.html",
-    "label": "29. YAML 语法速成班：缩进的艺术"
+    "label": "YAML 缩进、列表和变量怎么验"
   },
   {
     "id": "",
     "href": "topics/docker/30-compose-up-part1.html",
-    "label": "30. 终极之战(上)：Web+缓存的 Compose 狂欢"
+    "label": "实战：用 Compose 启动网页和 Redis"
   },
   {
     "id": "",
     "href": "topics/docker/31-compose-up-part2.html",
-    "label": "31. 终极之战(下)：微服务网络"
+    "label": "服务启动太早：等待依赖就绪"
   },
   {
     "id": "",
     "href": "topics/docker/32-env-security.html",
-    "label": "32. 护城河：.env保护密码"
+    "label": "分清 .env、容器环境变量与 secrets",
+    "group": "上线与维护"
   },
   {
     "id": "",
     "href": "topics/docker/33-system-prune.html",
-    "label": "33. 空间大扫除：No space left on device"
+    "label": "磁盘空间不足：先定位，再按对象清理"
   },
   {
     "id": "",
     "href": "topics/docker/34-production-root.html",
-    "label": "34. 毕业红线：绝不用 Root 跑业务"
+    "label": "让应用以普通用户运行并验证写权限"
   },
   {
     "id": "",
     "href": "topics/docker/35-cicd-concept.html",
-    "label": "35. 尾声：CI/CD 自动化流水线"
+    "label": "交付演练：构建、验收、发布与回退"
   }
 ]
   }

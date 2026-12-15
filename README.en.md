@@ -4,7 +4,7 @@ A static reference website for AI workflows, coding tools, design, troubleshooti
 
 [Website](https://jackyme.github.io/ai-knowledge-base) · [中文](README.md)
 
-Seven categories contain 18 topics, with 306 chapter destinations in Chinese, 329 in English and Korean, and 333 in Japanese, including 35 Docker lessons. The homepage supports category filtering, expandable chapters, full-text search, keyboard shortcuts, and reading history. Articles share navigation, pagination, dark mode, and scrollable tables.
+Eight categories contain 19 topics, with 317 chapter destinations in Chinese, 340 in English and Korean, and 344 in Japanese, including 35 Docker lessons. The homepage supports category filtering, expandable chapters, full-text search, keyboard shortcuts, and reading history. Articles share navigation, pagination, dark mode, and scrollable tables.
 
 The December 15 update covers release notes, long-running tasks and cross-browser navigation. The Chinese courses contain 64 learning units. Localized reference tables retain their October 20, 2026 snapshot.
 
@@ -23,6 +23,7 @@ Home documents live in `index*.html`; topic and chapter registrations in `assets
 Keep all four language registries in sync when changing chapters. Preserve old anchors when merging sections. Rebuild and validate:
 
 ```sh
+python3 scripts/build-workshop.py
 python3 scripts/build-search-index.py
 python3 scripts/check_content_structure.py
 python3 scripts/check_static_links.py

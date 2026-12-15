@@ -196,14 +196,14 @@ figure figcaption a{color:var(--text-3)}
   </div>
   <div class="nav-group">
     <div class="gt">核心概念</div>
-    <a href="#pen-files">.pen 文件</a>
-    <a href="#design-as-code">设计即代码</a>
+    <a href="#pen-files">.pen 文件、草稿与恢复</a>
+    <a href="#design-as-code">把设计与代码放在同一次评审里</a>
     <a href="#interface">pen.dev 界面</a>
-    <a href="#variables">变量</a>
-    <a href="#components">组件</a>
-    <a href="#slots">插槽 Slots</a>
+    <a href="#variables">变量与主题：同一个按钮切换两套颜色</a>
+    <a href="#components">组件实操：两个按钮共享样式，各自保留文案</a>
+    <a href="#slots">插槽：同一张卡片里放不同操作</a>
     <a href="#code-on-canvas">画布上的代码</a>
-    <a href="#design-libraries">设计库</a>
+    <a href="#design-libraries">跨文件复用与库更新</a>
     <a href="#import-export">导入与导出</a>
     <a href="#shortcuts">键盘快捷键</a>
   </div>
@@ -227,31 +227,20 @@ figure figcaption a{color:var(--text-3)}
 
 <div class="hero" id="home">
   <div class="badge">pen.dev · 设计文件与工具连接</div>
-  <h1>pen.dev 文档<br><span class="grad">中文完整指南</span></h1>
+  <h1>pen.dev 文档<br><span class="grad">操作与故障速查</span></h1>
   <p class="lead">先用桌面应用或扩展打开设计文件。想在画布里用 AI，配置 Agents。想从 Claude Code 或 Codex 操作画布，配置 MCP。批量导出与无界面任务看 CLI。</p>
   <div class="meta">
     <span>桌面应用</span><span>IDE 扩展</span><span>命令行</span>
   </div>
 </div>
 
-<div class="sec-tag">概览</div>
-<h2>什么是 pen.dev?</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/" target="_blank">pen.dev Documentation(首页)</a></p>
-
-<p>用桌面应用或 IDE 扩展编辑画布，用命令行批量生成预览。交接设计时，给出对应的 .pen 文件、目标画板和要检查的状态。</p>
-<div class="video"><iframe src="https://www.youtube.com/embed/mduKhXvmsyA" title="pen.dev 官方介绍视频" loading="lazy" allowfullscreen></iframe></div>
+<h3>按你现在想做的事查</h3>
+<table class="tbl"><thead><tr><th>目标</th><th>打开哪一节</th><th>检查结果</th></tr></thead><tbody><tr><td>第一次打开文件</td><td><a href="#installation">安装</a> → <a href="#pen-files">文件与保存</a></td><td>重新打开设计，能找到刚才的画板</td></tr><tr><td>在画布里用 AI</td><td><a href="#authentication">账号与模型</a></td><td>能选到供应商，并在练习稿上修改对象</td></tr><tr><td>让 Codex 或 Claude Code 读画布</td><td><a href="#ai-integration">连接外部客户端</a></td><td>可以复述当前文件、选区和图层名</td></tr><tr><td>让一组按钮一起换色</td><td><a href="#components">组件</a> → <a href="#variables">变量</a> → <a href="#design-libraries">跨文件复用</a></td><td>两处颜色一起变化，文案仍各不相同</td></tr><tr><td>在终端导出预览</td><td><a href="#pencil-cli">命令行</a> · <a href="#troubleshooting">故障排查</a></td><td>输出文件可打开，尺寸、主题和目标画板正确</td></tr></tbody></table>
+<p>只想练一次设计，直接做<a href="#components">两个按钮的实验</a>。准备把设计交给助手时，转到<a href="pencil-claude-code-best-practices.html#workflows">画布到代码实战</a>。</p>
+<details><summary>视频演示</summary><div class="video"><iframe src="https://www.youtube.com/embed/mduKhXvmsyA" title="pen.dev 官方介绍视频" loading="lazy" allowfullscreen></iframe></div>
 <p class="video-cap">▶ 官方介绍视频(来自文档首页)</p>
 
-<div class="cards">
-  <a class="card" href="#installation"><div class="ic">🚀</div><b>快速开始</b><span>安装、激活与 AI 集成,迈出第一步</span></a>
-  <a class="card" href="#pen-files"><div class="ic">🧩</div><b>核心概念</b><span>理解 .pen 文件、变量、组件与插槽</span></a>
-  <a class="card" href="#design-to-code"><div class="ic">🔄</div><b>设计与代码</b><span>让设计和代码库保持双向同步</span></a>
-  <a class="card" href="#troubleshooting"><div class="ic">🛠️</div><b>故障排查</b><span>常见问题与解决方案速查</span></a>
-  <a class="card" href="#pen-format"><div class="ic">📦</div><b>开发者文档</b><span>.pen 格式规范与 pen.dev CLI</span></a>
-</div>
-
-<div class="divider"></div>
-
+</details>
 <section id="installation">
 <div class="sec-tag">快速开始 01</div>
 <h2>安装</h2>
@@ -310,7 +299,7 @@ figure figcaption a{color:var(--text-3)}
 <h3 data-reveal>AI 集成故障排查</h3>
 <ul>
   <li><strong>连接问题</strong>:"Claude Code not connected" → 运行 <code>claude</code> 登录、重启 pen.dev;MCP 服务器不出现 → 确认 pen.dev 在运行、检查 IDE 的 MCP 设置、把 pen.dev 和 AI 助手都重启一遍。</li>
-  <li><strong>权限问题</strong>:接受权限弹窗;检查系统文件夹权限;弹窗不出现时改用独立 Claude Code 会话执行。</li>
+  <li><strong>权限问题</strong>:核对当前文档、应用和权限范围，确认所需动作后再继续。</li>
   <li><strong>输出问题</strong>:"Invalid API key" → 重新认证、清理冲突环境变量;AI 改得不符合预期 → 提示词更具体、要求先解释再执行、必要时用版本控制回滚。</li>
 </ul>
 
@@ -335,41 +324,30 @@ git commit -m "Add landing page design and implementation"</code></pre>
 
 <section id="pen-files">
 <div class="sec-tag">核心概念 01</div>
-<h2>.pen 文件</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/core-concepts/pen-files" target="_blank">Core Concepts / .pen Files</a></p>
+<h2>.pen 文件、草稿与恢复</h2>
+<p>新建桌面文档时，先分清当前是应用管理的草稿，还是已经保存到项目目录的文件。想让同事或代码助手找到它，请先指定实际路径。</p>
+<table class="tbl"><thead><tr><th>当前环境</th><th>怎么保存</th><th>怎样确认</th></tr></thead><tbody><tr><td>桌面新文档</td><td>自动保存为草稿。用 File → Save As… 选择项目目录和名称</td><td>在文件夹里定位 design.pen，再从该路径打开</td></tr><tr><td>桌面已有文件</td><td>通常自动保存。Settings → General → Files → Auto-save files 可调整</td><td>修改一个图层名，重新打开后核对</td></tr><tr><td>VS Code / Cursor</td><td>由编辑器管理保存和备份。按 Cmd/Ctrl + S 保存</td><td>核对编辑器标签和磁盘路径</td></tr><tr><td>异常退出</td><td>如果出现 Recovered changes，先检查恢复内容</td><td>不确定时另存副本，比较后再合并</td></tr></tbody></table>
+<h3>练习：换电脑后仍能打开</h3>
+<ol class="steps"><li>把练习稿保存为 <code>design/product.pen</code>。记录引用的字体、图片和外部库相对路径。</li><li>把这组文件复制到另一个练习目录并重新打开，核对主按钮的文字、图标和字体。</li><li>有缺图先查看相对路径，缺库查 Libraries 里的来源。切换分支前先保存并关闭相关设计文档。</li></ol>
+<p class="src"><a href="https://docs.pencil.dev/core-concepts/pen-files">pen.dev 文件与保存</a> · 2026-12-15</p>
 
-<p><code>.pen</code> 是 pen.dev 的设计文件格式,三个关键特征:</p>
-<ul>
-  <li><strong>基于 JSON</strong> — 结构化、可读的数据格式</li>
-  <li><strong>版本控制友好</strong> — 像代码文件一样纳入 Git 管理</li>
-  <li><strong>可移植</strong> — 跨团队、跨平台共享</li>
-</ul>
-<table class="tbl">
-  <tr><th>操作</th><th>方式</th></tr>
-  <tr><td>创建</td><td>IDE:新建 <code>.pen</code> 后缀文件;桌面应用:File → New 或 <kbd>Cmd/Ctrl + N</kbd></td></tr>
-  <tr><td>打开</td><td>双击 <code>.pen</code> 文件,或像普通文件一样在 IDE 中打开,pen.dev 自动激活</td></tr>
-  <tr><td>保存</td><td><kbd>Cmd/Ctrl + S</kbd>;<strong>注意:暂无自动保存,请勤保存!</strong>用 Git 提交留存版本历史</td></tr>
-</table>
-<div class="callout tip"><b class="t">最佳实践</b>勤保存(尚无自动保存);定期提交 Git;把 <code>.pen</code> 文件和代码放在同一项目工作区;用有语义的命名,如 <code>dashboard.pen</code>、<code>components.pen</code>。</div>
-<p>想以编程方式读写 .pen 文件?参见 <a href="#pen-format">.pen 文件格式(开发者)</a>。</p>
 </section>
 
 <div class="divider"></div>
 
 <section id="design-as-code">
 <div class="sec-tag">核心概念 02</div>
-<h2>设计即代码 Design as Code</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/core-concepts/design-as-code" target="_blank">Core Concepts / Design as Code</a></p>
+<h2>把设计与代码放在同一次评审里</h2>
+<p>例如修改「加入购物车」按钮。把设计源、运行截图和对应组件放在同一次评审里，分别说明设计意图与运行结果。</p>
+<pre><code>设计来源    design/product.pen → Product / Ready
+代码入口    项目已有的商品详情组件
+变更范围    按钮换为品牌主色；保留禁用态
+检查证据    修改前后同尺寸预览 + 实际点击结果</code></pre>
+<h3>多人同时修改怎么办</h3>
+<ol class="steps"><li>约定负责人和画板范围。可能改同一个组件源时，先定好谁改共享部分。</li><li>查看版本差异与导出预览。文本能合并时也要确认画板可打开、引用完整。</li><li>有冲突时保留两份副本，在编辑器里按变更意图合并，复查实例和资源路径。</li></ol>
+<p>合并后仍需更新相应实现。要看怎么将现有项目与画布逐项对照，进入<a href="ai-ui-design-collab.html#sync">设计变更与代码同步</a>。</p>
+<p class="src"><a href="https://docs.pencil.dev/core-concepts/pen-files">pen.dev 文件与保存</a> · <a href="https://docs.pencil.dev/design-and-code/design-to-code">设计与代码交接</a> · 2026-12-15</p>
 
-<p>因为 <code>.pen</code> 是文本格式,设计文件可以完全按代码的方式协作与管理版本——这是 pen.dev 区别于 Figma 等云端设计工具的根本理念。</p>
-<ul>
-  <li><strong>同仓库</strong> — <code>.pen</code> 与代码放进同一个 Git 仓库,设计和实现共享一套版本历史;</li>
-  <li><strong>可 diff</strong> — 设计变更在 PR 里以文本 diff 呈现,评审设计改动像评审代码一样;</li>
-  <li><strong>可分支合并</strong> — 设计跟着功能分支走,一起合并、一起回滚,设计与代码永不漂移;</li>
-  <li><strong>单一事实源</strong> — 不再有「Figma 里是一套、代码里是另一套」的双事实来源问题。</li>
-</ul>
-<div class="callout tip"><b class="t">最佳实践</b>频繁提交、写清晰的 commit message;把设计放进功能分支,让「改了什么设计」和「改了什么代码」在同一个 PR 里被一起评审。</div>
-<div class="callout note"><b class="t">这套理念怎么落地成工作流</b>「设计即代码」不只是存储格式的选择,它解锁了一整套设计-代码双向同步的打法(变量同源、一句话设计转代码、既有组件反向重建为设计)。完整的四种工作流与真实案例见本库<a href="pencil-claude-code-best-practices.html#workflows">pen.dev × Claude Code 最佳实践 · 四种核心工作流</a>。</div>
 </section>
 
 <div class="divider"></div>
@@ -429,78 +407,47 @@ git commit -m "Add landing page design and implementation"</code></pre>
 
 <section id="variables">
 <div class="sec-tag">核心概念 04</div>
-<h2>变量 Variables</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/core-concepts/variables" target="_blank">Core Concepts / Variables</a></p>
+<h2>变量与主题：同一个按钮切换两套颜色</h2>
+<p>打开工具栏 Variables，点 Add variable。先填下表这几项。颜色数值是练习样本，已有项目用自己的设计规范。</p>
+<table class="tbl"><thead><tr><th>变量名与类型</th><th>Light</th><th>Dark</th></tr></thead><tbody><tr><td>surface · Color</td><td>#FFFFFF</td><td>#171A22</td></tr><tr><td>ink · Color</td><td>#172235</td><td>#F4F7FF</td></tr><tr><td>button-fill · Color</td><td>#2454C6</td><td>#A9C7FF</td></tr><tr><td>button-label · Color</td><td>#FFFFFF</td><td>#14233B</td></tr><tr><td>space · Number</td><td>16</td><td>16</td></tr></tbody></table>
+<ol class="steps"><li>在 Variables 的列标题旁点 + 添加主题值，设为 Light 和 Dark。确认每个主题都有值。</li><li>在画板背景和文字的属性旁用 Apply variable，分别选 surface 和 ink。把按钮组件源的背景与文字绑定到 button-fill 和 button-label。</li><li>复制画板，选中副本，在 Theme → Add theme 里选择对应主题轴，再选 Dark。</li><li>比较两个画板。文字与底色应一起变化，间距保持 16。</li></ol>
+<h3>单个按钮仍显示旧颜色</h3>
+<p>先查该层是否手工覆盖了填充，再查父画板的主题、子层是否另设同一主题轴，以及变量在 Dark 列是否有值。按钮尚未绑定变量时，即使当前色值相同，之后改变量也不会联动。</p>
+<p>Number 也可绑定间距、字号等数值属性。String 适合支持的字体名等文字属性，Boolean 可控制可见性。变量可以引用同类型的变量，实现品牌色到按钮用途的映射。</p>
+<p class="src"><a href="https://docs.pencil.dev/design-systems/variables">变量与主题</a> · 2026-12-15</p>
 
-<p>pen.dev 的变量类似 CSS 自定义属性或设计令牌(design tokens):颜色 HEX、间距/圆角/尺寸数值、字体名称字符串——<strong>只定义一次,到处引用</strong>。在变量面板修改变量,所有引用处即时更新。</p>
-
-<h3 data-reveal>创建变量的三种方式</h3>
-<ul>
-  <li><strong>手动创建</strong> — 点击工具栏变量图标打开面板,直接定义变量并为不同主题设值。</li>
-  <li><strong>从 CSS 导入</strong> — 让 AI 代理基于你的 <code>globals.css</code> 创建变量,自动提取颜色、间距和字体。</li>
-  <li><strong>从 Figma 导入</strong> — 粘贴变量表截图让 AI 在 pen.dev 中建好;也可以直接从 Figma 复制单个令牌值。</li>
-</ul>
-
-<h3 data-reveal>使用变量</h3>
-<ul>
-  <li><strong>应用到元素</strong> — 用变量引用代替硬编码值;变量一改,所有引用元素自动更新。</li>
-  <li><strong>主题化</strong> — 在变量面板新增一列即可创建亮色/暗色等主题;在属性面板切换主题,即时预览设计的适配效果。</li>
-</ul>
-
-<h3 data-reveal>与代码同步</h3>
-<p>变量可以在 pen.dev 和代码库之间保持同步:让 AI 根据 pen.dev 文件更新 CSS 变量,或把 CSS 的改动导回 pen.dev——这是双向设计-代码工作流的基础。</p>
 </section>
 
 <div class="divider"></div>
 
 <section id="components">
 <div class="sec-tag">核心概念 05</div>
-<h2>组件 Components</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/core-concepts/components" target="_blank">Core Concepts / Components</a></p>
+<h2>组件实操：两个按钮共享样式，各自保留文案</h2>
+<p><b>目标：</b>做出「加入购物车」和「查看详情」两个按钮。修改源组件的圆角时两者一起变，修改源文字时两个实例仍保留自己的文案。只需要一个空白 .pen 文件。</p>
+<h3>第一步：先做一份源组件</h3>
+<ol class="steps"><li>创建一个 160 × 48 的 Frame，放一层文字，写「操作」。背景用深色，文字用浅色，在布局中把内容水平与垂直居中。</li><li>选外层 Frame，在属性面板点 Create Component，命名 <code>ProductAction</code>。快捷键为 Cmd/Ctrl + Option/Alt + K。</li><li>选中时看到品红色边框，确认组件列表里也能搜到 ProductAction。</li></ol>
+<h3>第二步：插入两份实例</h3>
+<p>在 Components 中搜索 ProductAction，拖入两次。也可复制画布上的源组件来创建实例。选中实例应看到紫色边框。修改第一份文字为「加入购物车」，第二份为「查看详情」。</p>
+<h3>第三步：验收继承和覆盖</h3>
+<table class="tbl"><thead><tr><th>操作</th><th>预期</th><th>不符合时检查</th></tr></thead><tbody><tr><td>把源组件圆角从 8 改为 16</td><td>两个实例跟着变</td><td>是否改到了实例，或该属性已有单独覆盖</td></tr><tr><td>将源文字改为「继续」</td><td>两个实例仍显示各自的文案</td><td>是否真的在实例里改了文字</td></tr><tr><td>只改变一份实例的填充，再改源填充</td><td>仅未覆盖的实例跟着源变化</td><td>对照一份新插入的实例，确认差异</td></tr></tbody></table>
+<h3>改哪里最合适</h3>
+<p>相同文件内可用 Go to component 回到源。需要尺寸或状态等成组变化，可以把同级的组件放入 Create Variants 变体集合。只改一个按钮的标签时，覆盖文案即可。要让不同卡片容纳不同操作，用<a href="#slots">插槽</a>。</p>
+<p>Detach instance 会解除这一层的组件关联。内部嵌套实例和变量引用仍可保持原来的关联。想恢复到源组件当前的值，先插入新实例对照。</p>
+<p class="src"><a href="https://docs.pencil.dev/design-systems/components">组件与实例</a> · <a href="https://docs.pencil.dev/design-systems/build-a-design-system">完整设计库示例</a> · 2026-12-15</p>
 
-<h3 data-reveal>为什么用组件</h3>
-<p>组件保证设计一致性:编辑一次主组件,所有实例自动更新。组件是构建设计系统的基石。</p>
-
-<h3 data-reveal>创建组件</h3>
-<p>任何标准设计元素(Frame、形状、文本)都能转换为可复用组件:</p>
-<ol class="steps">
-  <li>选中元素</li>
-  <li>按 <kbd>Cmd/Ctrl + Option/Alt + K</kbd>,或点属性面板顶部的 "Create component" 按钮</li>
-  <li>该元素即成为<strong>组件源(origin)</strong>,选中时显示品红色包围框</li>
-</ol>
-<p>更复杂的结构可以创建嵌套组件。</p>
-
-<h3 data-reveal>使用组件</h3>
-<p>直接在画布上<strong>复制组件源即可创建实例</strong>;实例选中时显示紫色包围框。点击属性面板的 "Go to component" 按钮可快速跳回组件源。</p>
 </section>
 
 <div class="divider"></div>
 
 <section id="slots">
 <div class="sec-tag">核心概念 06</div>
-<h2>插槽 Slots</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/core-concepts/slots" target="_blank">Core Concepts / Slots</a></p>
+<h2>插槽：同一张卡片里放不同操作</h2>
+<p>设计商品卡片时，标题和说明位置相同，但有的卡片需要「加入购物车」，有的需要「到货提醒」。把这块可替换区域留在源组件里。</p>
+<ol class="steps"><li>创建 ProductCard 外层 Frame，加入标题和说明，将外层转为组件。</li><li>在组件源内部加一个空 Frame，命名 Actions。先设置适合按钮的高度和宽度，再选 Make slot。</li><li>在属性面板 Slot 旁点 +，建议使用上一节做好的 ProductAction。建议列表用来方便选择，仍可放入其他内容。</li><li>插入两份卡片实例，分别在 Actions 内放入操作按钮，修改各自的文案。</li></ol>
+<p><b>找不到 Make slot？</b>先确认选中的是组件源中的空 Frame。已有子图层的容器、普通画板或实例都不符合这一步的条件。</p>
+<p>验收时在源卡片调整 Actions 的间距。共享布局应随源改变，两张卡片的具体内容仍各自独立。</p>
+<p class="src"><a href="https://docs.pencil.dev/design-systems/slots">插槽与建议组件</a> · 2026-12-15</p>
 
-<p>插槽是组件内部预留的可投放区域,用来在组件里定义灵活、可自定义的内容区。</p>
-
-<h3 data-reveal>创建插槽</h3>
-<ol class="steps">
-  <li>创建一个 Frame 并将其转为组件(<kbd>Cmd/Ctrl + Option/Alt + K</kbd> 或属性面板 "Create component")</li>
-  <li>按需设置样式</li>
-  <li>点击属性面板顶部的 "Make a slot" 按钮</li>
-</ol>
-<div class="callout note"><b class="t">规则</b>只有组件源内的<strong>空 Frame</strong> 才能变成插槽;画布上插槽以斜线纹理标识可投放区域。</div>
-
-<h3 data-reveal>建议的插槽组件</h3>
-<p>同一 .pen 文件中的其他组件可以被标记为某插槽的「建议组件」。例如 <code>table</code> 组件的插槽可以建议 <code>table-row</code> 作为预期内容——这给人类和 AI 设计师都提供了「这个槽该放什么」的指引。</p>
-<ol class="steps">
-  <li>在组件源中选中带插槽的图层</li>
-  <li>点击属性面板顶部 "Slots" 行的 <code>+</code> 按钮</li>
-  <li>选择要设为建议的组件</li>
-</ol>
-
-<h3 data-reveal>向插槽投放元素</h3>
-<p>创建组件实例后,把元素拖拽或复制粘贴进插槽即可填充内容。</p>
 </section>
 
 <div class="divider"></div>
@@ -589,24 +536,11 @@ return nodes;</code></pre>
 
 <section id="design-libraries">
 <div class="sec-tag">核心概念 08</div>
-<h2>设计库 Design Libraries</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/core-concepts/design-libraries" target="_blank">Core Concepts / Design Libraries</a></p>
+<h2>跨文件复用与库更新</h2>
+<ol class="steps"><li>新建练习稿，做完<a href="#components">按钮组件</a>后先保存。打开 Libraries，选择 Turn this file into a library，记录得到的 <code>.lib.pen</code> 路径。</li><li>另建 product.pen，通过 Libraries 的 + 导入库。在 Components 中插入两份按钮，分别覆盖标签。</li><li>返回源库，把圆角改为 16 并保存。关闭后重新打开 product.pen，检查两份实例的圆角和标签。</li></ol>
+<p>如果文件搬家导致库丢失，在 Libraries 里选缺失项，用 Locate 选择库的新位置，重新连接后保存使用方文件。若只有一个实例没变化，先查它是否覆盖了这一属性。</p>
+<p class="src"><a href="https://docs.pencil.dev/design-systems/design-libraries">设计库</a> · <a href="https://docs.pencil.dev/design-systems/build-a-design-system">创建与更新示例</a> · 2026-12-15</p>
 
-<p>设计库是可被其他 .pen 文件导入的组件集合。修改库文件中的组件,变更会同步到所有使用处。</p>
-
-<h3 data-reveal>创建设计库</h3>
-<ol class="steps">
-  <li>新建一个 .pen 文件并填充组件</li>
-  <li>在左侧图层面板点击 "Libraries" 图标</li>
-  <li>点击底部 "Turn this file into a library"</li>
-</ol>
-<div class="callout warn"><b class="t">注意</b>设计库文件使用 <code>.lib.pen</code> 后缀;文件一旦标记为设计库,<strong>不可撤销</strong>。</div>
-
-<h3 data-reveal>导入库到文件</h3>
-<p>图层面板 → "Libraries" 图标 → 选择要导入的库(也可从默认库中选取)。</p>
-
-<h3 data-reveal>使用库资产</h3>
-<p>图层面板 → "Assets" 图标 → 在网格中滚动浏览或按名称搜索 → 拖拽或点击放置到画布。</p>
 </section>
 
 <div class="divider"></div>
@@ -770,7 +704,7 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
 <ul>
   <li><strong>新功能</strong>:先在 pen.dev 设计 → 生成初版代码 → 打磨实现 → 需要时回写设计。</li>
   <li><strong>改既有功能</strong>:组件导入 pen.dev → 修改设计 → 同步回代码。</li>
-  <li><strong>设计系统维护</strong>:在 pen.dev 定义变量 → 同步到 CSS → 设计与代码共用变量 → 一处更新、处处生效。</li>
+  <li><strong>设计系统维护</strong>:在 pen.dev 定义变量 → 同步到 CSS → 核对设计与代码分别引用的变量 → 更新后复测两端。</li>
 </ul>
 
 <h3 data-reveal>常用技术栈</h3>
@@ -818,12 +752,12 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
 <ul>
   <li><strong>MCP 是本地还是远程?</strong>外部 MCP 服务连接本地宿主，模型、插件与共享文件仍可能使用云端服务。验证:Cursor 在 Settings → Tools &amp; MCP;Codex 运行 <code>/mcp</code>。</li>
   <li><strong>Codex config.toml 被改动</strong>:首次使用前备份;官方已在调查。</li>
-  <li><strong>AI 无法访问文件夹 / 权限弹窗不出现</strong>:接受权限提示、检查系统权限,或换独立会话执行。</li>
+  <li><strong>AI 无法访问文件夹 / 权限弹窗不出现</strong>:检查应用权限和项目目录，确认所需范围后再继续。</li>
 </ul>
 
 <h3 data-reveal>保存与版本控制</h3>
 <ul>
-  <li><strong>没有自动保存</strong>(计划中):勤按 <kbd>Cmd/Ctrl + S</kbd>,用 Git 提交做版本历史。</li>
+  <li>桌面端检查自动保存开关和草稿位置，IDE 用编辑器的保存命令。</li>
   <li><strong>撤销/重做有限</strong>:大改动前先保存/提交;小步修改;需要时用 Git 回滚。</li>
   <li><strong>用 Git 协作本地文件</strong>:可以采用分支并行、pull → 编辑 → commit → push → PR,用 PR 评审设计。</li>
 </ul>
@@ -864,7 +798,7 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
 
 <h3 data-reveal>预防清单</h3>
 <ol>
-  <li>勤保存(尚无自动保存)</li>
+  <li>检查当前文件的保存方式与备份位置</li>
   <li>保持 Claude Code 认证有效</li>
   <li>.pen 文件放在项目工作区内</li>
   <li>定期提交 Git</li>

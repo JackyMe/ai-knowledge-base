@@ -227,13 +227,6 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   </div>
 </div>
 
-<div class="stats">
-  <div class="stat"><b>1.09%</b><span>Play クラッシュ率のレッドライン: 超過するとストア全体の露出低下（公式閾値）</span></div>
-  <div class="stat"><b>0.47%</b><span>Play ANR 率のレッドライン（単一端末のレッドラインはいずれも 8%）</span></div>
-  <div class="stat"><b>5 秒</b><span>入力イベント無応答で ANR 発生――メインスレッドの生死ライン</span></div>
-  <div class="stat"><b>5 段階</b><span>現象確認 → 特定 → 原因究明 → 根本解決 → 再発防止（全体の骨格）</span></div>
-</div>
-
 <section id="overview">
 <div class="sec-tag">入門 00</div>
 <h2>全体像と方法論</h2>
@@ -250,7 +243,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <div class="callout note"><b class="t">初心者に最も多い誤認</b>「クラッシュログがない強制終了」の多くは通常の Crash ではありません。Native クラッシュ（tombstone を確認）か、システムによるプロセス終了（ExitInfo を確認）のいずれかです。まず正しく分類してから調査に入る――マップを間違えると、すべての努力が無駄になります。</div>
 
 <h3 data-reveal>なぜ解決が必須なのか: プラットフォームの厳格なレッドライン</h3>
-<p>Google Play の Android Vitals では「不正な動作の基準値（Bad behavior threshold）」が定められています。<strong>ユーザー認知クラッシュ率 ≥ 1.09%</strong> または <strong>ユーザー認知 ANR 率 ≥ 0.47%</strong>（全デバイス集計）に達すると、アプリは<strong>ストア全体での露出度が引き下げられます</strong>。また、特定の単一端末モデルで ≥ 8% に達した場合、その端末での露出低下に加え、ストア掲載情報に警告が表示される場合があります。安定性は技術的なこだわりではなく、ユーザー流入とビジネスに直結する問題です。</p>
+<p>ユーザーが認識したクラッシュ率と ANR 率の全体基準はそれぞれ 1.09% と 0.47% です。スマートフォンの機種別ではともに 8%、時計の機種別では 4% と 5% です。基準を超えるとストアでの表示に影響する場合があります。 <a href="https://developer.android.com/google/play/vitals">Android vitals</a></p>
 
 <h3 data-reveal>全体を貫く 5 段階の方法論</h3>
 <ol class="steps">
@@ -288,9 +281,9 @@ java.lang.NullPointerException:                          <span class="c">← ②
   at com.example.app.OrderDetail.bind(OrderDetail.kt:87) <span class="c">← ④ 第1現場: 自社パッケージ名の最上位フレーム</span>
   at com.example.app.OrderAdapter.onBindViewHolder(OrderAdapter.kt:42)
   at androidx.recyclerview.widget.RecyclerView...        <span class="c">← フレームワークフレーム: 通常は「通過」しただけ</span>
-Caused by: ...                                           <span class="c">← Caused by がある場合、根本原因は最下部にある！</span></code></pre>
+Caused by: ...</code></pre>
 <ul>
-  <li><strong>スタックの読み順</strong>: まず例外のタイプとメッセージを確認 → 上から下へ走査して<strong>自社パッケージに属する最初のコードフレーム</strong>を見つける → <code>Caused by</code> チェーンがある場合は、最も底にあるものが根本原因;</li>
+  <li>例外チェーンをたどり、アプリ側の該当箇所と入力を照合します。</li>
   <li><strong>難読化されたスタックの復元</strong>: 本番環境のスタックが <code>a.b.c(Unknown Source)</code> の場合、R8 の mapping.txt を使って復元します: <code>retrace mapping.txt stacktrace.txt</code>（リリースごとの mapping は必ずアーカイブ保存すること！）;</li>
   <li><strong>現場捕捉の3つの鉄則</strong>: <code>adb logcat -b crash</code> でクラッシュバッファのみを確認; <code>adb logcat --pid $(adb shell pidof -s パッケージ名)</code> で自プロセスのみを追跡; クラッシュ瞬間のログを逃した場合は <code>adb bugreport</code> で事後取得（第07章参照）。</li>
 </ul>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>06. Mac &amp; Linux 通关密码 - Docker 35 级通关专栏</title>
+<title>macOS 与 Linux：安装后确认服务端 · Docker 第 06 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,181 +326,80 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item on" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item on" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：环境搭建 · 第 06 / 35 讲</div>
-  <h1>06. Mac &amp; Linux 通关密码</h1>
-<p>在上一节中我们讲了 Windows 玩家的避坑指南，今天我们来看看对于开发者来说最主流的两个操作系统：macOS 和 Linux，到底该怎么优雅地安装 Docker。这两个系统虽然和 Docker 是“亲戚”（尤其是 Linux 本身就是 Docker 的宿主），但安装时依然有一些坑需要避开。</p>
+<div class="chapter-badge">安装与首次运行 · 06 / 35</div>
+<h1>macOS 与 Linux：安装后确认服务端</h1>
+<p><b>本课任务</b>　按系统选一个安装渠道，并验证服务实际运行。</p><p><b>适用环境</b>　macOS 用 Docker Desktop，Linux 可用原生 Engine。</p>
 
-<h2>一、Mac 玩家：优雅的界面派</h2>
-<p>对于 Mac 用户来说，最推荐的方式就是使用 <strong>Docker Desktop</strong>，它不仅包含了 Docker 引擎，还带了一个非常友好的图形界面（GUI）和一个用于在 Mac 上运行 Linux 容器的轻量级虚拟机。</p>
-
-<div class="step-panel">
-  <div class="step-header">🟢 方式一：官方下载（最稳妥）</div>
-  <div class="step-body">
-    <p>1. 访问 Docker 官网，注意<strong>一定要选对你的芯片架构</strong>！</p>
-    <ul>
-      <li>如果你是 M1/M2/M3 等苹果自研芯片，选择 <strong>Mac with Apple silicon</strong>。</li>
-      <li>如果你是老的 Intel 芯片 Mac，选择 <strong>Mac with Intel chip</strong>。</li>
-    </ul>
-    <p><em>选错了会导致极高的 CPU 占用或者无法启动！如果不确定，点击屏幕左上角苹果图标 -&gt; 关于本机，查看“芯片”一栏。</em></p>
-    <p>2. 下载 <code>.dmg</code> 文件后，双击打开，把 Docker 图标拖进 Applications 文件夹。</p>
-    <p>3. 在启动台中打开 Docker，同意许可协议，然后你会在右上角菜单栏看到一个“小鲸鱼”图标。当小鲸鱼停止动画并且显示绿色的“Docker Desktop is running”时，就大功告成了！</p>
-  </div>
+<h2>macOS</h2><p>从<a href="https://docs.docker.com/desktop/setup/install/mac-install/">官方安装页</a>选择 Apple 芯片或 Intel 对应安装包。启动 Docker Desktop，等引擎就绪后另开终端。</p><h2>Linux</h2><p>按发行版使用文末安装说明，检查系统已有软件包。使用 systemd 管理的原生 Engine 可查 <code>systemctl status docker</code>。Rootless 或 Desktop 的服务位置不同。</p><pre><code>command -v docker
+docker context show
+docker version
+docker run --rm hello-world</code></pre>
+<h2>怎样判断做对了</h2><p>路径、上下文和 Server 都符合预期，临时容器成功退出。</p>
+<h3>遇到问题时</h3><p>有权限错误时，先确认是否连到了正确的服务。docker 用户组通常拥有等同 root 的控制能力，按管理员策略或 Rootless 方案设置访问。</p>
+<details class="docker-extra"><summary>怎样区分没有客户端和服务没有启动</summary><p>先执行客户端本身就能完成的查询，再执行需要服务端响应的版本查询。</p><pre><code>docker --version
+docker version
+docker context ls</code></pre><p>第一条成功、第二条只有 Client 时，优先检查 Desktop 是否运行、Engine 服务状态和上下文。如果提示权限不足，保留原始套接字路径，向管理员确认配置。直接重新安装可能仍会指向旧端点。</p></details>
+<p class="src"><a href="https://docs.docker.com/engine/install/" target="_blank" rel="noopener">Docker 官方参考 · macOS 与 Linux：安装后确认服务端</a></p>
+<div class="page-nav">
+<a href="05-windows-setup.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a href="07-registry-mirror.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">拉取镜像失败：区分网络、仓库与登录</span></a>
 </div>
-
-<div class="step-panel">
-  <div class="step-header">🟡 方式二：Homebrew 安装（程序员最爱）</div>
-  <div class="step-body">
-    <p>如果你是一个重度终端用户，早就装好了 Homebrew，那么只需一行命令：</p>
-    <pre><code><span class="bash-cmd">brew</span> <span class="bash-arg">install</span> <span class="bash-arg">--cask</span> docker</code></pre>
-    <p>装完后，同样需要在启动台里手动点击一次 Docker 图标来完成初始化配置。</p>
-  </div>
-</div>
-
-<div class="alert tip">
-  <span class="ic">💡</span>
-  <div>
-    <span class="tt">Pro-tip：Mac 性能优化设置</span>
-    Docker Desktop 默认的资源分配可能不适合你的机器。点击右上角小鲸鱼 -&gt; Settings -&gt; Resources：
-    <br>1. <strong>Memory (内存)</strong>：建议分配 4GB-8GB，太少容易导致编译卡死。
-    <br>2. <strong>Virtual disk limit (磁盘)</strong>：默认通常是 60GB，如果你的 Mac 存储吃紧，可以调小；同时建议更改 <code>Disk image location</code> 到外接硬盘。
-    <br>3. <strong>VirtioFS</strong>：在 General 设置里，强烈建议开启 <code>VirtioFS</code>，这会极大提升 Mac 和 Docker 容器之间的文件同步性能！
-  </div>
-</div>
-
-<h2>二、Linux 玩家：回归原生</h2>
-<p>Linux 是 Docker 的老家，所以性能是最好的。但是，很多新手最容易犯的错误就是直接使用系统自带的包管理器安装：</p>
-
-<div class="alert warn">
-  <span class="ic">⚠️</span>
-  <div>
-    <span class="tt">千万不要这么做！</span>
-    不要直接使用 <code>sudo apt install docker</code> 或者 <code>sudo yum install docker</code>。系统默认源里的 Docker 版本通常<strong>古老得像化石</strong>（比如 Ubuntu 自带的可能是几年前的版本）。老版本不仅不支持新特性，还有安全漏洞。
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">🔥 推荐方式：官方一键脚本（简单粗暴）</div>
-  <div class="step-body">
-    <p>无论你是 Ubuntu, Debian 还是 CentOS，Docker 官方提供了一个智能脚本，自动识别系统并配置最新的源进行安装：</p>
-    <pre><code><span class="bash-comment"># 1. 下载安装脚本</span>
-<span class="bash-cmd">curl</span> <span class="bash-arg">-fsSL</span> https://get.docker.com <span class="bash-arg">-o</span> get-docker.sh
-<span class="bash-comment"># 2. 执行安装（需要 sudo 权限）</span>
-<span class="bash-cmd">sudo</span> <span class="bash-cmd">sh</span> get-docker.sh</code></pre>
-    <p>耐心等待两分钟，你会看到类似这样的输出：</p>
-    <pre><code># Executing docker install script, commit: 7cae5f34...
-+ sh -c apt-get update -qq &gt;/dev/null
-+ sh -c DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ...
-...
-Client: Docker Engine - Community
- Version:           24.0.5</code></pre>
-  </div>
-</div>
-
-<p>如果你遇到网络问题无法使用脚本，就需要采用<strong>手动配置 APT 仓库</strong>的方法（作为备用，可参考 Docker 官方文档，需导入 GPG 密钥并添加 sources.list）。</p>
-
-<h3>装完必做的两件事（Post-install steps）</h3>
-<p>Linux 下装完 Docker，如果你直接运行 <code>docker ps</code>，大概率会看到刺眼的 <code>permission denied</code>。因为默认只有 root 用户能操作 Docker。</p>
-<pre><code><span class="bash-comment"># 1. 把当前用户加入 docker 用户组（免 sudo 魔法）</span>
-<span class="bash-cmd">sudo</span> <span class="bash-cmd">usermod</span> <span class="bash-arg">-aG</span> docker $USER
-
-<span class="bash-comment"># 2. 设置开机自启</span>
-<span class="bash-cmd">sudo</span> <span class="bash-cmd">systemctl</span> <span class="bash-arg">enable</span> docker
-<span class="bash-cmd">sudo</span> <span class="bash-cmd">systemctl</span> <span class="bash-arg">start</span> docker</code></pre>
-<p><strong>注意：</strong>添加用户组后，你必须<strong>注销并重新登录</strong>（或者重启终端、执行 <code>su - $USER</code>），组权限才会生效！</p>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室：Linux 安装常见问题</div>
-  <div class="trouble-item">
-    <div class="q">Q1: 运行 docker ps 报错 "permission denied while trying to connect to the Docker daemon socket"</div>
-    <div class="a">A: 典型的新手坑。说明你没把当前用户加入 docker 组，或者加了之后<strong>没有重新登录</strong>。临时解决可以用 <code>sudo docker ps</code>，彻底解决请执行上面的 usermod 命令并重新登录。</div>
-  </div>
-  <div class="trouble-item">
-    <div class="q">Q2: 报错 "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?"</div>
-    <div class="a">A: Docker 服务没起来。执行 <code>sudo systemctl status docker</code> 查看状态。如果没启动，用 <code>sudo systemctl start docker</code>。如果启动失败，用 <code>sudo journalctl -u docker.service</code> 查看具体报错日志（多半是由于配置文件写错了，比如后面我们会讲的 daemon.json 格式错误）。</div>
-  </div>
-  <div class="trouble-item">
-    <div class="q">Q3: 我是 WSL2 (Windows 里的 Linux)，systemctl 提示 "System has not been booted with systemd"</div>
-    <div class="a">A: 旧版 WSL2 默认不启用 systemd，用的是 init 系统。你需要执行 <code>sudo service docker start</code> 来启动。或者在 <code>/etc/wsl.conf</code> 中启用 systemd。</div>
-  </div>
-</div>
-
-<div class="alert note">
-  <span class="ic">🌟</span>
-  <div>
-    <span class="tt">老鸟技巧：Linux 下的替代方案 Podman</span>
-    在企业级 Linux（如 RHEL, CentOS）中，现在越来越流行使用 <code>Podman</code> 替代 Docker。Podman 与 Docker 命令 100% 兼容（你可以 <code>alias docker=podman</code>），最大优势是<strong>不需要后台 daemon 进程</strong>，且可以<strong>完全无 Root 权限运行</strong>，更加安全。对于入门阶段，我们依然以 Docker 为主，但你可以把 Podman 作为拓展了解。
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="05-windows-setup.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">05. Windows 玩家避坑指南</span></a>
-  <a href="07-registry-mirror.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">07. 换源提速：告别蜗牛网速</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

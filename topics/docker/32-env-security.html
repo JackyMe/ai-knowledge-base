@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>32. 护城河：.env 保护密码 - Docker 35 级通关专栏</title>
+<title>分清 .env、容器环境变量与 secrets · Docker 第 32 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,182 +326,83 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item on" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item on" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：安全与生产 · 第 32 / 35 讲</div>
-  <h1>32. 护城河：.env保护密码</h1>
+<div class="chapter-badge">上线与维护 · 32 / 35</div>
+<h1>分清 .env、容器环境变量与 secrets</h1>
+<p><b>本课任务</b>　确认变量在哪里被替换，哪些内容会进入容器。</p><p><b>适用环境</b>　Docker Compose v2，独立练习目录，终端执行 docker compose。</p>
 
-<p>设想一个毛骨悚然的场景：</p>
-<p>周五晚上，你写完了酷炫的 <code>docker-compose.yml</code>，里面明晃晃地写着 <code>POSTGRES_PASSWORD=my_super_secret_pwd_123</code>。你顺手 <code>git push</code> 到了开源的 GitHub 仓库。三小时后，国外的爬虫机器人扫描到了你的密码，连上你的数据库，删光了所有数据，留下一张勒索比特币的勒索信。周末泡汤了。</p>
-
-<p><strong>绝对、永远、不要在代码仓库里提交明文密码！</strong> 今天，我们就来修建这道安全护城河——<code>.env</code> 文件。</p>
-
-<h2>一、什么是 .env 文件？它在哪？</h2>
-
-<p><code>.env</code> 就是一个简单的文本文件，里面全是键值对（Key-Value）。当你在 <code>docker-compose.yml</code> 所在的目录下运行 <code>docker compose up</code> 时，Docker Compose 会<strong>像吸尘器一样自动把 <code>.env</code> 文件里的变量全吸进来</strong>。</p>
-
-<p>我们把刚才的 <code>docker-compose.yml</code> 改造一下：</p>
-
-<pre><code><span class="bash-comment"># docker-compose.yml 的一部分</span>
-<span class="bash-cmd">services:</span>
-  <span class="bash-arg">db:</span>
-    <span class="bash-cmd">image:</span> <span class="bash-str">postgres:14-alpine</span>
-    <span class="bash-cmd">environment:</span>
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_PASSWORD=${DB_PASS}
-      - POSTGRES_DB=${DB_NAME:-default_db} <span class="bash-comment"># 带默认值的语法</span>
-</code></pre>
-
-<p>然后在同级目录创建一个 <code>.env</code> 文件：</p>
-
-<pre><code><span class="bash-comment"># .env 文件内容</span>
-DB_USER=admin
-DB_PASS=S3cr3t!2024
-DB_NAME=myapp_prod
-</code></pre>
-
-<div class="alert tip">
-  <div class="ic">💡</div>
-  <div>
-    <span class="tt">变量替换的花式语法</span>
-    <ul>
-      <li><code>${VAR}</code>: 普通替换。找不到就为空。</li>
-      <li><code>${VAR:-default}</code>: 如果 <code>VAR</code> 没设置，就用 <code>default</code> 兜底。</li>
-      <li><code>${VAR:?err_msg}</code>: 强制要求。如果没设置，Compose 直接报错并显示 <code>err_msg</code>，拒绝启动。防止你忘配密码！</li>
-    </ul>
-  </div>
+<p>在独立目录将 <code>LAB_PORT=8088</code> 保存为 .env，再创建 compose.yaml。</p><pre><code>services:
+  web:
+    image: nginx:alpine
+    ports:
+      - &quot;127.0.0.1:${LAB_PORT:-8086}:80&quot;
+    environment:
+      DISPLAY_NAME: &quot;demo&quot;</code></pre><p>这里 LAB_PORT 只参与 Compose 文本替换。DISPLAY_NAME 才是显式给进程的变量。真实凭据建议使用受控存储和 Compose secrets，按服务授权，应用从 <code>/run/secrets/名称</code> 读取，前提是应用支持文件输入。</p><pre><code>docker compose config</code></pre>
+<h2>怎样判断做对了</h2><p>在没有同名 shell 覆盖值时，输出使用 8088，服务环境只显式设置了 DISPLAY_NAME。</p>
+<h3>遇到问题时</h3><p>仅在不含秘密的示例里打印解析结果。.env 是普通文本文件，需要排除出版本库和构建上下文。</p>
+<details class="docker-extra"><summary>既然有 .env，为什么容器里读不到 LAB_PORT</summary><p>运行本课项目后，只读取练习中两个特定变量。先确认示例端口空闲。</p><pre><code>docker compose up -d
+docker compose exec web printenv DISPLAY_NAME
+docker compose exec web printenv LAB_PORT</code></pre><p>应能看到 demo，最后一条通常无输出且以非零状态结束，因为 LAB_PORT 没有出现在 environment 或 env_file 中。仅用于替换宿主机端口的变量无需传给应用。用完后可以在本课目录执行 docker compose down。</p></details>
+<p class="src"><a href="https://docs.docker.com/compose/how-tos/use-secrets/" target="_blank" rel="noopener">Docker 官方参考 · 分清 .env、容器环境变量与 secrets</a></p>
+<div class="page-nav">
+<a href="31-compose-up-part2.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">服务启动太早：等待依赖就绪</span></a>
+<a href="33-system-prune.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">磁盘空间不足：先定位，再按对象清理</span></a>
 </div>
-
-<h2>二、最关键的一步：.gitignore</h2>
-
-<p>光分离出来没用，如果你把 <code>.env</code> 也 <code>git push</code> 上去，那不等于把钥匙挂在门把手上吗？</p>
-<p>立刻、马上，在你的项目根目录的 <code>.gitignore</code> 文件里加上这一行：</p>
-<pre><code><span class="bash-comment"># .gitignore</span>
-.env
-</code></pre>
-<p>这样 Git 就会装作看不见这个文件。那别人拉下代码不知道要配什么环境变量怎么办？</p>
-<p>业界标准做法：创建一个 <strong><code>.env.example</code></strong> 文件，里面写上假数据提交到 Git：</p>
-<pre><code><span class="bash-comment"># .env.example (提交到Git)</span>
-DB_USER=root
-DB_PASS=your_password_here
-DB_NAME=test_db
-</code></pre>
-<p>新同事把代码拉下来，只要 <code>cp .env.example .env</code>，填上他自己的密码就能跑了。</p>
-
-<h2>三、多环境：开发、测试与生产</h2>
-
-<p>如果有多个环境怎么办？我们可以建多个环境文件，比如 <code>.env.dev</code> 和 <code>.env.prod</code>。</p>
-<p>启动的时候，通过 <code>--env-file</code> 参数来指定你要吸哪个文件：</p>
-
-<pre><code><span class="bash-comment"># 用生产环境配置启动</span>
-$ <span class="bash-cmd">docker compose</span> --env-file .env.prod up -d
-</code></pre>
-
-<div class="step-panel">
-  <div class="step-header">⚔️ 环境变量的“排位赛” (优先级)</div>
-  <div class="step-body">
-    <p>如果到处都配了同一个变量，听谁的？优先级从高到低排列：</p>
-    <ol>
-      <li><strong>最高：</strong>你在终端执行命令时临时加的 <code>DB_PASS=123 docker compose up</code></li>
-      <li><strong>第二：</strong>Compose 文件里的 <code>environment:</code> 写死的值</li>
-      <li><strong>第三：</strong>被指定的 <code>.env</code> 文件里的值</li>
-      <li><strong>最低：</strong>Dockerfile 里面 <code>ENV</code> 指令写的值</li>
-    </ol>
-  </div>
-</div>
-
-<h2>四、验证：到底读进去没有？</h2>
-
-<p>启动后，想检查容器里到底是不是这个密码？别去猜，直接用放大镜看：</p>
-
-<pre><code><span class="bash-comment"># 查看指定服务的真实环境配置</span>
-$ <span class="bash-cmd">docker compose</span> exec db env | grep POSTGRES
-
-<span class="bash-comment"># 或者用底层命令看容器的配置</span>
-$ <span class="bash-cmd">docker inspect</span> myapp-db-1 -f "{{.Config.Env}}"
-</code></pre>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q1: 密码里有特殊的符号，比如 <code>$</code> 或者 <code>#</code>，解析出错了？</div>
-    <div class="a">在 <code>.env</code> 文件中，如果你有 <code>$</code>，Compose 可能会以为是变量。解决办法是：1. 用单引号引起来 <code>DB_PASS='my$pwd'</code>。2. 把 <code>$</code> 转义写成 <code>$$</code>。另外，<code>#</code> 号开头的会被当成注释！</div>
-  </div>
-  <div class="trouble-item">
-    <div class="q">Q2: 已经改了 .env 文件，但重启不生效？</div>
-    <div class="a">如果你只用了 <code>docker compose restart</code>，环境变量是不会重新计算的！你必须使用 <code>docker compose up -d</code>，Compose 发现环境变量变了，才会自动帮你重建容器。</div>
-  </div>
-</div>
-
-<p><strong>老鸟技巧 (Pro-tip)：</strong>在真正严肃的金融级生产环境中（比如用 Docker Swarm 或 Kubernetes），连 <code>.env</code> 文件都不够安全。我们会使用 <strong>Docker Secrets</strong> 或外部密钥管理库（如 AWS Secrets Manager / HashiCorp Vault），变量在内存里直接挂载为只读文件，黑客把整个机器磁盘抱走也拿不到密码！</p>
-  
-  <div class="page-nav">
-  <a href="31-compose-up-part2.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">31. 终极之战(下)：微服务网络</span></a>
-  <a href="33-system-prune.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">33. 空间大扫除</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

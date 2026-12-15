@@ -13,6 +13,10 @@
    featured: true 항목은 상단 배너 형태로 강조 표시.
    ------------------------------------------------------------ */
 const LEARN = [
+  {"href": "https://learn.chatgpt.com/training/walkthroughs/create-slides-and-docs", "tag": "OpenAI", "title": "문서와 슬라이드", "desc": "메모를 문서와 편집 가능한 발표 자료로 정리합니다."},
+  {"href": "https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/", "tag": "Government Analysis Function", "title": "차트 점검표", "desc": "단위, 축, 대비, 대체 텍스트를 확인합니다."},
+  {"href": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents", "tag": "Anthropic", "title": "AI 에이전트 평가", "desc": "대표 과제를 선택해 실제 결과를 검증합니다."},
+
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "체계적 튜토리얼", color: "#f59e0b", featured: true,
     title: "AI 코딩 가이드 (stormzhang)",
@@ -58,53 +62,277 @@ const LEARN = [
    ------------------------------------------------------------ */
 const PATHS = [
   {
-    icon: "🌱", color: "#0d9373", title: "입문 시작",
-    desc: "AI로 무엇을 할 수 있는지 이해하는 것부터 도구 설치와 첫 번째 작업 실행까지",
-    steps: [
-      { label: "AI로 무엇을 할 수 있는가 · 활용 전경과 핵심 마인드셋", href: "topics/ai-leverage-guide.ko.html", note: "사전 인식 구축: 활용 시나리오, 한계와 경계, 7가지 핵심 사고법" },
-      { label: "프롬프트 & 컨텍스트 엔지니어링", href: "topics/prompt-context-engineering.ko.html", note: "정확한 결과물을 얻는 대화 기술: 7가지 기본 기법 + 12가지 템플릿 + 6가지 실전 사례" },
-
-      { label: "Claude Code 가이드 · 설치 및 설정", href: "topics/claude-code-guide.ko.html#setup", note: "명령어, 권한 설정, 템플릿으로 단계별 습득" },
-      { label: "환경 응급 처치 매뉴얼 (필독 즐겨찾기)", href: "topics/env-auth-clinic.ko.html", note: "로그인 오류 시 30초 맞춤 자가 복구" }
+    "id": "start",
+    "title": "AI 첫걸음",
+    "desc": "흩어진 메모로 검토 가능한 실행 목록을 만드세요.",
+    "steps": [
+      {
+        "href": "topics/ai-leverage-guide.ko.html#map",
+        "label": "메모 정리",
+        "note": "결정 사항과 미정 사항 구분"
+      },
+      {
+        "href": "topics/prompt-context-engineering.ko.html#overview",
+        "label": "요청 다듬기",
+        "note": "독자와 형식 지정"
+      },
+      {
+        "href": "topics/workshop.ko.html#sources",
+        "label": "근거 대조",
+        "note": "정원 수치의 출처 비교"
+      },
+      {
+        "href": "topics/workshop.ko.html#email",
+        "label": "메일 작성",
+        "note": "사실과 약속 구분"
+      }
     ]
   },
   {
-    icon: "⚙️", color: "#d9634a", title: "도구 실전 마스터",
-    desc: "Claude Code와 Codex를 전문가 수준으로 다루고 듀얼 에이전트 협업 달성",
-    steps: [
-      { label: "Claude Code 실전 활용 가이드", href: "topics/claude-code-guide.ko.html", note: "5가지 황금률 → 8대 실전 시나리오" },
-      { label: "Codex 가이드 · CLI × IDE × Cloud", href: "topics/codex-guide.ko.html", note: "샌드박스 승인, 클라우드 작업, 듀얼 에이전트 협업" },
-      { label: "pen.dev × Claude Code 연동 실전", href: "topics/pencil-claude-code-best-practices.ko.html", note: "디자인에서 코드 생성까지의 완전 파이프라인" },
-      { label: "AI × UI 디자인 협업 전경 (최신)", href: "topics/ai-ui-design-collab.ko.html", note: "Figma + pen.dev + Material 3 + 시각적 회귀 테스트, Android 엔드투엔드" },
-      { label: "컨텍스트 엔지니어링 & 안티패턴 (핵심 내공)", href: "topics/prompt-context-engineering.ko.html#context", note: "어텐션 예산, 장시간 작업 전략, 안전성과 비용, 잘못된 방법 식별" }
+    "id": "report",
+    "title": "데이터와 보고",
+    "desc": "중복된 CSV에서 발표 자료 3장까지.",
+    "steps": [
+      {
+        "href": "topics/workshop.ko.html#clean",
+        "label": "중복 정리",
+        "note": "7행이 4건이 되는 이유"
+      },
+      {
+        "href": "topics/workshop.ko.html#metrics",
+        "label": "참석률 검산",
+        "note": "56%와 65% 비교"
+      },
+      {
+        "href": "topics/workshop.ko.html#charts",
+        "label": "차트 선택",
+        "note": "인원과 비율 구분"
+      },
+      {
+        "href": "topics/workshop.ko.html#slides",
+        "label": "슬라이드 3장",
+        "note": "주장별 근거 제시"
+      },
+      {
+        "href": "topics/workshop.ko.html#review",
+        "label": "최종 검토",
+        "note": "숫자와 범위 검증"
+      }
     ]
   },
   {
-    icon: "🛠️", color: "#a16207", title: "인프라 & 운영 기반",
-    desc: "SaaS 호스팅을 넘어 중소규모 프로젝트의 서버/배포/네트워크를 독립적으로 운영",
-    steps: [
-      { label: "서버 / 배포 / 네트워크 기초 입문", href: "topics/ops-basics.ko.html", note: "5단계 로드맵 + Linux/네트워크/배포 3개 모듈(24강) + 5대 장애 대응표" },
-      { label: "R2 시작: VPS 서버 구축", href: "topics/ops-basics.ko.html#stage2", note: "1Core 1GB Ubuntu + SSH + Nginx" },
-      { label: "R3 네트워크: 도메인 + DNS + HTTPS", href: "topics/ops-basics.ko.html#stage3", note: "yourdomain.dev + SSL 인증서 + 리버스 프록시" },
-      { label: "R4 배포: git push 자동 배포", href: "topics/ops-basics.ko.html#stage4", note: "systemd + GitHub Actions 자동화" },
-      { label: "R5 컨테이너: Docker 제로부터 시작하는 완전 정복", href: "topics/docker/01-intro.ko.html", note: "환경 문제 완전 해결, 실전 단계별 학습" },
-      { label: "부록 A: 30초 장애 트러블슈팅 표", href: "topics/ops-basics.ko.html#appA", note: "필수 북마크: 502 / SSH 접속 불가 / 디스크 고갈 / OOM / SSL 만료" }
+    "id": "research",
+    "title": "조사와 학습",
+    "desc": "자료를 비교하고 새 문제로 이해도를 확인하세요.",
+    "steps": [
+      {
+        "href": "topics/google-ai-ecosystem.ko.html#ch2-2",
+        "label": "자료 준비",
+        "note": "출처와 버전 기록"
+      },
+      {
+        "href": "topics/google-ai-ecosystem.ko.html#ch2-1",
+        "label": "인용 검증",
+        "note": "원문 대조"
+      },
+      {
+        "href": "topics/workshop.ko.html#decision",
+        "label": "세 가지 안 비교",
+        "note": "필수 조건부터 확인"
+      },
+      {
+        "href": "topics/workshop.ko.html#study",
+        "label": "복습 퀴즈",
+        "note": "새 사례 설명"
+      }
     ]
   },
   {
-    icon: "🌐", color: "#1a73e8", title: "풀스택 에코시스템 & 심화",
-    desc: "Google AI (Gemini/Antigravity), xAI (Grok/Grok Build) 연동 및 크로스 도메인 역량 확장",
-    steps: [
-      { label: "Google AI 에코시스템 심층 분석", href: "topics/google-ai-ecosystem.ko.html", note: "Gemini API · NotebookLM · Antigravity" },
-      { label: "xAI & Grok 에코시스템 완전 정복", href: "topics/grok-ecosystem-guide.ko.html", note: "Colossus 초거대 슈퍼컴퓨터 + Grok Build 클라우드 샌드박스 + 실시간 X 검색" },
-      { label: "Antigravity 완전 가이드", href: "topics/antigravity-usage.ko.html", note: "CLI / IDE / SDK / 서브에이전트 / MCP 실전" },
-      { label: "AI 기술 역량 확장 가이드", href: "topics/ai-capability-expansion.ko.html", note: "5단계 확장 엔진 + 이종 도메인 매핑 + 1인 개발/솔로프리너" },
-      { label: "Android 크래시 & ANR 분석 및 해결", href: "topics/android-crash-anr.ko.html", note: "크래시/ANR 도감 + 오리지널 AI 트리아지 스킬" }
+    "id": "code",
+    "title": "웹 앱 만들기",
+    "desc": "독서 목록을 만들고 버그를 수정해 보세요.",
+    "steps": [
+      {
+        "href": "topics/codex-guide.ko.html#setup",
+        "label": "환경 준비",
+        "note": "계정과 폴더 확인"
+      },
+      {
+        "href": "topics/codex-guide.ko.html#first-task",
+        "label": "독서 목록 작성",
+        "note": "추가, 삭제, 새로 고침"
+      },
+      {
+        "href": "topics/codex-guide.ko.html#feature-workflow",
+        "label": "필터 추가",
+        "note": "기존 데이터 유지"
+      },
+      {
+        "href": "topics/codex-guide.ko.html#bug-workflow",
+        "label": "버그 수정",
+        "note": "같은 입력으로 재확인"
+      },
+      {
+        "href": "topics/ai-browser-computer-use.ko.html#overview",
+        "label": "브라우저 검증",
+        "note": "이 사이트에서 실습"
+      }
+    ]
+  },
+  {
+    "id": "design",
+    "title": "디자인과 이미지",
+    "desc": "요구 사항부터 화면 검증까지.",
+    "steps": [
+      {
+        "href": "topics/ai-ui-design-collab.ko.html#cases",
+        "label": "화면 상태 정의",
+        "note": "빠진 동작 확인"
+      },
+      {
+        "href": "topics/gpt-image-guide.ko.html#prompt-framework",
+        "label": "이미지 요구 작성",
+        "note": "구도와 문구 지정"
+      },
+      {
+        "href": "topics/pencil-docs-zh.ko.html#components",
+        "label": "구성 요소 재사용",
+        "note": "인스턴스와 원본 확인"
+      },
+      {
+        "href": "topics/codex-guide.ko.html#design-workflow",
+        "label": "Figma에서 구현",
+        "note": "노드 지정"
+      },
+      {
+        "href": "topics/ai-ui-design-collab.ko.html#verify",
+        "label": "결과 검증",
+        "note": "크기와 상태 비교"
+      }
+    ]
+  },
+  {
+    "id": "fix",
+    "title": "문제 해결",
+    "desc": "오류의 원인을 찾고 같은 작업을 다시 확인하세요.",
+    "steps": [
+      {
+        "href": "topics/env-auth-clinic.ko.html#overview",
+        "label": "증상 찾기",
+        "note": "설치와 로그인 구분"
+      },
+      {
+        "href": "topics/env-auth-clinic.ko.html#diagnose",
+        "label": "환경 확인",
+        "note": "사용 중인 도구 찾기"
+      },
+      {
+        "href": "topics/env-auth-clinic.ko.html#cases",
+        "label": "사례 검토",
+        "note": "근거 대조"
+      },
+      {
+        "href": "topics/env-auth-clinic.ko.html#reset",
+        "label": "복구와 재검증",
+        "note": "한 번에 하나씩 변경"
+      }
+    ]
+  },
+  {
+    "id": "ship",
+    "title": "배포와 운영",
+    "desc": "기존 프로젝트를 수정하고 배포 후까지 확인하세요.",
+    "steps": [
+      {
+        "href": "topics/claude-code-guide.ko.html#existing-code-lab",
+        "label": "기존 프로젝트 수정",
+        "note": "변경 전후 확인"
+      },
+      {
+        "href": "topics/ai-browser-computer-use.ko.html#production-sops",
+        "label": "회귀 테스트",
+        "note": "흐름 재현"
+      },
+      {
+        "href": "topics/ops-basics.ko.html#stage4",
+        "label": "배포 계획",
+        "note": "복구 방법 확인"
+      },
+      {
+        "href": "topics/codex-guide.ko.html#dots",
+        "label": "후속 작업 위임",
+        "note": "범위와 종료 조건 정하기"
+      }
     ]
   }
 ];
 
 const TOPICS = [
+  /* workshop:start */
+  {
+    "href": "topics/workshop.ko.html",
+    "title": "AI 업무와 학습 실습",
+    "desc": "가상 행사 자료를 바탕으로 표 정리, 자료 조사, 이메일, 발표 자료 작성을 연습합니다.",
+    "tag": "업무와 학습",
+    "keywords": "Excel CSV 분석 조사 글쓰기 그래프 발표",
+    "sections": [
+      {
+        "id": "brief",
+        "label": "막연한 요청을 실행 가능한 과제로 바꾸기",
+        "group": "요구와 근거"
+      },
+      {
+        "id": "sources",
+        "label": "여러 자료의 수치가 다를 때 근거 대조하기"
+      },
+      {
+        "id": "clean",
+        "label": "Excel·CSV에서 중복과 누락 찾기",
+        "group": "데이터 정리와 분석",
+        "quick": true,
+        "quickLabel": "표 정리"
+      },
+      {
+        "id": "metrics",
+        "label": "참석률을 정확히 계산하고 평균의 함정 피하기"
+      },
+      {
+        "id": "feedback",
+        "label": "사용자 의견을 분석할 때 소수의 경험도 담기"
+      },
+      {
+        "id": "charts",
+        "label": "제목과 수치, 축이 일치하는 그래프 고르기"
+      },
+      {
+        "id": "decision",
+        "label": "견적을 비교해 한 페이지로 의사결정 메모 작성하기",
+        "group": "결정과 전달"
+      },
+      {
+        "id": "email",
+        "label": "내부 논의를 외부에 보낼 이메일로 다듬기",
+        "quick": true,
+        "quickLabel": "이메일"
+      },
+      {
+        "id": "slides",
+        "label": "PPT 세 장으로 제안하기: 결론을 제목에 쓰기",
+        "quick": true,
+        "quickLabel": "슬라이드"
+      },
+      {
+        "id": "study",
+        "label": "AI를 코치로 삼아 직접 풀어 보기",
+        "group": "복습과 검증"
+      },
+      {
+        "id": "review",
+        "label": "보고서 전체를 검토하고 다음 검사용 기준 남기기"
+      }
+    ]
+  },
+  /* workshop:end */
   {
     href: "topics/ai-browser-computer-use.ko.html", icon: "🌐", tag: "자동화와 에이전트", color: "#2563eb",
     title: "AI 컴퓨터·브라우저 자동화 가이드",

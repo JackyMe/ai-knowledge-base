@@ -10,12 +10,13 @@
   const attrs = href => external(href) ? ' target="_blank" rel="noopener"' : '';
   const store = {get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,value)}catch{}}};
   const topics = [...TOPICS];
-  const priority = ['claude-code-guide','codex-guide','google-ai-ecosystem','prompt-context-engineering','ai-leverage-guide','env-auth-clinic'];
+  const priority = ['workshop','ai-leverage-guide','prompt-context-engineering','claude-code-guide','codex-guide','env-auth-clinic','google-ai-ecosystem'];
   const rank = t => {const i=priority.findIndex(p=>t.href.split('/').pop().startsWith(p+'.'));return i<0?priority.length:i;};
   topics.sort((a,b)=>rank(a)-rank(b));
   const icon = t => {
     const file=t.href.split('/').pop();
-    const paths=file.startsWith('claude')||file.startsWith('codex') ? '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/>' :
+    const paths=file.startsWith('workshop') ? '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/>' :
+      file.startsWith('claude')||file.startsWith('codex') ? '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/>' :
       /google|grok|antigravity/.test(file) ? '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16-5-5-5-11 0-16Z"/>' :
       /pencil|image|design/.test(file) ? '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/>' :
       /auth|crash/.test(file) ? '<path d="m12 3 9 5v5c0 4-9 8-9 8S3 17 3 13V8l9-5Z"/><path d="m8 12 3 3 5-6"/>' :
@@ -36,7 +37,12 @@
     <h3><a href="${esc(t.href)}">${esc(t.title)}</a></h3><p>${esc(t.desc)}</p>${shortcuts(t)}
     <div class="topic-bottom"><details><summary>${t.sections.length} ${L.chapterUnit}</summary><div class="chapter-links">${t.sections.map((s,i)=>`${s.group?`<strong class="chapter-group">${esc(s.group)}</strong>`:''}<a href="${esc(s.href||t.href)}${s.id?"#"+esc(s.id):""}"><span class="chapter-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span>${esc(s.label)}</span></a>`).join('')}</div></details><a href="${esc(t.href)}">${L.read} →</a></div></article>`).join('');
   $('#topicCount').textContent=`${topics.length} ${L.topicUnit} / ${topics.reduce((n,t)=>n+t.sections.length,0)} ${L.chapterUnit}`;
-  const tags=[...new Set(topics.map(t=>t.tag))];
+  // Keep existing category URLs stable even when the display order changes.
+  const tagOrder = ['claude-code-guide','prompt-context-engineering','env-auth-clinic',
+    'pencil-docs-zh','ai-browser-computer-use','toolchain-changelog','ops-basics','workshop'];
+  const tags = [...new Set(tagOrder.map(slug =>
+    topics.find(t => t.href.startsWith('topics/' + slug + '.'))?.tag
+  ).filter(Boolean).concat(topics.map(t => t.tag)))];
   const tabs=$('#tabs');
   tabs.innerHTML=[null,...tags].map((tag,i)=>`<button type="button" class="${i===0?'on':''}" data-index="${i}" aria-pressed="${i===0}"><span>${esc(tag||L.all)}</span><span class="n">${tag?topics.filter(t=>t.tag===tag).length:topics.length}</span></button>`).join('');
   function filter(index, persist=false){
@@ -55,7 +61,44 @@
       return `<a href="${esc(section.href || topic.href)}#${esc(section.id)}">${esc(label)} ↗</a>`;
     });
   }).join('');
-  $('#paths').innerHTML=PATHS.map((p,i)=>`<details class="path"><summary><span class="path-number">${String(i+1).padStart(2,'0')}</span>${esc(p.title)}</summary><p>${esc(p.desc)}</p><ol>${p.steps.map((s,n)=>`<li><a href="${esc(s.href)}"${attrs(s.href)}><span class="n">${n+1}</span><span>${esc(s.label)}${external(s.href)?' ↗':''}<small>${esc(s.note)}</small></span></a></li>`).join('')}</ol></details>`).join('');
+  const routes = $('#paths');
+  const routeButtons = document.createElement('div');
+  routeButtons.className = 'route-choices';
+  routeButtons.setAttribute('role', 'group');
+  routeButtons.setAttribute('aria-label', L.paths);
+  const routePlan = document.createElement('div');
+  routePlan.className = 'route-plan';
+  routePlan.id = 'selectedRoute';
+  routes.append(routeButtons, routePlan);
+  function showRoute(id) {
+    const route = PATHS.find(item => item.id === id) || PATHS[0];
+    for (const button of routeButtons.children) {
+      button.setAttribute('aria-pressed',String(button.dataset.route === route.id));
+    }
+    const steps = route.steps.map((step, i) => {
+      const url = new URL(step.href, location.href);
+      url.searchParams.set('route', route.id);
+      return `<li><a href="${esc(url.href)}"><span class="step-number">${i+1}</span>
+        <span><strong>${esc(step.label)}</strong><small>${esc(step.note)}</small></span>
+        <span aria-hidden="true">→</span></a></li>`;
+    });
+    routePlan.innerHTML = `<p>${esc(route.desc)}</p><ol>${steps.join('')}</ol>`;
+  }
+  for (const route of PATHS) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = route.title;
+    button.dataset.route = route.id;
+    button.setAttribute('aria-controls', routePlan.id);
+    button.addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('route',route.id);
+      history.replaceState(null,'',url);
+      showRoute(route.id);
+    });
+    routeButtons.append(button);
+  }
+  showRoute(new URL(location.href).searchParams.get('route'));
   $('#learnGrid').innerHTML=LEARN.map(l=>`<article class="learn"><span class="learn-tag">${esc(l.tag)}</span><h3><a href="${esc(l.href)}"${attrs(l.href)}>${esc(l.title)} ↗</a></h3><p>${esc(l.desc)}</p><div class="quick">${(l.links||[]).map(k=>`<a href="${esc(k.href)}"${attrs(k.href)}>${esc(k.label)}</a>`).join('')}</div></article>`).join('');
   function refreshResume() {
     const resume = $('#resume');
@@ -68,7 +111,10 @@
       .find(href => href && href.split('/').pop() === filename);
     if (!path) return;
     resume.hidden = false;
-    $('#resumeLink').href = path + (last.anchor ? '#' + encodeURIComponent(last.anchor) : '');
+    const resumeUrl = new URL(path, location.href);
+    if (PATHS.some(route => route.id === last.route)) resumeUrl.searchParams.set('route', last.route);
+    resumeUrl.hash = last.anchor || '';
+    $('#resumeLink').href = resumeUrl.href;
     $('#resumeLabel').textContent = [last.doc, last.label].filter(Boolean).join(' › ');
     $('#resumeClose').onclick = () => {
       store.set('pkb-resume-dismissed', String(last.ts));
@@ -78,12 +124,36 @@
   refreshResume();
   window.addEventListener('pageshow', refreshResume);
   window.addEventListener('storage', refreshResume);
+  const intents = lang === 'zh' ? {
+    'ai-leverage-guide#map': '会议纪要 会议记录 整理会议纪要 会议总结 行动清单',
+    'ai-leverage-guide#writing': '写周报 周报模板 通知公告 会议通知',
+    'prompt-context-engineering#templates': '提示词模板 prompt模板 怎么提问',
+    'workshop#clean': '清洗表格 数据清洗 Excel去重 数据去重',
+    'workshop#metrics': '数据分析 Excel公式 到场率 平均数 加权平均',
+    'workshop#feedback': '用户反馈 评论归类 用户访谈',
+    'workshop#slides': '做一份报告 做报告 汇报材料 幻灯片 演示文稿 做PPT',
+    'workshop#charts': '数据可视化 画图表 制图 柱状图',
+    'workshop#email': '写邮件 询价 邮件模板',
+    'workshop#study': '错题本 自测 复习备考',
+    'workshop#decision': '决策报告 方案对比 比价',
+    'workshop#sources': '事实核查 幻觉 查资料 调研报告',
+    'codex-guide#first-task': '做网页 生成网页 写网站',
+    'claude-code-guide#first-task': '做网页 生成网页 写网站',
+    'env-auth-clinic#overview': '登录报错 登录失败 无法登录',
+    'codex-guide#account-switch': '换号 切换账号 切换账户',
+    'claude-code-guide#account-switch': '换号 切换账号 切换账户'
+  } : {};
   const index=[];const byHref=new Map(topics.map(t=>[t.href,t]));
   topics.forEach(t=>t.sections.forEach(s=>{if(s.href)byHref.set(s.href,{...t,href:s.href});}));
   topics.forEach(t=>{
     const keywords=t.keywords||'';
     index.push({topic:t,label:t.title,id:'',text:`${t.title} ${t.desc} ${t.tag} ${keywords}`.toLowerCase(),isTopic:true});
-    t.sections.forEach(s=>index.push({topic:s.href?{...t,href:s.href}:t,label:s.label,id:s.id,text:`${s.label} ${t.title}`.toLowerCase()}));
+    for (const chapter of t.sections) {
+      const aliases = [chapter.quickLabel, intents[t.href.slice(7,-5)+'#'+chapter.id]].filter(Boolean).join(' ').toLowerCase();
+      const topic = chapter.href ? {...t, href:chapter.href} : t;
+      const text = [chapter.label, t.title, aliases].join(' ').toLowerCase();
+      index.push({topic, label:chapter.label, id:chapter.id, text, aliases});
+    }
   });
   LEARN.forEach(t=>index.push({topic:t,label:t.title,id:'',text:`${t.title} ${t.desc} ${t.tag}`.toLowerCase(),isTopic:true}));
   const pageSize = 20;
@@ -146,13 +216,19 @@
     document.body.classList.toggle('is-searching',!!query);
     if(!query){status.classList.remove('count-only');results.hidden=true;browse.hidden=false;shown=[];status.textContent='';return;}
     status.textContent=state==='loading'?L.loading:state==='error'?L.error:'';
-    ensureContent();const terms=query.split(/\s+/);const matches=new Map();
+    ensureContent();
+    const normalized = lang === 'zh'
+      ? query.replace(/^(?:请问|请帮我|帮我|我想|我要|如何|怎样|怎么|请)+/u,'').replace(/[？?]+$/u,'').trim() || query
+      : query;
+    const terms = normalized.split(/\s+/);
+    const matches = new Map();
     for(const item of index){
       if(!terms.every(t=>item.text.includes(t)))continue;
       const key=item.topic.href+'#'+item.id;
       const label = item.label.toLowerCase();
       const content = item.raw?.toLowerCase() || '';
-      const headingBoost = item.isTopic && label.includes(query) ? 150 : 0;
+      const headingBoost = item.aliases?.split(' ').includes(normalized) ? 210 :
+        item.isTopic && label.includes(normalized) ? 150 : 0;
       const topicTitle = item.topic.title.toLowerCase();
       const score = terms.reduce((total, term) => total +
         (label.includes(term) ? 100 : topicTitle.includes(term) ? 95 : 0) + (content.includes(term) ? 15 : 0) +
@@ -196,7 +272,7 @@
   $('#hot').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;selected=0;limit=pageSize;search();q.focus();}});
   document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();q.focus();q.select();}});
   document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{q.value='';search();setActiveNav(a);}));
-  function restoreBrowse(){const url=new URL(location.href);q.value=url.searchParams.get('q')||'';selected=0;const category=Number(url.searchParams.get('category'));filter(Number.isInteger(category)&&category>=0&&category<=tags.length?category:0);search();}
+  function restoreBrowse(){const url=new URL(location.href);q.value=url.searchParams.get('q')||'';showRoute(url.searchParams.get('route'));selected=0;const category=Number(url.searchParams.get('category'));filter(Number.isInteger(category)&&category>=0&&category<=tags.length?category:0);search();}
   window.addEventListener('popstate',restoreBrowse);
   restoreBrowse();
   window.addEventListener('pageshow', event => { if(event.persisted) restoreBrowse(); });

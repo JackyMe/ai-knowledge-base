@@ -12,6 +12,10 @@
    Shared between homepage 'Featured Learning Hubs' and site search.
    ------------------------------------------------------------ */
 const LEARN = [
+  {"href": "https://learn.chatgpt.com/training/walkthroughs/create-slides-and-docs", "tag": "OpenAI", "title": "Documents and slides", "desc": "Develop notes into a document and an editable presentation."},
+  {"href": "https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/", "tag": "Government Analysis Function", "title": "Accessible charts", "desc": "Review labels, scales, contrast and text alternatives."},
+  {"href": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents", "tag": "Anthropic", "title": "Evaluating AI agents", "desc": "Choose representative tasks and evaluate outcomes against clear criteria."},
+
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "Chinese · System Tutorial", color: "#f59e0b", featured: true,
     title: "AI Coding Guide (stormzhang)",
@@ -23,7 +27,7 @@ const LEARN = [
   {
     href: "https://code.claude.com/docs", icon: "📖", tag: "Official · Primary Source", color: "#d9634a",
     title: "Claude Code Official Docs",
-    desc: "The ultimate source of truth for everything. The 'Best practices' page is worth reading word by word; check /release-notes for weekly new features.",
+    desc: "Check setup, permissions and project settings against the official documentation.",
     links: [ { label: "Best Practices →", href: "https://code.claude.com/docs/en/best-practices" } ]
   },
   {
@@ -56,53 +60,277 @@ const LEARN = [
    ------------------------------------------------------------ */
 const PATHS = [
   {
-    icon: "🌱", color: "#0d9373", title: "Getting Started",
-    desc: "From understanding what AI can do to installing tools and running your first task",
-    steps: [
-      { label: "What AI Can Do · Overview & Mindset", href: "topics/ai-leverage-guide.en.html", note: "Build awareness: scenarios, boundaries, and 7 core mindsets" },
-      { label: "Prompts & Context Engineering", href: "topics/prompt-context-engineering.en.html", note: "Speak effectively for output: 7 techniques + 12 templates + 6 cases" },
-
-      { label: "Claude Code Guide · Setup & Config", href: "topics/claude-code-guide.en.html#setup", note: "Commands, permissions, and templates to get started" },
-      { label: "Environment First-Aid Manual (Bookmark)", href: "topics/env-auth-clinic.en.html", note: "30-second self-rescue when login fails" }
+    "id": "start",
+    "title": "First steps",
+    "desc": "Turn rough notes into an action list you can check.",
+    "steps": [
+      {
+        "href": "topics/ai-leverage-guide.en.html#map",
+        "label": "Organize notes",
+        "note": "Separate decisions from open items"
+      },
+      {
+        "href": "topics/prompt-context-engineering.en.html#overview",
+        "label": "Improve the request",
+        "note": "Specify audience and format"
+      },
+      {
+        "href": "topics/workshop.en.html#sources",
+        "label": "Check a conflict",
+        "note": "Compare two capacity claims"
+      },
+      {
+        "href": "topics/workshop.en.html#email",
+        "label": "Draft an email",
+        "note": "Check facts and commitments"
+      }
     ]
   },
   {
-    icon: "⚙️", color: "#d9634a", title: "Tool Mastery",
-    desc: "Use Claude Code and Codex at a professional level with dual-agent collaboration",
-    steps: [
-      { label: "Claude Code Guide · Practical Edition", href: "topics/claude-code-guide.en.html", note: "5 golden rules → 8 major scenarios" },
-      { label: "Codex Guide · CLI × IDE × Cloud", href: "topics/codex-guide.en.html", note: "Sandbox approvals, cloud tasks, dual-agent collaboration" },
-      { label: "pen.dev × Claude Code Practice", href: "topics/pencil-claude-code-best-practices.en.html", note: "Complete pipeline from design to code" },
-      { label: "AI × UI Design Collaboration (New)", href: "topics/ai-ui-design-collab.en.html", note: "Figma + pen.dev + Material 3 + Visual Regression, Android end-to-end" },
-      { label: "Context Engineering & Anti-Patterns (Core)", href: "topics/prompt-context-engineering.en.html#context", note: "Attention budget, long-task strategies, safety & cost, identifying bad practices" }
+    "id": "report",
+    "title": "Data and reports",
+    "desc": "From a messy CSV to a three-slide briefing.",
+    "steps": [
+      {
+        "href": "topics/workshop.en.html#clean",
+        "label": "Clean the CSV",
+        "note": "Check why 7 rows become 4"
+      },
+      {
+        "href": "topics/workshop.en.html#metrics",
+        "label": "Check the rate",
+        "note": "Compare 56% with 65%"
+      },
+      {
+        "href": "topics/workshop.en.html#charts",
+        "label": "Choose a chart",
+        "note": "Keep counts and rates separate"
+      },
+      {
+        "href": "topics/workshop.en.html#slides",
+        "label": "Build three slides",
+        "note": "Back each claim with evidence"
+      },
+      {
+        "href": "topics/workshop.en.html#review",
+        "label": "Audit the draft",
+        "note": "Verify the figures and scope"
+      }
     ]
   },
   {
-    icon: "🛠️", color: "#a16207", title: "Ops Foundation",
-    desc: "Graduate from SaaS hosting, independently manage servers/deployment/networking for small-medium projects",
-    steps: [
-      { label: "Servers / Deployment / Networking 101", href: "topics/ops-basics.en.html", note: "5-stage roadmap + 3 modules on Linux/Networking/Deploy (24 lessons) + 5 troubleshooting tables" },
-      { label: "R2 Start: Set up a VPS", href: "topics/ops-basics.en.html#stage2", note: "1C1G Ubuntu + SSH + Nginx" },
-      { label: "R3 Networking: Domain + DNS + HTTPS", href: "topics/ops-basics.en.html#stage3", note: "yourdomain.dev + Green Lock + Reverse Proxy" },
-      { label: "R4 Deployment: git push auto deploy", href: "topics/ops-basics.en.html#stage4", note: "systemd + GitHub Actions" },
-      { label: "R5 Containers: Docker from Scratch", href: "topics/docker/01-intro.en.html", note: "Say goodbye to environment issues, multi-page hands-on practice" },
-      { label: "Appendix A: 30-sec Troubleshooting", href: "topics/ops-basics.en.html#appA", note: "Bookmark: 502/SSH/Disk Full/OOM/SSL Expired" }
+    "id": "research",
+    "title": "Research and study",
+    "desc": "Trace a claim, compare options and test what you learned.",
+    "steps": [
+      {
+        "href": "topics/google-ai-ecosystem.en.html#ch2-2",
+        "label": "Prepare sources",
+        "note": "Record versions and origins"
+      },
+      {
+        "href": "topics/google-ai-ecosystem.en.html#ch2-1",
+        "label": "Verify citations",
+        "note": "Check the supporting passage"
+      },
+      {
+        "href": "topics/workshop.en.html#decision",
+        "label": "Compare options",
+        "note": "Check constraints before cost"
+      },
+      {
+        "href": "topics/workshop.en.html#study",
+        "label": "Practice recall",
+        "note": "Explain a new example"
+      }
     ]
   },
   {
-    icon: "🌐", color: "#1a73e8", title: "Full-Stack Ecosystem & Advanced",
-    desc: "Master Google AI (Gemini/Antigravity), xAI (Grok/Grok Build), and cross-domain capability expansion",
-    steps: [
-      { label: "Google AI Ecosystem Deep Dive", href: "topics/google-ai-ecosystem.en.html", note: "Gemini API · NotebookLM · Antigravity" },
-      { label: "xAI & Grok Ecosystem Master Guide", href: "topics/grok-ecosystem-guide.en.html", note: "Colossus Supercluster + Grok Build + Real-Time X" },
-      { label: "Antigravity Complete Guide", href: "topics/antigravity-usage.en.html", note: "CLI / IDE / SDK / Subagents / MCP Practice" },
-      { label: "AI Capability Expansion Guide", href: "topics/ai-capability-expansion.en.html", note: "5-step expansion engine + cross-domain mapping + solopreneur" },
-      { label: "Android Crash & ANR Fixes", href: "topics/android-crash-anr.en.html", note: "Crash/ANR catalog + original AI triage skill" }
+    "id": "code",
+    "title": "Build a web app",
+    "desc": "Build and test a reading list, then fix a bug.",
+    "steps": [
+      {
+        "href": "topics/codex-guide.en.html#setup",
+        "label": "Set up",
+        "note": "Check account and folder"
+      },
+      {
+        "href": "topics/codex-guide.en.html#first-task",
+        "label": "Create a list",
+        "note": "Add, delete and refresh"
+      },
+      {
+        "href": "topics/codex-guide.en.html#feature-workflow",
+        "label": "Add filtering",
+        "note": "Keep existing records"
+      },
+      {
+        "href": "topics/codex-guide.en.html#bug-workflow",
+        "label": "Fix a bug",
+        "note": "Retest the original input"
+      },
+      {
+        "href": "topics/ai-browser-computer-use.en.html#overview",
+        "label": "Test in a browser",
+        "note": "Try a real flow on this site"
+      }
+    ]
+  },
+  {
+    "id": "design",
+    "title": "Design and images",
+    "desc": "Take a design from requirements to visual checks.",
+    "steps": [
+      {
+        "href": "topics/ai-ui-design-collab.en.html#cases",
+        "label": "Define the states",
+        "note": "Find missing interactions"
+      },
+      {
+        "href": "topics/gpt-image-guide.en.html#prompt-framework",
+        "label": "Describe the image",
+        "note": "Specify layout and text"
+      },
+      {
+        "href": "topics/pencil-docs-zh.en.html#components",
+        "label": "Reuse components",
+        "note": "Check instances and originals"
+      },
+      {
+        "href": "topics/codex-guide.en.html#design-workflow",
+        "label": "Implement from Figma",
+        "note": "Use a specific node"
+      },
+      {
+        "href": "topics/ai-ui-design-collab.en.html#verify",
+        "label": "Check the result",
+        "note": "Compare sizes and states"
+      }
+    ]
+  },
+  {
+    "id": "fix",
+    "title": "Troubleshooting",
+    "desc": "Trace an error to its source and repeat the original check.",
+    "steps": [
+      {
+        "href": "topics/env-auth-clinic.en.html#overview",
+        "label": "Match the symptom",
+        "note": "Separate setup and sign-in"
+      },
+      {
+        "href": "topics/env-auth-clinic.en.html#diagnose",
+        "label": "Inspect the environment",
+        "note": "Find the active client"
+      },
+      {
+        "href": "topics/env-auth-clinic.en.html#cases",
+        "label": "Follow a case",
+        "note": "Review evidence"
+      },
+      {
+        "href": "topics/env-auth-clinic.en.html#reset",
+        "label": "Recover and retest",
+        "note": "Change one factor"
+      }
+    ]
+  },
+  {
+    "id": "ship",
+    "title": "Ship a project",
+    "desc": "Change an existing project and plan the release.",
+    "steps": [
+      {
+        "href": "topics/claude-code-guide.en.html#existing-code-lab",
+        "label": "Modify a project",
+        "note": "Test new and existing behavior"
+      },
+      {
+        "href": "topics/ai-browser-computer-use.en.html#production-sops",
+        "label": "Automate checks",
+        "note": "Rerun a user flow"
+      },
+      {
+        "href": "topics/ops-basics.en.html#stage4",
+        "label": "Plan deployment",
+        "note": "Review rollback options"
+      },
+      {
+        "href": "topics/codex-guide.en.html#dots",
+        "label": "Delegate follow-up",
+        "note": "Set scope and stop conditions"
+      }
     ]
   }
 ];
 
 const TOPICS = [
+  /* workshop:start */
+  {
+    "href": "topics/workshop.en.html",
+    "title": "AI for work and study",
+    "desc": "Work through a community event with a spreadsheet, evidence checks, a decision memo, email and slides.",
+    "tag": "Work and study",
+    "keywords": "Excel CSV analysis research writing chart presentation",
+    "sections": [
+      {
+        "id": "brief",
+        "label": "Turn a vague request into a five-line brief",
+        "group": "Scope and evidence"
+      },
+      {
+        "id": "sources",
+        "label": "Resolve conflicting figures across sources"
+      },
+      {
+        "id": "clean",
+        "label": "Find duplicates and missing values in Excel or CSV",
+        "group": "Data analysis",
+        "quick": true,
+        "quickLabel": "Clean data"
+      },
+      {
+        "id": "metrics",
+        "label": "Calculate attendance rates and avoid misleading averages"
+      },
+      {
+        "id": "feedback",
+        "label": "Analyze feedback without losing minority views"
+      },
+      {
+        "id": "charts",
+        "label": "Match the chart, headline and units to the decision"
+      },
+      {
+        "id": "decision",
+        "label": "Compare quotes and write a one-page decision memo",
+        "group": "Decisions and communication"
+      },
+      {
+        "id": "email",
+        "label": "Turn internal notes into an email to a supplier",
+        "quick": true,
+        "quickLabel": "Email"
+      },
+      {
+        "id": "slides",
+        "label": "Build a three-slide proposal with takeaway titles",
+        "quick": true,
+        "quickLabel": "Slides"
+      },
+      {
+        "id": "study",
+        "label": "Use AI as a tutor and check what you can do on your own",
+        "group": "Recall and review"
+      },
+      {
+        "id": "review",
+        "label": "Review the full report and save reusable checks"
+      }
+    ]
+  },
+  /* workshop:end */
   {
     href: "topics/ai-browser-computer-use.en.html", icon: "🌐", tag: "Automation & Agents", color: "#2563eb",
     title: "Browser and desktop testing with AI",

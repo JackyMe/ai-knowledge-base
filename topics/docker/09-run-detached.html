@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>09. 后台跑一个 Nginx 网站 - Docker 35 级通关专栏</title>
+<title>把 Nginx 只发布到本机 8080 端口 · Docker 第 09 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,154 +326,79 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item on" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item on" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：容器驾驶 · 第 09 / 35 讲</div>
-  <h1>09. 后台跑一个 Nginx 网站</h1>
-<p>上一节的 <code>hello-world</code> 虽然神奇，但它只是个“一波流”的短命鬼——打印完一句话就去世了。但在真实的服务器环境中，我们需要程序（比如网站服务、数据库）7x24 小时一直运行。今天，我们就来真正跑一个实用的服务：<strong>Nginx</strong>。</p>
-<p><em>科普：Nginx（发音为 Engine X）是目前全球使用最广泛的高性能 Web 服务器。哪怕你不懂前端开发，它也是最好的测试利器。</em></p>
-
-<h2>一、前台运行的尴尬</h2>
-<p>我们先用最基础的方式跑一下：</p>
-<pre><code><span class="bash-cmd">docker</span> <span class="bash-arg">run</span> nginx</code></pre>
-<p>你会发现两件事：</p>
-<ol>
-  <li>下载完镜像后，你的终端<strong>卡住了</strong>！光标在那儿闪，什么命令也输不了。</li>
-  <li>你去浏览器访问 <code>http://localhost</code>，发现啥也打不开（拒绝连接）。</li>
-</ol>
-<p>这很正常，因为你把它跑在了<strong>前台（Foreground）</strong>，容器的输出直接接管了你的终端。这时你习惯性地按下 <code>Ctrl+C</code>（中断信号），完了，终端是退出了，但容器也被你无情地杀死了。</p>
-<p>怎么能让它“默默在后台奉献”呢？</p>
-
-<h2>二、祭出 <code>-d</code> 和 <code>-p</code> 神器</h2>
-<p>真正的老手都是这样启动服务的：</p>
-<pre><code><span class="bash-cmd">docker</span> <span class="bash-arg">run</span> <span class="bash-arg">-d</span> <span class="bash-arg">-p</span> 8080:80 <span class="bash-arg">--name</span> my-web nginx</code></pre>
-<p>敲下回车，终端只会打印出一长串哈希字符（如 <code>c2b3...</code> 容器ID），然后立刻把控制权还给你。这串短平快的命令里，藏着三个极其重要的参数，我们逐一拆解：</p>
-
-<h3>1. <code>-d</code>：后台运行 (Detached mode)</h3>
-<p><code>-d</code> 参数告诉 Docker：“把这个容器送到后台去跑，别占用我的终端终端”。此时，Nginx 就在容器内部默默监听请求了，不会被 <code>Ctrl+C</code> 干扰。</p>
-
-<h3>2. <code>-p 8080:80</code>：端口映射 (Port publishing)</h3>
-<p>这是新手最容易迷糊的地方。记住一个黄金法则：<strong><code>-p 宿主机端口:容器内端口</code></strong>（冒号左边是外面，右边是里面）。</p>
-<p>为什么需要映射？因为容器是一个隔离的黑盒，里面的 Nginx 确实启动在了 80 端口，但你的宿主机（Mac/Windows）根本不知道。就像房间里的人在喊叫，门窗全关着外面听不到一样。<code>-p 8080:80</code> 相当于在黑盒上打个洞，把宿主机的 8080 端口和容器的 80 端口连了一根管子。</p>
-
-<div class="mermaid-box">
-<pre><code class="language-mermaid">graph LR
-    User[用户浏览器] --&gt;|访问 http://localhost:8080| Host[Mac/Win 宿主机]
-    subgraph Docker
-        Host --&gt;|端口 8080 映射到 80| PortMapping((网关))
-        PortMapping --&gt;|端口 80| Container[Nginx 容器]
-    end
-    style User fill:#f9f,stroke:#333,stroke-width:2px
-    style Container fill:#bbf,stroke:#333,stroke-width:2px
-</code></pre>
+<div class="chapter-badge">服务运行与排错 · 09 / 35</div>
+<h1>把 Nginx 只发布到本机 8080 端口</h1>
+<p><b>本课任务</b>　启动一个可从本机浏览器打开的网页。</p><p><b>适用环境</b>　本机 Docker Engine 或 Docker Desktop，Linux 容器模式。</p>
+<div class="docker-flow" aria-label="流程示意"><strong>本机浏览器</strong><span aria-hidden="true">→</span><strong>127.0.0.1:8080</strong><span aria-hidden="true">→</span><strong>容器端口 80</strong></div>
+<pre><code>docker run -d --name lab-web -p 127.0.0.1:8080:80 nginx:alpine
+docker port lab-web
+docker ps --filter name=lab-web</code></pre><p><code>-d</code> 让服务在后台运行。端口参数依次指定宿主机绑定地址、宿主机端口和容器端口。打开 <code>http://127.0.0.1:8080</code>，保留该容器供后续课程使用。</p>
+<h2>怎样判断做对了</h2><p>浏览器显示欢迎页，端口记录包含 127.0.0.1:8080。</p>
+<h3>遇到问题时</h3><p>端口占用可把宿主机端口改为 8081。远端引擎的回环地址属于远端主机。使用旧版引擎时留意官方文档中关于 28.0.0 之前回环发布的限制。</p>
+<details class="docker-extra"><summary>同一个镜像如何同时跑两个网站</summary><p>保留当前服务，另起一个名为 lab-web-b 的测试容器。两边内部都监听 80，只改变本机发布端口。若 8081 已占用，把它替换成另一个空闲端口。</p><pre><code>docker run -d --name lab-web-b -p 127.0.0.1:8081:80 nginx:alpine
+docker port lab-web
+docker port lab-web-b</code></pre><p>分别打开两个端口，在其中一个地址请求独有路径，再看两个容器的访问日志。即使主页一样，只有对应容器应记录那次请求。完成后可停止并删除 lab-web-b，保留 lab-web。</p></details>
+<p class="src"><a href="https://docs.docker.com/engine/network/port-publishing/" target="_blank" rel="noopener">Docker 官方参考 · 把 Nginx 只发布到本机 8080 端口</a></p>
+<div class="page-nav">
+<a href="08-hello-world.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">hello-world 打印后退出，怎样确认成功</span></a>
+<a href="10-lifecycle-cmds.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">停止、重启与删除：保留哪些状态</span></a>
 </div>
-
-<h3>3. <code>--name my-web</code>：起个响亮的名字</h3>
-<p>上节课我们看到 Docker 会随机起类似 <code>clever_turing</code> 这样的名字。为了好记，用 <code>--name</code> 给它命名为 <code>my-web</code>。以后你想停掉它，直接 <code>docker stop my-web</code> 就行，不用去记那一长串 ID 了。</p>
-
-<h2>三、见证奇迹：访问你的网站</h2>
-<p>现在，打开你的浏览器，地址栏输入 <code>http://localhost:8080</code> （或者 <code>http://127.0.0.1:8080</code>）。</p>
-<p>Boom！你看到了经典的 <strong>"Welcome to nginx!"</strong> 页面！恭喜你，你在不到 10 秒钟的时间里，部署了一个世界级的 Web 服务器。</p>
-
-<div class="step-panel">
-  <div class="step-header">👀 看看它在干嘛：查看运行状态</div>
-  <div class="step-body">
-    <pre><code><span class="bash-cmd">docker</span> <span class="bash-arg">ps</span></code></pre>
-    <p>输出如下：</p>
-    <pre><code>CONTAINER ID   IMAGE   COMMAND                  CREATED         STATUS         PORTS                  NAMES
-f9a2b3c4d5e6   nginx   "/docker-entrypoint.…"   2 minutes ago   Up 2 minutes   0.0.0.0:8080-&gt;80/tcp   my-web</code></pre>
-    <p>重点看 <strong>PORTS</strong> 这一列：<code>0.0.0.0:8080-&gt;80/tcp</code>。这就直观地展示了流量是如何从外部任何 IP (0.0.0.0) 的 8080 端口，流入内部的 80 端口的。</p>
-  </div>
-</div>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室：端口被占用了！</div>
-  <div class="trouble-item">
-    <div class="q">Q1: 报错 "Bind for 0.0.0.0:8080 failed: port is already allocated" 或 "address already in use"</div>
-    <div class="a">A: 典型的新手翻车现场。这说明你宿主机的 8080 端口已经被别的程序（比如 Tomcat，或者你之前跑的一个没关掉的容器）占用了。<strong>解决办法：</strong>换个左边的端口，比如改成 <code>-p 8888:80</code> 或者 <code>-p 9090:80</code>。右边的 80 绝对不能动，那是 Nginx 代码里写死的！</div>
-  </div>
-  <div class="trouble-item">
-    <div class="q">Q2: 报错 "Conflict. The container name /my-web is already in use"</div>
-    <div class="a">A: 名字冲突了。你之前可能跑过一次叫 my-web 的，虽然可能退出了，但尸体还在。解决办法：用 <code>docker rm my-web</code> 把旧的删掉，或者换个名字 <code>--name web2</code>。</div>
-  </div>
-</div>
-
-<div class="alert tip">
-  <span class="ic">🌟</span>
-  <div>
-    <span class="tt">老鸟技巧：阅后即焚(--rm) 与 随机端口(-P)</span>
-    1. <strong>阅后即焚 <code>--rm</code></strong>：平时测试跑容器，测试完还得手动去 <code>docker rm</code> 删掉垃圾，很烦。如果在 run 时加上 <code>--rm</code> 参数（例如 <code>docker run --rm nginx</code>），只要容器一停止，Docker 就会自动清理掉它的尸体，不留痕迹！<br>
-    2. <strong>随机端口大写 <code>-P</code></strong>：如果你懒得想宿主机端口，可以用大写的 <code>-P</code>（例如 <code>docker run -d -P nginx</code>）。Docker 会自动在宿主机挑一个没有被占用的高位端口（比如 32768）映射给容器。你可以用 <code>docker ps</code> 看它到底分了哪个端口给你。
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="08-hello-world.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">08. 第一行魔法背后的秘密</span></a>
-  <a href="10-lifecycle-cmds.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">10. 掌控生杀大权 (状态机)</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>34. 毕业红线：绝不用 Root - Docker 35 级通关专栏</title>
+<title>让应用以普通用户运行并验证写权限 · Docker 第 34 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,168 +326,80 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item on" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item on" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：安全与生产 · 第 34 / 35 讲</div>
-  <h1>34. 毕业红线：绝不用 Root 跑业务</h1>
+<div class="chapter-badge">上线与维护 · 34 / 35</div>
+<h1>让应用以普通用户运行并验证写权限</h1>
+<p><b>本课任务</b>　确认运行身份，检查工作目录可以写入。</p><p><b>适用环境</b>　本地练习目录，Docker Build 可用，Linux 容器模式。</p>
 
-<p>你已经学会了写 Dockerfile、跑 Compose，你觉得自己可以出师，去生产环境大干一场了。</p>
-<p>停！在让你毕业之前，我要给你讲一个真实的惊悚故事。</p>
-<p>某公司用 Docker 跑着 Node.js 服务。有一天 Node.js 爆出了一个高危漏洞。黑客利用这个漏洞打进了容器。因为容器内是 <strong>Root 权限</strong>，黑客直接利用 <code>docker run -v /:/host</code> 漏洞实现了“容器逃逸”，获取了整个物理主机的最高权限。一天之内，整个公司的业务全线瘫痪。</p>
-
-<h2>一、为什么默认是 Root？它有多可怕？</h2>
-
-<p>默认情况下，你在 Dockerfile 里打包的程序，在容器里都是以 <code>root</code> (UID 0) 运行的。这在开发时极其方便，因为不用管该死的文件权限。</p>
-<p>但“容器里的 Root，本质上也是宿主机的 Root（只是被 Namespaces 限制了视野）”。一旦黑客找到沙箱的缝隙，后果不堪设想。业界绝对的红线是：<strong>生产环境的业务容器，必须降权运行！</strong></p>
-
-<h2>二、给应用戴上手铐：USER 指令</h2>
-
-<p>我们在写 <code>Dockerfile</code> 时，必须用 <code>USER</code> 指令来创建一个“普通打工人”并切换过去。来看一个标准的 Node.js 降权写法：</p>
-
-<pre><code><span class="bash-comment"># 标准降权 Dockerfile</span>
-FROM node:24-alpine
-
-<span class="bash-comment"># 1. 创建普通用户组和用户 (alpine自带了 node 用户，这里手动建一个作演示)</span>
-RUN addgroup -S appgroup &amp;&amp; adduser -S appuser -G appgroup
-
+<p>在新的空目录创建以下 Dockerfile。使用 Node 官方镜像中预置的 node 用户。</p><pre><code>FROM node:24-alpine
 WORKDIR /app
-
-<span class="bash-comment"># 2. 拷贝文件，并把所有权(Owner)交给 appuser</span>
-COPY --chown=appuser:appgroup package*.json ./
-RUN npm install
-
-<span class="bash-comment"># 3. 拷贝源码也要带上 chown</span>
-COPY --chown=appuser:appgroup . .
-
-<span class="bash-comment"># 4. 最关键的一步：从这里往下，我是打工人 appuser 了！</span>
-USER appuser
-
-EXPOSE 8080
-CMD [<span class="bash-str">"node"</span>, <span class="bash-str">"server.js"</span>]
-</code></pre>
-
-<div class="alert tip">
-  <div class="ic">💡</div>
-  <div>
-    <span class="tt">验证魔法</span>
-    跑起来后，你用 <code>docker exec -it &lt;容器ID&gt; whoami</code>，如果输出是 <code>appuser</code>，恭喜你，你安全了！
-  </div>
+RUN mkdir -p /app/data &amp;&amp; chown node:node /app/data
+USER node
+CMD [&quot;node&quot;, &quot;-e&quot;, &quot;require(&#x27;fs&#x27;).writeFileSync(&#x27;/app/data/probe&#x27;,&#x27;ok&#x27;); console.log(process.getuid())&quot;]</code></pre><pre><code>docker build -t lab-user:v1 .
+docker run --rm lab-user:v1</code></pre>
+<h2>怎样判断做对了</h2><p>写入成功，打印的运行 UID 不为 0。临时容器退出后探测文件随读写层移除。</p>
+<h3>遇到问题时</h3><p>绑定宿主目录会覆盖镜像中预设的目录权限。核对实际 UID、挂载目录和读写要求，只给需要写入的目录相应权限。</p>
+<details class="docker-extra"><summary>应用用普通用户启动后，怎样定位只读文件系统的问题</summary><p>以下变式把应用根文件系统切到只读，仅给 /app/data 配置一个临时可写目录。示例沿用第 34 课镜像，适用于支持 tmpfs 的 Linux 容器。</p><pre><code>docker run --rm --read-only --tmpfs /app/data:rw,mode=1777 lab-user:v1</code></pre><p>样例应能在临时目录写入并打印非零 UID。临时文件随容器移除，不能用来保存长期数据。实际服务按运行用户设置更窄的目录权限，核对缓存、上传目录和日志路径是否都符合要求。</p><p><a href="https://docs.docker.com/engine/storage/tmpfs/" target="_blank" rel="noopener">核对这项行为的官方说明</a></p></details>
+<p class="src"><a href="https://docs.docker.com/build/building/best-practices/#user" target="_blank" rel="noopener">Docker 官方参考 · 让应用以普通用户运行并验证写权限</a></p>
+<div class="page-nav">
+<a href="33-system-prune.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">磁盘空间不足：先定位，再按对象清理</span></a>
+<a href="35-cicd-concept.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">交付演练：构建、验收、发布与回退</span></a>
 </div>
-
-<h2>三、降权后带来的阵痛与解法</h2>
-
-<p>刚开始切普通用户，你一定会遇到满屏幕的 <code>Permission denied</code> (权限拒绝)。这是正常的，安全总是以牺牲便利为代价。</p>
-
-<div class="step-panel">
-  <div class="step-header">🔒 常见权限坑与自救指南</div>
-  <div class="step-body">
-    <ol>
-      <li><strong>端口监听失败：</strong>在 Linux 中，只有 root 才能监听 1024 以下的端口（比如 80, 443）。<br><em>解法：</em>让你的应用监听 8080、3000 等大端口。在外面用 Nginx 或 Docker 映射去转 80 端口。</li>
-      <li><strong>写文件/日志报错：</strong>切换到 <code>appuser</code> 后，你发现程序没法写 <code>/var/log</code> 目录了。<br><em>解法：</em>提前在 <code>USER root</code> 阶段，用 <code>RUN mkdir -p /var/log/app &amp;&amp; chown appuser:appgroup /var/log/app</code> 把目录所有权交给打工人。</li>
-      <li><strong>全球包安装失败：</strong>像 <code>npm install -g</code> 这种需要写全局目录的操作会失败。<br><em>解法：</em>所有的构建安装必须放在 <code>USER appuser</code> 指令<strong>之上</strong>执行。</li>
-    </ol>
-  </div>
-</div>
-
-<h2>四、偏执狂的安全终极方案</h2>
-
-<p>如果你要做金融或医疗项目，还可以加上这几道铁门：</p>
-
-<pre><code><span class="bash-comment"># 在 docker run 或者 docker-compose.yml 中使用</span>
-<span class="bash-cmd">services:</span>
-  <span class="bash-arg">api:</span>
-    <span class="bash-cmd">image:</span> <span class="bash-str">my-secure-api</span>
-    <span class="bash-comment"># 1. 把整个容器文件系统设为只读！(防篡改)</span>
-    <span class="bash-cmd">read_only:</span> true
-    <span class="bash-comment"># 2. 如果程序必须写临时文件，单独给个内存盘</span>
-    <span class="bash-cmd">tmpfs:</span>
-      - /tmp
-    <span class="bash-comment"># 3. 剥夺所有 Linux 特权能力</span>
-    <span class="bash-cmd">cap_drop:</span>
-      - ALL
-    <span class="bash-comment"># 4. 禁止子进程提权</span>
-    <span class="bash-cmd">security_opt:</span>
-      - no-new-privileges:true
-</code></pre>
-<p>加上这四把锁，黑客即使进去了，也只能在里面看着只读的文件系统流泪。</p>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q: 我用 <code>distroless</code> 或者 <code>scratch</code> 镜像怎么建用户？里面连 adduser 命令都没有！</div>
-    <div class="a">对于极简镜像，你可以在上一级的 builder 阶段创建用户和 /etc/passwd，然后把它 COPY 进最终镜像。或者直接用数字 UID，比如 <code>USER 1000:1000</code>，只要你不依赖用户名的显示，数字 ID 直接就能工作！</div>
-  </div>
-</div>
-
-<p><strong>老鸟技巧 (Pro-tip)：</strong>不要信任从网上随便拉取的镜像。大厂都会使用 <code>docker scout cves 镜像名</code> 或开源工具 <code>Trivy</code> 在 CI 流程中自动扫描镜像是否存在漏洞。一旦发现高危漏洞，直接阻断上线流。</p>
-  
-  <div class="page-nav">
-  <a href="33-system-prune.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">33. 空间大扫除</span></a>
-  <a href="35-cicd-concept.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">35. 尾声：CI/CD 自动化流水线</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

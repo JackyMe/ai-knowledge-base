@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="区分桌面、CLI、IDE 与 SDK，按任务选择入口，再检查权限与输出。">
+<meta name="description" content="用一个不依赖框架的小项目，练习从失败结果定位问题、修改代码，再独立验收。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Antigravity 使用指南 · AI 知识库">
+<meta property="og:title" content="Antigravity 实战指南 · AI 知识库">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/antigravity-usage.html">
-<title>Antigravity 使用指南 · AI 知识库</title>
+<title>Antigravity 实战指南 · AI 知识库</title>
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
 :root{
@@ -150,38 +150,74 @@ pre code{background:none;color:inherit;padding:0}
     </div>
     <a href="../index.html">◂ 主题中心</a>
 
-      <span>CLI 命令 · 2026-12-15</span>
+      <span>更新于 2026-12-15</span>
 
 
   </div></header>
-<nav class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="筛选章节" aria-label="筛选章节"></div><div class="nav-group"><a href="#sec1"><span class="no">01</span>先区分使用形态</a><a href="#sec2"><span class="no">02</span>安装与登录</a><a href="#sec3"><span class="no">03</span>CLI 常用操作</a><a href="#sec4"><span class="no">04</span>设置与扩展</a><a href="#sec5"><span class="no">05</span>后台任务与非交互运行</a><a href="#sec7"><span class="no">06</span>权限、沙箱与额度</a><a href="#sec8"><span class="no">07</span>按症状排查</a><a href="#sec9"><span class="no">08</span>一个可验证的任务流程</a></div></nav>
+<nav class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="筛选章节" aria-label="筛选章节"></div><div class="nav-group"><div class="gt">首次使用</div><a href="#sec1"><span class="no">01</span>先选工作环境，再开始第一个任务</a><a href="#sec2"><span class="no">02</span>安装、登录与确认当前目录</a><a href="#sec9"><span class="no">03</span>完整实战：清空搜索后保留分类</a></div><div class="nav-group"><div class="gt">日常操作</div><a href="#sec3"><span class="no">04</span>操作速查：在终端还是会话里输入</a><a href="#sec4"><span class="no">05</span>配置和扩展：一次只改一件事</a><a href="#sec7"><span class="no">06</span>计划、权限、上下文和额度分别看哪里</a></div><div class="nav-group"><div class="gt">自动化与排错</div><a href="#sec5"><span class="no">07</span>把一次任务改成可以反复执行的检查</a><a href="#sec8"><span class="no">08</span>从第一条错误找到下一步</a></div></nav>
 
 <main class="main">
-  <div class="wrap"><div class="hero"><div class="badge">Antigravity CLI · 项目实操</div><h1>Antigravity 使用指南</h1><p class="lead">从终端确认登录、可用模型和额度，再让助手围绕一个页面完成调查、改动与验证。</p></div><section id="sec1"><div class="sec-tag">01</div><h2>先区分使用形态</h2><p>桌面端用于组织项目与任务；CLI 适合终端和 SSH；IDE 集成编辑环境；SDK 用于程序化构建代理。各形态的版本、设置与快捷键不应混用。</p><h3>选择入口</h3><ul><li>需要人工观察和快速试验：桌面或 IDE。</li><li>需要脚本、远程主机或 CI：CLI，并单独核对无头和认证方式。</li><li>需要嵌入业务流程：SDK，只使用公开接口和可验证的权限边界。</li></ul><p class="src"><a href="https://www.antigravity.google/docs/home/" target="_blank" rel="noopener">www.antigravity.google · home</a> · 2026-09-10</p></section>
-<section id="sec2"><div class="sec-tag">02</div><h2>安装与登录</h2>
-<p>从官方安装页选择系统与 CLI 入口。安装完成后另开一个终端。macOS、Linux 或 WSL 用 <code>command -v agy</code> 查路径，Windows PowerShell 用 <code>Get-Command agy</code>。</p><pre><code>agy --version
-agy login --status</code></pre><p>状态检查退出码为 0 表示已登录，1 表示未登录。需要登录时运行 <code>agy login</code>。SSH 没有图形界面时，<code>agy login --no-browser</code> 会显示授权地址，再按照提示返回终端完成验证。</p><h3>登录后先确认项目能用的模型</h3><pre><code>agy models
-agy usage</code></pre><p><code>agy usage</code> 从 CLI 1.5.22 起支持，较早版本可在交互会话里查看 <code>/usage</code>。先进入练习目录再启动 <code>agy</code>，请它列出项目入口和一条现有检查命令。</p><p class="src"><a href="https://antigravity.google/docs/install?tab=cli" target="_blank" rel="noopener">安装与认证</a> · 2026-12-15</p><p class="src"><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">CLI 命令参考</a> · 2026-12-15</p>
+  <div class="wrap"><div class="hero" id="top"><h1>Antigravity 实战指南</h1><p class="lead">用一个不依赖框架的小项目，练习从失败结果定位问题、修改代码，再独立验收。</p></div>
+<section id="sec1"><div class="sec-tag">首次使用 · 01</div><h2>先选工作环境，再开始第一个任务</h2>
+<p>网页搜索框有个小问题：筛选到“设计”，输入不存在的词，再清空搜索，其他分类也冒出来了。接下来的练习把这个问题缩成一个可直接运行的脚本。只需要 Node.js 和文本编辑器就能复现，使用 Antigravity 需要另行安装并登录。</p><table class="tbl"><thead><tr><th>你在做什么</th><th>建议入口</th><th>检查重点</th></tr></thead><tbody><tr><td>第一次交付一个改动</td><td>桌面应用或 IDE</td><td>能看到目标目录、文件差异和预览</td></tr><tr><td>本地或 SSH 中查项目</td><td>CLI，命令名 <code>agy</code></td><td>实际目录、进程环境和测试入口</td></tr><tr><td>重复分析多个项目</td><td>非交互运行</td><td>先固定输入、超时、输出和成功标准</td></tr><tr><td>集成到自己的程序</td><td>SDK</td><td>按 SDK 文档处理返回事件和失败分支</td></tr></tbody></table><p>没有装过 CLI？从<a href="#sec2">首次启动</a>开始。已经在用？直接<a href="#sec9">修复搜索缺陷</a>。只想找一个命令，打开<a href="#sec3">操作速查</a>。</p><p class="src"><a href="https://antigravity.google/docs/getting-started/?tab=cli" target="_blank" rel="noopener">Google 官方安装和首次设置</a></p>
 </section>
-<section id="sec3"><span id="sec10"></span><div class="sec-tag">03</div><h2>CLI 常用操作</h2><p>在会话内输入 <code>/</code> 查看当前版本可用命令。常见入口包括 <code>/help</code>、<code>/diff</code>、<code>/resume</code>、<code>/permissions</code>、<code>/context</code> 和 <code>/usage</code>；每次升级后重新运行 <code>/help</code>，不要把旧版本命令当作稳定接口。</p><h3>一个只读任务</h3><pre><code>agy -p "Summarize this repository without changing files" --output-format json</code></pre><p>把输出保存到临时目录，检查 JSON 是否可解析、是否泄露路径或凭据，再决定是否进入后续任务。</p><p class="src"><a href="https://www.antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">www.antigravity.google · reference</a> · 2026-09-10</p>
-<h3>升级或看不到命令时</h3>
-<p>会话内用 <code>/changelog</code> 查看 Antigravity CLI 的发布记录，用 <code>agy --version</code> 确认本机版本。网页更新记录要切到 CLI 标签。调试后台工作时，用 <code>/agents</code> 看子代理，用 <code>/tasks</code> 看后台终端命令的日志。</p><p class="src"><a href="https://antigravity.google/docs/cli/reference" target="_blank" rel="noopener">Antigravity CLI 命令参考</a> · 2026-12-03</p><p class="src"><a href="https://antigravity.google/docs/changelog?tab=cli" target="_blank" rel="noopener">Antigravity CLI 更新记录</a> · 2026-12-03</p></section>
-<section id="sec4"><div class="sec-tag">04</div><h2>设置与扩展</h2><p>通过 <code>/config</code> 检查 CLI 设置，通过 <code>/mcp</code> 查看工具连接。规则、Skills、Hooks 和插件承担不同职责；配置文件位置和格式应以对应形态的文档为准，不要把自拟 YAML 当作内置权限规则。</p><h3>最小权限原则</h3><p>先只连接完成任务所需的工具，逐项记录读写范围、网络范围和审批点。外部工具返回的内容仍是不可信输入，执行前重新验证参数。</p><p class="src"><a href="https://www.antigravity.google/docs/cli/settings/" target="_blank" rel="noopener">www.antigravity.google · settings</a> · 2026-09-10</p></section>
-<section id="sec5"><span id="sec6"></span><div class="sec-tag">05</div><h2>后台任务与非交互运行</h2>
-<p>把一次性请求交给 <code>-p</code>。如果要给程序消费结果，指定输出格式，并同时检查进程退出码。<code>--print-timeout</code> 默认是 0，表示一直等到本轮结束。自动化时建议按任务规模设置上限。</p><pre><code>agy -p &quot;列出项目的测试入口和依据文件，不修改内容&quot; --output-format json --print-timeout 90s</code></pre><p>在终端内先试一条。确认结果里出现项目实际存在的文件和命令，再接入批处理。超时后保留已完成的记录，复查输出中是否有未完成的外部操作，按失败条目恢复。</p><p class="src"><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">非交互模式参数</a> · 2026-12-15</p>
+<section id="sec2"><div class="sec-tag">首次使用 · 02</div><h2>安装、登录与确认当前目录</h2>
+<p>已经能运行 <code>agy --version</code> 时先看现有安装。首次安装只选择对应系统的一条命令。</p><h3>macOS 或 Linux</h3><pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></pre><h3>Windows PowerShell</h3><pre><code>irm https://antigravity.google/cli/install.ps1 | iex</code></pre><h3>安装后另开终端</h3><p>先用文件管理器新建一个空目录，在里面打开终端。macOS 与 Linux 用 <code>command -v agy</code> 检查命令位置，PowerShell 用 <code>Get-Command agy</code>。</p><pre><code>agy --version
+agy --help
+agy</code></pre><p>按提示选择显示方式、登录账号并核对工作区。首次确认信任前，看清指向的是练习目录。把下一节的练习文件保存好，再发一条核对消息。</p><pre><code>告诉我当前工作目录，以及 filter.cjs 是否存在。
+如果存在，列出脚本中三条测试的目的。只读文件，不执行或改写它。</code></pre><p>能说出正确目录和测试意图才继续。CLI 与 IDE 结果不同，分别检查它们打开的路径和实际继承的环境。</p><p class="src"><a href="https://antigravity.google/docs/getting-started/?tab=cli" target="_blank" rel="noopener">Google 官方安装和首次设置</a></p>
 </section>
-<section id="sec7"><div class="sec-tag">06</div><h2>权限、沙箱与额度</h2><p>检查实际启用的终端沙箱和工具权限；不要假定所有平台默认断网。提示词或规则文件不能替代执行权限。查看 <code>/usage</code> 的模型额度、<code>/context</code> 的上下文占用，分别处理两类限制。</p><h3>提交前的权限清单</h3><ul><li>工作目录是否正确，是否有未提交改动。</li><li>代理能否访问网络、凭据、外部工具和写入目录。</li><li>高风险动作是否需要人工批准，以及失败时如何回滚。</li></ul><p class="src"><a href="https://www.antigravity.google/docs/cli/permissions/" target="_blank" rel="noopener">www.antigravity.google · permissions</a> · 2026-09-10</p></section>
-<section id="sec8"><div class="sec-tag">07</div><h2>按症状排查</h2><p>命令找不到：检查 PATH 与安装目录。登录失败：保留错误码，核对账号、网络与系统时间。工具被拒绝：查看当前权限原因。输出不可靠：缩小任务，附原始证据，并要求可验证结果。不要直接清空配置或跳过权限。</p><h3>证据顺序</h3><ol><li>记录版本、完整命令、退出码和请求 ID。</li><li>在只读任务中复现，排除业务代码副作用。</li><li>对照当前官方 reference 和本机 <code>--help</code>，再决定是否升级或回退。</li></ol><p class="src"><a href="https://www.antigravity.google/docs/cli/troubleshooting/" target="_blank" rel="noopener">www.antigravity.google · troubleshooting</a> · 2026-09-10</p></section>
-<section id="sec9"><div class="sec-tag">08</div><h2>一个可验证的任务流程</h2>
-<p>练习项目是一份已有的中文学习网站。要修复搜索清空后旧列表未恢复的问题。先在项目目录启动计划模式。</p><pre><code>agy --mode plan</code></pre><pre><code>复现：搜一个命中词，改成一个不存在的词，再清空。
-目标：清空后目录恢复，原分类保留，键盘仍能聚焦搜索框。
-请先找到输入事件、结果渲染和浏览器返回的处理位置。
-说明最小修改范围、预期和能揭示回归的样本。</code></pre><p>先看它是否找到了实际入口。选定范围后，在允许编辑的模式继续实施。用 <code>/diff</code> 核对改动，再用 <code>/browser</code> 或已有浏览器测试执行相同路径。找不到目标控件时，保留截图和失败步骤。</p><p>验收至少包含命中、未命中、清空和浏览器后退。<a href="ai-browser-computer-use.html#production-sops">跟着完整示例跑一次搜索回归</a>。</p><p class="src"><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">交互命令与执行模式</a> · 2026-12-15</p>
-</section><footer class="footer">基于所列官方来源整理；示例需在实际环境验证。</footer></div>
-</main>
+<section id="sec9"><div class="sec-tag">首次使用 · 03</div><h2>完整实战：清空搜索后保留分类</h2>
+<p><b>目标：</b>保留“设计”分类，只清空关键词。页面总共三条数据，其中两条属于设计。用三个断言判断修改是否正确，无需安装项目依赖。</p><h3>1 · 复制练习文件</h3><p>在空练习目录创建 <code>filter.cjs</code>，完整粘贴下方内容。安装支持 <code>node:assert/strict</code> 的 Node.js 即可运行。</p><pre><code>const assert = require(&quot;node:assert/strict&quot;);
+const data = [
+  {id: 1, type: &quot;设计&quot;, title: &quot;画布&quot;},
+  {id: 2, type: &quot;设计&quot;, title: &quot;布局&quot;},
+  {id: 3, type: &quot;开发&quot;, title: &quot;接口&quot;}
+];
 
-<script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/theme-toggle.js"></script>
+function search(type, input) {
+  const term = input.trim();
+  if (!term) return data;
+  return data.filter(row =&gt;
+    row.type === type &amp;&amp; row.title.includes(term)
+  );
+}
 
+const ids = input =&gt; search(&quot;设计&quot;, input).map(row =&gt; row.id);
+assert.deepEqual(ids(&quot;画&quot;), [1]);
+assert.deepEqual(ids(&quot;不存在&quot;), []);
+assert.deepEqual(ids(&quot;   &quot;), [1, 2]);
+console.log(&quot;3 项检查通过&quot;);</code></pre><h3>2 · 先看一次真实失败</h3><pre><code>node filter.cjs</code></pre><p>最后一条断言应报错。输入空格后实际 ID 为 1、2、3，预期仅为 1、2。如果显示找不到文件或命令，先修路径或运行环境。</p><h3>3 · 先查原因，再让它实施</h3><p>启动 <code>agy --mode plan</code>，输入第一段。核对计划后根据提示进入允许修改的模式，发第二段。</p><pre><code>运行 node filter.cjs，记录首次失败的输入、预期和实际结果。
+解释空字符串分支为什么影响分类。只提出最小修改计划，先不动文件。</code></pre><pre><code>按计划修复 search 函数。只改函数内部，保留调用约定、数据和三条断言。
+不加依赖。运行 node filter.cjs，列出结果和改动原因。
+再说明要如何验证“开发”分类不受影响。</code></pre><h3>4 · 自己复核</h3><p>在终端重新运行 <code>node filter.cjs</code>，预期打印“3 项检查通过”。查看文件差异，确认三条测试和原始数据都保留。再在文件末尾临时添加下方断言并运行一次。输入空格时开发分类只应留下 ID 3。</p><pre><code>assert.deepEqual(search(&quot;开发&quot;, &quot;  &quot;).map(row =&gt; row.id), [3]);</code></pre><details><summary id="sec9--example-1">看参考解法与原因</summary><p>原来在匹配分类之前就返回了全部数据。下面先要求分类匹配，再判断关键词是否为空或命中。</p><pre><code>function search(type, input) {
+  const term = input.trim();
+  return data.filter(row =&gt;
+    row.type === type &amp;&amp; (!term || row.title.includes(term))
+  );
+}</code></pre><p>若有人把结果硬编码为前两条记录，第四条检查会失败。</p></details><h3>5 · 迁移到真实网页</h3><p>脚本只覆盖过滤函数。清空按钮是否也重置分类、键盘能否触发、刷新后如何恢复，需要另做界面检查。<a href="ai-browser-computer-use.html#production-sops">继续浏览器回归实战</a>。</p><p class="src"><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">Antigravity CLI 命令与参数</a></p>
+</section>
+<section id="sec3"><span id="sec10"></span><div class="sec-tag">日常操作 · 04</div><h2>操作速查：在终端还是会话里输入</h2>
+<p>系统终端用于启动新进程。进入 <code>agy</code> 后，斜杠命令控制当前会话。一次选择符合目标的入口即可。</p><table class="tbl"><thead><tr><th>目标</th><th>输入位置</th><th>操作</th></tr></thead><tbody><tr><td>查看实际版本</td><td>终端</td><td><code>agy --version</code></td></tr><tr><td>先做调查与方案</td><td>终端</td><td><code>agy --mode plan</code></td></tr><tr><td>查看可选模型</td><td>终端</td><td><code>agy models</code></td></tr><tr><td>查看帮助和变化</td><td>会话</td><td><code>/help</code> 或 <code>/changelog</code></td></tr><tr><td>查看修改</td><td>会话</td><td><code>/diff</code>，核对文件和改动范围</td></tr><tr><td>恢复先前工作</td><td>会话</td><td><code>/resume</code>，先核对保存任务的目录</td></tr><tr><td>切换模型</td><td>会话</td><td><code>/model</code>。只想试一条时，用 <code>/model 模型名 提示词</code></td></tr><tr><td>确认后台任务</td><td>会话</td><td><code>/agents</code> 查看子代理，<code>/tasks</code> 查看后台命令日志</td></tr></tbody></table><p>切换模型时，使用同一份测试输入比较输出。缺少某条命令时，先看当前入口和版本，网页上的其他产品标签可能对应桌面应用或 IDE。</p><p class="src"><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">Antigravity CLI 命令与参数</a> · <a href="https://antigravity.google/docs/changelog?tab=cli" target="_blank" rel="noopener">按入口查看更新</a></p>
+</section>
+<section id="sec4"><div class="sec-tag">日常操作 · 05</div><h2>配置和扩展：一次只改一件事</h2>
+<p>遇到“每天都要重讲相同要求”，先判断是项目事实缺失、步骤无法复用，还是工具没有接通。</p><table class="tbl"><thead><tr><th>具体需求</th><th>使用位置</th><th>验证方式</th></tr></thead><tbody><tr><td>修改本机显示与交互</td><td><code>/config</code></td><td>重新开会话，检查保存的选项</td></tr><tr><td>每次都走同一套验收</td><td>项目约定或可复用流程</td><td>让它列出真实测试入口，再用一次失败样本验证</td></tr><tr><td>读取外部设计稿</td><td><code>/mcp</code></td><td>只读一个已授权节点，比较名称和尺寸</td></tr><tr><td>某个动作前后执行固定步骤</td><td><code>/hooks</code></td><td>在练习项目确认触发次数，检查是否重复运行</td></tr></tbody></table><h3>例子：三次都漏掉空列表</h3><pre><code>这个项目的列表改动需要覆盖正常记录、无匹配、清空恢复。
+每次先查已有测试位置。交付要说明哪个输入覆盖哪条行为。
+没有实际运行的步骤请标成未验证。</code></pre><p>把这段长期约定放在团队认可的项目说明里。具体用户、临时数据和本周的发布计划留在任务记录中。</p><p class="src"><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">Antigravity CLI 命令与参数</a></p>
+</section>
+<section id="sec7"><div class="sec-tag">日常操作 · 06</div><h2>计划、权限、上下文和额度分别看哪里</h2>
+<p>同一个任务突然停住，先看它在等什么。批准计划、允许读写、等待工具返回或账号用量不足，处理方式不同。</p><table class="tbl"><thead><tr><th>现象</th><th>入口</th><th>判断</th></tr></thead><tbody><tr><td>只给计划，未实施</td><td>检查当前模式</td><td>先确认范围，再按界面提示进入实施阶段</td></tr><tr><td>请求运行命令或读文件</td><td><code>/permissions</code></td><td>核对具体路径和作用，按需允许</td></tr><tr><td>输入很长，开始漏条件</td><td><code>/context</code></td><td>减少无关日志，保留验收输入和最近结果</td></tr><tr><td>当前模型用量受限</td><td><code>/usage</code></td><td>核对渠道和恢复提示，必要时改期执行</td></tr><tr><td>找不到 Auto 模式</td><td><code>/config</code></td><td>核对终端沙箱与账号资格，企业和商业账号存在限制</td></tr></tbody></table><p>要练习权限时，先用一个只含样本的文件夹。涉及团队共享数据、提交或发布时，把可操作对象和批准点写进任务说明。</p><p class="src"><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">Antigravity CLI 命令与参数</a></p>
+</section>
+<section id="sec5"><span id="sec6"></span><div class="sec-tag">自动化与排错 · 07</div><h2>把一次任务改成可以反复执行的检查</h2>
+<p>非交互参数 <code>-p</code> 执行一次请求。先在同一个练习目录运行下方示例，再决定是否批量调用。生成输出会消耗模型用量。</p><pre><code>agy -p &quot;读取 filter.cjs，列出每条断言的输入与期望，保留原始空格。不要修改文件。&quot; --output-format json --print-timeout 90s</code></pre><p>默认超时 <code>0s</code> 表示持续等待本轮结束。JSON 是程序的输出格式，回答内部的内容仍需检查。若要强制结果结构，按当前帮助查看 <code>--json-schema</code>。</p><h3>一次试跑验证三件事</h3><ol><li>确认进程退出成功，输出能被解析。超时先检查是否有后台操作继续运行。</li><li>核对“画”“不存在”和空格三组输入是否都出现，尤其检查空格有没有被改成其他字符串。</li><li>在批量任务中给每个文件保存单独的结果和状态，失败时只重跑未完成项。断言是否通过仍交给 <code>node filter.cjs</code> 判断。</li></ol><p class="src"><a href="https://antigravity.google/docs/cli/reference/" target="_blank" rel="noopener">Antigravity CLI 命令与参数</a></p>
+</section>
+<section id="sec8"><div class="sec-tag">自动化与排错 · 08</div><h2>从第一条错误找到下一步</h2>
+<p>先用<a href="#sec9">三个断言</a>做一次独立运行，区分测试本身失败与助手启动失败。</p><table class="tbl"><thead><tr><th>症状</th><th>下一步</th><th>什么时候算修好</th></tr></thead><tbody><tr><td>找不到 agy</td><td>新开终端查实际安装路径和 PATH</td><td><code>agy --version</code> 打印版本</td></tr><tr><td>终端能用，IDE 不行</td><td>对比两边目录、用户与继承环境</td><td>两边都能指出同一份文件</td></tr><tr><td>卡在登录或项目选择</td><td>确认浏览器登录的账号和组织分配的项目</td><td>完成一次有确定答案的只读任务</td></tr><tr><td>修复后仍失败</td><td>检查修改的是哪个副本，比较断言和原始数据</td><td>原测试与新增分类都通过</td></tr><tr><td>输出成功但没见到程序结果</td><td>查看命令的退出码和日志，确认实际运行过脚本</td><td>能在目标目录独立重现结果</td></tr></tbody></table><h3>发给助手的最小复现</h3><pre><code>当前入口是终端。目标目录里有 filter.cjs。
+直接执行 node filter.cjs 得到以下结果：[粘贴脱敏错误]。
+在你的执行环境分别确认目录和 Node 版本，再运行同一条命令。
+逐项比较差异，先解释第一处失败。</code></pre>
+</section>
+<div class="footer">资料核对 2026-12-15 · 练习中的人名、数据和案例均为教学样本。</div></div></main>
+<button class="top-btn" id="topBtn" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/theme-toggle.js"></script>
 </body></html>

@@ -13,6 +13,10 @@
    featured: true の項目は目立つバナー形式で強調表示。
    ------------------------------------------------------------ */
 const LEARN = [
+  {"href": "https://learn.chatgpt.com/training/walkthroughs/create-slides-and-docs", "tag": "OpenAI", "title": "文書とスライド", "desc": "メモを文書と編集可能なスライドに整理します。"},
+  {"href": "https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/", "tag": "Government Analysis Function", "title": "グラフの点検", "desc": "単位、軸、色、代替テキストを確認します。"},
+  {"href": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents", "tag": "Anthropic", "title": "AI エージェントの評価", "desc": "代表的な課題を選び、実際の成果を検証します。"},
+
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "体系的チュートリアル", color: "#f59e0b", featured: true,
     title: "AI 開発ガイド (stormzhang)",
@@ -58,53 +62,277 @@ const LEARN = [
    ------------------------------------------------------------ */
 const PATHS = [
   {
-    icon: "🌱", color: "#0d9373", title: "入門スタート",
-    desc: "AIで何ができるかの理解から、ツール導入、最初のタスク実行まで",
-    steps: [
-      { label: "AI活用全体像 · 可能性とマインドセット", href: "topics/ai-leverage-guide.ja.html", note: "前提認識の確立: 活用シナリオ、境界線、7つのコア思考法" },
-      { label: "プロンプト & コンテキストエンジニアリング", href: "topics/prompt-context-engineering.ja.html", note: "的確なアウトプットを得る技術: 7つの基本技法 + 12パターン + 6つの実例" },
-
-      { label: "Claude Code ガイド · 導入と初期設定", href: "topics/claude-code-guide.ja.html#setup", note: "コマンド、権限設定、テンプレートで段階的に習得" },
-      { label: "環境トラブル応急救急マニュアル (必携)", href: "topics/env-auth-clinic.ja.html", note: "ログインや認証エラー時の30秒セルフレスキュー" }
+    "id": "start",
+    "title": "初めての AI",
+    "desc": "メモから確認可能な作業一覧を作る。",
+    "steps": [
+      {
+        "href": "topics/ai-leverage-guide.ja.html#map",
+        "label": "メモをまとめる",
+        "note": "決定事項と保留事項を分ける"
+      },
+      {
+        "href": "topics/prompt-context-engineering.ja.html#overview",
+        "label": "依頼を書き直す",
+        "note": "読み手、範囲と形式を指定"
+      },
+      {
+        "href": "topics/workshop.ja.html#sources",
+        "label": "矛盾を確かめる",
+        "note": "定員の根拠を比べる"
+      },
+      {
+        "href": "topics/workshop.ja.html#email",
+        "label": "メールにする",
+        "note": "事実と約束を区別"
+      }
     ]
   },
   {
-    icon: "⚙️", color: "#d9634a", title: "ツール実践・習熟",
-    desc: "Claude Code と Codex をプロフェッショナル水準で使いこなし、デュアルエージェント連携を実現",
-    steps: [
-      { label: "Claude Code 実践活用ガイド", href: "topics/claude-code-guide.ja.html", note: "5つの黄金律 → 8大シナリオの実践" },
-      { label: "Codex ガイド · CLI × IDE × Cloud", href: "topics/codex-guide.ja.html", note: "サンドボックス承認、クラウドタスク、デュアルエージェント協調" },
-      { label: "pen.dev × Claude Code 連携実践", href: "topics/pencil-claude-code-best-practices.ja.html", note: "デザインからコード生成までの完全パイプライン" },
-      { label: "AI × UI デザイン連携全体像 (最新)", href: "topics/ai-ui-design-collab.ja.html", note: "Figma + pen.dev + Material 3 + 視覚回帰テスト、Androidエンドツーエンド" },
-      { label: "コンテキストエンジニアリング & アンチパターン (重要)", href: "topics/prompt-context-engineering.ja.html#context", note: "アテンションバジェット、長大タスク戦略、安全性とコスト、悪手の見分け方" }
+    "id": "report",
+    "title": "分析と報告",
+    "desc": "重複のある CSV から3枚の報告資料へ。",
+    "steps": [
+      {
+        "href": "topics/workshop.ja.html#clean",
+        "label": "重複を整理",
+        "note": "7 行から 4 件になる理由"
+      },
+      {
+        "href": "topics/workshop.ja.html#metrics",
+        "label": "参加率を検算",
+        "note": "56% と 65% を比較"
+      },
+      {
+        "href": "topics/workshop.ja.html#charts",
+        "label": "図表を選ぶ",
+        "note": "人数と割合を区別"
+      },
+      {
+        "href": "topics/workshop.ja.html#slides",
+        "label": "3枚のスライド",
+        "note": "各主張に根拠を添える"
+      },
+      {
+        "href": "topics/workshop.ja.html#review",
+        "label": "最終確認",
+        "note": "数値と範囲を検証"
+      }
     ]
   },
   {
-    icon: "🛠️", color: "#a16207", title: "インフラ・運用基盤",
-    desc: "SaaSホスティングからステップアップし、中小規模プロジェクトのサーバ・デプロイ・ネットワークを自前管理",
-    steps: [
-      { label: "サーバ・デプロイ・ネットワーク基礎入門", href: "topics/ops-basics.ja.html", note: "5段階ロードマップ + Linux/ネットワーク/デプロイ3モジュール(24レッスン) + 5大障害対応表" },
-      { label: "R2 スタート: VPSサーバの構築", href: "topics/ops-basics.ja.html#stage2", note: "1Core 1GB Ubuntu + SSH + Nginx" },
-      { label: "R3 ネットワーク: ドメイン + DNS + HTTPS", href: "topics/ops-basics.ja.html#stage3", note: "独自ドメイン + 常時SSL化 + リバースプロキシ" },
-      { label: "R4 デプロイ: git push による自動デプロイ", href: "topics/ops-basics.ja.html#stage4", note: "systemd + GitHub Actions による自動化" },
-      { label: "R5 コンテナ: Docker ゼロからの完全攻略", href: "topics/docker/01-intro.ja.html", note: "環境依存のトラブルを解消、実践演習" },
-      { label: "付録 A: 30秒トラブルシューティング表", href: "topics/ops-basics.ja.html#appA", note: "ブックマーク必須: 502 / SSH接続不能 / ディスク枯渇 / OOM / SSL期限切れ" }
+    "id": "research",
+    "title": "調査と学習",
+    "desc": "資料から判断し、別の問題で理解を試す。",
+    "steps": [
+      {
+        "href": "topics/google-ai-ecosystem.ja.html#ch2-2",
+        "label": "資料の準備",
+        "note": "出所と版を記録"
+      },
+      {
+        "href": "topics/google-ai-ecosystem.ja.html#ch2-1",
+        "label": "引用を検証",
+        "note": "原文で確認"
+      },
+      {
+        "href": "topics/workshop.ja.html#decision",
+        "label": "3 案を比較",
+        "note": "必須条件を優先"
+      },
+      {
+        "href": "topics/workshop.ja.html#study",
+        "label": "思い出す練習",
+        "note": "新しい例で説明"
+      }
     ]
   },
   {
-    icon: "🌐", color: "#1a73e8", title: "フルスタックエコシステム & 発展",
-    desc: "Google AI (Gemini/Antigravity)、xAI (Grok/Grok Build) の活用とクロスドメインな技術力拡張",
-    steps: [
-      { label: "Google AI エコシステム徹底解剖", href: "topics/google-ai-ecosystem.ja.html", note: "Gemini API · NotebookLM · Antigravity" },
-      { label: "xAI & Grok エコシステム完全攻略", href: "topics/grok-ecosystem-guide.ja.html", note: "Colossus 超巨大スパコン + Grok Build クラウドサンドボックス + リアルタイムX検索" },
-      { label: "Antigravity 完全ガイド", href: "topics/antigravity-usage.ja.html", note: "CLI / IDE / SDK / サブエージェント / MCP 実践" },
-      { label: "AI 技術力拡張ガイド", href: "topics/ai-capability-expansion.ja.html", note: "5ステップ拡張エンジン + 異分野マッピング + ソロプレナー実践" },
-      { label: "Android クラッシュ & ANR 対策", href: "topics/android-crash-anr.ja.html", note: "クラッシュ/ANR図鑑 + オリジナルAIトリアージスキル" }
+    "id": "code",
+    "title": "ウェブ制作",
+    "desc": "読書リストを作り、修正と検証まで進める。",
+    "steps": [
+      {
+        "href": "topics/codex-guide.ja.html#setup",
+        "label": "環境を準備",
+        "note": "アカウントと場所を確認"
+      },
+      {
+        "href": "topics/codex-guide.ja.html#first-task",
+        "label": "読書リストを作る",
+        "note": "追加、削除、再読込"
+      },
+      {
+        "href": "topics/codex-guide.ja.html#feature-workflow",
+        "label": "絞り込みを追加",
+        "note": "既存のデータを残す"
+      },
+      {
+        "href": "topics/codex-guide.ja.html#bug-workflow",
+        "label": "不具合を直す",
+        "note": "同じ入力で再検証"
+      },
+      {
+        "href": "topics/ai-browser-computer-use.ja.html#overview",
+        "label": "ブラウザで検証",
+        "note": "このサイトで操作を練習"
+      }
+    ]
+  },
+  {
+    "id": "design",
+    "title": "デザインと画像",
+    "desc": "要件から画面の検証まで。",
+    "steps": [
+      {
+        "href": "topics/ai-ui-design-collab.ja.html#cases",
+        "label": "画面状態を整理",
+        "note": "不足している操作を確認"
+      },
+      {
+        "href": "topics/gpt-image-guide.ja.html#prompt-framework",
+        "label": "画像要件を整理",
+        "note": "構図と文字を指定"
+      },
+      {
+        "href": "topics/pencil-docs-zh.ja.html#components",
+        "label": "部品を再利用",
+        "note": "親とインスタンスを確認"
+      },
+      {
+        "href": "topics/codex-guide.ja.html#design-workflow",
+        "label": "Figma から実装",
+        "note": "ノードを指定"
+      },
+      {
+        "href": "topics/ai-ui-design-collab.ja.html#verify",
+        "label": "表示を検証",
+        "note": "サイズと状態を比較"
+      }
+    ]
+  },
+  {
+    "id": "fix",
+    "title": "トラブル解決",
+    "desc": "問題の原因を調べ、同じ操作で確認。",
+    "steps": [
+      {
+        "href": "topics/env-auth-clinic.ja.html#overview",
+        "label": "症状から探す",
+        "note": "導入と認証を区別"
+      },
+      {
+        "href": "topics/env-auth-clinic.ja.html#diagnose",
+        "label": "環境を確認",
+        "note": "使用中のクライアントを探す"
+      },
+      {
+        "href": "topics/env-auth-clinic.ja.html#cases",
+        "label": "事例で確認",
+        "note": "証拠を読む"
+      },
+      {
+        "href": "topics/env-auth-clinic.ja.html#reset",
+        "label": "復旧と再検証",
+        "note": "1 つずつ変更"
+      }
+    ]
+  },
+  {
+    "id": "ship",
+    "title": "公開と運用",
+    "desc": "既存プロジェクトの改修から公開後の確認まで。",
+    "steps": [
+      {
+        "href": "topics/claude-code-guide.ja.html#existing-code-lab",
+        "label": "既存のコードを修正",
+        "note": "変更前後を検証"
+      },
+      {
+        "href": "topics/ai-browser-computer-use.ja.html#production-sops",
+        "label": "回帰テスト",
+        "note": "操作を再現"
+      },
+      {
+        "href": "topics/ops-basics.ja.html#stage4",
+        "label": "公開の手順",
+        "note": "復旧方法を確認"
+      },
+      {
+        "href": "topics/codex-guide.ja.html#dots",
+        "label": "継続的な確認",
+        "note": "範囲と終了条件を決める"
+      }
     ]
   }
 ];
 
 const TOPICS = [
+  /* workshop:start */
+  {
+    "href": "topics/workshop.ja.html",
+    "title": "仕事と学習の AI 実習",
+    "desc": "架空のイベント資料を使って、表計算、調査、メール、報告資料の作り方を練習します。",
+    "tag": "仕事と学習",
+    "keywords": "Excel CSV データ分析 グラフ 発表 資料",
+    "sections": [
+      {
+        "id": "brief",
+        "label": "曖昧な依頼を、成果物が明確な仕事に変える",
+        "group": "目的と根拠"
+      },
+      {
+        "id": "sources",
+        "label": "複数の資料を照合し、食い違う数字を整理する"
+      },
+      {
+        "id": "clean",
+        "label": "ExcelやCSVの重複と欠損を整理する",
+        "group": "データの整理と分析",
+        "quick": true,
+        "quickLabel": "表の整理"
+      },
+      {
+        "id": "metrics",
+        "label": "来場率を求め、平均の落とし穴を見抜く"
+      },
+      {
+        "id": "feedback",
+        "label": "感想を分類し、少数意見も拾う"
+      },
+      {
+        "id": "charts",
+        "label": "伝えたい数字に合うグラフと見出しを選ぶ"
+      },
+      {
+        "id": "decision",
+        "label": "見積もりを比較し、判断材料を1ページにまとめる",
+        "group": "判断と伝達"
+      },
+      {
+        "id": "email",
+        "label": "社内の検討内容から取引先へのメールを作る",
+        "quick": true,
+        "quickLabel": "メール"
+      },
+      {
+        "id": "slides",
+        "label": "3枚のスライドで提案する。まず結論を見出しに",
+        "quick": true,
+        "quickLabel": "スライド"
+      },
+      {
+        "id": "study",
+        "label": "AIをコーチにして理解を確かめる",
+        "group": "復習と検証"
+      },
+      {
+        "id": "review",
+        "label": "報告書を検証し、次回も使えるチェック項目を残す"
+      }
+    ]
+  },
+  /* workshop:end */
   {
     href: "topics/ai-browser-computer-use.ja.html", icon: "🌐", tag: "自動化とエージェント", color: "#2563eb",
     title: "AI コンピュータ・ブラウザ操作ガイド",

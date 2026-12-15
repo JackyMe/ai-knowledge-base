@@ -34,9 +34,15 @@ const pages={};                 // pageId -> 顶层元素数组
 const elPage=new Map();         // 顶层元素 -> pageId
 let curPage=null;
 
-const clean=s=>s.replace(/^\d+\s*/,'').trim();
-function labelOf(id){const a=links.find(l=>l.getAttribute('href')==='#'+id);
-  return a?clean(a.textContent):id}
+function chapterLabel(link) {
+  const number = link.querySelector('.no');
+  if (!number) return link.textContent.replace(/^\d+\s+/, '').trim();
+  return link.textContent.slice(link.textContent.indexOf(number.textContent) + number.textContent.length).trim();
+}
+function labelOf(id) {
+  const link = links.find(item => item.hash === '#' + id);
+  return link ? chapterLabel(link) : id;
+}
 
 (function buildPages(){
   if(!wrap||!pageIds.length)return;
@@ -68,6 +74,57 @@ const isKo = docLang === 'ko' || location.pathname.endsWith('.ko.html');
 const isJa = !isKo && (docLang === 'ja' || location.pathname.endsWith('.ja.html'));
 const isEn = !isKo && !isJa && (docLang === 'en' || location.pathname.endsWith('.en.html'));
 
+/* Load the localized route only when the reader arrived via a learning path. */
+const activeRouteId = new URL(location.href).searchParams.get('route');
+let activeRoute = null;
+const routeNav = document.createElement('nav');
+routeNav.className = 'learning-path-nav';
+routeNav.hidden = true;
+if (activeRouteId && order.length) {
+  const locale = document.documentElement.lang.split('-')[0];
+  const suffix = ['en','ja','ko'].includes(locale) ? '.' + locale : '';
+  const script = document.createElement('script');
+  script.src = '../assets/js/topics' + suffix + '.js';
+  script.onload = () => {
+    activeRoute = PATHS.find(route => route.id === activeRouteId);
+    if (!activeRoute) return;
+    wrap.querySelector('.pager').before(routeNav);
+    updateRoute();
+  };
+  document.head.append(script);
+}
+
+function updateRoute() {
+  if (!activeRoute) return;
+  const index = activeRoute.steps.findIndex(step => {
+    const url = new URL('../' + step.href, location.href);
+    return url.pathname.replace(/\.html$/, '') === location.pathname.replace(/\.html$/, '') &&
+      url.hash.slice(1) === curPage;
+  });
+  routeNav.hidden = index < 0;
+  if (index < 0) return;
+  const next = activeRoute.steps[index + 1];
+  const back = document.createElement('a');
+  const home = document.querySelector('.reader-location a').href;
+  const url = new URL(home);
+  url.searchParams.set('route', activeRoute.id);
+  url.hash = 'learning';
+  back.href = url.href;
+  back.textContent = activeRoute.title + ' · ' + (index + 1) + ' / ' + activeRoute.steps.length;
+  const action = document.createElement('a');
+  if (next) {
+    const destination = new URL(next.href, home);
+    destination.searchParams.set('route', activeRoute.id);
+    action.href = destination.href;
+    action.textContent = next.label + ' →';
+  } else {
+    action.href = back.href;
+    action.textContent = isEn ? 'Review path' : isJa ? 'ルートを振り返る' : isKo ? '경로 다시 보기' : '回顾整条路线';
+  }
+  routeNav.setAttribute('aria-label',activeRoute.title);
+  routeNav.replaceChildren(back, action);
+}
+
 function updatePager(){
   if(!pv)return;
   const i=order.indexOf(curPage);
@@ -90,12 +147,13 @@ function showPage(id,anchor,historyMode='push'){
     pages[id].forEach(el=>{el.classList.remove('pg-anim');void el.offsetWidth;el.classList.add('pg-anim')});
     links.forEach(a=>{const active=a.getAttribute('href')==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     updatePager();
+    updateRoute();
   }
   const target=anchor && document.getElementById(anchor);
   const subheading=target?.matches('h3,h4,summary') ? target.textContent.trim() : '';
   try {
     localStorage.setItem('pkb-last',JSON.stringify({
-      page:location.pathname.split('/').pop(),
+      page:location.pathname.split('/').pop(),route:activeRouteId,
       anchor:target && target.closest('section')?.id===id ? anchor : id,
       label:[labelOf(id),subheading].filter(Boolean).join(' › '),
       doc:document.title.split('·')[0].trim(),ts:Date.now()
@@ -174,6 +232,29 @@ $$('h2, h3').forEach((h,i)=>{
     if(h.tagName==='H2'&&sec)anchor=sec.id;else{h.id=h.tagName.toLowerCase()+'-'+i;anchor=h.id}}
   if(h.tagName==='H2'){lastH2=h.textContent.trim();items.push({id:anchor,label:lastH2,group:''})}
   else items.push({id:anchor,label:h.textContent.trim(),group:lastH2})});
+/* Longer reference articles can be skimmed without opening the global picker. */
+if (!document.body.classList.contains('learning-guide') && !document.querySelector('script[src*="guide-reading.js"]')) {
+  const jumpLabel = isEn ? 'In this chapter' : isJa ? 'この章の内容' : isKo ? '이 장의 내용' : '本章速查';
+  for (const section of $$('.wrap > section[id]')) {
+    if (section.querySelector('.chapter-toc,.lesson-toc,.chapter-jump,.config-field')) continue;
+    const headings = [...section.querySelectorAll('h3[id]')].filter(heading => !heading.closest('details'));
+    if (headings.length < 3) continue;
+    const jump = document.createElement('details');
+    jump.className = 'reference-jump';
+    const summary = document.createElement('summary');
+    summary.textContent = jumpLabel + ' · ' + headings.length;
+    const list = document.createElement('nav');
+    list.setAttribute('aria-label',jumpLabel);
+    for (const heading of headings) {
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent.trim();
+      list.append(link);
+    }
+    jump.append(summary, list);
+    section.querySelector('h2')?.after(jump);
+  }
+}
 const pal=document.createElement('div');pal.className='palette';
 const palPlaceholder = isKo ? '키워드를 입력하여 챕터로 이동...' : (isJa ? 'キーワードを入力して章へジャンプ...' : (isEn ? 'Type keyword to jump to section...' : '输入关键词,跳转到任意章节…'));
 const hintSelect = isKo ? '↑↓ 선택' : (isJa ? '↑↓ 選択' : (isEn ? '↑↓ Select' : '↑↓ 选择'));
@@ -260,7 +341,7 @@ if(order.length){
   sidebar.querySelectorAll('.nav-group').forEach(group=>{
     const column=document.createElement('div');const title=group.querySelector('.gt,.nav-group-title');
     if(title){const heading=document.createElement('strong');heading.textContent=title.textContent;column.append(heading);}
-    group.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.hash.slice(1);if(!order.includes(id))return;const link=document.createElement('a');link.href=a.hash;link.textContent=String(order.indexOf(id)+1).padStart(2,'0')+' · '+labelOf(id);column.append(link);});
+    group.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.hash.slice(1);if(!order.includes(id))return;const link=document.createElement('a');link.href=a.hash;link.textContent=String(order.indexOf(id)+1).padStart(2,'0')+' · '+chapterLabel(a);column.append(link);});
     if(column.querySelector('a'))map.append(column);
   });
   chapterDetails.append(map);chapterNav.append(chapterDetails);wrap.before(chapterNav);

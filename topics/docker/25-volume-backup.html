@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>25. 保险箱搬家：数据备份 - Docker 35 级通关专栏</title>
+<title>卷备份：先恢复到新卷再验证 · Docker 第 25 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,165 +326,80 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item on" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item on" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：数据持久化 · 第 25 / 35 讲</div>
-  <h1>25. 保险箱搬家：数据备份</h1>
-
-<p>现在，你的数据库已经用 Volume 保护起来了。但是，如果你的老板说：“小王，这台阿里云的服务器快到期了，周末把数据库完整迁移到腾讯云去。”</p>
-
-<p>你一愣。Volume 是存储在 Docker 宿主机上的（<code>/var/lib/docker/volumes/...</code>），它不是一个普通的文件，我怎么把它整个打包带走呢？这时候，我们就需要用到 Docker 世界经典的<strong>“工具人容器 (Helper Container) 战术”</strong>了。</p>
-
-<h2>图解：工具人战术</h2>
-<p>我们的核心思想是：不直接去碰深层系统的 Volume 目录，而是<strong>临时启动一个小容器</strong>。把需要备份的 Volume 挂载给它，再把宿主机的当前目录也挂载给它。让这个工具人在内部执行 <code>tar</code> 打包命令，把压缩包扔到外面来。</p>
-
-<div class="mermaid-box">
-<pre class="mermaid">flowchart TD
-    subgraph 宿主机 Host
-        A[需要备份的数据卷: db-data]
-        B[当前目录 pwd]
-        F(最终产物: backup.tar.gz)
-    end
-    
-    subgraph 工具人容器 Ubuntu (临时启动, 用完即焚)
-        C[挂载点 /volume-data]
-        D[挂载点 /backup]
-        E((执行 tar 命令))
-    end
-    
-    A -.-&gt;|挂载 1| C
-    B -.-&gt;|挂载 2| D
-    
-    C --&gt;|读取数据| E
-    E --&gt;|写入压缩包| D
-    D ===&gt; F
-</pre>
+<div class="chapter-badge">数据存储与恢复 · 25 / 35</div>
+<h1>卷备份：先恢复到新卷再验证</h1>
+<p><b>本课任务</b>　备份一份静态练习数据，恢复到新卷，保留原数据。</p><p><b>适用环境</b>　Bash，空备份目录，已完成第 23 课的 lab-notes 卷。</p>
+<div class="docker-flow" aria-label="流程示意"><strong>只读源卷</strong><span aria-hidden="true">→</span><strong>notes.tgz</strong><span aria-hidden="true">→</span><strong>新恢复卷</strong><span aria-hidden="true">→</span><strong>读回核对</strong></div>
+<pre><code>docker volume inspect lab-notes
+docker run --rm -v lab-notes:/src:ro -v &quot;$PWD:/backup&quot; alpine:3 tar -czf /backup/notes.tgz -C /src .
+docker volume create lab-restore
+docker run --rm -v lab-restore:/dst -v &quot;$PWD:/backup:ro&quot; alpine:3 tar -xzf /backup/notes.tgz -C /dst
+docker run --rm -v lab-restore:/dst:ro alpine:3 cat /dst/note</code></pre><p>先确认源卷存在、目录没有同名归档、恢复卷名未被占用。真实数据库应按数据库本身的一致性备份流程操作，不能直接将持续写入的数据目录归档后当作有效备份。</p>
+<h2>怎样判断做对了</h2><p>新卷可以独立读出 sample。真实恢复还要抽查文件数、校验和、权限和应用读取情况。</p>
+<h3>遇到问题时</h3><p>恢复后文件多套一层目录时，比较压缩和解压时的 -C 目录。避免在原卷试错。</p>
+<details class="docker-extra"><summary>备份能打开，怎样确认文件内容一致</summary><p>静态文件在备份和核对期间应保持不变。将源卷与恢复卷分别只读挂载到相同的容器路径，比较同一个文件的校验和。</p><pre><code>docker run --rm -v lab-notes:/data:ro alpine:3 sha256sum /data/note
+docker run --rm -v lab-restore:/data:ro alpine:3 sha256sum /data/note</code></pre><p>两个值应一致。单文件校验不能证明其他文件、权限或数据库事务完整。实际演练还要打开恢复后的应用，检查一条旧记录、一次读取和一次允许的试写，并记录恢复耗时。</p></details>
+<p class="src"><a href="https://docs.docker.com/engine/storage/volumes/#back-up-restore-or-migrate-data-volumes" target="_blank" rel="noopener">Docker 官方参考 · 卷备份：先恢复到新卷再验证</a></p>
+<div class="page-nav">
+<a href="24-bind-mounts.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">绑定宿主目录，修改网页后立即预览</span></a>
+<a href="26-network-types.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">Bridge 和 Host 网络怎样选</span></a>
 </div>
-
-<h2>实战一：备份出海 (Backup)</h2>
-
-<p>假设我们有一个名为 <code>db-data</code> 的数据卷，里面存着 MySQL 的身家性命。我们要把它打包成 <code>backup.tar.gz</code> 放到当前目录。</p>
-
-<p class="callout warn">备份前置条件：下面的 tar 示例只适用于已停止写入的卷。数据库运行中应使用数据库原生的一致性备份方案；确认备份可恢复、数据库版本兼容后，再迁移。恢复到新的空卷，不覆盖唯一的数据副本。</p><pre><code><span class="bash-cmd">docker</span> run <span class="bash-arg">--rm</span>   <span class="bash-arg">-v</span> db-data:/volume-data   <span class="bash-arg">-v</span> "$(pwd):/backup"   ubuntu   <span class="bash-cmd">tar</span> cvzf /backup/backup.tar.gz -C /volume-data .</code></pre>
-
-<p><strong>保姆级拆解：</strong></p>
-<ul>
-  <li><code>--rm</code>: 完事后立马销毁这个工具人容器，不留痕迹。</li>
-  <li><code>-v db-data:/volume-data</code>: 把需要备份的宝藏挂载到工具人的 <code>/volume-data</code> 目录。</li>
-  <li><code>-v "$(pwd):/backup"</code>: 把宿主机当前目录挂载到工具人的 <code>/backup</code> 目录，作为接应。</li>
-  <li><code>tar cvzf ...</code>: 工具人干的活。把 <code>/volume-data</code> 里的所有内容压缩，保存到 <code>/backup/backup.tar.gz</code> 里。因为 <code>/backup</code> 映射到了外面，所以压缩包直接出现在你的宿主机当前目录！</li>
-</ul>
-
-<h2>服务器大迁徙</h2>
-<p>拿到压缩包后，你可以用 <code>scp</code> 命令把它传到腾讯云的服务器上：</p>
-<pre><code><span class="bash-cmd">scp</span> backup.tar.gz root@tx-cloud-ip:/root/</code></pre>
-
-<h2>实战二：浴火重生 (Restore)</h2>
-<p>现在我们来到了全新的腾讯云服务器。首先，我们需要提前建好一个新的保险箱，然后用同样的“工具人战术”，把压缩包解压进去。</p>
-
-<div class="step-panel">
-  <div class="step-header">🔄 恢复步骤</div>
-  <div class="step-body">
-<p>1. 创建空的数据卷：</p>
-<pre><code><span class="bash-cmd">docker</span> volume create new-db-data</code></pre>
-
-<p>2. 召唤工具人解压（注意命令最后的 <code>-xzf</code> 变成了解压）：</p>
-<pre><code><span class="bash-cmd">docker</span> run <span class="bash-arg">--rm</span>   <span class="bash-arg">-v</span> new-db-data:/volume-data   <span class="bash-arg">-v</span> "$(pwd):/backup"   ubuntu   <span class="bash-cmd">tar</span> xvzf /backup/backup.tar.gz -C /volume-data</code></pre>
-  
-<p>3. 启动新的数据库容器，挂载这个装满数据的卷：</p>
-<pre><code><span class="bash-cmd">docker</span> run <span class="bash-arg">-d</span> <span class="bash-arg">--name</span> my-mysql <span class="bash-arg">-v</span> new-db-data:/var/lib/mysql mysql:8.0</code></pre>
-  </div>
-</div>
-
-<div class="alert tip">
-  <div class="ic">💡</div>
-  <div><span class="tt">老鸟技巧 (Pro Tip): 数据库专属备份</span>
-  虽然 <code>tar</code> 备份 Volume 非常通用，但对于像 MySQL/PostgreSQL 这样的关系型数据库，最稳妥的做法其实是使用数据库自带的逻辑备份工具（如 <code>mysqldump</code>）。<br>
-  例如：<code>docker exec my-mysql mysqldump -uroot -p123456 my_db &gt; backup.sql</code><br>
-  这种方式可以在数据库运行时进行热备份，避免了文件系统的锁问题，跨版本恢复也更兼容。</div>
-</div>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q: 我打包出来的 tar 文件解压后，里面嵌套了一层 /volume-data 目录，怎么回事？</div>
-    <div class="a">A: 绝对是 <code>tar</code> 命令写错了！必须带上 <code>-C /volume-data .</code> 这个参数（注意最后的那个点）。<code>-C</code> 表示先 cd 进这个目录，然后再打包里面的内容 <code>.</code>，这样就不会把上一级目录的路径也一起打包进去了。</div>
-  </div>
-  <div class="trouble-item">
-    <div class="q">Q: 报错 Permission denied？</div>
-    <div class="a">A: Volume 中的某些数据可能具有特殊的权限（比如属于特定的用户 id）。恢复时，必须确保 <code>tar</code> 保留了这些权限。默认情况下 root 用户解压会自动保留权限，但如果遇到麻烦，可以加上 <code>--numeric-owner</code> 参数进行解压。</div>
-  </div>
-</div>
-
-<p>恭喜！到这里，你已经完全掌握了 Docker 中所有关于数据流转的技巧：短命的数据、持久的 Volume、开发专属的 Bind Mount 以及数据的大迁徙。接下来的篇章，我们将深入 Docker 最令人着迷，也是最容易头疼的领域——容器网络 (Network)。</p>
-  
-  <div class="page-nav">
-  <a href="24-bind-mounts.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">24. 开发神技：绑定挂载</span></a>
-  <a href="26-network-types.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">26. 网络探秘：Bridge 与 Host</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>18. 实战打包 Web 项目 - Docker 35 级通关专栏</title>
+<title>实战：把静态网页打包成可访问的镜像 · Docker 第 18 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,211 +326,79 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item on" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item on" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：镜像定制 · 第 18 / 35 讲</div>
-  <h1>第18集：实战打包 Web 项目</h1>
-<p>理论讲得再多，不如亲自动手敲一遍。今天，我们要从零开始写一个极其简单的 Node.js 接口，把它打包成 Docker 镜像，跑起来，最后推送到云端。</p>
-
-<h2>1. 准备代码文件</h2>
-<p>在你的电脑上新建一个文件夹 <code>my-web-api</code>，然后在里面新建这 4 个文件：</p>
-
-<div class="step-panel">
-  <div class="step-header">📄 1. package.json</div>
-  <div class="step-body">
-<pre>{
-  "name": "my-web-api",
-  "version": "1.0.0",
-  "dependencies": {
-    "express": "^4.18.2"
-  }
-}</pre>
-  </div>
+<div class="chapter-badge">制作与优化镜像 · 18 / 35</div>
+<h1>实战：把静态网页打包成可访问的镜像</h1>
+<p><b>本课任务</b>　从空目录构建一个可回退的网页服务。</p><p><b>适用环境</b>　本地练习目录，Docker Build 可用，Linux 容器模式。</p>
+<div class="docker-flow" aria-label="流程示意"><strong>index.html</strong><span aria-hidden="true">→</span><strong>docker build</strong><span aria-hidden="true">→</span><strong>lab-site:v1</strong><span aria-hidden="true">→</span><strong>本机 8082</strong></div>
+<h2>1 · 准备两个文件</h2><p>index.html</p><pre><code>&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;h1&gt;Docker lab v1&lt;/h1&gt;</code></pre><p>Dockerfile</p><pre><code>FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html</code></pre><h2>2 · 构建并运行</h2><pre><code>docker build -t lab-site:v1 .
+docker run -d --name lab-site-v1 -p 127.0.0.1:8082:80 lab-site:v1</code></pre><h2>3 · 对照两个版本</h2><p>把 HTML 中的 v1 改成 v2，再执行：</p><pre><code>docker build -t lab-site:v2 .
+docker run -d --name lab-site-v2 -p 127.0.0.1:8083:80 lab-site:v2</code></pre>
+<h2>怎样判断做对了</h2><p>本机浏览器打开 <code>http://127.0.0.1:8082</code> 显示 v1，8083 显示 v2。旧容器不会随新构建改变。</p>
+<h3>遇到问题时</h3><p>如果两边相同，检查保存的文件、构建所在目录、容器使用的镜像 ID 和浏览器缓存。</p>
+<details class="docker-extra"><summary>确认 v1 与 v2 启动的确实是不同镜像</summary><p>两个端口都能访问时，从容器本身查询创建时使用的镜像引用和实际 ID。</p><pre><code>docker inspect --format &quot;{{.Config.Image}} {{.Image}}&quot; lab-site-v1
+docker inspect --format &quot;{{.Config.Image}} {{.Image}}&quot; lab-site-v2</code></pre><p>标签帮助人阅读，实际 ID 才能判断本机运行的镜像是否相同。若两个 ID 一致，检查第二次构建是否读取了正确目录、HTML 是否保存。若 ID 不同而浏览器相同，核对端口、页面路径与缓存。</p></details>
+<p class="src"><a href="https://docs.docker.com/build/concepts/building-images/" target="_blank" rel="noopener">Docker 官方参考 · 实战：把静态网页打包成可访问的镜像</a></p>
+<div class="page-nav">
+<a href="17-dockerignore.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">用 .dockerignore 缩小构建上下文</span></a>
+<a href="19-layer-caching.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">构建慢：先看哪一层失去缓存</span></a>
 </div>
-
-<div class="step-panel">
-  <div class="step-header">📄 2. server.js</div>
-  <div class="step-body">
-<pre>const express = require('express');
-const app = express();
-const PORT = 3000;
-
-app.get('/', (req, res) =&gt; {
-  res.send('Hello Docker World! Version 1');
-});
-
-app.listen(PORT, () =&gt; {
-  console.log(`Server is running on port ${PORT}`);
-});</pre>
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">📄 3. .dockerignore</div>
-  <div class="step-body">
-<pre>node_modules/
-npm-debug.log</pre>
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">📄 4. Dockerfile</div>
-  <div class="step-body">
-<pre>FROM node:24-alpine
-WORKDIR /app
-COPY package.json ./
-RUN npm install --production
-COPY . .
-EXPOSE 3000
-CMD ["node", "server.js"]</pre>
-  </div>
-</div>
-
-<h2>2. 开始施法：打镜像</h2>
-<p>打开终端，进入 <code>my-web-api</code> 目录，执行打包命令。这里我们给镜像起个名字叫 <code>my-web-api</code>，打上 <code>v1</code> 的标签。</p>
-<pre><span class="bash-cmd">docker</span> <span class="bash-arg">build</span> -t my-web-api:v1 .</pre>
-
-<p>你会在终端看到类似这样的逐行输出，<strong>每一行都代表 Docker 正在执行一层指令</strong>：</p>
-<pre>Sending build context to Docker daemon  4.096kB
-Step 1/7 : FROM node:24-alpine
- ---&gt; 44c118671404
-Step 2/7 : WORKDIR /app
- ---&gt; Running in f6b92a34241d
- ---&gt; 55f9a9152b11
-Step 3/7 : COPY package.json ./
- ---&gt; c8341999a48d
-Step 4/7 : RUN npm install --production
- ---&gt; Running in a34b4c3e89bb
-added 62 packages in 2s
- ---&gt; 2f4b009f4b32
-Step 5/7 : COPY . .
- ---&gt; 1d24a9e320f7
-Step 6/7 : EXPOSE 3000
- ---&gt; Running in 21f8a7e0231b
- ---&gt; 53c8a9142f1a
-Step 7/7 : CMD ["node", "server.js"]
- ---&gt; Running in b14a938f8f11
- ---&gt; f98a834245cc
-Successfully built f98a834245cc
-Successfully tagged my-web-api:v1
-</pre>
-
-<p>执行完毕后，输入 <code>docker images</code>，就能看到你刚刚新鲜出炉的镜像了。得益于 alpine，它大概只有 180MB 左右。</p>
-
-<h2>3. 跑起来试试</h2>
-<p>镜像有了，把它变成容器跑起来：</p>
-<pre><span class="bash-cmd">docker</span> <span class="bash-arg">run</span> -d -p 8080:3000 --name webapp my-web-api:v1</pre>
-
-<p>打开浏览器，访问 <code>http://localhost:8080</code>，或者终端里用 curl 测试：</p>
-<pre><span class="bash-cmd">curl</span> http://localhost:8080
-<span class="bash-comment"># 响应：Hello Docker World! Version 1</span></pre>
-<p>成功啦！🎉</p>
-
-<h2>4. 版本迭代与镜像历史</h2>
-<p>现在，我们去修改 <code>server.js</code>，把文字改成 <code>Hello Docker World! Version 2</code>。然后重新打包：</p>
-<pre><span class="bash-cmd">docker</span> <span class="bash-arg">build</span> -t my-web-api:v2 .</pre>
-
-<p>用一个小命令看看这个镜像到底是怎么组装的：</p>
-<pre><span class="bash-cmd">docker</span> <span class="bash-arg">image</span> history my-web-api:v2</pre>
-<p>你会看到每一层创建时执行的命令和占用的磁盘空间。</p>
-
-<h2>5. 推送到 Docker Hub</h2>
-<p>要把你的杰作分享给全世界，只需三步：</p>
-<ol>
-  <li>登录：<code>docker login</code>（输入你的 Docker Hub 账号密码）</li>
-  <li>换个规范的标签（必须包含你的用户名）：<code>docker tag my-web-api:v2 xiaoming/my-web-api:v2</code></li>
-  <li>推送：<code>docker push xiaoming/my-web-api:v2</code></li>
-</ol>
-<p>现在，世界上任何人只要敲 <code>docker run -p 8080:3000 xiaoming/my-web-api:v2</code>，就能运行你的网站！这就是 Docker 的魅力。</p>
-
-<div class="alert tip">
-  <span class="ic">💡</span>
-  <div>
-    <span class="tt">老鸟技巧 (Pro-Tip)：镜像标签策略</span>
-    <p>企业里很少用 v1, v2 这种随意的名字。一般推荐两种打法：</p>
-    <ul>
-      <li><strong>使用 Git Commit SHA：</strong><code>docker build -t myapp:a1b2c3d .</code>（极其严谨，追溯问题一找一个准）。</li>
-      <li><strong>使用时间戳：</strong><code>docker build -t myapp:20231015-1430 .</code>（简单直观）。</li>
-      <li><strong>latest 只是个约定：</strong>如果你的 tag 写了 latest，这并不代表它真的是最新的，只是个名字，非常容易产生歧义。生产环境要避免部署 latest！</li>
-    </ul>
-  </div>
-</div>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚨 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q1: 构建时卡在 npm install 报错网络超时怎么办？</div>
-    <div class="a">A: 因为容器内部默认连接不到宿主机的代理软件。你可以在 RUN 之前临时换源：<br><code>RUN npm config set registry https://registry.npmmirror.com &amp;&amp; npm install --production</code></div>
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="17-dockerignore.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">17. .dockerignore 避坑指南</span></a>
-  <a href="19-layer-caching.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">19. 图解：分层缓存魔法</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

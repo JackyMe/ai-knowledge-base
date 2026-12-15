@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>02. 用“搬家”讲透 Docker - Docker 35 级通关专栏</title>
+<title>镜像和容器分别保存了什么 · Docker 第 02 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,205 +326,77 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item on" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item on" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：概念破冰 · 第 02 / 35 讲</div>
-  <h1>02. 用“搬家”讲透 Docker</h1>
-
-<p>在了解 Docker 之前，我们先讲一段真实的历史故事。这段历史不仅改变了全球贸易，也完美解释了 Docker 为什么能称霸软件界。</p>
-
-<h3>从全球航运的灾难说起</h3>
-
-<p>回到 20 世纪 50 年代，那时候的跨国贸易是一场噩梦。码头上堆满了各种形状的货物：有装在木箱里的钢琴，有装在铁桶里的石油，有装在麻袋里的咖啡豆，甚至还有直接散放的钢铁。装卸工人们（Stevedores）需要手动把这些五花八门的货物塞进货船的船舱里。</p>
-<p>这导致了几个致命问题：</p>
-<ol>
-    <li><strong>效率极低：</strong>一艘船要在港口停靠大半个月，全靠人工像玩俄罗斯方块一样塞货物。</li>
-    <li><strong>互相污染：</strong>如果装石油的铁桶漏了，旁边麻袋里的咖啡豆就全毁了。</li>
-    <li><strong>运输工具不兼容：</strong>从货船卸下后，装进火车的车厢又是一个难题，卡车就更别提了。</li>
-</ol>
-
-<p>直到 1956 年，集装箱（Container）被发明出来。它制定了一个简单的规则：<strong>所有的货物，不管是什么，统统装进一个标准尺寸的钢铁盒子里。</strong></p>
-
-<p>世界瞬间清净了。港口的吊车只需识别这个标准盒子，货船只管留出标准尺寸的格子，卡车只管拖走标准尺寸的车厢。里面装的是兰博基尼还是两吨大葱？吊车和货船根本不需要关心！</p>
-
-<div class="alert tip">
-    <div class="ic">💡</div>
-    <div>
-        <span class="tt">核心理念：标准化交付</span>
-        <p>集装箱革命的本质，是将关注点从“货物本身”转移到了“标准的容器”上。Docker （标志恰好是一头顶着集装箱的鲸鱼）正是将这个理念完美复制到了软件工程领域。</p>
-    </div>
+<div class="chapter-badge">选对运行环境 · 02 / 35</div>
+<h1>镜像和容器分别保存了什么</h1>
+<p><b>本课任务</b>　从同一个镜像运行两次，判断临时写入是否共享。</p><p><b>适用环境</b>　本机 Docker Engine 或 Docker Desktop，Linux 容器模式。</p>
+<div class="docker-flow" aria-label="流程示意"><strong>同一镜像</strong><span aria-hidden="true">→</span><strong>两次创建</strong><span aria-hidden="true">→</span><strong>各自的读写层</strong></div>
+<pre><code>docker run --rm alpine:3 sh -c &#x27;echo first &gt; /tmp/demo &amp;&amp; cat /tmp/demo&#x27;
+docker run --rm alpine:3 sh -c &#x27;test ! -e /tmp/demo &amp;&amp; echo clean&#x27;</code></pre><p>镜像提供启动所需的只读文件系统和默认命令。每次 run 都创建独立的容器读写层。要让多个实例看到同一份持久数据，显式挂载卷或目录。</p>
+<h2>怎样判断做对了</h2><p>第一次打印 first，第二次打印 clean。相同标签在仓库中可以指向更新的镜像，正式发布需记录摘要。</p>
+<h3>遇到问题时</h3><p>若第一次就失败，先确认 alpine:3 能下载，且当前为 Linux 容器。</p>
+<details class="docker-extra"><summary>同一个容器重启，文件会留下吗</summary><p>以下示例使用全新的 lab-reopen，故意不加 --rm。容器每次启动都向同一文件追加一行，再输出总行数。</p><pre><code>docker run --name lab-reopen alpine:3 sh -c &#x27;echo entry &gt;&gt; /tmp/visits &amp;&amp; wc -l /tmp/visits&#x27;
+docker start -a lab-reopen</code></pre><p>第一次输出 1，第二次输出 2。start 复用原来的写入层。如果改用 run 创建另一个容器，计数又从 1 开始。确认不再需要这份样本后，可用 <code>docker rm lab-reopen</code> 删除已退出的练习容器。</p></details>
+<p class="src"><a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/" target="_blank" rel="noopener">Docker 官方参考 · 镜像和容器分别保存了什么</a></p>
+<div class="page-nav">
+<a href="01-intro.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">第一次用 Docker：跑通最小练习</span></a>
+<a href="03-vm-vs-container.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">需要虚拟机，还是只用容器</span></a>
 </div>
-
-<h3>Docker 与航运概念的硬核映射</h3>
-
-<p>如果你听懂了集装箱的故事，Docker 的概念你已经懂了 80%。我们来做一个极其直白的对照表：</p>
-
-<table style="width:100%; border-collapse: collapse; margin: 24px 0;">
-    <tbody><tr style="background:#f8fafc; border-bottom: 2px solid var(--border); text-align:left;">
-        <th style="padding:12px;">航运界概念</th>
-        <th style="padding:12px;">Docker界概念</th>
-        <th style="padding:12px;">具体是指什么？</th>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding:12px;">各种散乱的货物</td>
-        <td style="padding:12px;"><strong>你的应用（Code + Env）</strong></td>
-        <td style="padding:12px;">Python代码、Node.js环境、MySQL配置文件等</td>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding:12px;">标准集装箱 (Container)</td>
-        <td style="padding:12px;"><strong>Docker 容器 (Container)</strong></td>
-        <td style="padding:12px;">把应用及其环境打包在一起运行的标准黑盒</td>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding:12px;">港口吊车</td>
-        <td style="padding:12px;"><strong>Docker 引擎 (Engine)</strong></td>
-        <td style="padding:12px;">负责启动、停止、搬运这些容器的后台服务</td>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding:12px;">货船 / 卡车</td>
-        <td style="padding:12px;"><strong>宿主机服务器 (Host)</strong></td>
-        <td style="padding:12px;">装有操作系统的物理机或云服务器（如阿里云ECS）</td>
-    </tr>
-    <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding:12px;">全球超级大港口</td>
-        <td style="padding:12px;"><strong>Docker Hub (Registry)</strong></td>
-        <td style="padding:12px;">全世界存放现成“集装箱”（镜像）的公共仓库</td>
-    </tr>
-</tbody></table>
-
-<h3>Docker 究竟打包了什么？</h3>
-
-<p>很多新手会觉得：“不就是打包了个环境吗？”错，Docker 打包的东西远比你想象的要底层。</p>
-<p>一个标准的 Docker 镜像（Image，即集装箱的图纸/母版）包含了以下所有内容：</p>
-<ol>
-    <li><strong>你写的应用代码</strong>。</li>
-    <li><strong>语言运行环境</strong>（比如 JDK、Node.js、Python 解释器）。</li>
-    <li><strong>操作系统的第三方库</strong>（比如 C 语言的 gcc 库、图片处理库 libpng）。</li>
-    <li><strong>操作系统的根文件系统 (Rootfs)</strong>：这是一个精简版的 Linux 文件目录结构（有 `/etc`, `/bin`, `/usr` 等）。这就是为什么在 Ubuntu 宿主机上，能跑一个感觉像 CentOS 系统的容器。</li>
-</ol>
-<p>唯一没有打包的，是操作系统最底层的核心——<strong>内核（Kernel）</strong>。容器直接使用宿主机（物理机）的内核。这一点我们将在下一章与虚拟机的对比中详细展开。</p>
-
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart TD
-    subgraph 传统部署模式
-        T1(物理服务器 / 云服务器)
-        T2(操作系统 OS)
-        T3[系统库 &amp; 环境变量]
-        T4[App A - Python3.6]
-        T5[App B - Python3.10 冲突!]
-        T1 --- T2 --- T3
-        T3 --- T4
-        T3 --- T5
-    end
-    
-    subgraph Docker部署模式
-        D1(物理服务器 / 云服务器)
-        D2(操作系统 OS)
-        D3[Docker 引擎]
-        
-        subgraph 容器 A
-            CA[App A] --- CL[Python 3.6 环境]
-        end
-        subgraph 容器 B
-            CB[App B] --- C2[Python 3.10 环境]
-        end
-        
-        D1 --- D2 --- D3
-        D3 --- 容器 A
-        D3 --- 容器 B
-    end
-    
-    style T5 fill:#fee2e2,stroke:#ef4444
-    style 容器 A fill:#f0fdf4,stroke:#22c55e
-    style 容器 B fill:#f0fdf4,stroke:#22c55e
-</code></pre>
-</div>
-
-<h3>老鸟技巧（Pro-Tip）：什么时候别用 Docker？</h3>
-
-<p>虽然 Docker 是神兵利器，但不要为了用而用（手里拿着锤子看什么都是钉子）：</p>
-<ul>
-    <li><strong>极度依赖硬件 GUI 的桌面程序：</strong>比如你想把 Photoshop 放在容器里跑，虽然技术上勉强可行（通过 X11 转发等），但体验极差，没有必要。</li>
-    <li><strong>单一的纯静态 HTML 页面：</strong>如果只是几张 HTML 图片，直接扔给对象存储或者 Nginx 就行了，没必要非得套个容器外壳。</li>
-    <li><strong>对 I/O 性能要求极其苛刻的超大型核心数据库：</strong>有些传统金融机构仍坚持把核心 Oracle 数据库部署在物理裸机上，以榨干最后一点磁盘读写性能（不过目前很多互联网公司的数据库也容器化了，这是个 trade-off）。</li>
-</ul>
-
-<div class="trouble-box">
-    <div class="trouble-title">⚠️ 踩坑自救室</div>
-    <div class="trouble-item">
-        <div class="q">Q: 我在 Docker 容器里怎么看到的是个 Linux 界面？我的电脑明明是 Windows 啊！</div>
-        <div class="a">A: 恭喜你发现了容器的本质！Docker 容器内部是一个隔离的文件系统，默认通常是基于 Linux 发行版（如 Alpine、Debian）的。不管宿主机是 Windows 还是 Mac，容器里都会伪装出一个标准的 Linux 世界给你看。</div>
-    </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="01-intro.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">01. 楔子：小明的世纪难题</span></a>
-  <a href="03-vm-vs-container.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">03. 降维打击：VM vs 容器</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

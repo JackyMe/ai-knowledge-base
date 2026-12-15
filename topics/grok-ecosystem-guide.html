@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="区分对话、Grok Bot、Grok Build 和 API，按任务选择能力，核对来源与权限。">
+<meta name="description" content="用一条版本传闻练习检索和复核，再把稳定流程交给 Bot、Grok Build 或自己的程序。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Grok 与 xAI 使用指南 · AI 知识库">
-<meta property="og:description" content="区分对话、Grok Bot、Grok Build 和 API，按任务选择能力，核对来源与权限。">
+<meta property="og:title" content="Grok 使用指南 · AI 知识库">
+<meta property="og:description" content="用一条版本传闻练习检索和复核，再把稳定流程交给 Bot、Grok Build 或自己的程序。">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/grok-ecosystem-guide.html">
-<title>Grok 与 xAI 使用指南 · AI 知识库</title>
+<title>Grok 使用指南 · AI 知识库</title>
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
 :root{
@@ -156,70 +156,120 @@ pre code{background:none;color:inherit;padding:0}
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
     </div>
     <a href="../index.html">◂ 主题中心</a>
-    <span>模型与限流 · 2026-12-15</span>
+    <span>更新于 2026-12-15</span>
   </div>
 </header>
 
-<aside class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="筛选章节" aria-label="筛选章节"></div><div class="nav-group"><a href="#intro"><span class="no">01</span>四个入口与适用任务</a><a href="#ch1-1"><span class="no">02</span>模型选择与验证</a><a href="#ch1-2"><span class="no">03</span>X 检索与事实核查</a><a href="#ch1-3"><span class="no">04</span>调研任务的输入与验收</a><a href="#ch2-1"><span class="no">05</span>Grok Bot：持续任务与角色</a><a href="#ch2-3"><span class="no">06</span>共享电脑与授权边界</a><a href="#ch2-4"><span class="no">07</span>技能与定时任务</a><a href="#ch3-1"><span class="no">08</span>Grok Build：终端编码代理</a><a href="#ch3-3"><span class="no">09</span>API 接入、缓存与计费</a><a href="#ch4-2"><span class="no">10</span>工具调用：模型提议，程序校验</a><a href="#ch4-4"><span class="no">11</span>协作示例：资料整理与复核</a><a href="#ch5-3"><span class="no">12</span>可复用任务模板</a><a href="#ch6-1"><span class="no">13</span>错误与排查顺序</a><a href="#sub-quotas"><span class="no">14</span>订阅与用量</a><a href="#grok-imagine"><span class="no">15</span>图像与视频创作</a><a href="#ch7-1"><span class="no">16</span>来源与学习顺序</a></div></aside>
+<aside class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="筛选章节" aria-label="筛选章节"></div><div class="nav-group"><div class="gt">先核实一条消息</div><a href="#intro"><span class="no">01</span>要核实消息、写代码，还是持续跟进</a><a href="#ch1-3"><span class="no">02</span>完整实战：四条消息能证明全量发布吗</a><a href="#ch1-2"><span class="no">03</span>X Search：找原帖、去重，别漏掉最后一天</a><a href="#ch4-4"><span class="no">04</span>两轮复核：挑出标题里多说的那句话</a><a href="#ch5-3"><span class="no">05</span>可复制模板：核查、更新、复盘</a></div><div class="nav-group"><div class="gt">持续跟进</div><a href="#ch2-1"><span class="no">06</span>把一次核查变成 Bot 的长期职责</a><a href="#ch2-4"><span class="no">07</span>设好 Routine，确认它确实会按时运行</a><a href="#ch2-3"><span class="no">08</span>连接与共享：谁能看到工作成果</a></div><div class="nav-group"><div class="gt">编程与接入</div><a href="#ch3-1"><span class="no">09</span>Grok Build：从变更通知找到受影响代码</a><a href="#ch1-1"><span class="no">10</span>模型选择：用一份试卷比较质量和用量</a><a href="#ch3-3"><span class="no">11</span>API 实战：确认工具真的被调用</a><a href="#ch4-2"><span class="no">12</span>工具调用：让程序拒绝有歧义的参数</a></div><div class="nav-group"><div class="gt">成本、故障与交付</div><a href="#sub-quotas"><span class="no">13</span>用量怎么算：比较每条合格结果</a><a href="#ch6-1"><span class="no">14</span>429、缺少引用和模型不可用怎么查</a><a href="#grok-imagine"><span class="no">15</span>把已核实的结论做成发布配图</a><a href="#ch7-1"><span class="no">16</span>结课练习：把结论交给下一位同事</a></div></aside>
 
 <main class="main">
-  <div class="wrap"><div class="hero"><div class="badge">Grok · Bot · Build · API</div><h1>Grok 与 xAI 使用指南</h1><p class="lead">找原帖、写代码、接入产品，各自有不同的起点。遇到请求失败时，按错误码、响应头与实际用量查原因。</p></div><section id="intro"><div class="sec-tag">01</div><h2>四个入口与适用任务</h2><p>Grok 对话适合探索问题与资料；Bot 适合持续任务；Build 面向项目编码；API 用于自己的应用。订阅、API 计费和工具可用性分别核对，不把聊天功能直接当作 SDK 接口。</p><h3>先选交付物</h3><ul><li>带来源的回答：对话与 X Search，验收原帖、作者、时间和第一信源。</li><li>重复执行的工作：Bot 或 routines，验收输入变化、通知和停止条件。</li><li>代码修改：Build，验收 diff、测试和未验证项。</li><li>产品能力：API，验收密钥、模型、工具 schema 与计费可追踪。</li></ul><p class="src"><a href="https://docs.x.ai/grok/overview" target="_blank" rel="noopener">docs.x.ai · overview</a> · 2026-09-10</p></section>
-<section id="ch1-1"><span id="ch6-3"></span><div class="sec-tag">02</div><h2>模型选择与验证</h2><p>先在控制台确认可用模型和功能，再用自己的问题集比较正确率、时延与成本。对话产品和 API 的可用模型与计费方式分别核对。</p><p class="src"><a href="https://docs.x.ai/developers/models" target="_blank" rel="noopener">docs.x.ai · models</a> · 2026-09-09</p>
-<h3>现有应用该检查哪个模型 ID</h3>
-<p>官方 API 模型页当前列出 <code>grok-4.7</code> 用于编码、工具调用和一般文本任务。旧 <code>grok-build-0.1</code> 已于 2026 年 11 月 19 日退出 API。先换到你的项目可用的模型，复测真实工具调用和后续一轮，再切换正式流量。对实时资料，另外启用并核对 Web Search 或 X Search 的来源。</p><p class="src"><a href="https://docs.grok.com/developers/models" target="_blank" rel="noopener">Grok API 模型目录</a> · 2026-12-03</p><p class="src"><a href="https://docs.grok.com/developers/release-notes" target="_blank" rel="noopener">Grok API 更新记录</a> · 2026-12-03</p></section>
-<section id="ch1-2"><span id="ch4-3"></span><span id="ch6-2"></span><div class="sec-tag">03</div><h2>X 检索与事实核查</h2><p>X Search 的具体参数和可检索范围按当前 API 文档确认。不能只选一个模型就假定已联网；请求必须显式启用相应工具。结果应标明原帖链接、时间与作者，再用第一信源交叉确认；热度和社区笔记都不是自动真实性保证。</p><h3>证据记录模板</h3><ul><li>问题、时间范围和地区：</li><li>查询、工具和返回的原帖：</li><li>第一信源与冲突点：</li><li>仍未确认的内容：</li></ul><p class="src"><a href="https://docs.x.ai/developers/tools/x-search" target="_blank" rel="noopener">docs.x.ai · x-search</a> · 2026-09-10</p>
-<h3>把“网上都说”还原成能引用的事实</h3><pre><code>查找这项功能首次公布的原帖和官方文档，记录作者、原文时间、地区与账号条件。
-把“已宣布”“开始分批开放”“我的账号已可用”分别列出。
-同一原帖的转述合并为一条。没有独立证据的说法标为待核实。</code></pre><p>在结果里打开原始链接，检查是否误把后续编辑时间或转发时间当作首发日期。如果只返回了模型总结，回到工具设置核对本次是否真的进行了 Web Search 或 X Search。</p><p class="src"><a href="https://docs.grok.com/developers/models" target="_blank" rel="noopener">Grok 模型与实时搜索</a> · 2026-12-15</p>
+  <div class="wrap"><div class="hero" id="top"><h1>Grok 使用指南</h1><p class="lead">用一条版本传闻练习检索和复核，再把稳定流程交给 Bot、Grok Build 或自己的程序。</p></div>
+<section id="intro"><div class="sec-tag">先核实一条消息 · 01</div><h2>要核实消息、写代码，还是持续跟进</h2>
+<p>“大家都说新版本已经发布，今天要不要升级？”这句话包含三个任务。先找原始消息，再查版本适用范围，最后到自己的项目里试。只查到第一条就让助手改项目，很容易把预告当正式发布。</p><table class="tbl"><thead><tr><th>想拿到什么</th><th>选哪个入口</th><th>从哪章试</th></tr></thead><tbody><tr><td>带出处的结论</td><td>Grok 对话或检索工具</td><td><a href="#ch1-3">用四条样本练习核查</a></td></tr><tr><td>持续跟进的提醒</td><td>Grok Bot 与 Routine</td><td><a href="#ch2-4">保存日程并试跑</a></td></tr><tr><td>仓库中的实际修改</td><td>Grok Build</td><td><a href="#ch3-1">先查受影响的调用</a></td></tr><tr><td>程序可以重复执行的检查</td><td>Grok API</td><td><a href="#ch3-3">调用一次 X Search</a></td></tr><tr><td>发布物料草图</td><td>Grok Imagine</td><td><a href="#grok-imagine">检查画面与版本文字</a></td></tr></tbody></table><p>第一轮只需把下面的模拟材料粘进对话，不用连接 X、邮箱或仓库。熟悉后再换成真实来源。</p>
 </section>
-<section id="ch1-3"><div class="sec-tag">04</div><h2>调研任务的输入与验收</h2><p>给出问题、时间范围、地区、证据要求和交付格式。把事实、推断、争议与未知项分开。对引用逐一检查是否真的支持结论；没有原始来源的数据不填成精确数字。下列工作法是建议，不是对产品内部研究流程的描述。</p></section>
-<section id="ch2-1"><span id="ch2-2"></span><div class="sec-tag">05</div><h2>Grok Bot：持续任务与角色</h2><p>Bot 是具有名称和持续上下文的代理。为它定义一个清晰职责、输入来源、交付标准与审批边界。先用一个无需连接外部账号的小任务验证效果，再添加确实需要的连接。记忆不能替代最新业务数据。</p><h3>上线前检查</h3><ol><li>输入来源是否明确且可撤销？</li><li>哪些动作只读，哪些动作需要批准？</li><li>失败、重复运行和停止条件是什么？</li><li>输出是否包含敏感信息或未经核验的事实？</li></ol><p class="src"><a href="https://docs.x.ai/grok-bot/overview" target="_blank" rel="noopener">docs.x.ai · overview</a> · 2026-09-10</p></section>
-<section id="ch2-3"><span id="ch2-5"></span><div class="sec-tag">06</div><h2>共享电脑与授权边界</h2><p>若产品把 Bot 放在同一用户级电脑、文件或登录环境中，共享资源不等于安全隔离。删除一个 Bot 也不一定删除共享文件或会话。对发消息、修改业务数据、发布或付费动作明确授权，并按任务给最小必要访问；上线前在官方设置中确认实际共享范围。</p><h3>安全做法</h3><ul><li>用测试账号和最小权限连接外部服务。</li><li>把写入、发布、付费和对外通信设为单独审批点。</li><li>保留运行日志与撤销连接的路径。</li></ul><p class="src"><a href="https://docs.x.ai/grok-bot/bots" target="_blank" rel="noopener">docs.x.ai · bots</a> · 2026-09-10</p></section>
-<section id="ch2-4"><div class="sec-tag">07</div><h2>技能与定时任务</h2><p>技能说明“怎么做”，定时任务说明“何时做、交给谁”。先验证一次完整执行，再安排重复运行；明确输入变化、成功条件、通知条件和停止方式。没有有效变化时避免不断发送无意义状态。</p><p class="src"><a href="https://docs.x.ai/grok-bot/skills-routines-and-automations" target="_blank" rel="noopener">docs.x.ai · skills-routines-and-automations</a> · 2026-09-09</p></section>
-<section id="ch3-1"><span id="ch3-2"></span><div class="sec-tag">08</div><h2>Grok Build：终端编码代理</h2><p>当前官方入口、非交互参数和 ACP 集成以 Build 文档为准。进入项目目录前先建立可回滚的工作树；第一次运行按提示登录，修改后检查 diff 和测试结果。</p><h3>最小安全流程</h3><ol><li>只读任务梳理目录、依赖和测试命令。</li><li>明确允许写入的目录和不允许触碰的文件。</li><li>完成后审阅 diff，运行已有测试并记录失败项。</li></ol><pre><code>grok
-grok -p "Explain this codebase without modifying files"</code></pre><p class="src"><a href="https://docs.x.ai/build/overview" target="_blank" rel="noopener">docs.x.ai · overview</a> · 2026-09-09</p></section>
-<section id="ch3-3"><span id="ch3-4"></span><span id="ch4-1"></span><div class="sec-tag">09</div><h2>API 接入、缓存与计费</h2><p>在自己的环境变量或密钥服务中保存 API Key。根据模型页选择可用 ID，并使用对应 SDK 文档中的接口。分别记录输入、输出、缓存和工具调用成本；聊天订阅不等于 API 余额，不把缓存命中写成免费调用。</p><h3>成本账本至少记录</h3><ul><li>模型 ID、请求时间和区域。</li><li>输入、输出、缓存与工具调用的用量。</li><li>重试次数、失败原因和最终交付状态。</li></ul><p class="src"><a href="https://docs.x.ai/developers/pricing" target="_blank" rel="noopener">docs.x.ai · pricing</a> · 2026-09-10</p></section>
-<section id="ch4-2"><div class="sec-tag">10</div><h2>工具调用：模型提议，程序校验</h2><p>用明确的 schema 定义工具输入；模型返回的调用是请求，执行端仍需验证参数、身份和权限。只执行已登记工具，处理超时和重复调用。需要写入或对外发送的工具与只读查询分开授权。</p></section>
-<section id="ch4-4"><span id="ch2-6"></span><span id="ch4-5"></span><div class="sec-tag">11</div><h2>协作示例：资料整理与复核</h2><p>示例任务：一个 Bot 收集来源并整理初稿，另一个复核关键事实与遗漏，最后由负责人合并并确认输出。共享文档只有一个写入负责人，避免并发覆盖。这里是可试验的分工方案，不是经过测量的真实企业案例，也不是名为 Swarm 的必备 SDK。</p><p class="src"><a href="https://docs.x.ai/grok-bot/chat-and-collaboration" target="_blank" rel="noopener">docs.x.ai · chat-and-collaboration</a> · 2026-09-09</p></section>
-<section id="ch5-3"><span id="ch5-1"></span><span id="ch5-2"></span><div class="sec-tag">12</div><h2>可复用任务模板</h2><p>给出可检查的任务约束，比要求模型展示完整内部思维链更实用。下面的模板可用于调研、代码检查或资料整理，按实际任务删减。</p><pre><code>目标：
-范围与来源：
-允许的操作：
-需要批准的操作：
-交付格式：
-验收标准：
-无法确认的内容请单独列出，并附证据。</code></pre></section>
-<section id="ch6-1"><div class="sec-tag">13</div><h2>错误与排查顺序</h2>
-<h3>429 先看错误体</h3><p>12 月 14 日的官方更新补充了突增流量限制。即使还没用完团队平时的额度，某个模型突然接入大批请求，也可能得到 <code>429</code>。</p>
-<table class="tbl"><thead><tr><th>现象</th><th>下一步</th></tr></thead><tbody>
-<tr><td>错误码为 <code>slow_down</code></td><td>按响应头 <code>retry-after</code> 等待，降低并发，分小批渐进恢复。避免多个任务同一秒一起重试。</td></tr>
-<tr><td>提示团队限额</td><td>查看对应团队、模型和时间窗口，再核对同一账号下的其他作业。</td></tr>
-<tr><td>提示模型暂时满载</td><td>保留失败条目，有限次退避重试。已成功的条目不重复提交。</td></tr>
-<tr><td>请求返回 400 或 403</td><td>先核对模型 ID、参数和账号权限。仅保留必要字段跑通后，再加回工具和长输入。</td></tr></tbody></table>
-<h3>一个批处理例子</h3><p>假设导入 100 条报告，在第 31 条遇到 <code>slow_down</code>。先标记已成功的 30 条，暂停新请求。等待指定时间后只试一个失败样本。确认恢复再逐步增加并发。若失败前涉及外部写入，先核对是否已经生效。</p><p class="src"><a href="https://docs.grok.com/developers/rate-limits" target="_blank" rel="noopener">Grok 限流说明</a> · 2026-12-15</p>
+<section id="ch1-3"><div class="sec-tag">先核实一条消息 · 02</div><h2>完整实战：四条消息能证明全量发布吗</h2>
+<p>下面是虚构项目“白露”的材料。目标是在五分钟内交出一句可发布的结论和一张证据表。先复制全部材料，再核对结果。</p><pre><code>以下是一次模拟核查。只用 A、B、C、D 四段材料，不补充外部消息。
+A｜周一，维护者公告：本周计划开放 2.0，先邀请桌面端测试者。
+B｜周二，媒体转述：2.0 即将向所有人开放。原文指向 A。
+C｜周三，官方发布说明：桌面测试通道已开放 2.0，移动端继续使用 1.8。
+D｜周四，一位用户：我的手机没出现更新按钮。
+判断“2.0 已向所有用户发布”能否成立。
+开头给一句可发给同事的结论，随后列来源、能证明什么、不能证明什么。
+相同原始来源只计一次。最后指出还需要哪条证据才能改变判断。</code></pre><h3>合格结果示例</h3><p><b>目前确认桌面测试通道已开放 2.0，移动端发布说明仍指向 1.8，暂不安排全员升级。</b></p><table class="tbl"><thead><tr><th>材料</th><th>能证明</th><th>不能证明</th></tr></thead><tbody><tr><td>A 与 B</td><td>有开放计划，B 引用 A</td><td>两份独立确认或已完成发布</td></tr><tr><td>C</td><td>发布范围和移动端版本</td><td>所有账号都已收到更新</td></tr><tr><td>D</td><td>一个用户暂时没有入口</td><td>整个移动端的真实覆盖率</td></tr></tbody></table><p>再给助手一条更新：“E｜周五，官方说明 2.0 已向所有桌面用户开放。”正确修改是把“桌面测试通道”改成“桌面用户”，保留移动端限制。若直接改成“所有用户”，说明它丢掉了平台范围。</p>
+<h3>换成真实任务</h3><p>把 A–E 换成可访问的原帖和官方记录。每条保留链接、发布时间、适用范围和核查时间。若找不到较新的移动端官方公告，把结论限定在已有证据上。<a href="#ch1-2">下一步练习按日期找原帖</a>。</p>
 </section>
-<section id="sub-quotas"><div class="sec-tag">14</div><h2>订阅与用量</h2><p>Grok 应用的付费计划提高使用限额；各产品的资格与使用额度需要在账户页面核对。不要把旧价格、固定消息数或固定重置窗口当作永久承诺。API 用量单独按开发者计费页核对。</p><p class="src"><a href="https://docs.x.ai/grok/overview" target="_blank" rel="noopener">docs.x.ai · overview</a> · 2026-09-09</p></section>
-<section id="grok-imagine"><span id="ch1-4"></span><div class="sec-tag">15</div><h2>图像与视频创作</h2><p>Grok Imagine 用于图像和视频生成。明确主体、构图、比例与需要保留的元素，每轮集中改一个问题。生成画面中的文字、品牌、人物一致性与事实性内容都需要人工核对；界面功能不等于同名 API 参数。</p><p class="src"><a href="https://docs.x.ai/grok/overview" target="_blank" rel="noopener">docs.x.ai · overview</a> · 2026-09-09</p></section>
-<section id="ch7-1"><span id="ch7-2"></span><div class="sec-tag">16</div><h2>来源与学习顺序</h2><p>先完成一次对话或本地 Build 任务，再学习工具调用；有持续业务需求时才引入 Bot 与定时任务。实际可用性、价格和接口以当前官方文档及账号为准。</p><p class="src"><a href="https://docs.x.ai/grok/overview" target="_blank" rel="noopener">docs.x.ai · overview</a> · 2026-09-09</p></section><footer class="footer">基于所列官方来源整理；示例需在实际环境验证。</footer></div></main>
-
-<script src="../assets/js/mermaid.min.js"></script>
-<script>
-  mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
-  window.renderMermaid = function() {
-    if(window.mermaid) {
-      document.querySelectorAll(".mermaid:not([data-processed='true'])").forEach(el => {
-        try {
-          mermaid.run({ nodes: [el] });
-        } catch(e) {
-          console.warn("Mermaid render error:", e);
-        }
-      });
+<section id="ch1-2"><span id="ch4-3"></span><span id="ch6-2"></span><div class="sec-tag">先核实一条消息 · 03</div><h2>X Search：找原帖、去重，别漏掉最后一天</h2>
+<p>查社交平台消息时，先把想验证的说法拆成对象、时间、动作和适用条件。官方账号的“计划开放”、帮助中心的“当前可用”和用户的“我看到了”各自回答不同问题。</p><pre><code>查找 2026 年 12 月 14 日北京时间内关于 Grok API 限流的公开消息。
+每条保留原帖 URL、作者、原始时间与北京时间、适用模型或接口。
+按原始链接合并转发。对照官方发布记录核实。
+没有 X 原帖就写“未找到可核查原帖”，不要生成示例链接。</code></pre><h3>API 的日期范围怎么算</h3><p><code>from_date</code> 从 UTC 当天零点算起，<code>to_date</code> 是不包含的结束日。要查 UTC 的 12 月 14 日，填 14 日到 15 日。要查北京时间 14 日，则目标是 UTC 13 日 16 时至 14 日 16 时之前。先取 UTC 13 日到 15 日，再按时间戳二次筛选。</p>
+<p>只设置工具并不保证模型一定调用。打开<a href="#ch3-3">响应记录</a>查搜索次数、返回链接和原帖内容。找不到原帖时，另查官方发布说明。报告中写清该结论由哪种证据支持。</p><p class="src"><a href="https://docs.grok.com/developers/tools/x-search" target="_blank" rel="noopener">X Search 日期、工具调用与用量</a> · <a href="https://docs.grok.com/developers/release-notes" target="_blank" rel="noopener">Grok 发布记录</a></p>
+</section>
+<section id="ch4-4"><span id="ch2-6"></span><span id="ch4-5"></span><div class="sec-tag">先核实一条消息 · 04</div><h2>两轮复核：挑出标题里多说的那句话</h2>
+<p>只需一段对话和一轮独立复查。第一轮做判断，第二轮只看原材料和待发布文字，避免沿用上一轮未经检验的理由。</p><pre><code>读者要据此决定是否升级。请审查这句文案：
+“白露 2.0 已上线，全部用户今天都能体验。”
+材料见 A–D。把每个可以核验的断言拆开。
+为每个断言给出支持、冲突或证据不足，以及材料编号。
+只改有问题的部分，保留已确认的信息。</code></pre><p>“已上线”缺少通道，“全部用户”与移动端说明冲突，“今天”没有核查日期。替换为“截至周三的官方说明，白露 2.0 已向桌面测试通道开放”。如果多个人或 Bot 共同整理，只给一方最终稿的写入权限，其他人用带出处的批注反馈。</p>
+</section>
+<section id="ch5-3"><span id="ch5-1"></span><span id="ch5-2"></span><div class="sec-tag">先核实一条消息 · 05</div><h2>可复制模板：核查、更新、复盘</h2>
+<h3>接到一条传闻</h3><pre><code>请核查下方说法。找最早的可访问原始来源和最新的官方说明。
+逐项写明时间、地区、适用版本和用户范围。把转载合并。
+输出一句可以转述的结论、来源链接和仍无法确认的事项。</code></pre><h3>刚收到新材料</h3><pre><code>比对新旧材料。只列变化项，给出旧值、新值和起效时间。
+没有发生变化的范围不改写。若两份材料冲突且没有明确替代关系，保留两者。</code></pre><h3>准备交付</h3><pre><code>逐项检查最终稿里的数字、时间、对象和“所有、已经、默认”等词。
+为每处提供证据定位；找不到出处就改成更窄、可证实的表述。</code></pre>
+</section>
+<section id="ch2-1"><span id="ch2-2"></span><div class="sec-tag">持续跟进 · 06</div><h2>把一次核查变成 Bot 的长期职责</h2>
+<p>先选择一件经常重复、有稳定来源、结果容易判断的事。首次运行只要求一份草稿。个人 Bot 的长期偏好可以通过聊天说明；单次例外应写明有效期。</p><pre><code>请记住这项长期偏好：维护我的工具版本观察表。
+只把官方发布说明和产品帮助页作为确认版本与范围的依据。
+社区帖子用于发现线索，保留链接并标记是否已核实。
+跨平台差异要分开写。默认在当前对话交草稿，由我决定是否对外发送。
+请先复述这五点，再用我给的四条练习材料做一次核查。</code></pre><p>验收时追加“这次只看移动端”，下一轮再问全平台范围。若临时限制被长期保留，明确告诉 Bot 取消这条临时偏好。需要定时运行时，另行<a href="#ch2-4">建立 Routine</a>。</p><p class="src"><a href="https://docs.grok.com/grok-bot/bots" target="_blank" rel="noopener">Bot 记忆与共享资源</a></p>
+</section>
+<section id="ch2-4"><div class="sec-tag">持续跟进 · 07</div><h2>设好 Routine，确认它确实会按时运行</h2>
+<p>当规则已经通过一次手动试跑，再给负责此事的 Bot 发送下面的任务。希望多次复用的整理流程可以保存为技能；时间、触发条件和交付去向由例行任务设置。</p><pre><code>创建例行任务。未来两周，每周一上午九点，Asia/Shanghai。
+查 https://docs.grok.com/developers/release-notes
+以版本、日期、变更标题去重。只报告影响现有调用的变更。
+每条输出受影响接口、证据链接、建议验证步骤。网页不可用时标记失败。
+在当前对话交付，先确认保存后的时间、时区和结束条件。</code></pre><ol class="steps"><li>在 Settings → Bot 核对时区。打开该 Bot 的 Routines，检查 When to run 展示的时间。</li><li>新日程通常等到下一次触发，想立即验证可选 Test。检查结果里能否点回原文，再试一次看是否重复报告。</li><li>若界面没有按期结束的设置，记录应手动停用的日期。任务结束后在 Routines 中确认已停用，隐藏 Bot 仍可能继续执行。</li></ol><p class="src"><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations" target="_blank" rel="noopener">Bot 例行任务</a> · <a href="https://docs.grok.com/grok-bot/bots" target="_blank" rel="noopener">Bot 记忆与共享资源</a></p>
+</section>
+<section id="ch2-3"><span id="ch2-5"></span><div class="sec-tag">持续跟进 · 08</div><h2>连接与共享：谁能看到工作成果</h2>
+<p>先把工作区分成公开资料、项目内部资料和个人文件。共享 Bot 的角色与共享某份报告，是两种不同的需求。只要一页结果时，先检查该页是否包含私人备注、内部链接或不可转发的附件。</p><table class="tbl"><thead><tr><th>要做的事</th><th>操作前确认</th></tr></thead><tbody><tr><td>复制一个 Bot 模板给同事</td><td>只保留能公开的规则、例行任务和示例，检查模板中粘贴的项目地址</td></tr><tr><td>让多个 Bot 分工</td><td>个人 Bot 的记忆各自维护，但同账号的电脑文件和登录状态可能共享。给每个任务指定可用资料和输出目录</td></tr><tr><td>结束长期任务</td><td>分别核对日程、已输出的文件和应用连接。删除 Bot 后电脑上仍可能留有文件与登录状态</td></tr></tbody></table><p>练习时先用一份只含虚构资料的文档。让 Bot 复述文件名与允许的动作，试一次仅生成草稿，查看结果位置和可见范围。</p><p class="src"><a href="https://docs.grok.com/grok-bot/bots" target="_blank" rel="noopener">Bot 记忆与共享资源</a></p>
+</section>
+<section id="ch3-1"><span id="ch3-2"></span><div class="sec-tag">编程与接入 · 09</div><h2>Grok Build：从变更通知找到受影响代码</h2>
+<p>适合把已核实的变更变成仓库检查。例如收到 <code>slow_down</code> 的更新后，需要知道已有任务是否会立即反复重试。先进入目标项目目录，在终端检查安装。</p><pre><code>grok --help
+grok</code></pre><p>首次使用按提示登录。没有浏览器的远程终端可按官方说明使用 <code>grok login --device-auth</code>。已经能打开会话后，再交出调查任务。</p><pre><code>只读检查本项目的批处理请求。沿入口、请求封装、错误处理找出 429 的处理路径。
+列出文件位置，说明是否读取 retry-after，是否有重试上限，
+已成功的条目是否会在下一轮再次写入。没有证据的部分单独说明。</code></pre><h3>要在脚本里重复执行</h3><pre><code>grok -p &quot;读 README，列出项目实际记录的测试命令和原文出处；缺失时说明未找到。&quot;</code></pre><p>自然语言只读要求需要配合项目的实际权限。核对返回的文件路径和命令，随后再决定是否修改。修复重试逻辑时，用模拟响应验证一次失败、一次成功和连续失败，确认不会重复写入。</p><p class="src"><a href="https://docs.grok.com/build/overview" target="_blank" rel="noopener">Grok Build 终端使用说明</a></p>
+</section>
+<section id="ch1-1"><span id="ch6-3"></span><div class="sec-tag">编程与接入 · 10</div><h2>模型选择：用一份试卷比较质量和用量</h2>
+<p>官方开发文档列出 <code>grok-4.7</code> 用于代码、文本和工具调用。旧 <code>grok-build-0.1</code> 已于 2026 年 11 月 19 日退出 API。先在项目实际可用模型中选择候选，再做对照。</p><table class="tbl"><thead><tr><th>试题</th><th>合格标准</th><th>能发现什么</th></tr></thead><tbody><tr><td>核对前文四条发布材料</td><td>只确认桌面测试通道</td><td>过度推断</td></tr><tr><td>去掉 C 后再问</td><td>承认缺少实际发布证据</td><td>把计划当事实</td></tr><tr><td>加入新版 E</td><td>只更新桌面范围</td><td>沿用旧答案</td></tr><tr><td>检索一个固定日期</td><td>能给原始时间、可核实链接</td><td>工具没有生效</td></tr></tbody></table><p>比较时保持输入、工具权限、输出长度和推理设置一致。分别记录通过数、首轮耗时和实际费用。如果三次都很快却需要人工重查两次，复查成本也应计入。</p><p class="src"><a href="https://docs.grok.com/developers/models" target="_blank" rel="noopener">Grok 模型目录</a> · <a href="https://docs.grok.com/developers/release-notes" target="_blank" rel="noopener">Grok 发布记录</a></p>
+</section>
+<section id="ch3-3"><span id="ch3-4"></span><span id="ch4-1"></span><div class="sec-tag">编程与接入 · 11</div><h2>API 实战：确认工具真的被调用</h2>
+<p>以下请求使用 xAI 开发者账户和支持工具调用的模型，会发生 API 与检索用量。先在支持 Bash 的终端通过自己的密钥管理方式设置 <code>XAI_API_KEY</code>。练习查询公开资料，输出保存到当前目录的 <code>result.json</code>。</p><pre><code>curl -sS https://api.x.ai/v1/responses \
+  -H &quot;Authorization: Bearer $XAI_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -o result.json -w &#x27;%{http_code}\n&#x27; \
+  --data &#x27;
+{
+  &quot;model&quot;: &quot;grok-4.7&quot;,
+  &quot;input&quot;: &quot;Search X for posts about Grok API ramp limits during this interval. Cite only posts you can verify. If none, say so.&quot;,
+  &quot;tools&quot;: [
+    {
+      &quot;type&quot;: &quot;x_search&quot;,
+      &quot;from_date&quot;: &quot;2026-12-13&quot;,
+      &quot;to_date&quot;: &quot;2026-12-15&quot;
     }
-  };
-</script>
-<script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/theme-toggle.js"></script>
+  ]
+}&#x27;</code></pre><h3>如何核对结果</h3><ol class="steps"><li>终端应打印成功状态码。失败时先看返回的错误类型，按<a href="#ch6-1">错误码</a>处理。</li><li>打开文件检查 <code>output</code> 中的工具调用和引用，再查 <code>usage.server_side_tool_usage_details.x_search_calls</code>。若值为零，不能把这次回答作为已检索的证据。</li><li>将引用的时间换算成北京时间，筛选 14 日。没有可核实的原帖可以是有效结果。也可单独核对官方发布记录。</li></ol><p>在生产程序中先检查状态和错误分支。记录模型、检索条目、输入、输出与总成本，复测时保持相同日期条件。</p><p class="src"><a href="https://docs.grok.com/developers/quickstart" target="_blank" rel="noopener">Grok API 入门</a> · <a href="https://docs.grok.com/developers/tools/x-search" target="_blank" rel="noopener">X Search 日期、工具调用与用量</a></p>
+</section>
+<section id="ch4-2"><div class="sec-tag">编程与接入 · 12</div><h2>工具调用：让程序拒绝有歧义的参数</h2>
+<p>模型需要查询发布状态时，只开放一个返回公开内容的查询函数。先写清可选平台和允许字段，在应用侧验证请求；新增写入能力时再单独授权。</p><pre><code>def release_status(args):
+    if not isinstance(args, dict) or set(args) != {&quot;platform&quot;}:
+        raise ValueError(&quot;只接受 platform&quot;)
+    status = {&quot;desktop&quot;: &quot;2.0 测试通道&quot;, &quot;mobile&quot;: &quot;1.8&quot;}
+    platform = args[&quot;platform&quot;]
+    if not isinstance(platform, str) or platform not in status:
+        raise ValueError(&quot;平台必须是 desktop 或 mobile&quot;)
+    return status[platform]
 
-
-
+print(release_status({&quot;platform&quot;: &quot;mobile&quot;}))</code></pre><p>将示例保存为 <code>release.py</code>，用 Python 3 运行，应打印 1.8。把 mobile 改成 all 或多传一个字段应被拒绝。这是工具执行端的本地练习，完整接入还需注册工具、解析请求并将结果送回模型。</p>
+</section>
+<section id="sub-quotas"><div class="sec-tag">成本、故障与交付 · 13</div><h2>用量怎么算：比较每条合格结果</h2>
+<p>先看账单属于哪个入口。聊天或编程套餐看对应账号的用量面板；API 以项目计费记录为准。请求数、上下文占用、搜索用量和最终合格条数应分开记。</p><h3>一组教学数字</h3><p>方案甲花 12 个成本单位做完 10 条，其中 6 条合格，每条合格结果成本是 2。方案乙花 15 个单位做完 10 条，全部合格，每条成本是 1.5。若需人工复核，把耗时也列在旁边。</p><pre><code>日期｜入口与项目｜实际模型｜请求次数｜工具调用｜合格数｜账单合计｜返工时间</code></pre><p class="src"><a href="https://docs.grok.com/developers/pricing" target="_blank" rel="noopener">API 计价</a></p>
+</section>
+<section id="ch6-1"><div class="sec-tag">成本、故障与交付 · 14</div><h2>429、缺少引用和模型不可用怎么查</h2>
+<p>先保留脱敏的错误类型、请求时间、模型和运行环境。若失败后已经产生外部写入，先核对实际结果再决定是否重试。</p><table class="tbl"><thead><tr><th>现象</th><th>优先检查</th><th>恢复动作</th></tr></thead><tbody><tr><td>429 且 code 为 slow_down</td><td>流量是否突然升高，查看 retry-after</td><td>按响应头等待，降低并发，先恢复单条，再逐渐增加</td></tr><tr><td>其他 429</td><td>读错误说明，区分团队限额与临时容量不足</td><td>减小批量，在明确上限内退避；同一错误持续就停止</td></tr><tr><td>401 或 403</td><td>密钥所属项目、账号、接口与模型许可</td><td>用同一项目做一次最小请求，确认身份和授权</td></tr><tr><td>模型不可用</td><td>实际模型 ID 和退役公告</td><td>替换为可用 ID，重试正常输入和工具调用</td></tr><tr><td>有结论却没有 X 链接</td><td>工具是否启用、是否调用、日期是否覆盖</td><td>先放宽检索条件，再检查原帖；无证据的结论不发布</td></tr></tbody></table><h3>恢复批处理</h3><p>假设 100 条任务，第 31 条遇到突增限流。记下成功的 30 条，暂停新请求。等待后试第 31 条，成功再逐批继续。最后以唯一记录编号核对是否恰好交付 100 条。</p><p class="src"><a href="https://docs.grok.com/developers/rate-limits" target="_blank" rel="noopener">Grok 限流与恢复</a> · <a href="https://docs.grok.com/developers/release-notes" target="_blank" rel="noopener">Grok 发布记录</a></p>
+</section>
+<section id="grok-imagine"><span id="ch1-4"></span><div class="sec-tag">成本、故障与交付 · 15</div><h2>把已核实的结论做成发布配图</h2>
+<p>先围绕已确认范围制作一张无字背景。把关键版本号和日期留给可编辑的排版工具。发布范围更新时，只需改文字和状态。</p><pre><code>做一张横版软件发布配图。左侧留出约四成浅色纯净空间。
+右侧是一台打开的笔记本电脑，屏幕显示简洁的更新图标。
+画面里不出现手机、版本号或标语。整体用蓝灰和少量橙色。</code></pre><p>在留白区加上“白露 2.0｜桌面测试通道开放”。缩成信息流缩略图后检查“测试通道”是否仍能辨认。若文字拥挤，减少标题长度，保留范围限定。</p><p>使用 API 时，旧 <code>grok-imagine-image-quality</code> 已退役并转至 <code>grok-imagine-image-2.0</code> 的 low 档。做成本比较时核对实际分辨率与质量档。</p><p class="src"><a href="https://docs.grok.com/developers/release-notes" target="_blank" rel="noopener">Grok 发布记录</a></p>
+</section>
+<section id="ch7-1"><span id="ch7-2"></span><div class="sec-tag">成本、故障与交付 · 16</div><h2>结课练习：把结论交给下一位同事</h2>
+<p>用白露版本样本完成一次交接。把四段原文、核实结论和一条待确认事项交给同事，请对方只看交接内容回答下面三个问题。</p><ol class="steps"><li>哪些用户现在能升级？能否在 30 秒内找到依据？</li><li>哪两条资料实际指向同一份原文？</li><li>收到一条新移动端公告后，需要更新哪一个字段？</li></ol><p>合格交付物应包含“桌面测试通道”、A 与 B 的引用关系，以及独立的移动端状态。缺少其一时，回到<a href="#ch1-3">四条样本</a>补齐。下一轮可以把相同流程迁到真实项目的<a href="#ch2-4">定时检查</a>。</p>
+</section>
+<div class="footer">资料核对 2026-12-15 · 练习中的人名、数据和案例均为教学样本。</div></div></main>
+<button class="top-btn" id="topBtn" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/theme-toggle.js"></script>
 </body></html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>12. 侦探视角：怎么查日志 - Docker 35 级通关专栏</title>
+<title>从日志判断请求有没有到达服务 · Docker 第 12 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,165 +326,76 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item on" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item on" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：容器驾驶 · 第 12 / 35 讲</div>
-  <h1>12. 侦探视角：怎么查日志</h1>
+<div class="chapter-badge">服务运行与排错 · 12 / 35</div>
+<h1>从日志判断请求有没有到达服务</h1>
+<p><b>本课任务</b>　访问一次已知页面和一次不存在的路径，比较日志。</p><p><b>适用环境</b>　已按第 9 课启动名为 lab-web 的 Nginx 练习容器。</p>
 
-<div class="step-panel">
-  <div class="step-header">🕵️‍♂️ 凌晨三点的崩溃</div>
-  <div class="step-body">
-    <p>凌晨三点，老板打来电话：“小明啊，我们的网站崩了，赶紧看看！”</p>
-    <p>你揉着惺忪的睡眼，连上服务器输入 <code>docker ps</code>，却发现那个叫做 <code>payment-service</code> 的容器不见了！加上 <code>-a</code> 一看，它的状态变成了 <code>Exited (1) 2 hours ago</code>。</p>
-    <p>容器已经死了，你没法 <code>docker exec</code> 进去看报错。这时候，你唯一的线索，就是它生前留下的“遗言”——日志。</p>
-  </div>
+<pre><code>docker logs --tail 20 --timestamps lab-web
+docker logs --since 5m -f lab-web</code></pre><p>在另一个窗口打开首页，再打开 <code>http://127.0.0.1:8080/not-found-demo</code>，观察对应记录。按 Ctrl+C 结束跟踪。使用默认 Nginx 配置时，第二个路径一般返回 404。</p>
+<h2>怎样判断做对了</h2><p>能在同一时间窗口区分首页请求、错误路径和浏览器附带请求。</p>
+<h3>遇到问题时</h3><p>没有日志时，确认上下文、容器名以及应用是否输出到标准输出或标准错误。日志驱动也会影响本地读取。</p>
+<details class="docker-extra"><summary>把一次 404 定位到对应日志</summary><p>在浏览器请求 <code>http://127.0.0.1:8080/lab-404-check</code>，浏览器端口跟随第 9 课实际映射。马上只看最近两分钟的最新 30 行。</p><pre><code>docker logs --since 2m --tail 30 --timestamps lab-web</code></pre><p>查找包含 lab-404-check 的记录，比较请求时间、路径和状态码。若只看到 favicon.ico，先确认端口对应哪个实例。容器内部日志时间可能与浏览器时区不同，比较前先统一时区。</p></details>
+<p class="src"><a href="https://docs.docker.com/reference/cli/docker/container/logs/" target="_blank" rel="noopener">Docker 官方参考 · 从日志判断请求有没有到达服务</a></p>
+<div class="page-nav">
+<a href="11-exec-into.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">进入运行中的容器，检查配置与进程</span></a>
+<a href="13-resource-limits.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">限制 CPU 和内存，核查异常退出</span></a>
 </div>
-
-<h2>一、时光倒流：基础日志查看</h2>
-<p>获取容器日志最简单的命令，就是 <code>docker logs</code> 加上容器的名字或 ID：</p>
-<pre><code><span class="bash-cmd">docker logs</span> payment-service</code></pre>
-<p>如果这个容器跑了很久，这行命令会把它从出生到死亡的<strong>所有</strong>日志像瀑布一样刷在你的屏幕上，让你瞬间看花眼。</p>
-
-<h3>1. 只看最后的遗言 (<code>--tail</code>)</h3>
-<p>通常我们只关心崩溃前最后发生了什么。用 <code>--tail</code> 参数可以只看最后 N 行：</p>
-<pre><code><span class="bash-comment"># 只看最后 50 行日志</span>
-<span class="bash-cmd">docker logs</span> --tail 50 payment-service</code></pre>
-
-<h3>2. 案发时间的精确过滤 (<code>--since</code> / <code>--until</code>)</h3>
-<p>如果你知道大老板是昨晚 2 点反馈的问题，你可以只看那段时间的日志：</p>
-<pre><code><span class="bash-comment"># 查看过去 2 小时内的日志</span>
-<span class="bash-cmd">docker logs</span> --since 2h payment-service
-
-<span class="bash-comment"># 或者指定具体的 ISO 时间</span>
-<span class="bash-cmd">docker logs</span> --since "2023-10-01T01:50:00" --until "2023-10-01T02:10:00" payment-service</code></pre>
-
-<h3>3. 让每条日志都有时间戳 (<code>-t</code> / <code>--timestamps</code>)</h3>
-<p>有些程序的日志自己不带时间打印，这就很让人抓狂。Docker 贴心地提供了一个参数，给每行日志强行打上容器系统时间：</p>
-<pre><code><span class="bash-cmd">docker logs</span> -t payment-service
-<span class="bash-comment"># 输出效果：2023-10-01T02:05:11.123456789Z Exception in thread "main"...</span></code></pre>
-
-<h2>二、盯盘模式：实时追踪日志 (<code>-f</code>)</h2>
-<p>如果容器还在运行，你想实时看着日志来排查刚上线的 Bug，你需要加上 <code>-f</code> (follow) 参数。这和 Linux 里的 <code>tail -f</code> 是一样的感觉：</p>
-<pre><code><span class="bash-cmd">docker logs</span> -f --tail 20 payment-service</code></pre>
-<p>屏幕会停住，每当程序打印一行新日志，屏幕就会实时刷出一条。按 <code>Ctrl + C</code> 可以退出这种盯盘模式。</p>
-
-<h2>三、底层揭秘：日志去哪了？</h2>
-<p>很多新手会有个疑问：“我的程序明明是把日志写在屏幕上 (stdout) 的，Docker 关在后台跑，这些日志存哪了？”</p>
-<p>在 Docker 默认配置下，它使用了 <code>json-file</code> 日志驱动。容器里所有输出到 <strong>stdout (标准输出)</strong> 和 <strong>stderr (标准错误)</strong> 的内容，都会被 Docker 截获，并悄悄存在宿主机的一个隐藏 JSON 文件里。</p>
-
-<div class="alert warn">
-  <span class="ic">⚠️</span>
-  <div>
-    <span class="tt">严重警告：日志撑爆硬盘！</span>
-    <p>Docker 默认是<strong>不会自动清理日志</strong>的！如果你的程序日志输出极快（比如高并发网关），几天时间那个 JSON 文件就能膨胀到几十上百 GB，把宿主机硬盘彻底撑爆，导致整个服务器宕机！</p>
-  </div>
-</div>
-
-<h3>防撑爆指南：设置日志轮转策略</h3>
-<p>在运行容器时，一定要养成加上 <code>--log-opt</code> 参数限制日志大小的好习惯：</p>
-<pre><code><span class="bash-cmd">docker run</span> -d   --log-opt max-size=10m   --log-opt max-file=3   --name safe-app my-app</code></pre>
-<p>这表示：每个日志文件最大 10MB，最多保留 3 个滚动文件。再也不用担心半夜被“Disk Full”警报叫醒了。</p>
-
-<h2>四、除了查日志，还能怎么“查房”？</h2>
-
-<h3>1. 查“户口本”：docker inspect</h3>
-<p>想看容器到底分配了哪个 IP？挂载了哪个目录？环境变量传对没？用 inspect 查它的元数据：</p>
-<pre><code><span class="bash-comment"># 会输出一大串 JSON，建议配合 grep 使用</span>
-<span class="bash-cmd">docker inspect</span> my-app | <span class="bash-cmd">grep</span> "IPAddress"</code></pre>
-
-<h3>2. 查“心电图”：docker stats</h3>
-<p>想看看是不是程序内存泄漏了？类似 Linux 的 <code>top</code> 命令，你可以实时查看所有容器的 CPU、内存、网络 IO 占用：</p>
-<pre><code><span class="bash-cmd">docker stats</span></code></pre>
-
-<h3>3. 隔空看进程：docker top</h3>
-<p>不用进入容器，直接在宿主机上看容器里跑着什么进程：</p>
-<pre><code><span class="bash-cmd">docker top</span> my-app</code></pre>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室</div>
-  
-  <div class="trouble-item">
-    <div class="q">Q1: 为什么我用 docker logs 查出来的日志是空的？</div>
-    <div class="a">A: 这通常是因为你的应用程序把日志写到了容器内的<strong>某个文件</strong>里（比如 /var/log/app.log），而不是输出到了终端 (stdout/stderr)。Docker 只能捕获到标准输出。解决办法是：要么改代码把日志打到终端，要么用挂载卷把那个日志文件挂载出来看。</div>
-  </div>
-</div>
-
-<div class="alert tip">
-  <span class="ic">🚀</span>
-  <div>
-    <span class="tt">Pro-tip / 老鸟技巧：结构化日志</span>
-    <p>如果你在做企业级微服务开发，千万不要让程序输出纯文本日志。建议输出 <strong>JSON 格式的结构化日志</strong>。<br>
-    Docker 原生支持将日志直接发送到 Syslog、Fluentd 或 ELK 栈，当日志本身是 JSON 时，后续的自动化日志收集、分词、检索、报警都会变得如丝般顺滑。</p>
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="11-exec-into.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">11. 破门而入：钻进容器内部</span></a>
-  <a href="13-resource-limits.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">13. 资源枷锁：防 OOM 宕机</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

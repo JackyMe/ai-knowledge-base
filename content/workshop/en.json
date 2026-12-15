@@ -1,0 +1,200 @@
+[
+  {
+    "id": "brief",
+    "title": "Turn a vague request into a five-line brief",
+    "lead": "“How did our open house go?” Start with the decision the organizer needs to make. That tells you which figures you need to check.",
+    "input": "Starbridge Community held two free open house sessions. Next month it can run only one. The operations lead needs to choose a morning or afternoon session by Thursday at 16:00. The aim is to get more people who register to attend. The training room holds up to 50 people. You have registration forms, check-in records and anonymous feedback.",
+    "task": "Write a five-line brief covering the decision, the audience and deadline, the main measure and how to calculate it, the minimum deliverable, and one question to clarify. Explain how different interpretations could change the choice.",
+    "result": "Decision | Choose one session for next month.\nAudience and deadline | Operations lead, Thursday by 16:00.\nMain measure | For now, compare the number who attended. Also show unique valid registrations and attendance rates.\nDeliverable | A comparison table, one conditional recommendation and one factor that could reverse it.\nClarify | Should we maximize the number who attend or the share of registrants who show up?",
+    "why": "Even if 8 people came in the morning and 20 in the afternoon, the morning session could have the higher attendance rate. Check which outcome matters before making charts. This brief contains no actual check-in counts yet, so the choice is still open.",
+    "repair": "You picked the morning session. Show which figures support that choice. If none do, withdraw the recommendation and keep the decision criteria and missing fields.",
+    "question": "If the goal is to bring in more people, which measure should you compare first?",
+    "answers": [
+      "Attendance rate",
+      "Number of people who attended"
+    ],
+    "correct": 1,
+    "feedback": "Counts and rates can rank the sessions differently. Use the count to answer this question and the rate to explain the difference.",
+    "source": "memo"
+  },
+  {
+    "id": "sources",
+    "title": "Resolve conflicting figures across sources",
+    "lead": "Turn the disagreement into one claim you can check. Compare who supplied each figure, when it was recorded and where it applies. A repost of the same page adds no independent evidence.",
+    "input": "A | April 1, venue website. The Starbridge training room holds up to 60 people.\nB | April 9, signed venue confirmation. The April 20 workshop will use grouped tables, with a limit of 42 people including staff.\nC | April 10, group chat. “Just checked the website. The room seats 60!”\nD | Staff roster. Four staff members will be at the workshop.",
+    "task": "Use only A–D. How many participants can we confirm for this event? Give the answer, calculation, direct evidence, explanation of the discrepancy and anything still to check. Flag repeated claims.",
+    "result": "Answer | Up to 38 participants, given this layout and roster.\nCalculation | 42 − 4 = 38.\nEvidence | B specifies the date, layout and overall limit. D gives the staff count.\nDiscrepancy | A gives the usual capacity. C repeats A. Neither accounts for the workshop layout.\nCheck | Is the instructor one of the 4 staff members? If there is 1 additional instructor, capacity drops to 37 participants.",
+    "why": "The most recent message may repeat older information. Open each citation and read the surrounding paragraphs for units and exceptions. This temporary capacity applies only to the grouped tables on April 20.",
+    "repair": "For each claim, identify who can confirm it, what the source says and what evidence is missing. Remove precise figures supported only by secondhand accounts.",
+    "question": "Can we open 60 places because C is more recent?",
+    "answers": [
+      "No. C repeats the website and omits the layout for that day.",
+      "Yes. Always use the latest date."
+    ],
+    "correct": 0,
+    "feedback": "Only new confirmation specific to this event could change the limit in B.",
+    "source": "source"
+  },
+  {
+    "id": "clean",
+    "title": "Find duplicates and missing values in Excel or CSV",
+    "lead": "Decide what each row represents. A person can register for both sessions, so deduplicating by person alone would drop a valid entry. Use the small sample below for this exercise only.",
+    "input": "slot,id,updated,status,attended\nAM,01,09:00,active,yes\nAM,02,09:04,active,no\nAM,02,09:10,cancelled,no\nAM,03,09:11,active,\nPM,01,12:00,active,yes\nPM,04,12:03,active,no\nPM,04,12:03,active,no",
+    "task": "These are registration snapshots for a one-day event. Match records by slot and id together. Keep the latest update, keep only one copy of identical rows and flag conflicting updates at the same time for review. Then exclude cancelled entries. Count a blank check-in as unknown. Show each row count, the valid entries, unknowns and a reconciliation. Leave the original data intact and treat id as text to retain leading zeros.",
+    "result": "Start with 7 rows → remove 1 exact duplicate → remove 1 older snapshot → 5 unique registrations → exclude 1 cancellation → 4 valid registrations.\nAM 01 attended, AM 03 unknown, PM 01 attended, PM 04 absent.\nCheck | 2 attended + 1 absent + 1 unknown = 4 valid.\nFollow up | The check-in for AM 03 is blank.",
+    "why": "Apply the latest status before excluding cancellations. Otherwise the older registration for 02 will resurface. ID 01 legitimately appears in both sessions. Spot-checking these two IDs catches mistakes that the final row count can hide. Use full dates and times for events spanning several days.",
+    "repair": "List every excluded row, the rule used and the corresponding replacement record where applicable. Count blanks separately from explicit no values, then check the totals.",
+    "question": "What happens if you remove cancelled rows before selecting the latest update?",
+    "answers": [
+      "The result stays the same.",
+      "ID 02 is incorrectly counted as active."
+    ],
+    "correct": 1,
+    "feedback": "Removing the cancellation early leaves the older active record in place.",
+    "source": "data"
+  },
+  {
+    "id": "metrics",
+    "title": "Calculate attendance rates and avoid misleading averages",
+    "lead": "One table can answer three different questions. Use this complete summary on its own, separately from the previous sample.",
+    "input": "Session,Valid registrations,Attended\nMorning,10,8\nAfternoon,40,20\nEach person is counted once. The groups do not overlap and all check-ins are confirmed.",
+    "task": "Calculate attendance for each session, the rate across all registrants and the simple average of the two session rates. Show every calculation. Which figure answers “How many attended per 100 registrants?” Avoid attributing the difference to the time of day.",
+    "result": "Morning | 8 ÷ 10 = 80%. Afternoon | 20 ÷ 40 = 50%.\nOverall | 28 ÷ 50 = 56%, or about 56 attendees per 100 registrants.\nEqual weight per session | (80% + 50%) ÷ 2 = 65%.\nThe afternoon drew 12 more people. The morning attendance rate was 30 percentage points higher.",
+    "why": "When each person has equal weight, the larger session counts for more. With headers in row 1, registrations in B and attendance in C, enter =IF(SUM(B2:B3)=0,\"\",SUM(C2:C3)/SUM(B2:B3)) and format the cell as a percentage. Leave it blank if the denominator is zero and explain why. Cross-check with 50 × 56% = 28.",
+    "repair": "Explain what gets equal weight in each calculation. Put headcounts, percentages and percentage points in separate columns. Check the results using the original totals and remove unsupported claims about cause.",
+    "question": "If you regroup the same participants into three groups, which result must stay the same?",
+    "answers": [
+      "The rate across all registrants",
+      "The simple average of the group rates"
+    ],
+    "correct": 0,
+    "feedback": "The overall counts are unchanged, so the rate remains 56%. The simple average can change when you regroup people.",
+    "source": "data"
+  },
+  {
+    "id": "feedback",
+    "title": "Analyze feedback without losing minority views",
+    "lead": "Comments, people mentioning a topic and total attendance each answer a different question. Give every comment an ID before asking AI to group it.",
+    "input": "R1 | Check-in took ages, but the presentation was excellent.\nR2 | The line was so long I missed the opening.\nR3 | I loved the presentation and would come again.\nR4 | The signs for the wheelchair route through the side entrance were unclear.\nOf the 28 attendees, 4 different people gave feedback.",
+    "task": "Allow several tags per comment. Count each tag once per comment. For each topic, list comment IDs, the number of people who mentioned it and a proposed action. Identify one concern worth investigating even if mentioned rarely. State the limits of this sample.",
+    "result": "Wait time | R1, R2 | 2 people | Record when each person joins the line and finishes check-in.\nPositive presentation feedback | R1, R3 | 2 people | Keep the presentation as it is.\nAccessible route signage | R4 | 1 person | Walk the route before the event and improve signs.\nThe 4 comments contain 5 topic mentions. Only 4 of 28 attendees responded, so we cannot estimate overall satisfaction.",
+    "why": "R1 contains both praise and criticism. One sentiment label would lose part of it. Try tagging a small sample and review the category boundaries before scaling up. For accessibility issues, consider the impact as well as frequency.",
+    "repair": "Map each comment to its tags. Rewrite “50% of attendees complained about the line” to match the evidence, and explain what remains unknown.",
+    "question": "Which sentence can go directly into the report?",
+    "answers": [
+      "Half of the attendees felt check-in was too slow.",
+      "Two of the four comments mentioned waiting."
+    ],
+    "correct": 1,
+    "feedback": "The other 24 attendees gave no feedback. We cannot infer their views.",
+    "source": "eval"
+  },
+  {
+    "id": "charts",
+    "title": "Match the chart, headline and units to the decision",
+    "lead": "Decide what readers need to compare. Give the main chart one job. Put supporting details in a note or table.",
+    "input": "The morning session had 10 registrations and 8 attendees. The afternoon had 40 registrations and 20 attendees. The reader is planning check-in staffing and wants to know the size of each group and what share of registrants attended.",
+    "task": "Write a chart brief with a takeaway headline, chart type, two bar values, axis, supporting note and alt text for screen readers. If you cannot generate the chart, return the specification and data.",
+    "result": "Headline | The afternoon drew 20 people, 12 more than the morning.\nChart | Horizontal bars with a count axis starting at 0. Label the ends of the bars with 8 for morning and 20 for afternoon.\nNote | Of 10 morning and 40 afternoon registrants, 80% and 50% attended, respectively.\nAlt text | More people attended in the afternoon. A larger share of morning registrants showed up.",
+    "why": "Plotting 8 people and 80% on one axis gives bar length two different meanings. If the goal changes to tracking registration follow-through, switch to percentages and keep the denominators visible. Staffing by time slot also requires arrival times. Session totals cannot identify peak demand.",
+    "repair": "Check the unit of every chart element. Move percentages off the count axis, label both bars directly and give readers who cannot see the chart a sentence with the actual figures.",
+    "question": "Can we tell how many extra check-in desks to open in the afternoon?",
+    "answers": [
+      "We still need arrival times and the processing speed of each desk.",
+      "Yes. Scale up by a factor of 20 ÷ 8."
+    ],
+    "correct": 0,
+    "feedback": "Total attendance and the number of people arriving in the same minute measure different things.",
+    "source": "chart"
+  },
+  {
+    "id": "decision",
+    "title": "Compare quotes and write a one-page decision memo",
+    "lead": "Check hard requirements first. Then compare preferences. When information is missing, say what new evidence would change your recommendation.",
+    "input": "The next session needs room for 36 learners and 4 staff. The total budget is CNY 2,000. A step-free entrance is required.\nVenue A | Capacity 45, base fee CNY 1,600 plus CNY 300 for equipment, step-free entrance.\nVenue B | Capacity 50, CNY 1,750 including equipment, entrance details pending.\nVenue C | Capacity 38, CNY 1,400 including equipment, step-free entrance.\nAll quotes are in writing. No booking has been made.",
+    "task": "Screen each venue for capacity, total cost and step-free access. Write a short memo to the organizer identifying which options qualify, which to rule out and why, what could change the recommendation, and the next step. Give advice only.",
+    "result": "Choose A for now. We need 40 places. A holds 45, costs CNY 1,900 in total and meets all three confirmed requirements.\nB costs CNY 150 less. Reconsider it if the venue confirms step-free access in writing.\nC falls 2 places short and is out.\nNext step | Ask B to confirm the entrance and check when A’s quote expires.",
+    "why": "Keep unknowns visible. Treating B as a failure would rule it out too early. Assuming it qualifies would mislead the organizer. A mandatory CNY 150 cleaning fee would put A over budget. Recheck eligibility whenever a quote changes.",
+    "repair": "Recalculate the capacity including staff and show every mandatory fee. Mark each requirement as met, unmet or pending before making a recommendation.",
+    "question": "A adds a mandatory CNY 150 fee and B has yet to reply. What can you conclude?",
+    "answers": [
+      "Book B immediately.",
+      "No venue is confirmed to meet all requirements yet."
+    ],
+    "correct": 1,
+    "feedback": "A now costs CNY 2,050. B’s entrance remains unconfirmed, and C lacks capacity.",
+    "source": "memo"
+  },
+  {
+    "id": "email",
+    "title": "Turn internal notes into an email to a supplier",
+    "lead": "Mark internal judgments that must stay private. Make it easy for the recipient to see what to confirm and when to reply.",
+    "input": "Internal notes | B’s price looks more attractive. A is a backup. Keep our budget limit and competing quotes private.\nFor B | We are considering a 40-person event on May 10, 14:00–17:00. Please confirm the entrance route, availability and total price of CNY 1,750 including equipment in writing by April 18 at 17:00 Beijing time. No booking has been made.",
+    "task": "Draft an inquiry to B. Put the event and date in the subject. Open with the purpose and list the questions. Keep the deadline, time zone and tentative status. Keep competing quotes private and avoid making a booking commitment.",
+    "result": "Subject | Please confirm venue details for our May 10 workshop\n\nHello,\n\nWe are considering your venue for a 40-person workshop on May 10 from 14:00 to 17:00. Could you reply in writing by April 18 at 17:00 Beijing time?\n\n1. Is the room available that afternoon?\n2. Is there a step-free route all the way from the entrance to the room? Please describe it.\n3. Is the total still CNY 1,750 including equipment? Are there any additional required fees?\n\nWe are checking the details before deciding whether to book. Thank you.",
+    "why": "Set the original notes aside. Can the recipient answer all three questions from this email? Then check the headcount, price and both dates against the notes. Before sending, add the year, contact name and signature. For sensitive work, remove internal discussion from the input before drafting.",
+    "repair": "Find any phrase implying a booking or payment. Rewrite it as a question and show the original and revised wording side by side.",
+    "question": "Can we write “We have decided to book your venue”?",
+    "answers": [
+      "No. The team is still comparing options.",
+      "Yes. It signals sincere interest."
+    ],
+    "correct": 0,
+    "feedback": "That sentence turns an inquiry into a commitment the organizer has yet to make.",
+    "source": "writing"
+  },
+  {
+    "id": "slides",
+    "title": "Build a three-slide proposal with takeaway titles",
+    "lead": "Read the three titles in sequence. They should tell the story from observation to evidence to action. Give each slide one sentence of speaker notes.",
+    "input": "Morning attendance was 8/10, afternoon attendance 20/40. Of 4 anonymous comments, 2 mentioned waiting and 1 mentioned unclear directions for the accessible route. We want to improve check-in before the next event. Staff did not record arrival times or time spent in line.",
+    "task": "Create three slides covering the observation, the evidence gap and the next step. Give each a takeaway title, an editable chart or list and one speaker note. Distinguish observations from proposals.",
+    "result": "Slide 1 | The afternoon drew more people, but the morning rate was 30 percentage points higher\nTable | Registrations, attendees, attendance rate. Morning 10 / 8 / 80%. Afternoon 40 / 20 / 50%.\nNote | Headcount measures service volume. The rate measures how many registrants showed up.\n\nSlide 2 | People reported waiting, but peak times are unknown\nList | 2 of 4 comments mentioned waiting. A separate comment flagged unclear directions.\nNote | These responses cannot represent all 28 attendees.\n\nSlide 3 | Measure wait times and walk the accessible route next time\nProposal | Record arrival and check-in completion times, tally the line every 10 minutes and inspect the route before opening.\nNote | Please confirm who will do this and how the records will be kept.",
+    "why": "Read the titles first, then check each figure and note. Reopen the exported file and inspect the aspect ratio, text size, clipping and chart editability. If the audience needs to decide something, put that request on the first slide.",
+    "repair": "Separate the observations in “Queues caused the lower afternoon attendance rate.” State that we cannot match the comments to sessions or establish causation. Propose a question we can test.",
+    "question": "Why can’t we say the line caused afternoon no-shows?",
+    "answers": [
+      "We do not know which session the comments refer to or why people stayed away.",
+      "The slide titles are too short."
+    ],
+    "correct": 0,
+    "feedback": "The feedback came from people who showed up. It cannot explain the choices of those who stayed away.",
+    "source": "slides"
+  },
+  {
+    "id": "study",
+    "title": "Use AI as a tutor and check what you can do on your own",
+    "lead": "Recall the idea before reading feedback. If you get it wrong, try a different dataset. Try again tomorrow without notes.",
+    "input": "Study card | When group denominators differ, divide the sum of the numerators by the sum of the denominators to get the overall rate. In the morning, 8 of 10 registrants attended. In the afternoon, 20 of 40 attended. Someone says the overall rate was (80% + 50%) ÷ 2, or 65%.",
+    "task": "Use only the study card. Ask one question that requires me to explain the error. Wait for my answer, point out what I got right and give one hint about my first mistake. Then try a new dataset. Wait for my response again before explaining it. Ask one question at a time.",
+    "result": "Tutor | “How does the 65% calculation weight the two sessions? Which counts would you combine to give each registrant equal weight?”\nLearner | “28 attended out of 50 registrations, so the rate is 56%.”\nNew question | “Group A has 3/5 and B has 9/15. Why does the simple average also work here?”\nCheck | Both groups have a rate of 60%. Their combined rate, 12/20, is also 60%.",
+    "why": "Try a second example with equal denominators and different rates. Compare both averages. The next day, start with just the raw data, identify the unit being counted and explain which weights fit the question.",
+    "repair": "I just recited the formula. Switch to homework completion in two classes. Let me identify the unit first and calculate the result. Wait for my answer before giving a hint.",
+    "question": "Can the simple average be correct even if the denominators differ?",
+    "answers": [
+      "No. Different denominators always give a wrong answer.",
+      "Yes. Equal group rates are one counterexample."
+    ],
+    "correct": 1,
+    "feedback": "Both 3/5 and 9/15 equal 60%. Combining them leaves the rate at 60%.",
+    "source": "study"
+  },
+  {
+    "id": "review",
+    "title": "Review the full report and save reusable checks",
+    "lead": "Keep examples of recurring mistakes. After changing a model or prompt, check whether it still gets previously correct cases right.",
+    "input": "Source material | Morning attendance 8/10, afternoon attendance 20/40. Of 4 comments, 2 mentioned waiting. Venue B has yet to confirm step-free access.\nDraft | Overall attendance was 65%. Half the attendees were unhappy about the line. B meets every requirement, so we can book immediately.",
+    "task": "Split the draft into claims. Mark each supported, incorrect or insufficiently supported. Cite the source material, show the arithmetic and make the smallest necessary edits. Finish with a replacement paragraph and checks to run next time.",
+    "result": "1. Overall rate of 65% | Incorrect. The overall rate is 28/50 = 56%. The 65% figure gives the two sessions equal weight.\n2. Half of attendees were dissatisfied | Insufficient evidence. Respondents and attendees have different denominators.\n3. B is ready to book | Insufficient evidence. The entrance has yet to be confirmed.\nReplacement | Across both sessions, 28 of 50 registrants attended, a rate of 56%. Of the 4 comments received, 2 mentioned waiting. We need confirmation of a step-free route at B before deciding whether to book.\nRecheck | Overall rate, feedback denominator and confirmation status.",
+    "why": "Recalculate figures with a formula, then have a person check whether the wording could mislead. Include a fully correct draft as a control to catch unnecessary edits. Record consequential mistakes the reviewer missed and false alarms before deciding whether to reuse it.",
+    "repair": "Keep statements that the sources support. Explain each proposed edit. Where the evidence is incomplete, identify the missing material. Finish with only the errors that would change the decision.",
+    "question": "What do you miss by testing only drafts that contain errors?",
+    "answers": [
+      "You cannot tell whether the reviewer will change a correct draft unnecessarily.",
+      "You have already proved that future reports will be accurate."
+    ],
+    "correct": 0,
+    "feedback": "Add a correct control and one example with missing evidence to check whether the model can tell all three cases apart.",
+    "source": "eval"
+  }
+]

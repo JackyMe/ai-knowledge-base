@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>26. 网络探秘：Bridge 与 Host - Docker 35 级通关专栏</title>
+<title>Bridge 和 Host 网络怎样选 · Docker 第 26 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,212 +326,76 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item on" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item on" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：网络与编排 · 第 26 / 35 讲</div>
-  <h1>26. 网络探秘：Bridge 与 Host</h1>
-
-<p>刚开始学 Docker 的时候，小明觉得容器就像是一个个与世隔绝的孤岛。可是，真正的应用怎么可能是孤岛呢？Web 服务需要连数据库，前端需要调后端 API，应用还得能被外网的浏览器访问到。这就是本章的主题：<strong>Docker 的网络世界</strong>。</p>
-
-<p>今天，我们要彻底搞懂 Docker 是怎么让容器互联，以及怎么把容器暴露给外部宿主机的。掌握了网络，你的容器才真正“活”了起来。</p>
-
-<h2>一、上帝视角：Docker 网络架构概览</h2>
-
-<p>在深入敲命令之前，咱们先用一张图看看 Docker 网络的整体架构。Docker 引擎自带了一个“虚拟交换机”，把不同的容器连接在一起。</p>
-
-<div class="mermaid-box">
-<pre class="mermaid">flowchart TD
-    Internet((Internet)) &lt;--&gt; HostPort[Host Port: 8080]
-    HostPort &lt;--&gt; DockerEngine{Docker Engine (NAT)}
-    
-    subgraph Host OS [宿主机 Host OS]
-        DockerEngine &lt;--&gt; Bridge[Bridge Network (docker0) 172.17.0.0/16]
-        Bridge &lt;--&gt; C1[Container 1: Web (172.17.0.2)]
-        Bridge &lt;--&gt; C2[Container 2: DB (172.17.0.3)]
-        
-        HostNet[Host Network] &lt;--&gt; C3[Container 3: Perf App (Uses Host IP)]
-    end
-</pre>
+<div class="chapter-badge">网络与服务编排 · 26 / 35</div>
+<h1>Bridge 和 Host 网络怎样选</h1>
+<p><b>本课任务</b>　确认谁需要访问服务，再决定是否发布端口。</p><p><b>适用环境</b>　本机 Docker Engine 或 Docker Desktop，Linux 容器模式。</p>
+<div class="docker-flow" aria-label="流程示意"><strong>宿主端口</strong><span aria-hidden="true">→</span><strong>网桥网络</strong><span aria-hidden="true">→</span><strong>容器端口</strong></div>
+<pre><code>docker network ls
+docker network inspect bridge</code></pre><p>本机单引擎上的多容器应用通常先用自定义 bridge。容器间走服务名和容器端口；需要宿主浏览器访问时才发布端口。host 共享主机网络栈，端口映射参数会被忽略，支持情况受系统及 Desktop 配置影响。</p>
+<h2>怎样判断做对了</h2><p>能画出从浏览器到服务的路径，并说清哪些端口只在内部使用。</p>
+<h3>遇到问题时</h3><p>遇到端口冲突先核对监听者和端口映射，切换到 host 可能让涉及的端口更多。</p>
+<details class="docker-extra"><summary>哪些服务需要对宿主发布端口</summary><p>一个典型应用包含浏览器访问的 web、仅供 web 使用的 cache 和一个后台任务。三者接入同一个应用网络。</p><p>通常只给 web 发布宿主端口，其他服务按容器名和内部端口访问。host 网络中的进程直接占用宿主端口，不能靠 -p 再映射到另一个端口。Docker Desktop 上还需核对版本、平台和是否开启该可选功能。</p><p><a href="https://docs.docker.com/engine/network/drivers/host/" target="_blank" rel="noopener">核对这项行为的官方说明</a></p></details>
+<p class="src"><a href="https://docs.docker.com/engine/network/drivers/bridge/" target="_blank" rel="noopener">Docker 官方参考 · Bridge 和 Host 网络怎样选</a></p>
+<div class="page-nav">
+<a href="25-volume-backup.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">卷备份：先恢复到新卷再验证</span></a>
+<a href="27-container-network.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">用服务名互访，避免写死容器 IP</span></a>
 </div>
-
-<h2>二、Docker 默认的五种网络模式</h2>
-
-<p>你可以随时通过 <code>docker network ls</code> 命令查看当前环境里有哪些网络：</p>
-
-<pre><span class="bash-cmd">docker</span> <span class="bash-arg">network</span> ls
-<span class="bash-comment">NETWORK ID     NAME      DRIVER    SCOPE
-1f1621cb3483   bridge    bridge    local
-8cc0547ba5ef   host      host      local
-0a7a40b3abf2   none      null      local</span></pre>
-
-<p>如果你刚装好 Docker，大概率会看到上面这三个默认网络。我们来逐一拆解：</p>
-
-<div class="step-panel">
-  <div class="step-header">1. Bridge (桥接模式) - 默认之选</div>
-  <div class="step-body">
-    <p>当你不指定网络运行容器时（比如直接 <code>docker run nginx</code>），Docker 会自动把容器挂载到 <code>bridge</code> 网络上。</p>
-    <ul>
-      <li><strong>底层原理：</strong> Docker 会在宿主机上创建一个叫 <code>docker0</code> 的虚拟网桥。所有在这个网络下的容器，都会被分配一个同一网段（通常是 <code>172.17.0.0/16</code>）的内网 IP。</li>
-      <li><strong>互通性：</strong> 同在一个 Bridge 上的容器可以通过 IP 互相 PING 通，但是<strong>无法直接通过容器名访问</strong>（默认 bridge 不支持内建 DNS 解析，这点很关键！）。</li>
-    </ul>
-    <p>我们可以用 <code>inspect</code> 命令偷窥一下它的内部细节：</p>
-    <pre><span class="bash-cmd">docker</span> <span class="bash-arg">network inspect</span> bridge
-<span class="bash-comment">[
-    {
-        "Name": "bridge",
-        "Driver": "bridge",
-        "IPAM": {
-            "Config": [
-                {
-                    "Subnet": "172.17.0.0/16",
-                    "Gateway": "172.17.0.1"
-                }
-            ]
-        }
-    }
-]</span></pre>
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">2. Host (主机模式) - 追求极致性能</div>
-  <div class="step-body">
-    <p>如果你在启动时加上 <code>--network host</code>，容器会直接使用宿主机的网络栈。这意味着容器没有自己独立的 IP，它里面的程序如果监听了 80 端口，那就直接占用了宿主机的 80 端口。</p>
-    <ul>
-      <li><strong>优点：</strong> 少了一层 NAT 转发，网络性能极高。适合对网络延迟极其敏感的应用。</li>
-      <li><strong>缺点：</strong> 端口冲突！如果在 host 模式下运行两个 Nginx，第二个必然报错“端口已被占用”。</li>
-    </ul>
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">3. None (无网络模式) - 彻底自闭</div>
-  <div class="step-body">
-    <p>加上 <code>--network none</code> 后，容器有自己的 network namespace，但啥网卡都不给你配（除了本地回环 lo）。</p>
-    <p><strong>使用场景：</strong> 需要绝对安全的离线计算任务，比如运行一个脚本生成一堆随机密码然后保存到数据卷里。不需要跟外界有任何网络通信。</p>
-  </div>
-</div>
-
-<div class="alert note">
-  <span class="ic">💡</span>
-  <div>
-    <span class="tt">老鸟技巧：Macvlan 模式</span>
-    有时候你需要让容器看起来就像局域网里的一台真正的物理机，拥有自己的 MAC 地址和与宿主机同网段的 IP（比如 <code>192.168.1.x</code>）。这时候可以用 <strong>macvlan</strong> 网络驱动。常用于需要绕过宿主机直接接入底层物理网络的场景（比如软路由或特定的监控设备）。不过配置相对复杂，初学者了解即可。
-  </div>
-</div>
-
-<h2>三、端口映射大起底：把应用暴露出去</h2>
-
-<p>处于 Bridge 模式的容器虽然能上网，但外网是访问不到它的。就像你家里的路由器，内网机器能访问百度，但别人没法直接访问你的电脑。要想让外部访问容器，必须做<strong>端口映射 (Port Mapping)</strong>。</p>
-
-<p>核心参数：<code>-p [宿主机IP]:[宿主机端口]:[容器内端口]</code></p>
-
-<ul>
-  <li><code>-p 8080:80</code>：把宿主机的 8080 端口映射到容器的 80 端口。不管是从宿主机的哪个网卡进来的流量都转过去。</li>
-  <li><code>-p 127.0.0.1:8080:80</code>：只绑定宿主机的本地回环地址。这招非常安全！意味着只有宿主机本机能访问这个端口，外部网络依然访问不到。适合运行不对外公开的内部管理后台。</li>
-  <li><code>-P</code> (大写)：随机映射一个宿主机的端口 (一般在 32768-61000 之间) 到容器内部暴露的端口 (Dockerfile 里写了 EXPOSE 的那些端口)。</li>
-</ul>
-
-<h2>四、自定义桥接网络 (User-defined Bridge)</h2>
-
-<p>前面提到，默认的 <code>bridge</code> 有个致命缺陷：<strong>不支持通过容器名字解析 IP</strong>。这就导致你想连接数据库时，必须写死 172.17.x.x，这简直是灾难！</p>
-<p>所以，实战中我们<strong>永远不要使用默认 bridge</strong>，而是自己创建一个：</p>
-
-<pre><span class="bash-comment"># 创建一个名叫 my-net 的网络</span>
-<span class="bash-cmd">docker</span> <span class="bash-arg">network create</span> my-net</pre>
-
-<p>在启动容器时指定它：</p>
-<pre><span class="bash-cmd">docker</span> <span class="bash-arg">run -d --name</span> db1 <span class="bash-arg">--network</span> my-net mysql:8.0</pre>
-
-<p>在这个自定义网络里，Docker 提供了一个内嵌的 DNS 服务器，你可以直接 PING "db1"，Docker 会自动帮你解析到对应的容器 IP。咱们下一章《容器相亲记》会专门实操这个大杀器。</p>
-
-<h2>五、如何获取容器的真实 IP？</h2>
-
-<p>有时候为了排错，我们需要知道某个容器到底被分配了什么 IP。不用进去看，用 <code>inspect</code> 就能搞定，配合 <code>grep</code> 食用更佳：</p>
-
-<pre><span class="bash-cmd">docker</span> <span class="bash-arg">inspect</span> my-nginx <span class="bash-arg">|</span> <span class="bash-cmd">grep</span> <span class="bash-str">"IPAddress"</span>
-<span class="bash-comment">            "IPAddress": "172.17.0.2",
-                    "IPAddress": "172.17.0.2",</span></pre>
-
-<div class="trouble-box">
-  <div class="trouble-title">⚠️ 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q: 报错 "Bind for 0.0.0.0:8080 failed: port is already allocated" 怎么办？</div>
-    <div class="a">A: 这说明你宿主机上的 8080 端口已经被别的程序占用了（可能是另一个容器，也可能是宿主机的本地应用）。解决办法是换一个宿主机端口，比如 <code>-p 8081:8080</code>。</div>
-  </div>
-  <div class="trouble-item">
-    <div class="q">Q: 容器里 ping 不通外网，比如 ping baidu.com 失败？</div>
-    <div class="a">A: 两种常见情况：1. 你的宿主机本身就没网或者 DNS 有问题；2. 宿主机的防火墙（如 iptables 或 firewalld）禁用了容器网段的转发。可以尝试在宿主机运行 <code>sysctl net.ipv4.ip_forward=1</code>。此外，你也可以在 run 时通过 <code>--dns 8.8.8.8</code> 强制指定容器的 DNS 服务器来排查是否是解析问题。</div>
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="25-volume-backup.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">25. 保险箱搬家：数据备份</span></a>
-  <a href="27-container-network.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">27. 容器相亲记：告别 IP</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

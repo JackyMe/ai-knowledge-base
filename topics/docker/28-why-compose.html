@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>28. 为什么需要 Compose？ - Docker 35 级通关专栏</title>
+<title>把一条 run 命令转成 Compose · Docker 第 28 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,168 +326,85 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item on" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item on" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：网络与编排 · 第 28 / 35 讲</div>
-  <h1>28. 为什么需要 Compose？告别千行命令噩梦</h1>
+<div class="chapter-badge">网络与服务编排 · 28 / 35</div>
+<h1>把一条 run 命令转成 Compose</h1>
+<p><b>本课任务</b>　把已有端口和镜像写进同一份可复查的文件。</p><p><b>适用环境</b>　Docker Compose v2，独立练习目录，终端执行 docker compose。</p>
 
-<p>通过前面 27 章的修炼，你已经能够熟练使用 <code>docker run</code> 启动各种花里胡哨的容器了。挂载数据卷、映射端口、配置网络，你样样精通。但是，现实世界往往是残酷的...</p>
-
-<h2>一、长长的命令，深深的绝望</h2>
-
-<p>假设你要部署一个稍微像样点的现代化博客系统。你需要一个 Web 前端、一个 Node 后端、一个 Redis 做缓存、一个 MySQL 做存储。用 <code>docker run</code> 的话，你得写出一个长长的脚本：</p>
-
-<pre><span class="bash-comment"># 1. 创建专用网络</span>
-<span class="bash-cmd">docker</span> <span class="bash-arg">network create</span> blog-net
-
-<span class="bash-comment"># 2. 启动数据库</span>
-<span class="bash-cmd">docker</span> <span class="bash-arg">run -d --name</span> blog-db <span class="bash-arg">--network</span> blog-net <span class="bash-arg">-v</span> db-data:/var/lib/mysql <span class="bash-arg">-e</span> MYSQL_ROOT_PASSWORD=123456 mysql:8
-
-<span class="bash-comment"># 3. 启动缓存</span>
-<span class="bash-cmd">docker</span> <span class="bash-arg">run -d --name</span> blog-redis <span class="bash-arg">--network</span> blog-net redis:alpine
-
-<span class="bash-comment"># 4. 启动后端 (还要考虑顺序，得等DB先起)</span>
-<span class="bash-cmd">docker</span> <span class="bash-arg">run -d --name</span> blog-api <span class="bash-arg">--network</span> blog-net <span class="bash-arg">-p</span> 3000:3000 <span class="bash-arg">-e</span> DB_HOST=blog-db my-backend:v1
-
-<span class="bash-comment"># 5. 启动前端</span>
-<span class="bash-cmd">docker</span> <span class="bash-arg">run -d --name</span> blog-web <span class="bash-arg">--network</span> blog-net <span class="bash-arg">-p</span> 80:80 my-frontend:v1</pre>
-
-<p>这就很难受了兄弟。每次更新、迁移、或者新同事想在本地跑一套这个环境，你都得把这坨脚本发给他。如果环境变量里还包含各种机密 token，整个命令可能长达十几行，敲错一个空格就集体罢工。</p>
-
-<h2>二、救世主：Docker Compose 登场</h2>
-
-<p><strong>Docker Compose</strong> 简直就是为了拯救这种局面而诞生的。它的核心思想是：<strong>不要手敲命令去一步步“做”（命令式），而是写一份声明书，告诉 Docker 我“要什么”（声明式）。</strong></p>
-
-<p>你可以把那个长长的 shell 脚本，变成一个优雅优雅极其优雅的文本文件：<code>docker-compose.yml</code>。</p>
-
-<div class="mermaid-box">
-<pre class="mermaid">flowchart LR
-    File[docker-compose.yml<br>(声明式配置)] --&gt;|docker compose up| Engine{Docker Engine}
-    Engine --&gt; C1[Web 容器]
-    Engine --&gt; C2[API 容器]
-    Engine --&gt; C3[DB 容器]
-    Engine --&gt; Net[专用网络]
-    Engine --&gt; Vol[数据卷]
-</pre>
+<p>在空目录创建 compose.yaml。</p><pre><code>services:
+  web:
+    image: nginx:alpine
+    ports:
+      - &quot;127.0.0.1:8086:80&quot;</code></pre><pre><code>docker compose version
+docker compose config --quiet
+docker compose up -d
+docker compose ps</code></pre>
+<h2>怎样判断做对了</h2><p>浏览器打开本机 8086 能看到欢迎页。项目内用 web 定位服务。</p>
+<h3>遇到问题时</h3><p>运行命令前确认目录。结束后在同目录执行 <code>docker compose down</code> 清理本次项目的容器和默认网络。</p>
+<details class="docker-extra"><summary>stop、start 和 down 分别应在什么时候用</summary><p>在第 28 课的项目还运行时记录服务容器 ID，暂停整个项目后再启动原对象。</p><pre><code>docker compose ps -q web
+docker compose stop
+docker compose start
+docker compose ps -q web</code></pre><p>在没有重新创建容器的情况下，两次 ID 应一致。down 默认移除项目容器和相关网络，下一次使用 up 创建新的实例。命名卷默认保留。删除数据卷前要核实归属、备份和恢复能力。</p><p><a href="https://docs.docker.com/reference/cli/docker/compose/down/" target="_blank" rel="noopener">核对这项行为的官方说明</a></p></details>
+<p class="src"><a href="https://docs.docker.com/compose/gettingstarted/" target="_blank" rel="noopener">Docker 官方参考 · 把一条 run 命令转成 Compose</a></p>
+<div class="page-nav">
+<a href="27-container-network.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">用服务名互访，避免写死容器 IP</span></a>
+<a href="29-yaml-syntax.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">YAML 缩进、列表和变量怎么验</span></a>
 </div>
-
-<p>有了它，你只需要在这个文件所在的目录敲一个命令：</p>
-<pre><span class="bash-cmd">docker compose up -d</span></pre>
-<p>世界清静了。Docker Compose 会自动按正确的顺序帮你创建网络、挂载存储卷、拉取镜像、启动容器。一切尽在掌控。</p>
-
-<h2>三、Compose 带来的核心价值</h2>
-
-<div class="step-panel">
-  <div class="step-header">💎 1. 一键启停，项目即插即用</div>
-  <div class="step-body">
-    <p>新人入职？克隆代码库，敲一句 <code>docker compose up -d</code>，立刻得到一个和生产环境一模一样的本地开发环境。下班了？<code>docker compose down</code> 瞬间全部销毁收工。</p>
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">💎 2. 基础设施即代码 (IaC)</div>
-  <div class="step-body">
-    <p>所有的配置（环境变量、挂载目录、端口映射）都在 <code>.yml</code> 文件里，这意味着它可以被 Git 追踪。谁修改了哪个端口，谁加了什么环境变量，翻翻 commit 记录一清二楚。</p>
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">💎 3. 自动隔离的作用域</div>
-  <div class="step-body">
-    <p>当你在目录 <code>my-blog</code> 里执行 <code>compose up</code> 时，Compose 默认会自动根据目录名创建一个叫 <code>my-blog_default</code> 的网络。你的容器全部跑在这个小世界里，和宿主机上其他项目完全隔离。</p>
-  </div>
-</div>
-
-<h2>四、命令与文件名：docker-compose vs docker compose</h2>
-
-<div class="alert note">
-  <span class="ic">📚</span>
-  <div>
-    <span class="tt">少了个横杠的区别</span>
-    <p>如果你在网上搜教程，会看到有人用 <code>docker-compose</code>，有人用 <code>docker compose</code>。阅读旧项目时要识别这个差异，新项目优先使用当前 Compose 插件和官方文档中的写法。</p>
-    <ul>
-      <li><strong>旧版命令：</strong> 叫 <code>docker-compose</code>（有横杠），常见于旧教程和旧脚本；迁移前先在目标机器运行 <code>docker compose version</code>，不要假定两者行为完全一致。</li>
-      <li><strong>v2 版本：</strong> 叫 <code>docker compose</code>（没有横杠，作为空格子命令）。它是用 Go 重写的，现在已经作为插件内置在 Docker 引擎里了。装了 Docker 就有它！</li>
-    </ul>
-    <p>新项目优先使用 <code>docker compose</code>，旧脚本迁移前先在目标环境验证命令、Compose 文件和插件版本。</p>
-  </div>
-</div>
-
-<div class="trouble-box">
-  <div class="trouble-title">⚠️ 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q: 执行 compose 报错 "version is obsolete" 是怎么回事？</div>
-    <div class="a">A: 在以前的 Compose V1 时代，yml 文件开头必须写 <code>version: '3.8'</code> 这样的声明。但在最新的 Compose V2 规范中，version 字段已经被官方废弃并忽略了。把这行删掉，清爽上阵即可。</div>
-  </div>
-</div>
-
-  <div class="page-nav">
-  <a href="27-container-network.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">27. 容器相亲记：告别 IP</span></a>
-  <a href="29-yaml-syntax.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">29. YAML 语法速成班</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

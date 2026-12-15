@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>11. 破门而入：钻进容器内部 - Docker 35 级通关专栏</title>
+<title>进入运行中的容器，检查配置与进程 · Docker 第 11 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,199 +326,78 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item on" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item on" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：容器驾驶 · 第 11 / 35 讲</div>
-  <h1>11. 破门而入：钻进容器内部</h1>
-
-<div class="step-panel">
-  <div class="step-header">🔍 案发现场：找不到的配置文件</div>
-  <div class="step-body">
-    <p>想象一下，你刚刚部署了一个完美的 Web 应用，满心欢喜地打开浏览器，却只看到一个冷酷的 500 错误。你查看了下初步的信息，发现程序报了一个错：<code>FileNotFoundError: [Errno 2] No such file or directory: '/data/config.json'</code>。</p>
-    <p>“不可能啊！”你喊道，“我明明在代码里写对了路径，而且在我的电脑上跑得好好的！”</p>
-    <p>这个时候，最直接的排错方式，就是“钻进”那个正在运行的容器里面，亲眼看看那个目录到底长什么样。就像房子漏水了，你得开门进去看看到底是哪根管子破了一样。</p>
-  </div>
+<div class="chapter-badge">服务运行与排错 · 11 / 35</div>
+<h1>进入运行中的容器，检查配置与进程</h1>
+<p><b>本课任务</b>　确认 Nginx 配置语法和服务进程。</p><p><b>适用环境</b>　已按第 9 课启动名为 lab-web 的 Nginx 练习容器。</p>
+<div class="docker-flow" aria-label="流程示意"><strong>宿主机命令</strong><span aria-hidden="true">→</span><strong>进入目标容器</strong><span aria-hidden="true">→</span><strong>启动额外进程</strong></div>
+<pre><code>docker exec lab-web nginx -t
+docker top lab-web
+docker exec -it lab-web sh</code></pre><p>前两条在宿主机运行。第三条进入临时交互 shell，在里面执行 <code>pwd</code> 和 <code>ls /etc/nginx</code>。输入 <code>exit</code> 结束这次 shell。</p>
+<h2>怎样判断做对了</h2><p>配置检查成功，退出 shell 后仍可访问欢迎页。</p>
+<h3>遇到问题时</h3><p>exec 要求目标容器正在运行。精简镜像可能没有 bash，部分甚至没有 sh，此时使用 docker inspect、docker logs 和镜像已有工具。</p>
+<details class="docker-extra"><summary>交互命令在脚本里为什么报 TTY 错误</summary><p>只取一条配置检查结果时，直接传入程序和参数。只有要接收输入时才需要 -i；需要交互终端时再加 -t。</p><pre><code>docker exec lab-web nginx -v
+docker exec lab-web sh -c &quot;pwd &amp;&amp; ls /etc/nginx&quot;</code></pre><p>第二条把整段表达式交给容器里的 sh。若写成 <code>docker exec lab-web pwd &amp;&amp; ls</code>，在支持该语法的外层终端中，最后的 ls 会列出宿主目录。看目录前先分清究竟是谁解析命令。</p></details>
+<p class="src"><a href="https://docs.docker.com/reference/cli/docker/container/exec/" target="_blank" rel="noopener">Docker 官方参考 · 进入运行中的容器，检查配置与进程</a></p>
+<div class="page-nav">
+<a href="10-lifecycle-cmds.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">停止、重启与删除：保留哪些状态</span></a>
+<a href="12-logs-detective.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">从日志判断请求有没有到达服务</span></a>
 </div>
-
-<h2>一、芝麻开门：docker exec 命令</h2>
-<p>在 Docker 世界里，进入一个正在运行的容器的“任意门”就是 <code>docker exec</code> 命令。它的全称是 execute（执行），意思是在运行的容器中执行一条命令。</p>
-<pre><code><span class="bash-cmd">docker exec</span> <span class="bash-arg">-it</span> my-web-app <span class="bash-str">sh</span></code></pre>
-<p>这条命令看起来简单，但里面暗藏玄机，我们来拆解一下最核心的 <code>-it</code> 参数：</p>
-<ul>
-  <li><code>-i</code> (interactive): 保持标准输入 (STDIN) 开启。如果没有它，你敲回车，容器根本收不到你的键盘输入。</li>
-  <li><code>-t</code> (tty): 分配一个伪终端 (pseudo-TTY)。这让你能看到一个像模像样的命令行提示符，而不是对着黑屏幕发呆。</li>
-</ul>
-<p>这两个参数几乎总是形影不离，一起使用，简写为 <code>-it</code>。</p>
-
-<div class="alert note">
-  <span class="ic">💡</span>
-  <div>
-    <span class="tt">到底用什么 Shell？</span>
-    <p>上面的命令最后我们写了 <code>sh</code>。为什么不是 <code>bash</code>？<br>
-    这取决于容器的操作系统（基础镜像）。很多现代的轻量级镜像（比如基于 Alpine Linux 的镜像）为了极致缩小体积，直接把 <code>bash</code> 阉割掉了，只保留了最基础的 <code>sh</code> (或 <code>/bin/ash</code>)。<br>
-    <strong>老鸟建议：</strong> 先尝试 <code>bash</code>，如果报错 <code>executable file not found in $PATH</code>，立刻降级换成 <code>sh</code>。</p>
-  </div>
-</div>
-
-<h2>二、进门之后能干啥？</h2>
-<p>一旦你成功通过 <code>sh</code> 或 <code>bash</code> 进入了容器，你就会看到命令行提示符变了，比如变成了 <code>/app #</code>。这说明你已经“穿越”到了容器的内部世界。这里和宿主机是完全隔离的：</p>
-
-<div class="mermaid-box">
-<div class="mermaid">
-graph TD
-    subgraph 宿主机 Host
-        H_FS[Mac/Linux 文件系统
-/Users, /var, /etc]
-    end
-    
-    subgraph 容器内部 Container
-        C_FS[容器独立文件系统
-/app, /data, /etc]
-    end
-    
-    H_FS -.-|完全隔离| C_FS
-</div>
-</div>
-
-<p>在这里，你可以像操作一台新机器一样，执行各种排查命令：</p>
-<pre><code><span class="bash-comment"># 看看我是谁（通常是 root，但也可能是普通用户）</span>
-<span class="bash-cmd">whoami</span>
-
-<span class="bash-comment"># 看看我在哪，目录里有啥</span>
-<span class="bash-cmd">pwd</span> &amp;&amp; <span class="bash-cmd">ls</span> -la
-
-<span class="bash-comment"># 查看那个该死的配置文件到底存不存在</span>
-<span class="bash-cmd">cat</span> /data/config.json
-
-<span class="bash-comment"># 看看容器里跑着哪些进程</span>
-<span class="bash-cmd">ps</span> aux
-
-<span class="bash-comment"># 查看容器的环境变量（有时候是环境变量没配对导致程序崩溃）</span>
-<span class="bash-cmd">env</span></code></pre>
-
-<h3>想要个工具？现场装！</h3>
-<p>如果在容器里发现缺少了排错工具（比如想测试网络，但没有 <code>curl</code>），不用急着去改镜像，你可以直接在里面装：</p>
-<pre><code><span class="bash-comment"># 如果是 Debian/Ubuntu 系统的容器</span>
-<span class="bash-cmd">apt-get</span> update &amp;&amp; <span class="bash-cmd">apt-get</span> install -y curl
-
-<span class="bash-comment"># 如果是 Alpine 系统的容器</span>
-<span class="bash-cmd">apk</span> add --no-cache curl</code></pre>
-
-<h2>三、一击脱离：One-Shot 模式</h2>
-<p>有时候你并不想“长住”在容器里，只是想看一眼某个文件就走。这时候就不需要 <code>-it</code> 了，直接把你想执行的命令跟在后面：</p>
-<pre><code><span class="bash-comment"># 直接在外部查看容器内的 Nginx 配置文件</span>
-<span class="bash-cmd">docker exec</span> nginx-server <span class="bash-cmd">cat</span> /etc/nginx/nginx.conf
-
-<span class="bash-comment"># 快速让容器里的应用重新加载配置（不重启容器）</span>
-<span class="bash-cmd">docker exec</span> nginx-server <span class="bash-cmd">nginx</span> -s reload</code></pre>
-<p>这种非交互式的用法，在写自动化脚本时非常有用。</p>
-
-<h2>四、乾坤大挪移：docker cp 文件拷贝</h2>
-<p>排查完问题，你可能想把宿主机的某个修复好的配置文件直接传进容器，或者把容器里的报错日志拷出来。用不着在容器里费劲地装 VIM 改代码，用 <code>docker cp</code> 即可：</p>
-
-<pre><code><span class="bash-comment"># 1. 从宿主机拷贝到容器里：</span>
-<span class="bash-comment"># docker cp [本地文件] [容器名]:[容器内路径]</span>
-<span class="bash-cmd">docker cp</span> ./fixed-config.json my-web-app:/data/config.json
-
-<span class="bash-comment"># 2. 从容器拷贝到宿主机里：</span>
-<span class="bash-comment"># docker cp [容器名]:[容器内路径] [本地路径]</span>
-<span class="bash-cmd">docker cp</span> my-web-app:/app/crash.dump ./local-folder/</code></pre>
-
-<h2>五、如何优雅地退出</h2>
-<p>在容器的终端里玩够了，怎么出来呢？<br>
-很简单，直接输入 <code>exit</code> 回车，或者按快捷键 <code>Ctrl + D</code> 即可。<br>
-<strong>放心，这只是退出了你进入容器的这个 bash 进程，容器本身的核心应用还在后台欢快地跑着呢！</strong></p>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室</div>
-  
-  <div class="trouble-item">
-    <div class="q">Q1: 报错 OCI runtime exec failed: exec failed: unable to start container process... executable file not found in $PATH: unknown</div>
-    <div class="a">A: 翻译成大白话就是：你想执行的这个程序（通常是你写的 bash 或 sh）在容器里找不到！如前文所述，很大可能是你用了 alpine 镜像，它没有 bash。请把命令里的 bash 换成 sh 试试。如果连 sh 都没有（比如 scratch 极简镜像），那这个容器你是进不去的，只能通过查日志来排错了。</div>
-  </div>
-
-  <div class="trouble-item">
-    <div class="q">Q2: 报错 Error response from daemon: Container xxx is not running</div>
-    <div class="a">A: 容器必须在运行状态（Up）才能被 exec 进去！如果你的容器一启动就崩溃退出了（Exited），你是进不去的。你需要排查为什么它启动失败（看下一章：查日志）。</div>
-  </div>
-</div>
-
-<div class="alert tip">
-  <span class="ic">🚀</span>
-  <div>
-    <span class="tt">Pro-tip / 老鸟技巧</span>
-    <p>虽然通过 <code>docker exec</code> 和 <code>docker cp</code> 直接修改容器内的文件可以快速修复线上问题，但这叫<strong>“打补丁”</strong>，是反模式的！<br>
-    因为容器一旦被删除重建，你手动修改的所有东西都会灰飞烟灭。正确的做法是：利用 exec 查出问题在哪，然后在宿主机修改代码或 Dockerfile，重新打包镜像，重新部署。<strong>永远保持容器是可抛弃的 (Disposable)！</strong></p>
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="10-lifecycle-cmds.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">10. 掌控生杀大权 (状态机)</span></a>
-  <a href="12-logs-detective.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">12. 侦探视角：怎么查日志</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

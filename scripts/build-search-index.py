@@ -51,6 +51,16 @@ def extract_sections(html_path: Path):
             intro = LESSON_HEADING.split(lesson[1], maxsplit=1)[0]
             chapter["text"] = strip_tags(intro)
             chapter["parts"] = list(lesson_parts(lesson[1]))
+        elif '<summary id="' in body and 'data-search-entry' not in body:
+            # Keep surrounding paragraphs at the chapter URL. Route a matching
+            # example into its disclosure, so the text is visible on arrival.
+            parts = []
+            def extract_answer(match):
+                parts.append([match[1], strip_tags(match[0])])
+                return ' '
+            rest = re.sub(r'<summary id="([^"]+)">.*?</details>', extract_answer, body, flags=re.S)
+            chapter['text'] = strip_tags(rest)
+            chapter['parts'] = parts
         out.append(chapter)
     # Large reference chapters expose individual fields and folded schema groups.
     # Each field links to the individual reference entry.

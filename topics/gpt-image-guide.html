@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="GPT 图像生成全景实战指南: 从 DALL-E 到 GPT-4o 原生图像、Image 2.5 的完整进化路线、提示词工程六要素框架、15+ 场景 Prompt 模板、风格词汇表、图像编辑闭环、文字渲染攻略、竞品对比与企业级合规实践。">
+<meta name="description" content="用一张活动海报练习构图、排字和局部改稿，再用 16 个可复制模板处理真实设计任务。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="GPT 图像生成指南 · 从入门到精通全景实战手册">
-<meta property="og:description" content="GPT 会员图像生成完全指南: 进化路线、六要素提示词框架、15+ 场景模板、风格词汇表、图像编辑、文字渲染、竞品对比与企业合规。">
+<meta property="og:title" content="GPT 图像生成与编辑 · AI 知识库">
+<meta property="og:description" content="用一张活动海报练习构图、排字和局部改稿，再用 16 个可复制模板处理真实设计任务。">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/gpt-image-guide.html">
 <meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>GPT 图像生成指南 · 从入门到精通全景实战手册</title>
+<title>GPT 图像生成与编辑 · AI 知识库</title>
 <style>
 :root{
   --accent:#7c3aed; --accent-2:#a78bfa; --accent-soft:#f3eeff;
@@ -189,608 +189,102 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
     </div>
     <a href="../index.html">◂ 主题中心</a>
-    <span>图像接口 · 2026-12-15</span>
+    <span>更新于 2026-12-15</span>
   </div>
 </header>
 
 <div class="progress" id="prog"></div>
 
-<nav class="sidebar" id="sidebar">
-  <div class="side-filter"><input id="sideFilter" placeholder="筛选章节…"><span class="fk">/</span></div>
-  <div class="nav-group">
-    <div class="gt">认知与进化</div>
-    <a href="#evolution">图像模型与接口选择</a>
-    <a href="#subscription">用量与费用如何核对</a>
-  </div>
-  <div class="nav-group">
-    <div class="gt">提示词工程</div>
-    <a href="#prompt-framework"><span class="no">02</span>六要素提示词框架</a>
-    <a href="#prompt-advanced"><span class="no">03</span>提示词进阶心法</a>
-  </div>
-  <div class="nav-group">
-    <div class="gt">风格与控制</div>
-    <a href="#style-control"><span class="no">04</span>风格控制与词汇表</a>
-    <a href="#text-rendering"><span class="no">05</span>文字渲染攻略</a>
-  </div>
-  <div class="nav-group">
-    <div class="gt">图像编辑</div>
-    <a href="#image-editing"><span class="no">06</span>图像编辑与迭代</a>
-    <a href="#consistency">角色与风格一致性</a>
-  </div>
-  <div class="nav-group">
-    <div class="gt">实战场景</div>
-    <a href="#scenarios"><span class="no">08</span>15+ 场景模板</a>
-    <a href="#expert-tricks">提高可控性的实用方法</a>
-  </div>
-  <div class="nav-group">
-    <div class="gt">对比与合规</div>
-    <a href="#comparison">用同一任务比较工具</a>
-    <a href="#safety-copyright">交付前检查</a>
-    <a href="#resources"><span class="no">12</span>资源索引</a>
-  </div>
-</nav>
+<nav class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="筛选章节" aria-label="筛选章节"></div><div class="nav-group"><div class="gt">从第一张图到交付</div><a href="#evolution"><span class="no">01</span>从一张活动海报开始</a><a href="#prompt-framework"><span class="no">02</span>三轮做完一张可交付的海报</a><a href="#text-rendering"><span class="no">03</span>中文、数字、图表：怎样避免成片出错</a><a href="#image-editing"><span class="no">04</span>局部重绘：如何减少改一处、坏三处</a></div><div class="nav-group"><div class="gt">按问题查方法</div><a href="#prompt-advanced"><span class="no">05</span>如何把“高级一点”改成能执行的要求</a><a href="#style-control"><span class="no">06</span>风格词典：同一构图，比较四种视觉语言</a><a href="#consistency"><span class="no">07</span>系列图如何保持主体和风格一致</a><a href="#scenarios"><span class="no">08</span>16 个可复制的场景模板</a><a href="#expert-tricks"><span class="no">09</span>按失败现象改提示词</a></div><div class="nav-group"><div class="gt">选型、开发与验收</div><a href="#resources"><span class="no">10</span>开发接入：模型、参数与请求样例</a><a href="#subscription"><span class="no">11</span>一张可用图片到底花了多少</a><a href="#comparison"><span class="no">12</span>同一份素材，怎样比较不同模型</a><a href="#safety-copyright"><span class="no">13</span>发布前的最后一次检查</a></div></nav>
 
 <main class="main">
 <div class="wrap">
 
-<div class="hero" id="top">
-  <div class="badge">图像生成 · 编辑 · 验收</div>
-  <h1>GPT 图像生成<br><span class="grad">从构图到交付</span></h1>
-  <p class="lead">用同一张宣传海报练习构图、准确文字和局部修改。需要把图像能力接入应用时，先选接口和模型，再用既有样本验证迁移。</p>
-  <div class="meta">
-    <span>技术进化全景</span><span>六要素框架</span><span>15+ 场景模板</span><span>风格词汇表</span><span>文字渲染攻略</span><span>竞品对比</span><span>企业合规</span>
-  </div>
-</div>
-
-<div class="stats">
-  <div class="stat"><b>4 代进化</b><span>DALL-E 2 → DALL-E 3 → GPT-4o 原生 → Image 2.5</span></div>
-  <div class="stat"><b>六要素框架</b><span>主体 · 动作 · 环境 · 风格 · 技术 · 氛围</span></div>
-  <div class="stat"><b>15+ 场景</b><span>电商 · 社媒 · Logo · UI · 吉卜力 · 像素画 · 信息图</span></div>
-  <div class="stat">图像生成与编辑：方法、示例和官方参考。</div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 0: 技术进化 ================= -->
-<section id="evolution"><h2>图像模型与接口选择</h2><p>先区分 ChatGPT 中的图像功能与开发者 API。模型目录中的 ID、编辑输入、尺寸、质量、透明背景和输出格式支持以具体模型文档为准；历史上的 DALL-E 与 GPT Image 型号不能混称为同一接口。</p><p class="src"><a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noopener">developers.openai.com · models</a> · 2026-09-10</p>
-<h3>2026 年 12 月的图像 API 选型</h3>
-<p>交互草稿或快速筛选构图可以先试 <code>gpt-image-2.6-flare</code>。海报、复杂版式和细节要求较高时，用相同提示与参考图对比 <code>gpt-image-2.6-sunburst</code>。<code>complexity</code> 控制生成前规划的力度，<code>quality</code> 控制渲染质量。先固定一项，再调整另一项，才能判断差异来自哪里。</p>
-<p><code>chatgpt-image-latest</code> 已于 12 月 1 日停用。如果 Image API 代码还引用它，改用上述实际可用的模型 ID，并复测一次生成和一次编辑。迁移时核对尺寸、输出格式、透明背景和你实际用到的选项。Responses API 的生图工具配置应按对应接口文档单独核对。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">OpenAI 图像生成指南</a> · 2026-12-03</p><p class="src"><a href="https://developers.openai.com/api/docs/models/chatgpt-image-latest" target="_blank" rel="noopener">chatgpt-image-latest 停用通知</a> · 2026-12-03</p>
-<h3>选接口时，先看下一步是否继续编辑</h3><p>单次出图或修改一张现成图片，可选 Image API 的生成或编辑接口。需要在对话中多轮修改时，可选 Responses API 的图像工具，顶层使用支持该工具的主模型。两种入口的模型参数位置不同。</p><p>在 GPT-Image-2.6 的 Image API 中，<code>complexity</code> 可取 <code>low</code>、<code>medium</code>、<code>high</code>。改招牌文字时先用较低档，排版关系复杂时再提高。每次只变一项，观察原有视觉元素是否被误改。需要可缩放图形或动图时可查对应的 SVG、GIF 输出选项。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">OpenAI 图像接口与复杂度</a> · 2026-12-15</p>
+<div class="hero" id="top"><h1>GPT 图像生成与编辑</h1><p class="lead">用一张活动海报练习构图、排字和局部改稿，再用 16 个可复制模板处理真实设计任务。</p></div>
+<section id="evolution"><div class="sec-tag">从第一张图到交付 · 01</div><h2>从一张活动海报开始</h2>
+<p>要完成一张手机上看得清、日期改了还能继续用的活动海报，先决定哪些部分由模型画，哪些要留作可编辑文字。</p>
+<h3>一条可直接使用的指令</h3><pre><code>做一张 2:3 竖版社区读书会海报。上方约四成留给标题，浅米色，纹理极轻。
+下半部只有一本打开的深绿色书和一盏琥珀色台灯，光从右侧落到纸面。
+左上对齐排版。只写下列三行文字，逐字保留：
+“星桥读书会”
+“12 月 20 日  14:00”
+“社区二楼 · 阅览室”
+不要加英文、Logo、二维码或其他文字。画面边缘留安全距离。</code></pre><p><b>第一次验收：</b>缩到手机消息列表的大小，先看能否读出活动名，再放大逐字核对日期、冒号、楼层和地点。字体好看却写成 14:30 时，请先修正事实。</p><table class="tbl"><thead><tr><th>遇到的情况</th><th>直接去看</th></tr></thead><tbody><tr><td>我想从头设计一张</td><td><a href="#prompt-framework">三轮完整实战</a></td></tr><tr><td>总有错字或位置不对</td><td><a href="#text-rendering">文字排版</a></td></tr><tr><td>局部改动影响了整张图</td><td><a href="#image-editing">局部修改与回退</a></td></tr><tr><td>我要做产品图、封面或图标</td><td><a href="#scenarios">16 个场景模板</a></td></tr><tr><td>准备接入应用</td><td><a href="#resources">接口与参数样例</a></td></tr></tbody></table><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-prompting" target="_blank" rel="noopener">OpenAI 图像提示与参数</a></p>
 </section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 1: 订阅与配额 ================= -->
-<section id="subscription"><h2>用量与费用如何核对</h2><p>ChatGPT 订阅权益与 API 费用分开核对。应用内查看当前账号的限额和重置提示；API 按模型、输入输出与质量选项估算。不要依赖旧版固定“每日张数”、固定重置窗口或“无限量”说法。</p><p class="src"><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">developers.openai.com · pricing</a> · 2026-09-09</p></section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 2: 提示词框架 ================= -->
-<section id="prompt-framework">
-<div class="sec-tag">核心 02</div>
-<h2>六要素提示词框架</h2>
-
-<p>专业的图像提示词不是随意堆砌关键词，而应遵循结构化的<strong>"六要素框架"</strong>。把自己当成"艺术指导（Art Director）"来下达指令：</p>
-
-<div class="hotcmds">
-  <div class="hotcmd must">
-    <span class="hc-cmd">① 主体 (Subject)</span>
-    <span class="hc-desc">核心人物/物体的详细描述：年龄、服装、表情、姿态</span>
-  </div>
-  <div class="hotcmd must">
-    <span class="hc-cmd">② 动作 (Action)</span>
-    <span class="hc-desc">主体正在做什么，处于什么姿态和状态</span>
-  </div>
-  <div class="hotcmd must">
-    <span class="hc-cmd">③ 环境 (Environment)</span>
-    <span class="hc-desc">背景、时间段、天气、季节、场所</span>
-  </div>
-  <div class="hotcmd must">
-    <span class="hc-cmd">④ 风格 (Style)</span>
-    <span class="hc-desc">艺术流派或媒介：水彩、3D渲染、极简矢量图等</span>
-  </div>
-  <div class="hotcmd">
-    <span class="hc-cmd">⑤ 技术 (Technical)</span>
-    <span class="hc-desc">光照、视角、构图、镜头参数</span>
-  </div>
-  <div class="hotcmd">
-    <span class="hc-cmd">⑥ 氛围 (Vibe)</span>
-    <span class="hc-desc">情感基调：怀旧、史诗、宁静、紧张</span>
-  </div>
-</div>
-
-<h3>从简单到复杂的 4 级进阶</h3>
-
-<div class="prompt-box">
-  <span class="label">Lv1 极简</span>
-  A cat sitting.（一只坐着的猫）<br>
-  <em>→ 结果：平庸、无个性、默认AI风格</em>
-</div>
-<div class="prompt-box">
-  <span class="label">Lv2 加环境</span>
-  A cat sitting on a wooden windowsill looking outside.（一只猫坐在木窗台向外看）<br>
-  <em>→ 结果：有基本场景感，但风格随机</em>
-</div>
-<div class="prompt-box">
-  <span class="label">Lv3 加风格与光影</span>
-  A photorealistic image of a fluffy white cat sitting on a wooden windowsill looking at the sunset, warm sunlight casting long shadows.（一张毛茸茸白猫在窗台看日落的写实照片）<br>
-  <em>→ 结果：开始有专业感和情感</em>
-</div>
-<div class="prompt-box">
-  <span class="label">Lv4 技术级（推荐）</span>
-  A professional editorial photograph of a fluffy white cat sitting on a wooden windowsill looking at the sunset, warm golden hour light, shot on 35mm lens, shallow depth of field, high-resolution, cinematic composition.<br>
-  <em>→ 结果：专业摄影级，可商用</em>
-</div>
-
-<div class="callout tip">
-  <b class="t">💡 核心原则</b>
-  <ul>
-    <li><strong>使用自然语言叙事句</strong>：ChatGPT 偏好完整句子，不像 Midjourney 适合堆标签</li>
-    <li><strong>克制与平衡</strong>：保持 5-7 个核心描述点，避免超载导致"特征泄漏"</li>
-    <li><strong>正向强化代替否定</strong>：不说"不要戴眼镜"，而说"露出清晰自然的眼睛"</li>
-    <li><strong>技术词用英文</strong>：主体描述可用中文，但 <code>85mm lens</code>、<code>f/1.8</code>、<code>Unreal Engine 5</code> 等建议英文</li>
-  </ul>
-</div>
+<section id="prompt-framework"><div class="sec-tag">从第一张图到交付 · 02</div><h2>三轮做完一张可交付的海报</h2>
+<p>把“一张海报”拆成构图、排字和改稿，先让成本最低的草图暴露问题。每轮保存通过的那一版，下一轮从通过的版本继续。</p><h3>第一轮 · 设计留白</h3><pre><code>为“星桥读书会”制作无字背景。2:3 竖版，暖色平面插画。
+下方半幅只有一本摊开的绿书和一盏琥珀色台灯，灯光来自右边。
+上方四成保持浅米色留白，干净均匀。书页无字，不能出现任何标记。</code></pre><p>把画面上方盖住四成，书和灯应该都能认出来。若灯罩侵入标题区，请“把台灯和书作为一组移到下方，保持书和灯之间的大小关系”。</p>
+<h3>第二轮 · 排入准确内容</h3><p>若日期可能变化，把无字背景放入演示或排版工具，在独立文本框输入下方三行。若需要文字融入画面，也可把第一轮图片交给模型，使用这段指令。</p><pre><code>保持原图构图、纸张颜色、书和台灯。只在左上留白区加入三行：
+星桥读书会
+12 月 20 日  14:00
+社区二楼 · 阅览室
+第一行最大，后两行清晰可读。左对齐，三行不折行，禁止增加内容。</code></pre><h3>第三轮 · 练习一次临时改期</h3><pre><code>仅把第二行的“14:00”改成“15:30”。
+保留第一、三行原文、字体、字号与位置，保留其余所有画面。</code></pre><p>把两版放在一起核对。预期只有时间变化。若日期、楼层或插图也发生偏移，退回无字背景，采用可编辑文本框。最后保存背景、排版源文件和发布图三份，避免下一次改期从零开始。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-prompting" target="_blank" rel="noopener">OpenAI 图像提示与参数</a></p>
 </section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 3: 提示词进阶 ================= -->
-<section id="prompt-advanced">
-<div class="sec-tag">核心 03</div>
-<h2>提示词进阶心法</h2>
-
-<h3>"摄影指导"式提示词配方</h3>
-<p>通过输入真实的摄影参数，可以生成极具真实感的照片级图片：</p>
-
-<table class="tbl">
-  <tbody><tr><th>参数维度</th><th>关键词</th><th>效果</th></tr>
-  <tr><td><strong>镜头类型</strong></td><td><code>35mm</code> / <code>85mm</code> / <code>macro</code> / <code>fisheye</code></td><td>人文/人像/微距/夸张透视</td></tr>
-  <tr><td><strong>光圈</strong></td><td><code>f/1.2</code> / <code>f/1.8</code> / <code>f/8</code></td><td>极浅景深 / 浅景深 / 全景深</td></tr>
-  <tr><td><strong>快门</strong></td><td><code>1/1000s</code> / <code>2s exposure</code></td><td>冻结运动 / 运动模糊</td></tr>
-  <tr><td><strong>光线</strong></td><td><code>Golden hour</code> / <code>Rembrandt</code> / <code>Cinematic</code></td><td>黄金时刻 / 伦勃朗光 / 电影光</td></tr>
-  <tr><td><strong>胶片</strong></td><td><code>Kodak Portra 400</code> / <code>Fuji Superia</code></td><td>暖色调/冷色调胶片感</td></tr>
-</tbody></table>
-
-<div class="prompt-box">
-  <span class="label">📸 照片级黄金配方</span>
-  Shot on 35mm lens, Kodak Portra 400 film, golden hour lighting, cinematic rim light, subtle chromatic aberration, shallow depth of field.<br>
-  <em>（35mm镜头，柯达Portra400胶片，黄金时刻光照，电影级边缘光，轻微色散，浅景深）</em>
-</div>
-
-<h3>负面提示词的正确处理</h3>
-<p>ChatGPT <strong>没有</strong>原生负面提示词输入，且对"不要"的理解很差（你提什么它就画什么）。解决方案：</p>
-
-<div class="duo">
-  <div class="bad">
-    <b>❌ 错误做法</b>
-    "不要戴眼镜"<br>
-    "no cartoon style"<br>
-    "没有背景"<br>
-    → 反而会出现眼镜/卡通/杂乱背景
-  </div>
-  <div class="good">
-    <b>✅ 正确做法（正向强化）</b>
-    "露出清晰自然的眼睛和面部"<br>
-    "highly detailed photorealistic texture"<br>
-    "solid white background, nothing else"
-  </div>
-</div>
-
-<h3>让 GPT 帮你写提示词（反向工程法）</h3>
-<ol class="steps">
-  <li><strong>上传参考图</strong>：找一张你喜欢的图片上传给 ChatGPT</li>
-  <li><strong>让 GPT 分析</strong>：说"请详细描述这张图的构图、光线、材质、色彩和艺术风格，并反向工程写出一段能够生成极度相似图片的英文提示词"</li>
-  <li><strong>直接生成</strong>：让 GPT 使用它提取的提示词生成新图，这比直接命令"照着画"精准十倍</li>
-</ol>
-
-<h3>"思维链"生图法</h3>
-<div class="prompt-box">
-  <span class="label">🧠 Chain of Thought Prompt</span>
-  在生成图像前，请先用三段话分析这个主题（[我的主题]）的构图、色彩心理学和隐喻元素。分析完成后，基于你的分析写出一段最优的 DALL-E 提示词并生成图像。
-</div>
-
-<h3>中文 vs 英文提示词策略</h3>
-<div class="callout note">
-  <b class="t">💡 混合语言策略（最佳实践）</b>
-  <strong>主体叙事和人物动作</strong>使用中文（GPT 语义理解极强）。<strong>摄影术语、艺术流派、镜头参数</strong>等核心技术修饰词建议直接用英文（如 <code>85mm lens</code>、<code>f/1.8</code>、<code>isometric</code>、<code>Unreal Engine 5</code>），以获取最高精度的风格还原。
-</div>
+<section id="text-rendering"><div class="sec-tag">从第一张图到交付 · 03</div><h2>中文、数字、图表：怎样避免成片出错</h2>
+<p>把所有需要逐字保留的文字集中在同一段，分行写清顺序和层级。多张图复用同一份核对清单，防止宣传图和报名页写成两个时间。</p><pre><code>校对下面三项。逐项报出画面里实际看到的文字，再与目标比较。
+活动名：星桥读书会
+日期与时间：12 月 20 日  15:30
+地点：社区二楼 · 阅览室
+若看不清，写“无法辨认”。不要根据目标文本补全。</code></pre><p>自己再放大核对一遍。容易出错的地方包括 0 与 8、1 与 7、上午与下午、时间中的冒号、两行顺序以及额外生成的小字。</p><h3>什么内容要在外部排版</h3><ul><li>日期、报价、联系电话等需要后续修改的文字，用可编辑图层。</li><li>二维码使用真实地址生成后贴入，导出后用手机扫码检查。</li><li>图表从原始数据绘制，检查类别、单位、轴范围和数值。模型可辅助配色与版式。</li></ul><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-prompting" target="_blank" rel="noopener">OpenAI 图像提示与参数</a></p>
 </section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 4: 风格控制 ================= -->
-<section id="style-control">
-<div class="sec-tag">核心 04</div>
-<h2>风格控制与视觉词汇表</h2>
-
-<h3>五大核心风格模板</h3>
-
-<div class="plays">
-  <div class="play">
-    <div class="ph"><span class="pic">📷</span><b>摄影写实 (Photography)</b><span class="pt">PHOTOREALISTIC</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">模板</span>
-        Editorial photo of [主体], [动作], golden hour lighting, shot on 85mm lens, f/1.8, ultra-sharp focus, photorealistic.
-      </div>
-    </div>
-  </div>
-  <div class="play">
-    <div class="ph"><span class="pic">🎨</span><b>水彩插画 (Watercolor)</b><span class="pt">ILLUSTRATION</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">模板</span>
-        Watercolor illustration of [主体], soft brushstrokes, pastel colors, dreamlike atmosphere, whimsical, visible paper texture.
-      </div>
-    </div>
-  </div>
-  <div class="play">
-    <div class="ph"><span class="pic">🎮</span><b>3D 渲染 (3D Render)</b><span class="pt">3D STYLE</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">模板</span>
-        3D render of [主体] in Unreal Engine 5, isometric view, soft studio lighting, ray tracing, highly detailed.
-      </div>
-    </div>
-  </div>
-  <div class="play">
-    <div class="ph"><span class="pic">👾</span><b>像素画 (Pixel Art)</b><span class="pt">RETRO</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">模板</span>
-        16-bit pixel art of [主体], retro arcade style, flat colors, crisp edges, isolated on a white background.
-      </div>
-    </div>
-  </div>
-  <div class="play">
-    <div class="ph"><span class="pic">✨</span><b>Logo 设计 (Logo Design)</b><span class="pt">BRAND</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">模板</span>
-        Minimalist vector logo of [主体], flat design, corporate, 2-color palette, clean lines, white background, no shading, SVG style.
-      </div>
-    </div>
-  </div>
-</div>
-
-<h3>风格词汇速查表</h3>
-
-<table class="tbl">
-  <tbody><tr><th>维度</th><th>关键词库</th></tr>
-  <tr><td><strong>质感/材质</strong></td><td><code>visible pores</code> (可见毛孔) · <code>gritty</code> (粗粝) · <code>cross-hatching</code> (交叉排线) · <code>matte</code> (哑光) · <code>glossy</code> (高光) · <code>iridescent</code> (幻彩) · <code>translucent</code> (半透明) · <code>corroded metal</code> (锈蚀金属) · <code>smooth porcelain</code> (光滑瓷器)</td></tr>
-  <tr><td><strong>光影</strong></td><td><code>volumetric fog</code> (体积雾) · <code>cinematic moody lighting</code> (电影氛围光) · <code>bioluminescent</code> (生物发光) · <code>golden hour</code> (黄金时刻) · <code>neon reflections</code> (霓虹倒影) · <code>rim light</code> (轮廓光) · <code>split lighting</code> (分裂光)</td></tr>
-  <tr><td><strong>色彩</strong></td><td><code>pastel colors</code> (粉彩) · <code>earth tones</code> (大地色) · <code>monochromatic</code> (单色调) · <code>duotone</code> (双色调) · <code>high contrast vivid</code> (高对比鲜艳) · <code>60-30-10 color rule</code> (色彩比例法则)</td></tr>
-  <tr><td><strong>构图</strong></td><td><code>rule of thirds</code> (三分法) · <code>bird's-eye view</code> (鸟瞰) · <code>Dutch angle</code> (倾斜构图) · <code>low-angle</code> (仰视) · <code>isometric</code> (等距) · <code>macro shot</code> (微距) · <code>medium shot</code> (中景)</td></tr>
-  <tr><td><strong>情感</strong></td><td><code>nostalgic</code> (怀旧) · <code>epic</code> (史诗) · <code>serene</code> (宁静) · <code>whimsical</code> (奇幻) · <code>tense</code> (紧张) · <code>cozy</code> (温馨)</td></tr>
-</tbody></table>
-
-<h3>吉卜力风格防屏蔽技巧</h3>
-<div class="callout tip">
-  <b class="t">💡 版权绕过</b>
-  直接使用"Studio Ghibli"可能触发版权保护限制。改用描述性关键词：<br>
-  <code>hand-drawn cel animation, soft diffused lighting, watercolor textures, lush greenery, nostalgic atmosphere, expressive character design, blue sky with fluffy cumulus clouds</code>
-</div>
+<section id="image-editing"><div class="sec-tag">从第一张图到交付 · 04</div><h2>局部重绘：如何减少改一处、坏三处</h2>
+<p>保留最初参考图和最近一次通过的图。说清改动对象、空间位置以及必须保留的部分。支持局部选择的界面可选中目标，再补一条文字说明。</p><pre><code>只修改右下角台灯的灯罩，从圆锥形改成半球形。
+保留灯杆、灯泡、台面接触点、光照方向和书本位置。
+上方标题区不动。保持现有画布比例。</code></pre><p>对照修改前后的灯杆接点、灯罩投影、标题和书页边缘。若第三轮才出现不应变化的内容，回到第二轮，再只改第三轮的目标。</p><h3>用 API 指位置</h3><p>GPT-Image-2.6 的 Image API 编辑请求可带 <code>markup</code>，用与第一张输入图像素尺寸一致的透明 PNG 叠层指出目标。Responses API 的区域编辑按文档使用 mask。标注的作用是引导编辑范围，实际输出仍需检查区域外差异。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">OpenAI 图像生成与编辑</a></p>
 </section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 5: 文字渲染 ================= -->
-<section id="text-rendering">
-<div class="sec-tag">核心 05</div>
-<h2>文字渲染攻略</h2>
-
-<p>文字渲染曾是 AI 图像生成的最大痛点。GPT-4o 原生图像彻底改变了这一局面：</p>
-
-<h3>文字渲染核心技巧</h3>
-<ul>
-  <li><strong>引号隔离法</strong>：将需要的精确文字放在<strong>英文双引号</strong>内：<code>A neon sign that reads "OPEN 24 HOURS"</code></li>
-  <li><strong>位置指定</strong>：明确说明文字在哪里——"杯身上印着"、"店面橱窗上"、"白板正中央"</li>
-  <li><strong>简短为王</strong>：1-4 个单词成功率最高，长句极易出错</li>
-  <li><strong>字体描述</strong>：用英文描述字体风格——<code>bold sans-serif</code>（粗体无衬线）、<code>elegant cursive</code>（优雅草书）、<code>3D bubble letters</code>（3D气泡字）</li>
-  <li><strong>迭代修复</strong>：拼写错了不要重生成全图！直接说"保持图片完全一致，只把招牌上的字改成 'HELLO'"</li>
-</ul>
-
-<h3>实战：校对一张中文活动海报</h3><pre><code>制作一张竖版社区书展海报。顶部标题严格写“周末换书会”。
-中部是一张浅木桌和两摞旧书。底部只写“周六 14:00｜一楼大厅”。
-不要出现其他文字，给上下两行留足边距，适合在手机上阅读。</code></pre><p>先按正常手机大小看层次，再放大逐字核对标题、时间与楼层。只错一处时标记那一行，注明保留其他文字和构图。正式活动的日期、价格和标识需要精确排版时，保留干净底图，用设计工具增加可编辑文字层。</p>
-<h3>字体风格控制词汇表</h3>
-<table class="tbl">
-  <tbody><tr><th>字体类型</th><th>英文关键词</th></tr>
-  <tr><td>衬线体</td><td><code>elegant thin-stroke serif font</code> · <code>classic newspaper typography</code></td></tr>
-  <tr><td>无衬线体</td><td><code>modern minimalist sans-serif</code> · <code>bold geometric font</code> · <code>clean Swiss design</code></td></tr>
-  <tr><td>手写体</td><td><code>messy handwritten script</code> · <code>vintage calligraphy</code> · <code>brush stroke lettering</code></td></tr>
-  <tr><td>装饰体</td><td><code>3D bubble letters</code> · <code>retro neon glow text</code> · <code>gothic blackletter</code></td></tr>
-</tbody></table>
-
-<h3>数据图表与信息图的正确做法</h3>
-<div class="duo">
-  <div class="bad">
-    <b>❌ 错误方法</b>
-    用图像生成模型"画"精确的统计图表<br>
-    → AI 不具备数学精确度，数值和比例一定会出错
-  </div>
-  <div class="good">
-    <b>✅ 正确方法</b>
-    <strong>精确图表</strong>：上传数据，让 ChatGPT 用 Python（matplotlib）生成<br>
-    <strong>流程图</strong>：让 GPT 输出 Mermaid 代码，用渲染工具展示<br>
-    <strong>美化底图</strong>：让 AI 只生成留白精美模板，后期手动添加数据
-  </div>
-</div>
+<section id="prompt-advanced"><div class="sec-tag">按问题查方法 · 05</div><h2>如何把“高级一点”改成能执行的要求</h2>
+<p>先补足会影响画面的六项信息：用途、主体、动作、位置、画面风格、必须保留的细节。能从参考图看出的内容，直接说明使用哪张图的哪个部分。</p><table class="tbl"><thead><tr><th>原要求</th><th>可以改成</th><th>如何判断</th></tr></thead><tbody><tr><td>更高级</td><td>浅色哑光纸张、深绿与琥珀两种主色，去掉无关摆件</td><td>缩略图中先看到活动名和主物体</td></tr><tr><td>空间感强</td><td>书在前景，台灯在右后方，桌沿略微进入画面</td><td>遮挡与阴影方向一致</td></tr><tr><td>文字醒目</td><td>标题放左上，深色粗体，背景保持均匀</td><td>手机缩略图能读出标题</td></tr><tr><td>更像真实照片</td><td>窗边柔光，书页有细小弯曲，桌面可见木纹</td><td>物体接触面、反射和纹理可信</td></tr></tbody></table><h3>可复用的改稿句式</h3><pre><code>用于[载体]，读者第一眼应该看到[信息]。
+保留参考图中[三项特征]，只修改[一个位置或元素]。
+当前问题是[能指认的现象]。希望改成[方向、数量或相对位置]。
+交付时检查[尺寸、文字、留白或配色]。</code></pre><p>如果要求“全景、微距、浅景深、所有文字都清晰”，先决定最重要的是场景还是文字。用两张图分别处理冲突的视角，通常更容易选稿。</p>
 </section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 6: 图像编辑 ================= -->
-<section id="image-editing">
-<div class="sec-tag">实战 06</div>
-<h2>图像编辑与多轮迭代</h2>
-
-<h3>图像编辑三大工作流</h3>
-<ol class="steps">
-  <li><strong>局部重绘（Inpainting）</strong>：点击图片进入编辑界面 → 画笔涂抹需修改区域 → 输入修改指令（如"把这件衬衫改成红色条纹"）。AI 保持原图上下文和光影不变。</li>
-  <li><strong>评论标注编辑（Images 2.5 新功能）</strong>：在图片上直接圈选并添加评论 → 模型根据上下文自动完成精确的局部修改，不破坏其他部分。</li>
-  <li><strong>整体风格转换</strong>：上传照片 → 指定风格（如"转换为赛博朋克风格"）。注意这是语义级重新生成，非加滤镜。</li>
-</ol>
-
-<h3>多轮对话迭代的最佳实践</h3>
-<div class="plays">
-  <div class="play">
-    <div class="ph"><span class="pic">🔄</span><b>渐进式微调工作流</b><span class="pt">ITERATIVE</span></div>
-    <div class="pb">
-      <ol class="steps">
-        <li><strong>初稿生成</strong>："生成一个在森林里读书的女孩"</li>
-        <li><strong>调整环境</strong>："保持构图不变，把时间改成夜晚，森林里有萤火虫"</li>
-        <li><strong>修改细节</strong>："人物不变，将她的书换成一台发光的笔记本电脑"</li>
-        <li><strong>局部修复</strong>：发现手指画变形？圈出→"修复手部结构，确保只有5根手指"</li>
-      </ol>
-    </div>
-  </div>
-</div>
-
-<div class="callout warn">
-  <b class="t">⚠️ 迭代避坑</b>
-  <ul>
-    <li>如果一个对话中连续 3 次以上失败，AI 会陷入"思维定势"。此时最好<strong>新开一个 Chat</strong>，用总结出的最好提示词重新开始</li>
-    <li>增量式修改时，务必强调<strong>"保持 XXX 不变"</strong>，否则 AI 可能重新构图</li>
-    <li>保留提示词、参考图与输出，便于复用和逐轮对比；不要让模型编造 seed。</li>
-  </ul>
-</div>
-
-<h3>透明背景的正确处理</h3>
-<p>ChatGPT 原生图像模型<strong>不支持</strong>直接输出透明通道 PNG。最佳实践闭环：</p>
-<ol class="steps">
-  <li><strong>纯色背景生成</strong>：提示词中要求"纯白背景（solid white background）"或"纯绿幕背景（chroma green background），不要任何阴影"</li>
-  <li><strong>一键去背</strong>：生成后用 ChatGPT 的 Code Interpreter 写 Python 代码去除纯色背景，输出透明 PNG</li>
-  <li><strong>外部替代</strong>：也可使用 Remove.bg、Canva 或 macOS 原生抠图一键处理</li>
-</ol>
+<section id="style-control"><div class="sec-tag">按问题查方法 · 06</div><h2>风格词典：同一构图，比较四种视觉语言</h2>
+<p>保留书和台灯的相对位置，每轮只替换以下一行。比较的焦点是同一用途下的可读性、质感和下一轮编辑空间。</p><table class="tbl"><thead><tr><th>适用场景</th><th>可直接追加的画面描述</th><th>留意</th></tr></thead><tbody><tr><td>活动宣传</td><td>剪纸插画，边缘清晰，三层纸张投下浅阴影，色块平整</td><td>阴影别压住标题</td></tr><tr><td>文化刊物</td><td>透明水彩，纸白透出，颜料在书页边缘自然晕开</td><td>浅色标题容易消失</td></tr><tr><td>产品详情</td><td>柔光棚拍，三分之四视角，桌面接触阴影，背景无接缝</td><td>检查书脊和灯线是否变形</td></tr><tr><td>复古海报</td><td>双色丝网印刷，细颗粒，平涂大色块，轻微套印偏移</td><td>正式文字单独排版</td></tr></tbody></table><h3>镜头词可以怎样用</h3><p>想看到房间与人物关系，用“广角、交代环境”；想强调书的材质，用“近景、纸纤维清晰”；想让背景安静，用“远处柔化，书页和灯罩边缘清晰”。镜头焦距和光圈在提示词中是视觉线索，实际成片仍要看透视与焦点。</p>
 </section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 7: 一致性 ================= -->
-<section id="consistency"><h2>角色与风格一致性</h2><p>选一张参考图作为基准，明确面部、服装、配色与构图中必须保留的特征。通过参考图编辑逐次调整，并把每轮结果与基准对照。不要要求模型编造 seed 或 gen_id；自然语言声明相同 seed 不是可复现性保证。</p></section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 8: 场景模板 ================= -->
-<section id="scenarios">
-<div class="sec-tag">实战 08</div>
-<h2>15+ 实战场景 Prompt 模板</h2>
-
-<h3>商业场景</h3>
-
-<div class="plays">
-  <div class="play">
-    <div class="ph"><span class="pic">🛒</span><b>电商产品图</b><span class="pt">E-COMMERCE</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">白底产品图</span>
-        A professional product photograph of [产品名], centered on a pure white background, soft studio lighting, subtle shadow, high-resolution, e-commerce ready, no text.
-      </div>
-      <div class="prompt-box">
-        <span class="label">生活场景图</span>
-        [产品] naturally placed on a wooden table in a sun-drenched Italian-style balcony, morning coffee atmosphere, warm natural light, lifestyle photography, 35mm lens.
-      </div>
-      <p><strong>参数建议</strong>：方形 1:1（主图）/ 横版 4:3（详情页）· 纯白或生活场景 · 避免复杂文字</p>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">📱</span><b>社交媒体配图</b><span class="pt">SOCIAL MEDIA</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">小红书/Instagram</span>
-        为一篇关于"[主题]"的文章生成配图，要求展现[关键视觉]，扁平化科技插画风格，温暖色调，留出上方空白以便添加文字，竖版 3:4 比例。
-      </div>
-      <div class="prompt-box">
-        <span class="label">微信朋友圈</span>
-        Social media post design, aesthetic, cinematic lighting, 1:1 aspect ratio, leave negative space in the upper half for copy, [主题描述].
-      </div>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">🏷️</span><b>Logo 与品牌设计</b><span class="pt">BRANDING</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">极简商业 Logo</span>
-        A minimalist tech company logo on a matte black background. The main subject is [概念]. The text "[品牌名]" is centered below in clean white bold sans-serif font. Flat vector art, limited color palette (hex #FF5733, #33FF57), ample negative space, no shading, SVG style.
-      </div>
-      <p><strong>注意</strong>：AI 容易画得太复杂，必须强调 <code>minimalist</code>、<code>flat</code>、<code>no shading</code>、<code>clear silhouette</code></p>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">📊</span><b>PPT/演示文稿配图</b><span class="pt">PRESENTATION</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">PPT 背景</span>
-        A wide cinematic 16:9 abstract background image for a tech presentation about [主题]. Gradient from deep navy to midnight blue, subtle geometric patterns, clean professional look, large negative space on the right for text overlay, no text.
-      </div>
-    </div>
-  </div>
-</div>
-
-<h3>创意场景</h3>
-
-<div class="plays">
-  <div class="play">
-    <div class="ph"><span class="pic">🏯</span><b>吉卜力/新海诚动画风</b><span class="pt">ANIME</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">吉卜力风（防屏蔽版）</span>
-        Hand-drawn cel animation style of [场景], soft diffused lighting, watercolor textures, lush greenery overgrowing old structures, nostalgic atmosphere, expressive character design, blue sky with fluffy cumulus clouds, warm color palette.
-      </div>
-      <div class="prompt-box">
-        <span class="label">新海诚风</span>
-        A breathtaking cityscape at twilight in Makoto Shinkai's style, photorealistic sky with dramatic clouds and light rays, lens flare, highly saturated colors, rain-slicked streets reflecting neon lights, 16:9 cinematic widescreen.
-      </div>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">🕹️</span><b>像素画/复古游戏</b><span class="pt">PIXEL ART</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">经典像素风</span>
-        16-bit pixel art of [主体], retro arcade style, flat colors, crisp pixel edges, game sprite sheet layout, chroma green background for easy extraction.
-      </div>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">⚙️</span><b>赛博朋克/蒸汽朋克</b><span class="pt">CYBERPUNK</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">赛博朋克</span>
-        A rain-slicked neon alleyway at midnight, cyberpunk atmosphere, holographic billboards with Chinese characters, volumetric fog, purple and cyan neon reflections in puddles, cinematic wide shot, Blade Runner aesthetic.
-      </div>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">🖼️</span><b>水彩/油画艺术</b><span class="pt">FINE ART</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">水彩画</span>
-        Watercolor painting of [主体], visible brushstrokes, soft bleeding edges, pastel color palette, white paper texture showing through, gentle washes of color, dreamy and ethereal.
-      </div>
-      <div class="prompt-box">
-        <span class="label">油画</span>
-        Thick impasto oil painting of [主体], Renaissance lighting style, dramatic chiaroscuro, visible palette knife strokes, warm golden tones, gallery-worthy composition.
-      </div>
-    </div>
-  </div>
-</div>
-
-<h3>专业场景</h3>
-
-<div class="plays">
-  <div class="play">
-    <div class="ph"><span class="pic">📐</span><b>UI/UX 原型图</b><span class="pt">UI DESIGN</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">APP 界面设计</span>
-        A modern smart home mobile app dashboard screenshot, dark mode, neon blue accent buttons, clean card-based layout, showing temperature controls and security cameras, iOS design language, high fidelity mockup.
-      </div>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">😃</span><b>表情包/贴纸</b><span class="pt">STICKER</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">贴纸万用词</span>
-        Die-cut sticker style of [主体], thick white border, solid color background, kawaii vector art, exaggerated facial expression, cute proportions, no shadow.
-      </div>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">🎬</span><b>YouTube/视频封面</b><span class="pt">THUMBNAIL</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">高点击率封面</span>
-        YouTube thumbnail, 16:9 wide format, vibrant high-contrast colors, [主体] on the right side, left side features bold 3D text "[标题]" in yellow with black outline, dramatic lighting, eye-catching pop-art style background.
-      </div>
-    </div>
-  </div>
-
-  <div class="play">
-    <div class="ph"><span class="pic">🏠</span><b>建筑/室内设计可视化</b><span class="pt">ARCHITECTURE</span></div>
-    <div class="pb">
-      <div class="prompt-box">
-        <span class="label">室内改造效果图</span>
-        Modern Scandinavian living room interior design, light oak hardwood floors, minimalist white furniture, large floor-to-ceiling windows with natural daylight, indoor plants, warm ambient lighting, architectural photography style, wide-angle lens.
-      </div>
-    </div>
-  </div>
-</div>
+<section id="consistency"><div class="sec-tag">按问题查方法 · 07</div><h2>系列图如何保持主体和风格一致</h2>
+<p>建立一张参考卡，包含正面、侧面和一个局部特写。选定不变的形状、颜色和比例，再列出每张图允许变化的部分。新图尽量回到同一张参考，避免连续传递偏差。</p><pre><code>图 A 是主体基准，沿用绿色布面书封、两条金色横线和米白书签。
+图 B 只提供柔和侧光与浅木桌背景。不要沿用图 B 的书本或文字。
+这次把书竖起，让书脊朝向读者，其他识别特征保持与 A 一致。</code></pre><p>把三张图缩成同样大小并排看，依次勾选“书签颜色、金线数量、封面纹理、宽高比例”。需要严格保留真实商品外形时，直接沿用实拍主体，只生成可替换的背景。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-prompting" target="_blank" rel="noopener">OpenAI 图像提示与参数</a></p>
 </section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 9: 专家技巧 ================= -->
-<section id="expert-tricks"><h2>提高可控性的实用方法</h2><p>保留原图、提示词和每轮结果；明确哪些元素必须保持、哪些可以修改。构图不清时提供简单草图，局部编辑时圈定区域。不要依赖未公开的 seed、所谓“版权绕过法”或提示词带来的像素级保证。重要文字与版式用确定性排版完成。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">developers.openai.com · image-generation</a> · 2026-09-09</p></section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 10: 竞品对比 ================= -->
-<section id="comparison"><h2>用同一任务比较工具</h2><p>准备同一组参考图、文案和约束，比较文字错误、局部编辑偏移、主体一致性、等待时间与实际成本。使用具体版本并保存结果，不用“最强”“最安全”等无条件排名替代测试。素材许可和产品条款另行核对。</p></section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 11: 安全与版权 ================= -->
-<section id="safety-copyright"><h2>交付前检查</h2><p>逐字核对文字、数字与图表；检查人物、品牌和素材的使用条件；确认敏感信息是否可以上传和分享。生成成功不代表拥有全部使用许可。对外发布前以实际交付场景和适用条款为准。</p></section>
-
-<div class="divider"></div>
-
-<!-- ================= SECTION 12: 资源索引 ================= -->
-<section id="resources">
-<div class="sec-tag">索引 12</div>
-<h2>资源索引与延伸阅读</h2>
-
-<table class="tbl">
-  <tbody><tr><th>资源类别</th><th>链接/入口</th><th>价值</th></tr>
-  <tr><td><strong>OpenAI 官方图像指南</strong></td><td><a href="https://platform.openai.com/docs/guides/images" target="_blank">platform.openai.com/docs/guides/images</a></td><td>第一信源：API 参数与官方最佳实践</td></tr>
-  <tr><td><strong>OpenAI Cookbook</strong></td><td><a href="https://github.com/openai/openai-cookbook" target="_blank">github.com/openai/openai-cookbook</a></td><td>官方代码示例与多模态工作流</td></tr>
-  <tr><td><strong>OpenAI 使用政策</strong></td><td><a href="https://openai.com/policies/usage-policies" target="_blank">openai.com/policies/usage-policies</a></td><td>内容策略与商用条款</td></tr>
-  <tr><td><strong>DALL-E System Card</strong></td><td><a href="https://openai.com/research" target="_blank">openai.com/research</a></td><td>模型安全与能力边界技术报告</td></tr>
-  <tr><td><strong>PromptHero</strong></td><td><a href="https://prompthero.com" target="_blank">prompthero.com</a></td><td>提示词灵感库与社区精选</td></tr>
-  <tr><td><strong>Reddit r/ChatGPT</strong></td><td><a href="https://reddit.com/r/ChatGPT" target="_blank">reddit.com/r/ChatGPT</a></td><td>社区最新技巧与实战案例</td></tr>
-  <tr><td><strong>本库关联主题</strong></td><td><a href="codex-guide.html">Codex 使用指南</a> · <a href="prompt-context-engineering.html">提示词工程</a> · <a href="ai-leverage-guide.html">AI 杠杆指南</a></td><td>全方位 AI 工程内功</td></tr>
-</tbody></table>
-
-<h3>图像生成与编辑：方法、示例和官方参考。</h3>
-<p>图像生成与编辑：方法、示例和官方参考。</p>
-<ul>
-  <li><strong>官方文档 (15+)</strong>：OpenAI API 文档、Cookbook、System Card、使用条款、版本公告</li>
-  <li><strong>专家博客 (25+)</strong>：Towards Data Science、Medium UX Collective、Smashing Magazine、Creative Bloq、LessWrong 等专业平台的深度评测</li>
-  <li><strong>社区精华 (20+)</strong>：Reddit r/ChatGPT、r/OpenAI、r/dalle3、r/ChatGPTPromptGenius 的高赞帖与精华总结</li>
-  <li><strong>视频教程 (10+)</strong>：YouTube 创作者的实战演示与工作流分享</li>
-  <li><strong>行业报告 (15+)</strong>：MindStudio、Superside、Zapier、TechCrunch 等行业洞察与企业级案例</li>
-  <li><strong>学术/技术论文 (10+)</strong>：ArXiv 预印本、HuggingFace 社区研究、多模态 AI 技术分析</li>
-  <li><strong>对比评测 (10+)</strong>：GPT-4o vs Midjourney/SD/Firefly/Imagen 的系统性对比文章</li>
-</ul>
+<section id="scenarios"><div class="sec-tag">按问题查方法 · 08</div><h2>16 个可复制的场景模板</h2>
+<p>选最接近交付物的一项展开，替换主体和尺寸。每段下面都有一个优先检查的细节。</p><details><summary id="scenarios--example-1">白底产品主图</summary><pre><code>以参考图中的水杯为主体，正面略偏右，置于纯白无缝背景，底部保留自然接触阴影。保持杯盖、刻度和把手位置。</code></pre><p><b>验收：</b>对照实拍数刻度，确认杯沿完整。</p></details><details><summary id="scenarios--example-2">生活方式产品图</summary><pre><code>保持同一只杯子的材质，把它放到晨光下的窗边木桌，背景轻微柔化，右侧留出短标题空间。</code></pre><p><b>验收：</b>检查把手和倒影是否对得上。</p></details><details><summary id="scenarios--example-3">竖版社媒封面</summary><pre><code>竖版阅读笔记封面，左上留白，右下是打开的书和一支铅笔，深绿与浅米两色，画面无字。</code></pre><p><b>验收：</b>在手机信息流预览标题区域。</p></details><details><summary id="scenarios--example-4">演示首页</summary><pre><code>16:9 横版，右侧用抽象纸张叠层表现文档归档，左半边为均匀的浅色背景，不加标题或页码。</code></pre><p><b>验收：</b>用真实标题试排两行。</p></details><details><summary id="scenarios--example-5">原创标志草稿</summary><pre><code>为“溪谷印社”设计一个由三条曲线组成的山谷轮廓。黑白平涂、形状闭合、白底、无文字。</code></pre><p><b>验收：</b>缩到 32 像素检查轮廓。</p></details><details><summary id="scenarios--example-6">图标套件</summary><pre><code>为搜索、收藏和历史记录画三个单线图标。相同笔画粗细、圆角半径和视觉重心，横向排列。</code></pre><p><b>验收：</b>检查每个图标单独显示时是否好认。</p></details><details><summary id="scenarios--example-7">界面概念图</summary><pre><code>手机阅读清单界面，上方只有搜索框，中部展示三条书名和完成状态，底部一个添加按钮。</code></pre><p><b>验收：</b>将布局交给设计工具重做真实控件。</p></details><details><summary id="scenarios--example-8">空状态插画</summary><pre><code>一个打开的空信箱，信箱盖轻轻倾斜，暗蓝轮廓，浅灰蓝色块，四周留白，不加文案。</code></pre><p><b>验收：</b>放入真实页面看是否抢过按钮。</p></details><details><summary id="scenarios--example-9">视频缩略图</summary><pre><code>横版，右侧特写一台拆开的老式收音机，左侧纯色空间放标题，红色旋钮作为唯一高饱和元素。</code></pre><p><b>验收：</b>缩到列表大小看主物体。</p></details><details><summary id="scenarios--example-10">水彩明信片</summary><pre><code>雨后书店门前的石板路，透明水彩，伞下暖色灯光，留出白色纸边，远处轮廓柔化。</code></pre><p><b>验收：</b>核对门牌没有多余文字。</p></details><details><summary id="scenarios--example-11">复古像素插图</summary><pre><code>一间夜读小屋，限制为八种颜色，方正清晰的像素边缘，单个暖黄光源，无渐变。</code></pre><p><b>验收：</b>放大确认边缘是否清晰。</p></details><details><summary id="scenarios--example-12">贴纸</summary><pre><code>一只抱着书的原创短尾猫，厚白边，轮廓完整，透明背景，保留耳朵和胡须。</code></pre><p><b>验收：</b>放在黑白两种底色上检查边缘。</p></details><details><summary id="scenarios--example-13">活动背景墙</summary><pre><code>横版展台背景，连续的蓝绿几何波纹，中心预留主标位置，底部不放关键信息。</code></pre><p><b>验收：</b>按现场遮挡高度检查留白。</p></details><details><summary id="scenarios--example-14">餐饮菜单照片</summary><pre><code>一碗清汤面，斜上方视角，白瓷碗、葱花和鸡蛋，桌面干净，左侧留出菜名栏。</code></pre><p><b>验收：</b>对照实际配料和份量。</p></details><details><summary id="scenarios--example-15">流程图配图</summary><pre><code>为收集、分类、归档设计三个独立插画元素，使用纸张、分隔盒、档案柜，统一透视。</code></pre><p><b>验收：</b>在排版工具中自行连箭头与文字。</p></details><details><summary id="scenarios--example-16">课程封面</summary><pre><code>16:9 横版，三张纸卡从杂乱到整齐顺序铺开，背景低对比，顶部保留一整行标题位置。</code></pre><p><b>验收：</b>在真实课程列表里检查裁切。</p></details>
 </section>
+<section id="expert-tricks"><div class="sec-tag">按问题查方法 · 09</div><h2>按失败现象改提示词</h2>
+<p>先把失败归成一种问题，再做单次改动。下面的修正语句可以直接追加到当前编辑请求。</p><table class="tbl"><thead><tr><th>现象</th><th>追加要求</th><th>再失败时</th></tr></thead><tbody><tr><td>主体数量不对</td><td>“画面里恰好一本书、一盏灯，移除其余桌面物件。”</td><td>先做无背景主体图，再补环境</td></tr><tr><td>留白被填满</td><td>“左侧三分之一仅保留均匀墙面，物体全放右侧。”</td><td>上传一张标出边界的草图</td></tr><tr><td>改色后主体变形</td><td>“仅替换材质颜色，保持杯口、底座与把手轮廓。”</td><td>使用原图局部编辑，比较边缘差异</td></tr><tr><td>文字反复写错</td><td>“只保留标题，删除细小副标题和装饰字。”</td><td>改用无字图，另行排字</td></tr><tr><td>透明背景像棋盘</td><td>“背景透明，主体四周保留空隙。”</td><td>检查文件实际透明通道，避免把棋盘图案当透明</td></tr></tbody></table>
+</section>
+<section id="resources"><div class="sec-tag">选型、开发与验收 · 10</div><h2>开发接入：模型、参数与请求样例</h2>
+<p>直接在 ChatGPT 里制作宣传图时按当前可用界面操作。应用内要批量出图，可选 Image API。需要由主模型在多轮对话里调用图像工具时，再看 Responses API。</p><table class="tbl"><thead><tr><th>需求</th><th>Image API 起点</th></tr></thead><tbody><tr><td>快速比较构图</td><td><code>gpt-image-2.6-flare</code></td></tr><tr><td>复杂布局和精细局部修改</td><td><code>gpt-image-2.6-sunburst</code></td></tr><tr><td>先规划画面</td><td><code>complexity</code> 可用 low、medium、high</td></tr><tr><td>增加细节</td><td>固定 complexity，再对比 <code>quality</code></td></tr><tr><td>透明素材</td><td>选择 PNG 或 WebP，检查 alpha 通道</td></tr></tbody></table><h3>生成一张无字竖版背景</h3><p>在单独的 Python 环境安装当前 <code>openai</code> SDK。通过环境变量 <code>OPENAI_API_KEY</code> 提供开发者项目凭据。运行后会产生 API 用量。输出文件使用独占创建，防止覆盖同名文件。</p><pre><code>import base64
+from pathlib import Path
+from openai import OpenAI
 
-<div class="divider"></div>
-
-<div class="footer">
-  <p>图像 API 参考<a href="https://developers.openai.com/api/docs/guides/image-generation">官方图像指南</a>。在 ChatGPT 中，请查看当前账号的模型和实际可选项。</p>
-</div>
-
-</div>
-</main>
-
-<button class="top-btn" id="topBtn" title="回到顶部">↑</button>
-
-<script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/motion.js"></script>
-<script src="../assets/js/theme-toggle.js"></script>
-
-
+target = Path(&quot;reading-poster.png&quot;)
+if target.exists():
+    raise FileExistsError(target)
+result = OpenAI().images.generate(
+    model=&quot;gpt-image-2.6-flare&quot;,
+    prompt=&quot;无字读书会海报，浅米色背景，上方四成留白，下方一本绿色书和一盏台灯。&quot;,
+    size=&quot;1024x1536&quot;,
+    quality=&quot;medium&quot;,
+    output_format=&quot;png&quot;
+)
+data = base64.b64decode(result.data[0].b64_json, validate=True)
+with target.open(&quot;xb&quot;) as file:
+    file.write(data)
+print(target.resolve())</code></pre><p>打开生成文件检查宽高、留白和主体数量。旧程序仍在调用 <code>chatgpt-image-latest</code> 时，注意该 ID 已于 2026 年 12 月 1 日停用。先用旧稿做参照，分别测试生成和编辑，再更换默认模型。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">OpenAI 图像生成与编辑</a> · <a href="https://developers.openai.com/api/docs/guides/image-prompting" target="_blank" rel="noopener">OpenAI 图像提示与参数</a> · <a href="https://developers.openai.com/api/docs/models/chatgpt-image-latest" target="_blank" rel="noopener">旧模型停用说明</a></p>
+</section>
+<section id="subscription"><div class="sec-tag">选型、开发与验收 · 11</div><h2>一张可用图片到底花了多少</h2>
+<p>ChatGPT 套餐额度看应用里的使用提示。API 走开发者项目账单，同一张图在不同入口上的额度没有固定换算关系。</p><h3>给一次交付记账</h3><pre><code>用途｜入口与模型｜尺寸与质量｜参考图数｜生成次数｜编辑次数
+合格图片数｜总用量或费用｜人工修正分钟数｜最终文件位置</code></pre><p>例如初稿 3 次、改稿 2 次，最终交付 1 张，应累计这 5 次的实际费用。批处理则用总费用除以通过验收的张数。比较速度时，计入排版、抠图、纠错和返工时间。</p><p class="src"><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API 价格</a></p>
+</section>
+<section id="comparison"><div class="sec-tag">选型、开发与验收 · 12</div><h2>同一份素材，怎样比较不同模型</h2>
+<p>准备一张无字插画、一张带日期海报和一张需要局部改色的商品图。用相同参考、尺寸、提示词和质量设定比较两个候选模型。优先看不合格项，再比较成本。</p><table class="tbl"><thead><tr><th>样本</th><th>必过条件</th><th>另外记录</th></tr></thead><tbody><tr><td>插画</td><td>书和台灯数量正确，标题区留白足够</td><td>生成等待和可用稿数</td></tr><tr><td>海报</td><td>标题、时间和地点全部正确</td><td>修字与排版耗时</td></tr><tr><td>编辑</td><td>只改变指定颜色，主体外形可核对</td><td>局部修改次数和区域外偏移</td></tr></tbody></table><p>如果某模型做海报经常错字，却很适合出插画，可以把图文排版拆开。比较结论只适用于你试过的任务和版本。</p>
+</section>
+<section id="safety-copyright"><div class="sec-tag">选型、开发与验收 · 13</div><h2>发布前的最后一次检查</h2>
+<ol class="steps"><li><b>事实。</b>与最终通知逐项对照标题、日期、时间、地点、价格和二维码。有人改过时间时，所有尺寸的版本一起查。</li><li><b>画面。</b>在目标手机和桌面分别看一次。检查缩略图、实际裁切、透明边缘和品牌颜色。</li><li><b>素材。</b>确认人物和品牌素材的可用范围。对外说明涉及真实产品时，核对外观、配件和实际功能。</li><li><b>文件。</b>保留无字原图、可编辑排版稿和最终发布图。按用途与版本命名，避免把旧稿误传。</li></ol><p>回到读书会例子，最后一版应显示 15:30。搜索旧文件名和原时间 14:00，确认发布清单里只剩正确版本。</p>
+</section>
+<div class="footer">资料核对 2026-12-15 · 练习中的人名、数据和案例均为教学样本。</div></div></main>
+<button class="top-btn" id="topBtn" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/theme-toggle.js"></script>
 </body></html>

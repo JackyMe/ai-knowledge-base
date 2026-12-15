@@ -219,13 +219,6 @@ pre .c{color:#7d9663}
   </div>
 </div>
 
-<div class="stats">
-  <div class="stat"><b>1.09%</b><span>Google Play 크래시율 레드라인: 초과 시 스토어 전체 노출 제한 (공식 기준)</span></div>
-  <div class="stat"><b>0.47%</b><span>Google Play ANR율 레드라인 (단일 기기 모델 기준은 8%)</span></div>
-  <div class="stat"><b>5 초</b><span>입력 이벤트 무응답 시 ANR 발생 — 메인 스레드의 생사 기준선</span></div>
-  <div class="stat"><b>5 단계</b><span>현상 보존 → 특정 → 원인 규명 → 근본 해결 → 재발 방지 (핵심 골격)</span></div>
-</div>
-
 <section id="overview">
 <div class="sec-tag">입문 00</div>
 <h2>전체 개요와 방법론</h2>
@@ -242,7 +235,7 @@ pre .c{color:#7d9663}
 <div class="callout note"><b class="t">초보자가 가장 많이 하는 오판</b>'크래시 로그가 없는 강제 종료'의 대부분은 일반 Crash가 아닙니다. Native 크래시(tombstone 확인)이거나 시스템 프로세스 kill(ExitInfo 확인)입니다. 먼저 정확히 분류한 뒤 조사에 들어가야 합니다. 지도가 틀리면 모든 노력이 허사가 됩니다.</div>
 
 <h3 data-reveal>왜 해결해야 하는가: 플랫폼의 엄격한 레드라인</h3>
-<p>Google Play의 Android Vitals에서는 '불량 동작 기준치(Bad behavior threshold)'를 규정하고 있습니다. <strong>사용자 감지 비정상 종료율 ≥ 1.09%</strong> 또는 <strong>사용자 감지 ANR 비율 ≥ 0.47%</strong>(전체 기기 기준)에 도달하면 앱은 <strong>스토어 전체에서 검색 노출도가 강등</strong>됩니다. 특정 단일 기기 모델에서 ≥ 8%에 달할 경우 해당 기기에서의 노출 제한과 함께 스토어 등록정보에 경고가 표시될 수 있습니다. 안정성은 단순한 기술적 완결성을 넘어 비즈니스 유입과 직결되는 핵심 지표입니다.</p>
+<p>사용자 인지 크래시와 ANR의 전체 기준은 각각 1.09%와 0.47%입니다. 휴대전화 모델별 기준은 둘 다 8%, 시계 모델별 기준은 각각 4%와 5%입니다. 기준을 넘으면 스토어 노출에 영향을 줄 수 있습니다. <a href="https://developer.android.com/google/play/vitals">Android vitals</a></p>
 
 <h3 data-reveal>전 과정을 관통하는 5단계 해결 방법론</h3>
 <ol class="steps">
@@ -279,9 +272,9 @@ java.lang.NullPointerException:                          <span class="c">← ②
   at com.example.app.OrderDetail.bind(OrderDetail.kt:87) <span class="c">← ④ 제1현장: 내 패키지명의 최상단 프레임</span>
   at com.example.app.OrderAdapter.onBindViewHolder(OrderAdapter.kt:42)
   at androidx.recyclerview.widget.RecyclerView...        <span class="c">← 프레임워크 프레임: 보통 통과했을 뿐</span>
-Caused by: ...                                           <span class="c">← Caused by가 있다면 근본 원인은 가장 맨 밑에 있음!</span></code></pre>
+Caused by: ...</code></pre>
 <ul>
-  <li><strong>스택 읽는 순서</strong>: 예외 타입과 메시지 확인 → 위에서 아래로 스캔하여 <strong>내 패키지에 속한 첫 번째 코드 라인</strong> 찾기 → <code>Caused by</code> 체인이 있다면 맨 밑바닥이 근본 원인;</li>
+  <li>예외 체인을 따라가며 앱 코드와 실제 입력을 함께 확인하세요.</li>
   <li><strong>난독화된 스택 복원</strong>: 프로덕션 스택이 <code>a.b.c(Unknown Source)</code>인 경우, R8 mapping.txt를 사용하여 복원: <code>retrace mapping.txt stacktrace.txt</code>;</li>
   <li><strong>현장 캡처 3대 원칙</strong>: <code>adb logcat -b crash</code>로 크래시 버퍼만 필터링; <code>adb logcat --pid $(adb shell pidof -s 패키지명)</code>로 내 프로세스만 추적; 놓쳤다면 <code>adb bugreport</code>로 사후 덤프 추출.</li>
 </ul>

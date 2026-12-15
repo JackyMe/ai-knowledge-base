@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>05. Windows 玩家避坑指南 - Docker 35 级通关专栏</title>
+<title>Windows：安装 Docker Desktop 并核对 WSL 2 · Docker 第 05 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,154 +326,79 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item on" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item on" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：环境搭建 · 第 05 / 35 讲</div>
-  <h1>05. Windows 玩家避坑指南</h1>
+<div class="chapter-badge">安装与首次运行 · 05 / 35</div>
+<h1>Windows：安装 Docker Desktop 并核对 WSL 2</h1>
+<p><b>本课任务</b>　确认硬件虚拟化、WSL 和 Docker Desktop 都能工作。</p><p><b>适用环境</b>　受支持的 Windows 电脑，PowerShell，选择 WSL 2 后端。</p>
 
-<p>在所有操作系统的安装中，Windows 是坑最多、水最深的一个。因为 Docker 的底层严重依赖 Linux 的系统内核，而 Windows 天生是没有这个东西的。</p>
-<p>在早些年，Windows 上的 Docker 慢得像蜗牛，还会经常死机蓝屏。但现在，微软推出了 <strong>WSL2 (Windows Subsystem for Linux 2)</strong> 架构，堪称神来之笔。它直接在 Windows 系统里原生内嵌了一个真实的 Linux 内核，让 Docker 在 Windows 上跑得和在纯 Linux 服务器上一样丝滑。</p>
-<p>本指南将手把手带你避开所有暗雷，完美装上 Docker。</p>
-
-<div class="alert warn">
-    <div class="ic">🚨</div>
-    <div>
-        <span class="tt">课前体检：你的电脑达标了吗？</span>
-        <p>1. 系统版本：必须是 <strong>Windows 10 或 Windows 11</strong>。如果是 Win7，请出门右转重装系统。<br>
-        2. 硬件支持：必须在 BIOS 里开启 <strong>CPU 虚拟化 (Virtualization Technology)</strong>。按 <code>Ctrl+Shift+Esc</code> 打开任务管理器 -&gt; 选择“性能” -&gt; 看看右下角的“虚拟化”是否显示为“已启用”。如果显示“已禁用”，你需要重启电脑狂按 F2/Del 进入主板 BIOS 开启它，否则神仙难救。</p>
-    </div>
+<p>先按文末系统要求核对 Windows 版本以及虚拟化支持。PowerShell 查看 WSL 状态。</p><pre><code>wsl --status
+wsl --version
+wsl -l -v</code></pre><p>未安装 WSL 时可在管理员 PowerShell 中按系统指引执行 <code>wsl --install</code>，按提示重启。已有 WSL 时按需更新。安装官方 Docker Desktop，选择 WSL 2 后端并启动。需要在某个发行版里用 Docker 时，检查对应的 WSL Integration 开关。</p><pre><code>docker version
+docker run --rm hello-world</code></pre>
+<h2>怎样判断做对了</h2><p>Windows 终端能显示 Server。常用 WSL 发行版内也能看到预期引擎。</p>
+<h3>遇到问题时</h3><p>只有 Windows 终端可用时，检查目标发行版是否为 WSL 2，并重新打开它的终端。组织设备先核对允许的后端。</p>
+<details class="docker-extra"><summary>PowerShell 可以运行，WSL 里却找不到命令</summary><p>在 PowerShell 查看发行版和 WSL 版本，再进入你实际使用的 Linux 发行版，检查 <code>command -v docker</code> 与 <code>docker version</code>。</p><pre><code>wsl -l -v
+Get-Command docker -All</code></pre><p>如果目标发行版仍在 WSL 1，先确认迁移计划。WSL 2 环境里未出现客户端，检查 Docker Desktop 对该发行版的集成设置。两个入口各自安装独立引擎会造成镜像、容器和卷列表不一致，先辨别已有安装。</p><p><a href="https://docs.docker.com/desktop/features/wsl/" target="_blank" rel="noopener">核对这项行为的官方说明</a></p></details>
+<p class="src"><a href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener">Docker 官方参考 · Windows：安装 Docker Desktop 并核对 WSL 2</a></p>
+<div class="page-nav">
+<a href="04-core-components.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">命令发到哪台机器：客户端、引擎与仓库</span></a>
+<a href="06-mac-linux-setup.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">macOS 与 Linux：安装后确认服务端</span></a>
 </div>
-
-<h3>步骤一：安装内核基石 —— WSL2</h3>
-
-<p>不要急着去下载 Docker，我们得先把地基打好。打开以<strong>管理员身份运行</strong>的 PowerShell 或者命令提示符 (CMD)，输入这行魔法命令：</p>
-
-<pre><code><span class="bash-cmd">wsl</span> <span class="bash-arg">--install</span>
-</code></pre>
-
-<p>系统会自动开启相关功能，并默认下载一套轻量级的 Ubuntu Linux。安装完成后，<strong>必须重启电脑！必须重启电脑！必须重启电脑！</strong></p>
-<p>重启后，如果你在开始菜单里看到了 Ubuntu 的图标，点开它，设置一个普通的 Linux 账号密码（瞎敲一个自己能记住的就行），这一步就圆满完成了。</p>
-
-<h3>步骤二：请主角登场 —— 安装 Docker Desktop</h3>
-
-<ol>
-    <li>去 Docker 官网 (docker.com) 下载 <strong>Docker Desktop for Windows</strong> 安装包。</li>
-    <li>双击运行，这期间会弹出一个极其关键的界面，其中有一项：<code>Use WSL 2 instead of Hyper-V (recommended)</code>。<strong>务必勾选它！</strong>这决定了你能否拥有极速的体验。</li>
-    <li>一直点 Next，安装完成后，桌面上会出现一只顶着集装箱的小鲸鱼图标。</li>
-    <li>双击启动它。右下角任务栏里的鲸鱼图标会先处于闪烁或橙色状态（代表正在启动），最终变成<strong>绿色或静止</strong>，表示 Engine running，大功告成！</li>
-</ol>
-
-<h3>步骤三：验明正身</h3>
-
-<p>到底装好没有？打开你的终端（PowerShell 或 CMD），敲下以下命令：</p>
-
-<pre><code><span class="bash-comment"># 检查客户端和服务端版本，能输出一大串版本号说明前后端连通了</span>
-<span class="bash-cmd">docker</span> <span class="bash-arg">version</span>
-
-<span class="bash-comment"># 跑一个官方验证镜像</span>
-<span class="bash-cmd">docker</span> <span class="bash-arg">run</span> <span class="bash-str">hello-world</span>
-</code></pre>
-
-<p>如果你在屏幕上看到了一段洋溢着热情的英文 <code>"Hello from Docker! This message shows that your installation appears to be working correctly."</code>，恭喜你，通关成功！</p>
-
-<div class="step-panel">
-    <div class="step-header">🚀 老鸟技巧 (Pro-Tip)：拯救被吃光的 C 盘</div>
-    <div class="step-body">
-        <p>Docker 默认会把拉下来的镜像文件全部塞在 C 盘。时间一长，几十 G 就没了。这谁顶得住？</p>
-        <p>解决方案：在系统用户目录 (<code>C:\Users\你的用户名</code>) 下新建一个名为 <code>.wslconfig</code> 的文件（注意前面有个点）。在里面写入以下内容，用来限制 WSL2 无底洞式的吃内存，并限制它最大使用的核心数：</p>
-        <pre style="margin-top:10px;"><code>[wsl2]
-memory=4GB   # 限制最大使用 4G 内存
-processors=2 # 限制最多使用 2 个 CPU 核心</code></pre>
-        <p>保存后，在终端执行 <code>wsl --shutdown</code> 彻底重启 WSL 服务生效。</p>
-    </div>
-</div>
-
-<div class="trouble-box">
-    <div class="trouble-title">⚠️ 绝望的 Windows 踩坑自救室</div>
-    
-    <div class="trouble-item">
-        <div class="q">Q1: 启动 Docker Desktop 弹窗报错 "WSL 2 installation is incomplete." 怎么办？</div>
-        <div class="a">A: 微软的锅。你的 WSL2 虽然开启了，但内核没有更新到最新。点击报错弹窗里的官方链接，下载 `wsl_update_x64.msi` 安装包，双击装一下，然后重启 Docker 即可。</div>
-    </div>
-    
-    <div class="trouble-item">
-        <div class="q">Q2: 报错 "Hardware assisted virtualization and data execution protection must be enabled in the BIOS"</div>
-        <div class="a">A: 回去仔细看本章开头的红色警告！你的主板 BIOS 没有开启虚拟化支持（VT-x/AMD-V），去百度搜“你的电脑品牌 + 如何在BIOS开启虚拟化”跟着做。</div>
-    </div>
-    
-    <div class="trouble-item">
-        <div class="q">Q3: 为什么我在 CMD 里输入 docker 提示“不是内部或外部命令”？</div>
-        <div class="a">A: 安装程序在配置系统环境变量时翻车了。你需要手动把 `C:\Program Files\Docker\Docker\resources\bin` 加入到你的 Windows 系统的 PATH 环境变量中，然后重启终端。</div>
-    </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="04-core-components.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">04. 图解三剑客架构</span></a>
-  <a href="06-mac-linux-setup.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">06. Mac &amp; Linux 通关密码</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

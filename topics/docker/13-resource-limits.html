@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>13. 资源枷锁：防 OOM 宕机 - Docker 35 级通关专栏</title>
+<title>限制 CPU 和内存，核查异常退出 · Docker 第 13 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,167 +326,78 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item on" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item on" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：容器驾驶 · 第 13 / 35 讲</div>
-  <h1>13. 资源枷锁：防 OOM 宕机</h1>
+<div class="chapter-badge">服务运行与排错 · 13 / 35</div>
+<h1>限制 CPU 和内存，核查异常退出</h1>
+<p><b>本课任务</b>　启动一个有上限的示例服务，查看限制和当前使用量。</p><p><b>适用环境</b>　本机 Docker Engine 或 Docker Desktop，Linux 容器模式。</p>
 
-<div class="step-panel">
-  <div class="step-header">💥 一场由 Java 引起的惨案</div>
-  <div class="step-body">
-    <p>有一次，小明负责维护一台 16GB 内存的服务器，上面跑了几个简单的 Node.js 前端，以及一个刚刚上线的外包 Java 爬虫系统。</p>
-    <p>下午三点，服务器突然报警，接着 SSH 彻底连不上了！小明只能去云控制台强制重启服务器。重启后一看监控，那个 Java 爬虫系统发生了严重的内存泄漏，像一个黑洞一样吞噬了所有的 16GB 内存。Linux 系统的内存防线崩溃，连维持基础通信的 SSH 服务都被操作系统无情杀死了。</p>
-    <p>“明明把它装在 Docker 容器里了，怎么还能把宿主机搞死？”小明百思不得其解。</p>
-  </div>
+<pre><code>docker run -d --name lab-limit --memory 128m --cpus 0.5 nginx:alpine
+docker stats --no-stream lab-limit
+docker inspect --format &quot;{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}&quot; lab-limit</code></pre><p>这里的数字仅供实验。CPU 限额限制可用计算时间，内存上限过低可能导致任务退出。正式参数需要依据预期负载与峰值测试。</p>
+<h2>怎样判断做对了</h2><p>内存上限为 134217728 字节，CPU 配置为 500000000 NanoCPUs，实际使用量可低于上限。</p>
+<h3>遇到问题时</h3><p>退出码 137 只说明收到 SIGKILL。结合 <code>docker inspect --format "{{.State.OOMKilled}}" lab-limit</code>、服务日志与主机事件判断。</p>
+<details class="docker-extra"><summary>128 MB 内存上限为什么仍可能使用交换空间</summary><p>在支持交换空间限制的 Linux 主机上，比较两组启动参数。以下是参数片段，不单独执行。</p><pre><code>--memory 128m --memory-swap 256m
+--memory 128m --memory-swap 128m</code></pre><p>第一组允许内存与交换空间合计 256 MiB，物理内存上限 128 MiB。第二组两值相同，容器不可额外使用交换空间。两种情况都要以宿主支持能力为前提。频繁交换可能明显拉长请求时间。</p><p><a href="https://docs.docker.com/engine/containers/resource_constraints/#--memory-swap-details" target="_blank" rel="noopener">核对这项行为的官方说明</a></p></details>
+<p class="src"><a href="https://docs.docker.com/engine/containers/resource_constraints/" target="_blank" rel="noopener">Docker 官方参考 · 限制 CPU 和内存，核查异常退出</a></p>
+<div class="page-nav">
+<a href="12-logs-detective.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">从日志判断请求有没有到达服务</span></a>
+<a href="14-healthcheck.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">健康检查：区分进程在跑和服务可用</span></a>
 </div>
-
-<h2>一、揭开容器“资源无限”的假象</h2>
-<p>新手常常有一个误区，以为容器就是虚拟机，资源是天然隔离的。<strong>错！</strong></p>
-<p>默认情况下，Docker 容器对资源的索取是<strong>没有任何限制</strong>的！只要宿主机有 100 个 CPU 核心，1TB 的内存，一个失控的容器程序就能把它们全部吃光。这就是为什么在生产环境中，给容器加“资源枷锁”是第一铁律。</p>
-
-<p>Docker 是通过 Linux 内核的 <strong>Cgroups (Control Groups)</strong> 技术来限制资源的。我们可以精准地控制每个容器能用多少内存，多少 CPU。</p>
-
-<h2>二、戴上枷锁：限制内存 (Memory Limits)</h2>
-<p>防 OOM (Out Of Memory) 宕机最关键的就是限制内存。使用 <code>-m</code> 或 <code>--memory</code> 参数：</p>
-
-<pre><code><span class="bash-comment"># 限制这个 Java 容器最多只能使用 512MB 内存</span>
-<span class="bash-cmd">docker run</span> -d --name java-app <span class="bash-arg">-m</span> 512m my-java-image</code></pre>
-
-<p>你可以使用 <code>m</code> (兆字节) 或者 <code>g</code> (吉字节) 作为单位。</p>
-
-<div class="alert note">
-  <span class="ic">🧠</span>
-  <div>
-    <span class="tt">Swap 的隐形陷阱</span>
-    <p>如果你只设置了 <code>-m 512m</code>，Docker 实际上会默认给这个容器分配 512MB 的物理内存，<strong>外加 512MB 的 Swap（虚拟内存）</strong>！这意味着它其实能用 1GB！<br>
-    如果你想让限制极其严格，一点 Swap 都不给它用，你需要同时设置 <code>--memory-swap</code> 等于物理内存大小：<br>
-    <code>--memory 512m --memory-swap 512m</code></p>
-  </div>
-</div>
-
-<h3>超限了会怎样？</h3>
-<p>如果容器里的程序不断吃内存，达到了你设置的 512MB 上限，会发生什么？<br>
-宿主机的 Linux 内核会毫不留情地触发 OOM Killer，直接一刀把这个容器内的进程砍死！<br>
-这时候你去看 <code>docker ps -a</code>，会发现这个容器退出了，状态码是可怕的 <strong>Exited (137)</strong>。只要看到 137，100% 就是因为 OOM 被杀了。</p>
-
-<p>可以用下面这条命令一秒确诊是不是被 OOM 杀死的：</p>
-<pre><code><span class="bash-cmd">docker inspect</span> --format='{{.State.OOMKilled}}' java-app
-<span class="bash-comment"># 如果输出 true，那就是被制裁了。</span></code></pre>
-
-<h2>三、戴上枷锁：限制 CPU (CPU Limits)</h2>
-<p>CPU 的限制通常有两种思路：<strong>绝对限制</strong>和<strong>相对权重</strong>。</p>
-
-<h3>1. 绝对限制 (<code>--cpus</code>)</h3>
-<p>这是最直观的限制方式，明确告诉容器最多能用几个核：</p>
-<pre><code><span class="bash-comment"># 无论宿主机有多少个核，这个容器最多只能用 1.5 个核的算力</span>
-<span class="bash-cmd">docker run</span> -d --name math-app <span class="bash-arg">--cpus</span>="1.5" my-image</code></pre>
-
-<h3>2. 相对权重 (<code>--cpu-shares</code>)</h3>
-<p>这是一种更弹性的玩法。默认每个容器的 shares 值是 1024。如果你有 A 和 B 两个容器，你给 A 设置了 2048，B 保持默认。当系统 CPU 闲置时，大家随便用；但当 CPU 100% 满载，大家抢占资源时，A 能分到的算力将是 B 的两倍！</p>
-<pre><code><span class="bash-cmd">docker run</span> -d --name priority-app <span class="bash-arg">--cpu-shares</span> 2048 my-image</code></pre>
-
-<div class="mermaid-box">
-<div class="mermaid">
-pie title CPU 满载抢占时的资源分配 (--cpu-shares)
-    "App A (权重 2048)" : 66.6
-    "App B (权重 1024)" : 33.3
-</div>
-</div>
-
-<h2>四、实时查看限制效果</h2>
-<p>限制加好了，怎么看有没有生效？祭出 <code>docker stats</code> 命令。你会发现，LIMIT 这一列不再是宿主机的总内存，而是你设置的上限了！</p>
-
-<pre><code>CONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT     MEM %
-a1b2c3d4e5f6   java-app   0.12%     120MiB / 512MiB       23.4%</code></pre>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室</div>
-  
-  <div class="trouble-item">
-    <div class="q">Q1: 我的 Java 程序加了 Docker 内存限制后，疯狂崩溃 (Exit 137)！</div>
-    <div class="a">A: Java 虚拟机 (JVM) 有自己管理内存的机制 (Heap Size)。在老版本的 JDK 8 中，JVM 不知道自己身处容器中，它会读取宿主机的总内存来计算默认 Heap 大小，结果远远超出了 Docker 的限制，直接被杀。解决方案是：给 Java 启动参数加上 <code>-XX:MaxRAMPercentage=75.0</code>，让 JVM 根据容器限制按比例分配合理内存，或者升级到 JDK 11+（已原生适配 Docker）。</div>
-  </div>
-</div>
-
-<div class="alert tip">
-  <span class="ic">🚀</span>
-  <div>
-    <span class="tt">Pro-tip / 老鸟技巧：如何评估合理的 Limit 值？</span>
-    <p>千万不要一开始就凭感觉瞎设限制！标准的姿势是：<br>
-    1. 先不设限制，让程序在测试环境裸奔，跑满压测。<br>
-    2. 观察 <code>docker stats</code> 的峰值数据。<br>
-    3. 在峰值的基础上<strong>上浮 20%~30%</strong>，作为最后的 Limit 值。<br>
-    （如果是 Node.js/Python 这种单线程模型，CPU 设 1 就够；如果是多线程或 Go 程序，根据并发量放大 CPU）。</p>
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="12-logs-detective.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">12. 侦探视角：怎么查日志</span></a>
-  <a href="14-healthcheck.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">14. 健康检查：容器自我把脉</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

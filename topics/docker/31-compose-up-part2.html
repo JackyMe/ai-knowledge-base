@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>31. 终极之战(下)：微服务网络 - Docker 35 级通关专栏</title>
+<title>服务启动太早：等待依赖就绪 · Docker 第 31 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,226 +326,83 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item on" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item on" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：网络与编排 · 第 31 / 35 讲</div>
-  <h1>31. 终极之战(下)：微服务网络</h1>
-
-<p>上一集我们在 Docker Compose 里把 Web 和 Redis 跑起来了，但是我们还少了一个最最核心的家伙——<strong>数据库</strong>！试想一下，哪有现代 Web 应用不用关系型数据库的呢？</p>
-
-<p>今天，我们要完成一块完整的“微服务拼图”：把 PostgreSQL 加进来，组成经典的 <strong>Web + 缓存 + 数据库</strong> 三层架构。准备好，我们要让它们在容器里愉快地“相亲”了！</p>
-
-<h2>一、全局视野：微服务拓扑图</h2>
-
-<p>在我们动手写代码之前，先看看我们将要搭建的架构：</p>
-
-<div class="mermaid-box">
-<pre class="mermaid">flowchart LR
-    User([用户]) --&gt;|访问端口 8080| Web[Web App<br>(Node.js/Python)]
-    Web --&gt;|读写缓存 端口 6379| Redis[(Redis)]
-    Web --&gt;|持久化数据 端口 5432| DB[(PostgreSQL)]
-    DB -.挂载.- Volume[(Docker Volume<br>数据卷)]
-    
-    classDef default fill:#f9f9f9,stroke:#333,stroke-width:2px;
-    classDef app fill:#e1f5fe,stroke:#0288d1;
-    classDef db fill:#e8f5e9,stroke:#2e7d32;
-    class Web app;
-    class Redis,DB,Volume db;
-</pre>
+<div class="chapter-badge">网络与服务编排 · 31 / 35</div>
+<h1>服务启动太早：等待依赖就绪</h1>
+<p><b>本课任务</b>　让一个独立客户端在 Redis 就绪后执行一次检查。</p><p><b>适用环境</b>　Docker Compose v2，独立练习目录，终端执行 docker compose，沿用第 30 课。</p>
+<div class="docker-flow" aria-label="流程示意"><strong>cache 启动</strong><span aria-hidden="true">→</span><strong>健康检查通过</strong><span aria-hidden="true">→</span><strong>probe 发送 PING</strong><span aria-hidden="true">→</span><strong>返回 PONG</strong></div>
+<p>把以下片段插在第 30 课 web 和 cache 服务旁边，保持 probe 与 web 同级，放在顶层 volumes 之前。</p><pre><code>services:
+  probe:
+    image: redis:7-alpine
+    depends_on:
+      cache:
+        condition: service_healthy
+    command: [&quot;redis-cli&quot;, &quot;-h&quot;, &quot;cache&quot;, &quot;ping&quot;]</code></pre><p>示例第一行仅用于标明层级，原文件已有 services 时仅复制从 probe 开始的内容，保留两个前导空格。</p><pre><code>docker compose config --quiet
+docker compose up probe
+docker compose ps -a</code></pre><p>启动时的就绪门槛不负责后续断线恢复。长期使用的客户端还要处理连接断开与重试。结束练习后在当前目录执行 docker compose down，保留命名卷。</p>
+<h2>怎样判断做对了</h2><p>probe 通过服务名访问 cache 并打印 PONG 后正常退出。</p>
+<h3>遇到问题时</h3><p>condition 引用的服务必须有有效健康检查。若显示 unhealthy，先在 cache 内执行对应探测，再查客户端连通性。</p>
+<details class="docker-extra"><summary>为什么复制三份服务会发生端口冲突</summary><p>假设把第 30 课的 web 扩成三个副本，每个副本都要求绑定宿主机 127.0.0.1:8087。先判断哪个资源会冲突。</p><p>每个容器都能独立监听内部 80，但同一个宿主地址和端口无法同时供三个副本绑定。常见做法是让前置代理拥有固定发布端口，后端只使用应用网络，并验证负载分配和实例退出时的行为。等待依赖就绪只解决启动顺序。</p></details>
+<p class="src"><a href="https://docs.docker.com/compose/how-tos/startup-order/" target="_blank" rel="noopener">Docker 官方参考 · 服务启动太早：等待依赖就绪</a></p>
+<div class="page-nav">
+<a href="30-compose-up-part1.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">实战：用 Compose 启动网页和 Redis</span></a>
+<a href="32-env-security.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">分清 .env、容器环境变量与 secrets</span></a>
 </div>
-
-<div class="alert tip">
-  <div class="ic">💡</div>
-  <div>
-    <span class="tt">大白话解说</span>
-    用户只能接触到我们的 Web 服务。而 Redis 和 PostgreSQL 都藏在 Docker Compose 创建的<strong>内部网络</strong>里，只有 Web 兄弟能跟它们通信。同时，为了防止重启后数据库的资料丢失，我们给 PG 挂上了一个数据卷。
-  </div>
-</div>
-
-<h2>二、把大象装进冰箱：完整的 docker-compose.yml</h2>
-
-<p>来看这个完整的编排文件：</p>
-
-<pre><code><span class="bash-comment"># docker-compose.yml</span>
-<span class="bash-cmd">version:</span> <span class="bash-str">"3.8"</span>
-
-<span class="bash-cmd">services:</span>
-  <span class="bash-arg">web:</span>
-    <span class="bash-cmd">build:</span> .
-    <span class="bash-cmd">ports:</span>
-      - <span class="bash-str">"8080:80"</span>
-    <span class="bash-cmd">depends_on:</span>
-      <span class="bash-arg">redis:</span>
-        <span class="bash-cmd">condition:</span> service_started
-      <span class="bash-arg">db:</span>
-        <span class="bash-cmd">condition:</span> service_healthy
-    <span class="bash-cmd">environment:</span>
-      - DB_HOST=db
-      - DB_USER=myuser
-      - DB_PASS=mypassword
-      - REDIS_HOST=redis
-
-  <span class="bash-arg">redis:</span>
-    <span class="bash-cmd">image:</span> <span class="bash-str">redis:alpine</span>
-    <span class="bash-cmd">restart:</span> always
-
-  <span class="bash-arg">db:</span>
-    <span class="bash-cmd">image:</span> <span class="bash-str">postgres:14-alpine</span>
-    <span class="bash-cmd">restart:</span> always
-    <span class="bash-cmd">environment:</span>
-      - POSTGRES_USER=myuser
-      - POSTGRES_PASSWORD=mypassword
-      - POSTGRES_DB=myapp_db
-    <span class="bash-cmd">volumes:</span>
-      - pgdata:/var/lib/postgresql/data
-    <span class="bash-cmd">healthcheck:</span>
-      <span class="bash-cmd">test:</span> [<span class="bash-str">"CMD-SHELL"</span>, <span class="bash-str">"pg_isready -U myuser"</span>]
-      <span class="bash-cmd">interval:</span> 5s
-      <span class="bash-cmd">timeout:</span> 5s
-      <span class="bash-cmd">retries:</span> 5
-
-<span class="bash-comment"># 顶级 volumes 声明</span>
-<span class="bash-cmd">volumes:</span>
-  <span class="bash-arg">pgdata:</span>
-</code></pre>
-
-<div class="step-panel">
-  <div class="step-header">🔍 核心知识点拆解</div>
-  <div class="step-body">
-    <ol>
-      <li><strong>顶层 <code>volumes</code> 声明：</strong>就像你在公司申请了一个固定工位（数据卷 <code>pgdata</code>），然后在 <code>db</code> 服务里告诉大家：“我的电脑放那个工位上”。这样即使你（容器）下班了，第二天来东西还在。</li>
-      <li><strong>传递 <code>environment</code>（环境变量）：</strong>我们在 <code>web</code> 里通过 <code>DB_HOST=db</code> 告诉它数据库是谁（注意这里直接用服务名 <code>db</code> 当域名）。</li>
-      <li><strong>究极保姆 <code>depends_on</code> + <code>healthcheck</code>：</strong>这是很多人的痛点！有时候 Web 启动太快，而数据库还没准备好接收连接，Web 就会报错崩溃。这里我们给 <code>db</code> 加了一个健康检查（用 <code>pg_isready</code> 命令），然后在 <code>web</code> 里面写 <code>condition: service_healthy</code>，意思是：“等数据库兄弟彻底醒了，Web 你再起飞！”这种 <strong>Wait-for-it 模式</strong>极其优雅。</li>
-    </ol>
-  </div>
-</div>
-
-<h2>三、启动与巡检实战</h2>
-
-<p>准备好文件后，我们一键起飞并缩放实例：</p>
-
-<pre><code><span class="bash-comment"># 以后台模式启动，并且把 web 服务横向扩展到 3 个实例（仅做演示，需去掉 ports 绑定冲突）</span>
-$ <span class="bash-cmd">docker compose</span> up -d --scale web=3
-
-<span class="bash-comment"># 查看运行状态</span>
-$ <span class="bash-cmd">docker compose</span> ps
-</code></pre>
-
-<p>逼真的 <code>ps</code> 输出长这样：</p>
-<pre><code>NAME                IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
-myapp-db-1          postgres:14-alpine     "docker-entrypoint.s…"   db        2 minutes ago    Up 2 minutes (healthy)    5432/tcp
-myapp-redis-1       redis:alpine           "docker-entrypoint.s…"   redis     2 minutes ago    Up 2 minutes              6379/tcp
-myapp-web-1         myapp-web              "node index.js"          web       2 minutes ago    Up 2 minutes              0.0.0.0:8080-&gt;80/tcp
-myapp-web-2         myapp-web              "node index.js"          web       2 minutes ago    Up 2 minutes              0.0.0.0:8081-&gt;80/tcp
-myapp-web-3         myapp-web              "node index.js"          web       2 minutes ago    Up 2 minutes              0.0.0.0:8082-&gt;80/tcp
-</code></pre>
-
-<p>看，<code>STATUS</code> 那一列，数据库清清楚楚写着 <code>(healthy)</code>，强迫症狂喜。</p>
-<p>我们还可以用 <code>docker compose exec db psql -U myuser</code> 直接钻进数据库里看数据，跟之前的命令一模一样，只是加了 <code>compose</code> 前缀而已！</p>
-
-<h2>四、覆盖配置：本地开发的“小灶”</h2>
-
-<p>如果在生产环境和本地开发环境，你想用不同的配置怎么办？你不需要写两个完全独立的 <code>yml</code> 文件。Docker Compose 默认会读取 <code>docker-compose.override.yml</code>！</p>
-<p>比如在 <code>override.yml</code> 里，你可以把本地的代码目录挂载进去：</p>
-<pre><code><span class="bash-comment"># docker-compose.override.yml</span>
-<span class="bash-cmd">services:</span>
-  <span class="bash-arg">web:</span>
-    <span class="bash-cmd">volumes:</span>
-      - .:/app
-    <span class="bash-cmd">environment:</span>
-      - NODE_ENV=development
-</code></pre>
-<p>当你执行 <code>docker compose up</code> 时，它会自动把基础版和 override 版合并，绝杀！</p>
-
-<div class="alert warn">
-  <div class="ic">⚠️</div>
-  <div>
-    <span class="tt">删库跑路警告</span>
-    当你执行 <code>docker compose down</code> 时，只会删除容器和网络。如果你带上了 <code>-v</code> 参数：<code>docker compose down -v</code>，<strong>它连挂载的 Volume 数据卷也会一起干掉！</strong> 数据库里的数据瞬间灰飞烟灭，执行前请三思！
-  </div>
-</div>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q1: Web 启动时报错 "Connection refused" 连不上数据库？</div>
-    <div class="a">最常见的问题！虽然你写了 <code>depends_on: db</code>，但默认它只等 db 容器“启动”，不管里面的 Postgres 进程有没有初始化完。解决办法就是像上面的代码一样，加上 <code>healthcheck</code> 和 <code>condition: service_healthy</code>。</div>
-  </div>
-  <div class="trouble-item">
-    <div class="q">Q2: 数据卷提示 Permission denied？</div>
-    <div class="a">这通常发生在数据库容器内。Postgres 内部是以 <code>postgres</code> 用户运行的，如果挂载的本地目录权限属于 root，就会报错。如果是 Docker 命名数据卷（如上文），Docker 会自动处理。如果是绑定挂载（Bind Mount），你需要 <code>chown</code> 调整宿主机的目录权限。</div>
-  </div>
-</div>
-
-<p><strong>老鸟技巧 (Pro-tip)：</strong>不要在 <code>docker-compose.yml</code> 里写死密码明文，这会让你在同事面前显得非常业余。那密码存哪？下一章，我们讲神器的 <code>.env</code> 文件！</p>
-  
-  <div class="page-nav">
-  <a href="30-compose-up-part1.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">30. 终极之战(上)：Web+缓存</span></a>
-  <a href="32-env-security.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">32. 护城河：.env 保护密码</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

@@ -229,13 +229,6 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   </div>
 </div>
 
-<div class="stats">
-  <div class="stat"><b>1.09%</b><span>Play Crash Rate Red Line: Exceeding Reduces Global Visibility (Official Threshold)</span></div>
-  <div class="stat"><b>0.47%</b><span>Play ANR Rate Red Line; Per-Device Red Line is 8%</span></div>
-  <div class="stat"><b>5 Seconds</b><span>Input Event Unresponsive means ANR—The Main Thread's Deadline</span></div>
-  <div class="stat"><b>5-Step Method</b><span>Symptom→Locate→Attribute→Cure→Prevent, The Article's Skeleton</span></div>
-</div>
-
 <section id="overview">
 <div class="sec-tag">Basics 00</div>
 <h2>Overview & Methodology</h2>
@@ -252,7 +245,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <div class="callout note"><b class="t">Most Common Novice Misjudgment</b>A "crash without a crash log" is mostly not a Crash: it's either a Native crash (check tombstone) or the system killed the process (check ExitInfo). Categorize first, then debug—using the wrong map wastes all effort.</div>
 
 <h3 data-reveal>Why It Must Be Fixed: The Platform's Hard Red Lines</h3>
-<p>Google Play's Android Vitals defines "bad behavior thresholds": <strong>user-perceived crash rate ≥1.09%</strong> or <strong>user-perceived ANR rate ≥0.47%</strong> (all devices). Exceeding this means the app will be <strong>downranked across the entire store</strong>; if ≥8% on any single device model, that model is downranked and a warning may appear on the store page. Stability is not technical cleanliness, it's a traffic issue.</p>
+<p>For user-perceived crashes and ANRs, the overall thresholds are 1.09% and 0.47%. The per-phone-model threshold is 8% for each. Watch models use 4% and 5% respectively. Exceeding a threshold may affect visibility. <a href="https://developer.android.com/google/play/vitals">Android vitals</a></p>
 
 <h3 data-reveal>The Five-Step Methodology</h3>
 <ol class="steps">
@@ -290,9 +283,9 @@ java.lang.NullPointerException:                          <span class="c">← ②
   at com.example.app.OrderDetail.bind(OrderDetail.kt:87) <span class="c">← ④ First Scene: top frame with your package name</span>
   at com.example.app.OrderAdapter.onBindViewHolder(OrderAdapter.kt:42)
   at androidx.recyclerview.widget.RecyclerView...        <span class="c">← Framework frames: usually just "passing through"</span>
-Caused by: ...                                           <span class="c">← With a Caused by chain, the root cause is at the very bottom!</span></code></pre>
+Caused by: ...</code></pre>
 <ul>
-  <li><strong>Reading Order</strong>: Check exception type & message → Scan down for the <strong>first frame in your package</strong> → Follow any <code>Caused by</code> chain to the bottom for the root cause;</li>
+  <li>Trace the exception chain, then check the first relevant application frame and the inputs that reached it.</li>
   <li><strong>Deobfuscation</strong>: If production stacks show <code>a.b.c(Unknown Source)</code>, use R8's mapping.txt to deobfuscate: <code>retrace mapping.txt stacktrace.txt</code> (mapping files for every release must be archived!);</li>
   <li><strong>Three Axes for Gathering Evidence</strong>: <code>adb logcat -b crash</code> shows only the crash buffer; <code>adb logcat --pid $(adb shell pidof -s package_name)</code> isolates your process; if missed, pull post-mortem via <code>adb bugreport</code> (see Chapter 07).</li>
 </ul>

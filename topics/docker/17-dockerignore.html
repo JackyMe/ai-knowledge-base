@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>17. .dockerignore 避坑指南 - Docker 35 级通关专栏</title>
+<title>用 .dockerignore 缩小构建上下文 · Docker 第 17 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,181 +326,83 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item on" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item on" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：镜像定制 · 第 17 / 35 讲</div>
-  <h1>第17集：.dockerignore 避坑指南</h1>
-<p>我们来讲个鬼故事：小明进公司的第一天，自信满满地敲下 <code>docker build -t myapp .</code>，然后去倒了杯水。回来一看，命令行还在疯狂滚动，终端提示：<code>Sending build context to Docker daemon  12.5GB</code>。小明傻眼了：“我这项目代码才 5 兆啊，怎么传了 12 个 G？”</p>
-<p>经过排查，原来他本地有一个装满小电影的 <code>temp/</code> 目录和 10GB 臃肿的 <code>node_modules</code>，全被 Docker 吸进去了！这就是没有 <code>.dockerignore</code> 的惨痛代价。</p>
+<div class="chapter-badge">制作与优化镜像 · 17 / 35</div>
+<h1>用 .dockerignore 缩小构建上下文</h1>
+<p><b>本课任务</b>　只把构建需要的文件交给构建器。</p><p><b>适用环境</b>　本地练习目录，Docker Build 可用，Linux 容器模式。</p>
 
-<h2>1. 什么是 Build Context（构建上下文）？</h2>
-<p>当你执行 <code>docker build -t xxx .</code> 时，那个点 <code>.</code> 指的就是上下文目录。因为 Docker 是由 C/S 架构组成的（你敲命令的 CLI 是客户端，真正在跑的 Docker 引擎是服务端），客户端在开始构建前，会把这整个目录打包，发送给 Docker 引擎。</p>
-<p>如果你不加限制，它就会把 <code>.git</code> 历史、本地测试产生的海量日志、巨大的依赖文件夹全送过去，导致：</p>
-<ol>
-  <li><strong>慢：</strong> 发送几十 GB 数据要半天。</li>
-  <li><strong>大：</strong> 打出来的镜像变成了巨无霸。</li>
-  <li><strong>险：</strong> 一不小心把包含密码的 <code>.env</code> 文件打进镜像，传到公网，底裤都被看穿。</li>
-</ol>
-
-<h2>2. 救星驾到：.dockerignore</h2>
-<p>它的用法和 Git 里的 <code>.gitignore</code> 一模一样。只要在 Dockerfile 同级目录下新建一个 <code>.dockerignore</code> 文件，把不要的东西写进去即可。</p>
-
-<div class="step-panel">
-  <div class="step-header">📝 各大语言的 .dockerignore 满分模板</div>
-  <div class="step-body">
-    <h3>🟢 Node.js / 前端项目</h3>
-<pre>node_modules/
-npm-debug.log
-yarn-error.log
-dist/
-build/
+<p>在构建上下文根目录创建 .dockerignore，以下是适用于简单静态站点的起点。</p><pre><code>.git
 .env
-.git/
-.vscode/
-</pre>
-    
-    <h3>🐍 Python 项目</h3>
-<pre>__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.pytest_cache/
-.env
-.git/
-</pre>
-
-    <h3>☕ Java 项目</h3>
-<pre>target/
-*.class
-.mvn/
-.idea/
+.env.*
+node_modules
 *.log
-.git/
-</pre>
-  </div>
+tmp/</code></pre><p>镜像中只需要静态页面时，显式 COPY index.html 比 COPY . 更容易复核。如果构建依赖 dist 目录，就不要把它误排除。需要保留脱敏的 .env.example 时，最后单独加一行 <code>!.env.example</code>。</p>
+<h2>怎样判断做对了</h2><p>构建日志中能看到上下文传输步骤，真正依赖的文件仍在，目标镜像只含所需站点内容。</p>
+<h3>遇到问题时</h3><p>排除规则误伤时核对大小写和匹配顺序。构建所需的凭据使用专门的构建密钥机制。</p>
+<details class="docker-extra"><summary>检查一条排除规则是否真的生效</summary><p>在全新实验目录准备两个普通文件 public.txt 和 internal.txt，内容都用虚构数据。在 .dockerignore 加入 internal.txt，再把下方内容保存为 Dockerfile。</p><pre><code>FROM alpine:3
+WORKDIR /demo
+COPY . .
+RUN test -f public.txt &amp;&amp; test ! -e internal.txt</code></pre><p>执行 <code>docker build -t lab-ignore:test .</code> 应通过。只移除排除规则，再次构建，最后一步应失败。这个变式用文件是否存在作判断，避免凭镜像体积猜测排除效果。完成后恢复规则。</p></details>
+<p class="src"><a href="https://docs.docker.com/build/concepts/context/#dockerignore-files" target="_blank" rel="noopener">Docker 官方参考 · 用 .dockerignore 缩小构建上下文</a></p>
+<div class="page-nav">
+<a href="16-dockerfile-syntax.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a href="18-build-practice.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">实战：把静态网页打包成可访问的镜像</span></a>
 </div>
-
-<h2>3. 语法解析：通配符与取反</h2>
-<p>里面支持简单的正则匹配：</p>
-<ul>
-  <li><code>*.log</code>：忽略所有 <code>.log</code> 结尾的文件。</li>
-  <li><code>temp?</code>：忽略 <code>temp1</code>、<code>tempa</code>，问号匹配单个字符。</li>
-  <li><code>**/*.md</code>：忽略任意层级目录下的 markdown 文件。</li>
-  <li><code>!README.md</code>：<strong>感叹号表示取反（白名单）</strong>。即使前面忽略了所有的 <code>*.md</code>，加上这一句，README.md 依然会被保留。</li>
-  <li><code># 这是一行注释</code>：井号开头是注释。</li>
-</ul>
-
-<h2>4. 见证奇迹的时刻：Before &amp; After</h2>
-<div class="alert note">
-  <span class="ic">📊</span>
-  <div>
-    <span class="tt">加入前：</span>
-    <pre>$ docker build -t bad-app .
-Sending build context to Docker daemon  850.5MB
-Step 1/5 : FROM node:24
-...
-(耗时 45 秒)</pre>
-    
-    <span class="tt">加入后：</span>
-    <pre>$ docker build -t good-app .
-Sending build context to Docker daemon  2.15MB
-Step 1/5 : FROM node:24
-...
-(耗时 2 秒)</pre>
-  </div>
-</div>
-
-<div class="alert tip">
-  <span class="ic">💡</span>
-  <div>
-    <span class="tt">老鸟技巧 (Pro-Tip)：强制不使用缓存</span>
-    <p>有时候你明明修改了代码，但 Docker 觉得文件没变，使用了缓存，导致你的改动没生效。除了排查 <code>.dockerignore</code>，你可以在构建时加上 <code>--no-cache</code> 参数强制重新拉取/编译所有东西：<br>
-    <code>docker build --no-cache -t myapp .</code></p>
-  </div>
-</div>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚨 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q1: 为什么提示 `COPY failed: file not found`？</div>
-    <div class="a">A: 99% 的可能性是你把需要的文件写进 <code>.dockerignore</code> 里了！比如你在 Dockerfile 里写了 <code>COPY config/setting.json .</code>，但在忽略文件里写了 <code>config/</code>。此时上下文里根本没有这个文件，Docker 找不着自然会报错。</div>
-  </div>
-  <div class="trouble-item">
-    <div class="q">Q2: 为什么我的 .env 里的数据库密码泄露了？</div>
-    <div class="a">A: 你在 <code>COPY . .</code> 的时候，把 <code>.env</code> 文件也拷贝进镜像里了，并且推到了 Docker Hub 上。别人只要 pull 下来，启动容器或者查看镜像内容，密码就一览无余。<strong>务必把包含机密的本地配置文件加入 .dockerignore！</strong>运行时的配置应该通过环境变量 <code>-e</code> 或者后面讲的配置中心传入。</div>
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="16-dockerfile-syntax.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">16. 语法大扫盲</span></a>
-  <a href="18-build-practice.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">18. 实战打包 Web 项目</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

@@ -6,10 +6,11 @@
 
 ## 内容与使用
 
-7 类目录、18 个主题、每种语言 55 个 HTML 文件（含 1 个旧配置地址的跳转页）；中文 306 个章节入口，英文/韩文 329 个、日文 333 个（含日文补充检查章节）。其中 Docker 包含 35 课。首页支持主题筛选、章节展开、全文搜索、快捷键与继续阅读；文章提供目录、分页、深色模式和可滚动表格。
+8 类目录、19 个主题、每种语言 56 个 HTML 文件（含 1 个旧配置地址的跳转页）；中文 317 个章节入口，英文/韩文 340 个、日文 344 个（含日文补充检查章节）。其中 Docker 包含 35 课。首页支持主题筛选、章节展开、全文搜索、快捷键与继续阅读；文章提供目录、分页、深色模式和可滚动表格。
 
 | 分类 | 主题 |
 | --- | --- |
+| 办公与学习 | 11 项带材料、示例答案、纠错与自测的练习 |
 | AI 入门与方法 | AI 入门、提示词与上下文、能力拓展 |
 | 编程工具与模型 | Claude Code、Codex、Google AI、Antigravity、Grok |
 | 设计与创作 | Pencil 文档、Pencil × Claude Code、UI 协作、GPT 图像 |
@@ -23,6 +24,8 @@ Codex / Claude Code 中文主题已于 2026-10-23 全面重构，现共 64 个�
 [本次重构与维护说明](docs/learning-guides-rebuild-2026-10-23.md)。正文来源为 `content/learning-guides/*.json`，使用 `python3 scripts/build-learning-guides.py` 生成页面与中文注册表，再运行搜索索引生成脚本。不要直接修改生成后的两份中文 HTML。
 
 内容包括官方资料摘要和方法示例。产品版本、费用与账号权限应以相应官方页面和实际环境为准；不能把示例视为所有环境都已实测。
+
+工作坊练习和界面文案在 `content/workshop/`，各语言共用章节 ID。运行 `python3 scripts/build-workshop.py` 生成页面、首页目录和练习 CSV。首页的 7 条学习路线使用各语言注册表里的 PATHS，路线上下文随 URL 传递。
 
 ## 本地运行
 
@@ -46,6 +49,7 @@ npm run dev -- --listen 4173
 
 ```sh
 python3 scripts/build-learning-guides.py
+python3 scripts/build-workshop.py
 python3 scripts/build-search-index.py
 python3 scripts/build-sitemap.py
 python3 scripts/check_content_structure.py
@@ -69,6 +73,7 @@ git diff --check
 # With a local server on port 4173 and Playwright available
 node scripts/check_navigation.cjs
 node scripts/check-learning-guides.cjs
+node scripts/check-workshop.cjs
 node scripts/check_language_routes.cjs
 node scripts/check_site_layout.cjs
 LAYOUT_BROWSER=firefox node scripts/check_site_layout.cjs

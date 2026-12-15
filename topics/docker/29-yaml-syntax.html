@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>29. YAML 语法速成班 - Docker 35 级通关专栏</title>
+<title>YAML 缩进、列表和变量怎么验 · Docker 第 29 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,178 +326,82 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item on" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item on" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：网络与编排 · 第 29 / 35 讲</div>
-  <h1>29. YAML 语法速成班：缩进的艺术</h1>
+<div class="chapter-badge">网络与服务编排 · 29 / 35</div>
+<h1>YAML 缩进、列表和变量怎么验</h1>
+<p><b>本课任务</b>　在启动容器前发现配置错误。</p><p><b>适用环境</b>　Docker Compose v2，独立练习目录，终端执行 docker compose。</p>
 
-<p>既然决定用 Compose，那咱们就绕不开它的配置文件格式：<strong>YAML</strong>。很多初学者刚接触 YAML 会被它搞崩溃，今天咱们就花 5 分钟，把 YAML 的底裤看穿。</p>
-
-<h2>一、为什么选 YAML？</h2>
-
-<p>YAML 全称是 "YAML Ain't Markup Language" (YAML 不是一种标记语言)。它被设计出来的首要目标是：<strong>对人类极其友好</strong>。</p>
-
-<p>同样是描述一个服务器配置，如果用 JSON 写，满屏幕都是大括号 <code>{}</code> 和双引号 <code>""</code>，还要担心最后一个逗号引发的血案。而 YAML，抛弃了所有这些噪音，靠什么来表达层级？<strong>靠空格缩进！</strong></p>
-
-<h2>二、核心语法三大铁律</h2>
-
-<div class="step-panel">
-  <div class="step-header">铁律 1：缩进必须用空格，绝对不能用 Tab！</div>
-  <div class="step-body">
-    <p>这绝对是 YAML 最大的坑，没有之一。如果你在不同行混用了空格和 Tab 键，解释器立刻原地爆炸。</p>
-    <p><strong>最佳实践：</strong> 在你的 VS Code/IDE 里，把 Tab 键设置为转换成 2 个空格。不管多少层嵌套，每次缩进都雷打不动地用 <strong>2 个空格</strong>。</p>
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">铁律 2：键值对的冒号后面必须有空格！</div>
-  <div class="step-body">
-    <pre><span class="bash-comment"># ❌ 错误写法 (冒号后没空格)</span>
-image:nginx:latest
-
-<span class="bash-comment"># ✅ 正确写法</span>
-image: nginx:latest</pre>
-  </div>
-</div>
-
-<div class="step-panel">
-  <div class="step-header">铁律 3：列表项用短横线加空格表示</div>
-  <div class="step-body">
-    <p>在 JSON 里的数组 <code>["80:80", "443:443"]</code>，在 YAML 里就长这样：</p>
-    <pre>ports:
-  - "80:80"
-  - "443:443"</pre>
-  </div>
-</div>
-
-<h2>三、实战对比：从 JSON 到 YAML</h2>
-
-<p>我们用一个包含嵌套结构和列表的例子，左右互搏一下，你就秒懂了：</p>
-
-<div style="display:flex; gap:20px; margin-bottom:20px;">
-  <div style="flex:1;">
-    <h3 style="margin-top:0">🤮 繁琐的 JSON</h3>
-    <pre style="margin-top:0">{
-  "services": {
-    "web": {
-      "image": "nginx",
-      "ports": [
-        "80:80"
-      ],
-      "environment": {
-        "DEBUG": true
-      }
-    }
-  }
-}</pre>
-  </div>
-  <div style="flex:1;">
-    <h3 style="margin-top:0">😍 清爽的 YAML</h3>
-    <pre style="margin-top:0">services:
+<pre><code>services:
   web:
-    image: nginx
+    image: nginx:alpine
     ports:
-      - "80:80"
+      - &quot;127.0.0.1:${LAB_PORT:-8086}:80&quot;
     environment:
-      DEBUG: true</pre>
-  </div>
+      DEMO_FLAG: &quot;yes&quot;</code></pre><p>services 下是服务名，web 下是服务设置。用空格缩进，列表项用短横线，端口映射和容易被误解的字符串加引号。LAB_PORT 未设或为空时使用 8086。</p><pre><code>docker compose config --quiet</code></pre>
+<h2>怎样判断做对了</h2><p>命令成功退出。只含练习配置时也可用 docker compose config 查看解析结果，确认端口和字符串。</p>
+<h3>遇到问题时</h3><p>格式正确仍可能端口被占用或应用无法启动。检查输出前留意配置可能包含展开后的敏感值。</p>
+<details class="docker-extra"><summary>同一个变量在终端和 .env 中都存在，哪个生效</summary><p>在 Bash 下使用本课文件，保持 .env 不变，仅对一条命令临时传入端口。以下仅适用于练习配置。</p><pre><code>LAB_PORT=9090 docker compose config
+docker compose config</code></pre><p>第一条应显示宿主端口 9090。第二条回到外层 shell 变量、.env 里的值或文件中定义的默认值。若两次一样，先查当前终端是否已导出同名变量。变量替换来源和最终容器环境是两个检查点。</p><p><a href="https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/" target="_blank" rel="noopener">核对这项行为的官方说明</a></p></details>
+<p class="src"><a href="https://docs.docker.com/reference/cli/docker/compose/config/" target="_blank" rel="noopener">Docker 官方参考 · YAML 缩进、列表和变量怎么验</a></p>
+<div class="page-nav">
+<a href="28-why-compose.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">把一条 run 命令转成 Compose</span></a>
+<a href="30-compose-up-part1.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">实战：用 Compose 启动网页和 Redis</span></a>
 </div>
-
-<h2>四、字符串和布尔值的潜规则</h2>
-
-<ul>
-  <li><strong>字符串一般不用加引号。</strong> 除非内容里包含了特殊字符（比如冒号、星号）。</li>
-  <li><strong>端口号最好加上双引号。</strong> 比如写 <code>- 80:80</code> 在 YAML 规范里可能被错误解析成六十进制的数字，所以我们总是习惯写成 <code>- "80:80"</code>，安全第一。</li>
-  <li><strong>布尔值不仅有 true/false。</strong> 在旧版 YAML 中，<code>yes/no</code>, <code>on/off</code> 也是布尔值。为了防止歧义，咱们统一只用小写的 <code>true</code> 和 <code>false</code>。</li>
-</ul>
-
-<div class="alert tip">
-  <span class="ic">💡</span>
-  <div>
-    <span class="tt">老鸟技巧：多行字符串</span>
-    如果你有一大段文本（比如一段启动脚本）要放在 YAML 里，可以用 <code>|</code> 符号保留换行格式：
-    <pre>script: |
-  echo "开始执行..."
-  npm install
-  npm start</pre>
-  </div>
-</div>
-
-<div class="trouble-box">
-  <div class="trouble-title">⚠️ 踩坑自救室</div>
-  <div class="trouble-item">
-    <div class="q">Q: 报错 "mapping values are not allowed here" 这是啥意思？</div>
-    <div class="a">A: 99.9% 是因为你的缩进没对齐，或者漏了冒号后面的空格。YAML 解释器迷失在了缩进里。请打开编辑器的“显示不可见字符”功能，仔细检查空格的数量是否每一层都是对齐的。</div>
-  </div>
-</div>
-  
-  <div class="page-nav">
-  <a href="28-why-compose.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">28. 为什么需要 Compose？</span></a>
-  <a href="30-compose-up-part1.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">30. 终极之战(上)：Web+缓存</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

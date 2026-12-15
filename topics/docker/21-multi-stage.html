@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>21. 终极瘦身：多阶段构建 - Docker 35 级通关专栏</title>
+<title>多阶段构建：只带运行需要的文件 · Docker 第 21 课</title>
 <style>
 :root {
   --accent: #0284c7;
@@ -283,12 +283,20 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
+
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<style>
+.docker-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.docker-flow strong{padding:10px 14px;color:var(--accent);background:var(--bg-side);border:1px solid var(--border);border-radius:8px;font-size:14px}
+.main-wrap table{width:100%;border-collapse:collapse}
+.main-wrap th,.main-wrap td{text-align:left;padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.main-wrap .src{font-size:14px}
+.docker-extra{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:24px 0}
+.docker-extra summary{font-size:15px;font-weight:650;color:var(--accent);line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
+.docker-extra p{margin:14px 0 4px}
+.docker-extra pre{max-width:100%;overflow:auto}
+</style>
 </head>
 <body>
 
@@ -299,8 +307,8 @@ pre:hover .copy-btn { opacity: 1; }
     <button class="menu-toggle" id="menuToggle" aria-label="切换目录">☰</button>
     <a href="01-intro.html" class="logo">
       <div class="logo-icon">🐳</div>
-      <span>Docker 35 级通关专栏</span>
-      <span class="logo-badge">干货图解版</span>
+      <span>Docker 操作指南</span>
+      <span class="logo-badge">35 课</span>
     </a>
   </div>
   <div class="topbar-right">
@@ -318,195 +326,77 @@ pre:hover .copy-btn { opacity: 1; }
 
 <aside class="sidebar" id="sidebar">
   <div class="side-search-box">
-    <input type="text" class="side-search-input" id="sideSearch" placeholder="🔍 快速过滤 35 章节..." autocomplete="off">
+    <input type="text" class="side-search-input" id="sideSearch" placeholder="搜索 35 课…" autocomplete="off">
     <span class="side-search-icon">⌘K</span>
   </div>
-  <div class="nav-group">
-  <div class="nav-group-title">💡 第一阶段：概念破冰</div>
-  <a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>楔子：小明的世纪难题</span></a>
-  <a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>用“搬家”讲透 Docker</span></a>
-  <a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>降维打击：VM vs 容器</span></a>
-  <a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>图解三剑客架构</span></a>
+  <div class="nav-group"><div class="nav-group-title">选对运行环境</div>
+<a class="nav-item" href="01-intro.html"><span class="n">01.</span><span>第一次用 Docker：跑通最小练习</span></a>
+<a class="nav-item" href="02-what-is-docker.html"><span class="n">02.</span><span>镜像和容器分别保存了什么</span></a>
+<a class="nav-item" href="03-vm-vs-container.html"><span class="n">03.</span><span>需要虚拟机，还是只用容器</span></a>
+<a class="nav-item" href="04-core-components.html"><span class="n">04.</span><span>命令发到哪台机器：客户端、引擎与仓库</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛠️ 第二阶段：环境搭建</div>
-  <a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows 玩家避坑指南</span></a>
-  <a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>Mac &amp; Linux 通关密码</span></a>
-  <a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>换源提速：告别蜗牛网速</span></a>
-  <a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>第一行魔法背后的秘密</span></a>
+<div class="nav-group"><div class="nav-group-title">安装与首次运行</div>
+<a class="nav-item" href="05-windows-setup.html"><span class="n">05.</span><span>Windows：安装 Docker Desktop 并核对 WSL 2</span></a>
+<a class="nav-item" href="06-mac-linux-setup.html"><span class="n">06.</span><span>macOS 与 Linux：安装后确认服务端</span></a>
+<a class="nav-item" href="07-registry-mirror.html"><span class="n">07.</span><span>拉取镜像失败：区分网络、仓库与登录</span></a>
+<a class="nav-item" href="08-hello-world.html"><span class="n">08.</span><span>hello-world 打印后退出，怎样确认成功</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🚀 第三阶段：容器驾驶</div>
-  <a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>后台跑一个 Nginx 网站</span></a>
-  <a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>掌控生杀大权 (状态机)</span></a>
-  <a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>破门而入：钻进容器内部</span></a>
-  <a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>侦探视角：怎么查日志</span></a>
-  <a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>资源枷锁：防 OOM 宕机</span></a>
-  <a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：容器自我把脉</span></a>
+<div class="nav-group"><div class="nav-group-title">服务运行与排错</div>
+<a class="nav-item" href="09-run-detached.html"><span class="n">09.</span><span>把 Nginx 只发布到本机 8080 端口</span></a>
+<a class="nav-item" href="10-lifecycle-cmds.html"><span class="n">10.</span><span>停止、重启与删除：保留哪些状态</span></a>
+<a class="nav-item" href="11-exec-into.html"><span class="n">11.</span><span>进入运行中的容器，检查配置与进程</span></a>
+<a class="nav-item" href="12-logs-detective.html"><span class="n">12.</span><span>从日志判断请求有没有到达服务</span></a>
+<a class="nav-item" href="13-resource-limits.html"><span class="n">13.</span><span>限制 CPU 和内存，核查异常退出</span></a>
+<a class="nav-item" href="14-healthcheck.html"><span class="n">14.</span><span>健康检查：区分进程在跑和服务可用</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">📦 第四阶段：镜像定制</div>
-  <a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>告别人工配环境</span></a>
-  <a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>语法大扫盲</span></a>
-  <a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>.dockerignore 避坑指南</span></a>
-  <a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战打包 Web 项目</span></a>
-  <a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>图解：分层缓存魔法</span></a>
-  <a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>优雅上线 Vue/React</span></a>
-  <a class="nav-item on" href="21-multi-stage.html"><span class="n">21.</span><span>终极瘦身：多阶段构建</span></a>
+<div class="nav-group"><div class="nav-group-title">制作与优化镜像</div>
+<a class="nav-item" href="15-why-dockerfile.html"><span class="n">15.</span><span>为什么把安装步骤写进 Dockerfile</span></a>
+<a class="nav-item" href="16-dockerfile-syntax.html"><span class="n">16.</span><span>读懂 FROM、COPY、RUN 和 CMD</span></a>
+<a class="nav-item" href="17-dockerignore.html"><span class="n">17.</span><span>用 .dockerignore 缩小构建上下文</span></a>
+<a class="nav-item" href="18-build-practice.html"><span class="n">18.</span><span>实战：把静态网页打包成可访问的镜像</span></a>
+<a class="nav-item" href="19-layer-caching.html"><span class="n">19.</span><span>构建慢：先看哪一层失去缓存</span></a>
+<a class="nav-item" href="20-frontend-deploy.html"><span class="n">20.</span><span>部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a class="nav-item on" href="21-multi-stage.html"><span class="n">21.</span><span>多阶段构建：只带运行需要的文件</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">💾 第五阶段：数据持久化</div>
-  <a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>短命容器与消失的数据</span></a>
-  <a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>终极保命符：数据卷 Volumes</span></a>
-  <a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>开发神技：绑定挂载</span></a>
-  <a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>保险箱搬家：数据备份</span></a>
+<div class="nav-group"><div class="nav-group-title">数据存储与恢复</div>
+<a class="nav-item" href="22-ephemeral-data.html"><span class="n">22.</span><span>停止和删除容器，数据分别会怎样</span></a>
+<a class="nav-item" href="23-volumes.html"><span class="n">23.</span><span>用命名卷跨容器保留数据</span></a>
+<a class="nav-item" href="24-bind-mounts.html"><span class="n">24.</span><span>绑定宿主目录，修改网页后立即预览</span></a>
+<a class="nav-item" href="25-volume-backup.html"><span class="n">25.</span><span>卷备份：先恢复到新卷再验证</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🌐 第六阶段：网络与编排</div>
-  <a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>网络探秘：Bridge 与 Host</span></a>
-  <a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>容器相亲记：告别 IP</span></a>
-  <a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>为什么需要 Compose？</span></a>
-  <a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 语法速成班</span></a>
-  <a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>终极之战(上)：Web+缓存</span></a>
-  <a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>终极之战(下)：微服务网络</span></a>
+<div class="nav-group"><div class="nav-group-title">网络与服务编排</div>
+<a class="nav-item" href="26-network-types.html"><span class="n">26.</span><span>Bridge 和 Host 网络怎样选</span></a>
+<a class="nav-item" href="27-container-network.html"><span class="n">27.</span><span>用服务名互访，避免写死容器 IP</span></a>
+<a class="nav-item" href="28-why-compose.html"><span class="n">28.</span><span>把一条 run 命令转成 Compose</span></a>
+<a class="nav-item" href="29-yaml-syntax.html"><span class="n">29.</span><span>YAML 缩进、列表和变量怎么验</span></a>
+<a class="nav-item" href="30-compose-up-part1.html"><span class="n">30.</span><span>实战：用 Compose 启动网页和 Redis</span></a>
+<a class="nav-item" href="31-compose-up-part2.html"><span class="n">31.</span><span>服务启动太早：等待依赖就绪</span></a>
 </div>
-<div class="nav-group">
-  <div class="nav-group-title">🛡️ 第七阶段：安全与生产</div>
-  <a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>护城河：.env 保护密码</span></a>
-  <a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>空间大扫除</span></a>
-  <a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>毕业红线：绝不用 Root</span></a>
-  <a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>尾声：CI/CD 自动化流水线</span></a>
+<div class="nav-group"><div class="nav-group-title">上线与维护</div>
+<a class="nav-item" href="32-env-security.html"><span class="n">32.</span><span>分清 .env、容器环境变量与 secrets</span></a>
+<a class="nav-item" href="33-system-prune.html"><span class="n">33.</span><span>磁盘空间不足：先定位，再按对象清理</span></a>
+<a class="nav-item" href="34-production-root.html"><span class="n">34.</span><span>让应用以普通用户运行并验证写权限</span></a>
+<a class="nav-item" href="35-cicd-concept.html"><span class="n">35.</span><span>交付演练：构建、验收、发布与回退</span></a>
 </div>
-
 </aside>
 
 <main class="main-wrap">
-  <div class="chapter-badge">🐳 阶段：镜像定制 · 第 21 / 35 讲</div>
-  <h1>21. 终极瘦身：多阶段构建</h1>
-
-<p>假设你现在要盖一栋别墅。传统的盖房方式是：你把砖头、水泥、搅拌机、脚手架、甚至是工人的床铺全都留在了建好的别墅里。最后交房的时候，买家一开门，发现客厅里停着一辆水泥车！</p>
-
-<p>这听起来很荒唐对吧？但在 Docker 的世界里，很多新手就是这么干的。他们把编译器、测试工具、源码全都打包进了最终的镜像里。这就是为什么一个明明只有 15MB 的 Go 语言编译产物，最终的 Docker 镜像却高达 800MB。</p>
-
-<h2>为什么镜像会这么大？</h2>
-<p>我们来看一个反面教材。小明用 Go 写了一个简单的 Web 服务，然后写了这样一个 <code>Dockerfile</code>：</p>
-
-<pre><code class="language-dockerfile"><span class="bash-comment"># 反面教材：单阶段构建</span>
-FROM golang:1.20
-WORKDIR /app
-COPY . .
-RUN go build -o myapp main.go
-CMD ["./myapp"]
-</code></pre>
-
-<p>构建完一看大小，小明当场晕倒：</p>
-<pre><code><span class="bash-cmd">docker</span> images | <span class="bash-cmd">grep</span> myapp
-myapp       latest      a1b2c3d4e5f6   About a minute ago   <span class="bash-arg">850MB</span>
-</code></pre>
-
-<p>为什么会这么大？因为 <code>golang:1.20</code> 这个基础镜像本身就包含了整个 Linux 操作系统、Go 编译器、标准库等各种工具。而实际上，Go 编译出来的二进制文件是可以独立运行的，根本不需要这些乱七八糟的东西。</p>
-
-<h2>多阶段构建：只带走你需要的东西</h2>
-<p>多阶段构建（Multi-stage Build）就像是“卸磨杀驴”（褒义）。我们在第一个阶段（施工现场）把代码编译好，然后在第二个阶段（交房）只把编译好的二进制文件拿过来，其他工具全都丢弃。</p>
-
-<div class="mermaid-box">
-<pre class="mermaid">flowchart LR
-    subgraph 阶段一: 施工现场 Builder
-        A[基础镜像 golang:1.20] --&gt; B(拷贝源码)
-        B --&gt; C(运行 go build)
-        C -.-&gt; D{生成二进制文件}
-    end
-    
-    subgraph 阶段二: 精装交房 Production
-        E[超小镜像 alpine] --&gt; F(从阶段一拷贝二进制)
-        D ==&gt; F
-        F --&gt; G[最终镜像: 仅20MB]
-    end
-</pre>
+<div class="chapter-badge">制作与优化镜像 · 21 / 35</div>
+<h1>多阶段构建：只带运行需要的文件</h1>
+<p><b>本课任务</b>　检查第 20 课的构建阶段和最终镜像各自保存什么。</p><p><b>适用环境</b>　本地练习目录，Docker Build 可用，Linux 容器模式。</p>
+<div class="docker-flow" aria-label="流程示意"><strong>源码与工具链</strong><span aria-hidden="true">→</span><strong>构建静态文件</strong><span aria-hidden="true">→</span><strong>复制产物到运行镜像</strong></div>
+<pre><code>docker build --target builder -t lab-spa:builder .
+docker image ls lab-spa
+docker run --rm lab-spa:v1 ls /usr/share/nginx/html</code></pre><p>第一个阶段保存编译工具与开发依赖，最后阶段从 builder 复制静态输出。比较实际的镜像列表，记录版本与架构。多个标签共享的层可能只占一份磁盘空间。</p>
+<h2>怎样判断做对了</h2><p>最终镜像中存在 HTML 和相应静态资源，启动无需执行 npm install。</p>
+<h3>遇到问题时</h3><p>原生程序还要核对共享库、证书与架构。仅复制一个动态链接的二进制文件可能缺少运行时。</p>
+<details class="docker-extra"><summary>只复制二进制文件为什么可能启动失败</summary><p>以 Go 服务为例，编译镜像内有完整工具链，最终镜像仅复制编译结果。先在构建阶段确认目标操作系统、架构和动态库要求。</p><p>如果文件明明存在却报找不到文件，检查动态加载器和依赖库是否齐全。HTTPS 请求失败还应检查根证书与系统时间。能在构建阶段启动，并不能证明最终镜像依赖完整。验收时要运行最终阶段产物并完成一条业务请求。</p></details>
+<p class="src"><a href="https://docs.docker.com/build/building/multi-stage/" target="_blank" rel="noopener">Docker 官方参考 · 多阶段构建：只带运行需要的文件</a></p>
+<div class="page-nav">
+<a href="20-frontend-deploy.html" class="page-nav-link prev"><span class="dir">← 上一课</span><span class="title">部署 Vue 或 React 静态站，解决刷新 404</span></a>
+<a href="22-ephemeral-data.html" class="page-nav-link next"><span class="dir">下一课 →</span><span class="title">停止和删除容器，数据分别会怎样</span></a>
 </div>
-
-<h2>实战案例：Go 语言项目的终极瘦身</h2>
-<p>让我们用多阶段构建来重写小明的 <code>Dockerfile</code>：</p>
-
-<div class="step-panel">
-  <div class="step-header">🛠️ 步骤 1: 编写多阶段 Dockerfile</div>
-  <div class="step-body">
-<pre><code class="language-dockerfile"><span class="bash-comment"># 第一阶段：命名为 builder</span>
-FROM golang:1.20 AS builder
-WORKDIR /app
-COPY . .
-<span class="bash-comment"># 静态编译，禁用 CGO 以确保可以在 alpine 中运行</span>
-RUN CGO_ENABLED=0 GOOS=linux go build -o myapp main.go
-
-<span class="bash-comment"># 第二阶段：生产环境，使用极小的 alpine 镜像</span>
-FROM alpine:latest
-WORKDIR /root/
-<span class="bash-comment"># 从 builder 阶段拷贝编译好的产物</span>
-COPY --from=builder /app/myapp .
-<span class="bash-comment"># 给执行权限</span>
-RUN chmod +x myapp
-
-CMD ["./myapp"]
-</code></pre>
-  </div>
-</div>
-
-<p>仔细看 <code>AS builder</code> 和 <code>COPY --from=builder</code> 这两个关键语法。<code>AS</code> 给第一阶段起了个名字，而 <code>--from</code> 则像是个跨越时空的传送门，把第一阶段的成果拿到了第二阶段。</p>
-
-<p>现在我们重新构建，看看奇迹发生：</p>
-
-<pre><code><span class="bash-cmd">docker</span> build <span class="bash-arg">-t</span> myapp:slim <span class="bash-str">.</span>
-<span class="bash-cmd">docker</span> images | <span class="bash-cmd">grep</span> myapp
-myapp       slim        b2c3d4e5f6g7   About a minute ago   <span class="bash-arg">22.4MB</span>
-myapp       latest      a1b2c3d4e5f6   10 minutes ago       <span class="bash-arg">850MB</span>
-</code></pre>
-<p>从 850MB 到 22MB，体积缩小了 38 倍！这不仅省下了硬盘空间，更重要的是大大缩短了镜像拉取（Pull）的时间，让你的服务扩容速度飞起。</p>
-
-<h2>Java 也能瘦身：Maven + JRE</h2>
-<p>不仅是 Go，Java 这种重量级选手也非常需要多阶段构建。很多时候你的代码里需要 Maven 或 Gradle 来打包，但运行的时候只需要一个 JRE 即可。</p>
-
-<pre><code class="language-dockerfile"><span class="bash-comment"># 阶段一：用 Maven 打包</span>
-FROM maven:3.8.6-openjdk-11 AS build
-WORKDIR /app
-COPY pom.xml .
-COPY src ./src
-RUN mvn clean package -DskipTests
-
-<span class="bash-comment"># 阶段二：用轻量级 JRE 运行</span>
-FROM eclipse-temurin:11-jre-alpine
-WORKDIR /app
-COPY --from=build /app/target/myapp.jar .
-CMD ["java", "-jar", "myapp.jar"]
-</code></pre>
-
-<div class="alert tip">
-  <div class="ic">💡</div>
-  <div><span class="tt">老鸟技巧 (Pro Tip): 使用 scratch 作为终极基础</span>
-  对于 Go 或 Rust 这样能编译出完全静态链接二进制文件的语言，你可以使用 <code>FROM scratch</code> 作为第二阶段。<code>scratch</code> 是 Docker 的内置空镜像，大小为 0 字节。这样你的最终镜像就只包含你的二进制文件，连操作系统都没有，安全性和体积都做到了极致。但要注意，此时你无法使用 <code>sh</code> 进入容器排错。</div>
-</div>
-
-<div class="trouble-box">
-  <div class="trouble-title">🚑 踩坑自救室</div>
-  
-  <div class="trouble-item">
-    <div class="q">Q: 报错 "/bin/sh: ./myapp: not found"，但我明明 COPY 进去了啊？</div>
-    <div class="a">A: 99% 的概率是因为你在第一阶段编译的二进制文件依赖了动态链接库（比如 glibc），而第二阶段的 alpine 镜像使用的是 musl libc。解决办法：在 Go 编译时加上 <code>CGO_ENABLED=0</code> 进行静态编译，或者第二阶段不要用 alpine，改用 <code>debian:buster-slim</code> 等镜像。</div>
-  </div>
-  
-  <div class="trouble-item">
-    <div class="q">Q: 多阶段构建太慢了，每次都要重新下载依赖怎么办？</div>
-    <div class="a">A: 利用我们在第 19 集中讲的“分层缓存”。在第一阶段，先 COPY <code>go.mod</code> 和 <code>go.sum</code>（或者 Java 的 pom.xml），运行一次依赖下载命令，然后再 COPY 真正的源码。这样只要依赖没变，下载依赖这一步就会被瞬间缓存。</div>
-  </div>
-</div>
-
-<p>多阶段构建是 Dockerfile 编写的分水岭。掌握了它，你的镜像就会像经过健身房特训一样，告别臃肿，只留一身精壮的肌肉。</p>
-  
-  <div class="page-nav">
-  <a href="20-frontend-deploy.html" class="page-nav-link prev"><span class="dir">← 上一节</span><span class="title">20. 优雅上线 Vue/React</span></a>
-  <a href="22-ephemeral-data.html" class="page-nav-link next"><span class="dir">下一节 →</span><span class="title">22. 短命容器与消失的数据</span></a>
-</div>
-
-  <div class="keyboard-hints">
+<div class="keyboard-hints">
     <span>💡 快捷键：按 <span class="kbd">←</span> 上一节</span>
     <span>按 <span class="kbd">→</span> 下一节</span>
     <span>按 <span class="kbd">/</span> 聚焦搜索</span>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="小白到大神:崩溃图鉴、ANR 解剖、Native 崩溃、全工具链、GP/Firebase 后台、疑难侦查术,以及 AI 分诊工作流与原创 crash-triage 技能。">
+<meta name="description" content="用原始堆栈、版本、源码和时间线区分实际触发条件与潜在风险，设计回归样本。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Android Crash &amp; ANR 排查根治 × AI 提效 · 小白到大神 · 2026.07">
-<meta property="og:description" content="小白到大神:崩溃图鉴、ANR 解剖、Native 崩溃、全工具链、GP/Firebase 后台、疑难侦查术,以及 AI 分诊工作流与原创 crash-triage 技能。">
+<meta property="og:title" content="Android 崩溃与 ANR 排查">
+<meta property="og:description" content="用原始堆栈、版本、源码和时间线区分实际触发条件与潜在风险，设计回归样本。">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
 <meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Android Crash & ANR 排查根治 × AI 提效 · 小白到大神 · 2026.07</title>
+<title>Android 崩溃与 ANR 排查 · AI 知识库</title>
 <style>
 :root{
   --accent:#65a30d; --accent-2:#84cc16; --accent-soft:#f1f8e5;
@@ -181,7 +181,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
     </div>
     <a href="../index.html">◂ 主题中心</a>
     <span>整理于 2026-07-15</span>
-      <span>核对至 2026-08-17</span>
+      <span>稳定性指标 · 2026-12-15</span>
 
 
   </div>
@@ -193,52 +193,37 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   <div class="side-filter"><input id="sideFilter" placeholder="筛选章节…"><span class="fk">/</span></div>
   <div class="nav-group">
     <div class="gt">入门 · 建立地图</div>
-    <a href="#overview"><span class="no">00</span>全景与方法论</a>
+    <a href="#overview"><span class="no">00</span>先判断事件类型，再选证据</a>
     <a href="#read-crash"><span class="no">01</span>第一课:读懂一次崩溃</a>
   </div>
   <div class="nav-group">
     <div class="gt">进阶 · 分类击破</div>
     <a href="#crash-catalog"><span class="no">02</span>常见 Crash 图鉴与根治</a>
-    <a href="#anr"><span class="no">03</span>ANR 深入</a>
-    <a href="#native"><span class="no">04</span>Native Crash</a>
+    <a href="#anr"><span class="no">03</span>ANR 排查：从超时类型追到阻塞源</a>
+    <a href="#native"><span class="no">04</span>Native Crash：从信号到源码行</a>
   </div>
   <div class="nav-group">
-    <div class="gt">武器库</div>
-    <a href="#toolbox"><span class="no">05</span>工具箱与用法</a>
-    <a href="#consoles"><span class="no">06</span>Play Console 与 Firebase</a>
-    <a href="#device-data"><span class="no">07</span>测试机数据导出</a>
+    <div class="gt">取证工具</div>
+    <a href="#toolbox"><span class="no">05</span>工具箱与用法：先问证据在哪</a>
+    <a href="#consoles"><span class="no">06</span>Play Console 与 Firebase：线上问题的两副镜头</a>
+    <a href="#device-data"><span class="no">07</span>测试机数据导出：把事故现场完整带走</a>
   </div>
   <div class="nav-group">
-    <div class="gt">大神 · 疑难与AI</div>
-    <a href="#detective"><span class="no">08</span>疑难杂症侦查术</a>
-    <a href="#ai-method"><span class="no">09</span>AI 结合:方法论与提示词</a>
-    <a href="#ai-workflow"><span class="no">10</span>AI 工作流与原创 Skill</a>
-    <a href="#governance"><span class="no">11</span>治理体系与资源</a>
+    <div class="gt">疑难问题与 AI 复核</div>
+    <a href="#detective"><span class="no">08</span>疑难杂症侦查术：把不可观测变成可验证</a>
+    <a href="#ai-method"><span class="no">09</span>AI 结合：证据质量决定排查上限</a>
+    <a href="#ai-workflow"><span class="no">10</span>AI 工作流与原创 crash-triage Skill</a>
+    <a href="#governance"><span class="no">11</span>治理体系：从救火到稳定性复利</a>
   </div>
 </nav>
 
 <main class="main">
 <div class="wrap">
 
-<div class="hero" id="top">
-  <div class="badge">Android 稳定性 · 证据与复现</div>
-  <h1>Crash & ANR 排查根治<br><span class="grad">× AI 提效实战</span></h1>
-  <p class="lead">从一条线上记录开始，核对版本和原始堆栈，找到源码中的触发条件，再用可复现的样例验证修复。</p>
-  <div class="meta">
-    <span>12 章渐进式</span><span>20+ 崩溃类型图鉴</span><span>全工具链命令速查</span><span>原创 AI Skill 可直接抄</span>
-  </div>
-</div>
-
-<div class="stats">
-  <div class="stat"><b>1.09%</b><span>Play 崩溃率红线:超过即全局降低曝光(官方阈值)</span></div>
-  <div class="stat"><b>0.47%</b><span>Play ANR 率红线;单机型红线均为 8%</span></div>
-  <div class="stat"><b>5 秒</b><span>输入分发超时的常见默认值，具体看系统与类型</span></div>
-  <div class="stat"><b>5 步法</b><span>现象→定位→归因→根治→防复发,全文的骨架</span></div>
-</div>
-
+<div class="hero" id="top"><h1>Android 崩溃与 ANR 排查</h1><p class="lead">从一条原始记录开始。按事件类型选择证据，核对构建版本，再判断哪些结论站得住。</p></div>
 <section id="overview">
 <div class="sec-tag">入门 00</div>
-<h2>全景与方法论</h2>
+<h2>先判断事件类型，再选证据</h2>
 
 <h3 data-reveal>稳定性问题分类地图</h3>
 <p>用户说“退出”或“卡住”时，先从以下四类常见情况找线索。</p>
@@ -246,13 +231,13 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   <tr><th>类型</th><th>表现</th><th>本质</th><th>关键证据</th><th>详见</th></tr>
   <tr><td><span class="pill c">Java/Kotlin Crash</span></td><td>应用闪退</td><td>主线程或工作线程出现未处理的异常</td><td>logcat 里的 <code>FATAL EXCEPTION</code> 堆栈</td><td><a href="#crash-catalog">02</a></td></tr>
   <tr><td><span class="pill c">Native Crash</span></td><td>应用闪退</td><td>C/C++ 层信号(SIGSEGV/SIGABRT…)</td><td>tombstone 文件、<code>*** ***</code> 段日志</td><td><a href="#native">04</a></td></tr>
-  <tr><td><span class="pill b">ANR</span></td><td>卡死→系统弹窗"无响应"</td><td>主线程被占用,超时未处理关键事件</td><td><code>/data/anr/</code> trace、Vitals ANR 报告</td><td><a href="#anr">03</a></td></tr>
+  <tr><td><span class="pill b">ANR</span></td><td>卡死→系统弹窗"无响应"</td><td>系统要求的响应没有按时完成</td><td><code>/data/anr/</code> trace、Vitals ANR 报告</td><td><a href="#anr">03</a></td></tr>
   <tr><td><span class="pill d">系统杀进程</span></td><td>"用着用着回到桌面"、后台丢进程</td><td>OOM/LMK 低内存杀、后台限制、用户强停</td><td><code>ApplicationExitInfo</code> 退出原因</td><td><a href="#detective">08</a></td></tr>
 </table>
 <div class="callout note"><b class="t">没有 Java 堆栈时</b>先按出错时间、应用版本和进程名关联 Native 崩溃、ANR 与系统退出记录。还要确认采集是否开启、日志是否被截断。证据不足时只记录现象。</div>
 
-<h3 data-reveal>为什么必须治:平台的硬红线</h3>
-<p>Google Play 的 Android Vitals 定义了"坏行为阈值":<strong>用户感知崩溃率 ≥1.09%</strong> 或 <strong>用户感知 ANR 率 ≥0.47%</strong>(全设备口径),应用在<strong>整个商店的曝光都会被降权</strong>;任一单机型上 ≥8%,该机型降权且商店页可能挂警告。稳定性不是技术洁癖,是流量问题。</p>
+<h3 data-reveal>怎样读 Google Play 的稳定性指标</h3>
+<p>Google Play 的用户感知崩溃率和 ANR 率，整体阈值分别为 1.09% 和 0.47%。单个手机型号两项均为 8%，单个手表型号分别为 4% 和 5%。超过阈值可能影响商店可见度。比较时同时记录设备类型、统计窗口和活跃用户基数。 <a href="https://developer.android.com/google/play/vitals">Android vitals</a></p>
 
 <h3 data-reveal>贯穿全文的五步方法论</h3>
 <ol class="steps">
@@ -267,12 +252,12 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <h3 data-reveal>第一次值班：前 30 分钟照表执行</h3>
 <table class="tbl">
   <tr><th>时间</th><th>必须完成</th><th>产物 / 决策</th></tr>
-  <tr><td>0–5 分钟</td><td>确认版本、开始时间、受影响用户、是否启动即崩/核心链路不可用；暂停相关灰度</td><td>严重级别、事故群/负责人；达到止血线立即回滚或关 feature flag</td></tr>
-  <tr><td>5–10 分钟</td><td>按四类地图分流：Java/Kotlin、Native、ANR、系统杀进程</td><td>选择唯一主证据：stack / tombstone / trace / ExitInfo</td></tr>
+  <tr><td>0–5 分钟</td><td>确认版本、开始时间、受影响用户、是否启动即崩/核心链路不可用；评估是否需要暂停灰度</td><td>严重级别、事故群/负责人；达到止血线立即回滚或关 feature flag</td></tr>
+  <tr><td>5–10 分钟</td><td>按四类地图分流：Java/Kotlin、Native、ANR、系统杀进程</td><td>优先获取对应证据：stack / tombstone / trace / ExitInfo</td></tr>
   <tr><td>10–20 分钟</td><td>取 3 个以上事件样本，对齐 mapping/Build ID，按版本、OS、机型、国家、key 看共性</td><td>「确定事实」与「未知项」列表，禁止把单样本当普遍根因</td></tr>
   <tr><td>20–30 分钟</td><td>列最多 3 个可证伪假设，每个写下一条验证命令、负责人和截止时间</td><td>继续灰度 / 暂停 / 回滚决策；向团队发布首报而非未经验证的修复承诺</td></tr>
 </table>
-<div class="callout warn"><b class="t">止血优先级</b>启动崩溃、支付/登录等核心链路、快速扩散的新版本问题，先回滚/关开关，再分析；止血不等于结案，恢复后仍要完成根治和防复发。</div>
+<div class="callout warn"><b class="t">止血优先级</b>启动崩溃、支付/登录等核心链路、快速扩散的新版本问题，先按预案评估回退或关闭相关功能，再分析；止血不等于结案，恢复后仍要完成根治和防复发。</div>
 </section>
 
 <div class="divider"></div>
@@ -290,9 +275,9 @@ java.lang.NullPointerException:                          <span class="c">← ②
   at com.example.app.OrderDetail.bind(OrderDetail.kt:87) <span class="c">← ④ 第一现场:自己包名的最上一帧</span>
   at com.example.app.OrderAdapter.onBindViewHolder(OrderAdapter.kt:42)
   at androidx.recyclerview.widget.RecyclerView...        <span class="c">← 框架帧:通常只是"路过"</span>
-Caused by: ...                                           <span class="c">← 有 Caused by 时,根因在最底下那个!</span></code></pre>
+Caused by: ...</code></pre>
 <ul>
-  <li><strong>读栈顺序</strong>:先看异常类型和消息 → 再从上往下找<strong>第一帧属于自己包名的代码</strong> → 有 <code>Caused by</code> 链时,一路追到最底层的那个才是根因;</li>
+  <li>沿异常链找到最内层异常，再结合业务帧、入参来源与复现结果确认触发条件。</li>
   <li><strong>混淆包还原</strong>:线上堆栈是 <code>a.b.c(Unknown Source)</code> 时,用 R8 的 mapping.txt 还原:<code>retrace mapping.txt stacktrace.txt</code>(每个发版的 mapping 必须归档!);</li>
   <li><strong>抓现场三板斧</strong>:<code>adb logcat -b crash</code> 只看崩溃缓冲区;<code>adb logcat --pid $(adb shell pidof -s 包名)</code> 只看自己进程;崩溃瞬间没抓到就 <code>adb bugreport</code> 事后取(见 07 章)。</li>
 </ul>
@@ -380,9 +365,18 @@ adb shell monkey -p com.example.app --throttle 300 -v 5000 <span class="c"># mon
 
 <section id="anr">
 <div class="sec-tag">进阶 03</div>
-<h2>ANR 深入：从主线程快照追到阻塞源</h2>
+<h2>ANR 排查：从超时类型追到阻塞源</h2>
 
-<h3 data-reveal>先认清超时类型</h3>
+<h3>同一个栈顶，两种调查方向</h3>
+<p>假设两份报告都停在 <code>MessageQueue.nativePollOnce</code>。先找 ANR 的 reason 和发生时间，再决定读哪条线程。这个栈顶通常表示采样时正在等待消息。</p>
+<table class="tbl"><thead><tr><th>原始记录</th><th>能判断什么</th><th>下一份证据</th></tr></thead><tbody>
+<tr><td>Input dispatching timed out，main 采样时空闲</td><td>采样可能晚于卡顿，现有栈不足以归因</td><td>同一版本相同触发路径的其他样本，或事发时的 Perfetto 时间线</td></tr>
+<tr><td>Broadcast of Intent，接收器使用 goAsync()</td><td>主线程返回后，异步处理仍可能未完成</td><td>核对实际接收线程、执行器队列、每条退出路径和 finish() 时间</td></tr></tbody></table>
+<pre><code>请逐条对齐事件时间、超时类型、构建号、进程和线程名。
+列出直接证据、证据不能证明的事、下一项最小验证。
+把源码中仍存在的风险与本次事件的直接原因分开判断。
+若缺少匹配的堆栈或时间线，请写明需要补哪一段。</code></pre>
+<p class="src"><a href="https://developer.android.com/topic/performance/anrs/diagnose-and-fix-anrs">Android Developers · ANR 诊断</a></p><h3 data-reveal>先认清超时类型</h3>
 <table class="tbl">
   <tr><th>类型</th><th>AOSP / Pixel 默认超时</th><th>第一检查点</th></tr>
   <tr><td>Input dispatch</td><td><strong>5 秒</strong></td><td>main 是否运行、可运行却没被调度、或在等锁/Binder</td></tr>
@@ -568,7 +562,7 @@ adb shell stop &amp;&amp; adb shell setprop dalvik.vm.checkjni true &amp;&amp; a
 <div class="divider"></div>
 
 <section id="toolbox">
-<div class="sec-tag">武器库 05</div>
+<div class="sec-tag">取证工具 05</div>
 <h2>工具箱与用法：先问证据在哪</h2>
 
 <table class="tbl">
@@ -636,7 +630,7 @@ adb pull /data/misc/perfetto-traces/anr.perfetto-trace .</code></pre>
 
 <div class="divider"></div>
 <section id="consoles">
-<div class="sec-tag">武器库 06</div>
+<div class="sec-tag">取证工具 06</div>
 <h2>Play Console 与 Firebase：线上问题的两副镜头</h2>
 
 <h3 data-reveal>Android Vitals：先看影响，再切维度</h3>
@@ -711,7 +705,7 @@ android {
 <div class="callout warn"><b class="t">后台结论不是根因证明</b>聚类、AI insight 和告警只是排序与假设来源。最终仍要回到源码、对版符号、可复现条件或灰度指标完成验证。</div>
 <table class="tbl">
   <tr><th>确认的线上证据</th><th>根治</th><th>预防 / 收案</th></tr>
-  <tr><td>仅新版本、新 feature flag 组激增</td><td>回滚/关开关止血，定位对应 diff 并修复</td><td>灰度门禁按新增 cluster、用户率和版本采用率自动暂停</td></tr>
+  <tr><td>仅新版本、新 feature flag 组激增</td><td>按预案评估回退或关闭相关功能止血，定位对应 diff 并修复</td><td>灰度门禁按新增 cluster、用户率和版本采用率自动暂停</td></tr>
   <tr><td>单机型/OS 集中且含系统栈</td><td>能力探测与降级；必要时调整覆盖并向厂商提交最小复现</td><td>建立代表机型实验室与兼容性回归</td></tr>
   <tr><td>自定义 key 指向同一业务状态</td><td>修状态机/输入数据，而不是只改异常分组</td><td>把该状态变成低基数监控维度和回归用例</td></tr>
 </table>
@@ -721,7 +715,7 @@ android {
 <div class="divider"></div>
 
 <section id="device-data">
-<div class="sec-tag">武器库 07</div>
+<div class="sec-tag">取证工具 07</div>
 <h2>测试机数据导出：把事故现场完整带走</h2>
 
 <h3 data-reveal>bugreport 是无 root 设备的系统快照</h3>
@@ -840,7 +834,7 @@ adb shell dumpsys dropbox --print data_app_anr</code></pre>
 <div class="divider"></div>
 
 <section id="detective">
-<div class="sec-tag">大神 08</div>
+<div class="sec-tag">实践 08</div>
 <h2>疑难杂症侦查术：把不可观测变成可验证</h2>
 
 <div class="plays">
@@ -881,11 +875,11 @@ git bisect reset</code></pre><p>没有可稳定复现时，可二分 feature fla
 
 <div class="divider"></div>
 <section id="ai-method">
-<div class="sec-tag">大神 09</div>
+<div class="sec-tag">实践 09</div>
 <h2>AI 结合：证据质量决定排查上限</h2>
 
-<p><strong>AI 排查质量 ≈ 证据完整度 × 问题约束 × 验证反馈。</strong>模型擅长跨堆栈、源码、diff 和分布找关联，但看不到你没提供的 mapping、运行时状态和失败样本。先把输入标准化，再谈提示词技巧。</p>
-<div class="callout note"><b class="t">配套阅读</b>本章方法论的通用版(上下文第一资源、验证闭环、七条心法)见<a href="ai-leverage-guide.html">AI 提效全景与心法</a>;Claude Code 工具本身的用法见<a href="claude-code-guide.html">使用指南</a>。</div>
+<p><strong>给 AI 三样材料：原始栈、匹配构建的源码和可重复的测试输入。</strong>模型擅长跨堆栈、源码、diff 和分布找关联，但看不到你没提供的 mapping、运行时状态和失败样本。先把输入标准化，再谈提示词技巧。</p>
+<div class="callout note"><b class="t">配套阅读</b>本章方法论的通用做法见<a href="ai-leverage-guide.html">AI 入门与应用方法</a>;Claude Code 工具本身的用法见<a href="claude-code-guide.html">使用指南</a>。</div>
 
 <h3 data-reveal>崩溃上下文包：给人和 AI 的统一输入契约</h3>
 <table class="tbl">
@@ -948,7 +942,7 @@ App 版本与 commit：___；Android/机型/ABI：___；
 <div class="divider"></div>
 
 <section id="ai-workflow">
-<div class="sec-tag">大神 10</div>
+<div class="sec-tag">实践 10</div>
 <h2>AI 工作流与原创 crash-triage Skill</h2>
 
 <h3 data-reveal>工作流一：官方 Crashlytics MCP × 编码代理</h3>
@@ -1125,7 +1119,7 @@ Return these headings exactly:
 <div class="divider"></div>
 
 <section id="governance">
-<div class="sec-tag">大神 11</div>
+<div class="sec-tag">实践 11</div>
 <h2>治理体系：从救火到稳定性复利</h2>
 
 <h3 data-reveal>四道防线</h3>
