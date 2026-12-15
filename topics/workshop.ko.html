@@ -24,6 +24,7 @@
       <div class="sec-tag">요구와 근거 · 01</div>
       <h2>막연한 요청을 실행 가능한 과제로 바꾸기</h2>
       <p class="workshop-lead">담당자가 “공개 행사가 어땠는지 알아봐 주세요”라고 했습니다. 보고서를 읽고 어떤 결정을 내려야 하는지부터 적으면 꼭 확인할 숫자가 보입니다.</p>
+
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">아래 요청을 다섯 줄로 정리해 주세요. 결정할 사항, 독자와 기한, 핵심 지표와 집계 기준, 꼭 필요한 결과물, 추가로 물어볼 한 가지를 적어 주세요. 해석에 따라 선택이 달라진다면 그 이유도 설명해 주세요.
@@ -49,6 +50,7 @@
       <div class="sec-tag">요구와 근거 · 02</div>
       <h2>여러 자료의 수치가 다를 때 근거 대조하기</h2>
       <p class="workshop-lead">쟁점을 검증 가능한 한 문장으로 쓴 뒤 출처와 날짜, 적용 범위를 확인하세요. 같은 웹페이지를 여러 번 공유해도 독립적인 근거가 늘지는 않습니다.</p>
+
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">A~D만 근거로 이번 행사에 참가를 확정해 줄 수 있는 최대 인원을 판단해 주세요. 결론, 계산식, 직접적인 근거, 수치가 다른 이유, 추가로 확인할 사항을 쓰고 같은 출처를 다시 전한 내용도 표시하세요.
@@ -76,9 +78,30 @@ D｜근무표. 이번 워크숍 운영진은 4명입니다.</code></pre>
     </section><section id="clean">
       <div class="sec-tag">데이터 정리와 분석 · 03</div>
       <h2>Excel·CSV에서 중복과 누락 찾기</h2>
-      <p class="workshop-lead">한 행이 무엇을 뜻하는지 먼저 정하세요. 한 사람이 두 시간대에 모두 참석할 수 있으므로, 사람만 기준으로 중복을 지우면 실제 신청까지 사라집니다. 아래는 별도의 연습용 표입니다.</p>
+      <p class="workshop-lead">54행의 신청 자료로 보고서를 완성합니다. 아래에 있는 별도의 7행 연습 문제에서는 여러 회차에 신청한 사람과 빈 출석 칸을 직접 확인해 보세요.</p>
+      <article class="project-dataset">
+        <h3>공개 행사 신청 자료로 발표 자료 세 장 만들기</h3><p>다음 달에는 한 회차만 열 수 있습니다. 더 많은 사람이 참여하려면 어느 시간대를 남겨야 할까요? 단계별로 가상 자료와 집계가 어떻게 달라지는지 살펴보세요. 머리글을 제외하면 54행입니다.</p>
+        <div class="project-files"><a href="../assets/downloads/workshop-raw.csv" download>원본 54행(CSV) ↓</a><a href="../assets/downloads/workshop-clean.csv" download>정리한 50행(CSV) ↓</a></div>
+        <fieldset class="project-steps"><legend>정리 단계 선택</legend>
+          <label><input type="radio" name="clean-step" value="0" checked>
+               <span><strong>54</strong>원본 기록</span></label><label><input type="radio" name="clean-step" value="1">
+               <span><strong>53</strong>완전 중복 제거</span></label><label><input type="radio" name="clean-step" value="2">
+               <span><strong>51</strong>최신 상태 선택</span></label><label><input type="radio" name="clean-step" value="3">
+               <span><strong>50</strong>취소 제외</span></label>
+        </fieldset>
+        <div class="step-evidence" role="status"><p data-reason="0">한 행은 특정 시점의 상태입니다. 처음에는 취소 기록도 남겨 두세요. 표시된 번호는 머리글을 뺀 원본 데이터의 행 번호입니다.</p><p data-reason="1" hidden>P40의 두 행은 모든 값이 같아 첫 행만 남깁니다. ID만 같다면 상태가 변경된 것일 수 있습니다.</p><p data-reason="2" hidden>시간대와 ID의 조합마다 최신 기록을 선택합니다. A01의 출석 상태가 no에서 yes로 바뀌었고 P41은 취소했습니다. 이전 기록 두 건을 제외합니다.</p><p data-reason="3" hidden>P41의 최신 상태는 cancelled입니다. 이 건을 제외하면 유효 신청 50건이 남고 모두 참석 여부를 확인할 수 있습니다.</p></div>
+        <table class="audit-rows"><caption>A01 · P40 · P41</caption><thead><tr><th>#</th><th>slot</th><th>id</th><th>updated</th><th>status</th><th>attended</th></tr></thead><tbody><tr data-until="2"><td>1</td><td>AM</td><td>A01</td><td>09:01</td><td>active</td><td>no</td></tr><tr data-until="4"><td>50</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="1"><td>51</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="4"><td>52</td><td>AM</td><td>A01</td><td>09:45</td><td>active</td><td>yes</td></tr><tr data-until="2"><td>53</td><td>PM</td><td>P41</td><td>13:00</td><td>active</td><td>no</td></tr><tr data-until="3"><td>54</td><td>PM</td><td>P41</td><td>13:20</td><td>cancelled</td><td>no</td></tr></tbody></table>
+        <details class="all-records"><summary>이 단계의 상세 기록 열기 <output>54</output></summary>
+          <table class="audit-rows"><thead><tr><th>#</th><th>slot</th><th>id</th><th>updated</th><th>status</th><th>attended</th></tr></thead><tbody><tr data-until="2"><td>1</td><td>AM</td><td>A01</td><td>09:01</td><td>active</td><td>no</td></tr><tr data-until="4"><td>2</td><td>AM</td><td>A02</td><td>09:02</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>3</td><td>AM</td><td>A03</td><td>09:03</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>4</td><td>AM</td><td>A04</td><td>09:04</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>5</td><td>AM</td><td>A05</td><td>09:05</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>6</td><td>AM</td><td>A06</td><td>09:06</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>7</td><td>AM</td><td>A07</td><td>09:07</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>8</td><td>AM</td><td>A08</td><td>09:08</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>9</td><td>AM</td><td>A09</td><td>09:09</td><td>active</td><td>no</td></tr><tr data-until="4"><td>10</td><td>AM</td><td>A10</td><td>09:10</td><td>active</td><td>no</td></tr><tr data-until="4"><td>11</td><td>PM</td><td>P01</td><td>14:01</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>12</td><td>PM</td><td>P02</td><td>14:02</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>13</td><td>PM</td><td>P03</td><td>14:03</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>14</td><td>PM</td><td>P04</td><td>14:04</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>15</td><td>PM</td><td>P05</td><td>14:05</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>16</td><td>PM</td><td>P06</td><td>14:06</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>17</td><td>PM</td><td>P07</td><td>14:07</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>18</td><td>PM</td><td>P08</td><td>14:08</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>19</td><td>PM</td><td>P09</td><td>14:09</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>20</td><td>PM</td><td>P10</td><td>14:10</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>21</td><td>PM</td><td>P11</td><td>14:11</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>22</td><td>PM</td><td>P12</td><td>14:12</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>23</td><td>PM</td><td>P13</td><td>14:13</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>24</td><td>PM</td><td>P14</td><td>14:14</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>25</td><td>PM</td><td>P15</td><td>14:15</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>26</td><td>PM</td><td>P16</td><td>14:16</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>27</td><td>PM</td><td>P17</td><td>14:17</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>28</td><td>PM</td><td>P18</td><td>14:18</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>29</td><td>PM</td><td>P19</td><td>14:19</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>30</td><td>PM</td><td>P20</td><td>14:20</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>31</td><td>PM</td><td>P21</td><td>14:21</td><td>active</td><td>no</td></tr><tr data-until="4"><td>32</td><td>PM</td><td>P22</td><td>14:22</td><td>active</td><td>no</td></tr><tr data-until="4"><td>33</td><td>PM</td><td>P23</td><td>14:23</td><td>active</td><td>no</td></tr><tr data-until="4"><td>34</td><td>PM</td><td>P24</td><td>14:24</td><td>active</td><td>no</td></tr><tr data-until="4"><td>35</td><td>PM</td><td>P25</td><td>14:25</td><td>active</td><td>no</td></tr><tr data-until="4"><td>36</td><td>PM</td><td>P26</td><td>14:26</td><td>active</td><td>no</td></tr><tr data-until="4"><td>37</td><td>PM</td><td>P27</td><td>14:27</td><td>active</td><td>no</td></tr><tr data-until="4"><td>38</td><td>PM</td><td>P28</td><td>14:28</td><td>active</td><td>no</td></tr><tr data-until="4"><td>39</td><td>PM</td><td>P29</td><td>14:29</td><td>active</td><td>no</td></tr><tr data-until="4"><td>40</td><td>PM</td><td>P30</td><td>14:30</td><td>active</td><td>no</td></tr><tr data-until="4"><td>41</td><td>PM</td><td>P31</td><td>14:31</td><td>active</td><td>no</td></tr><tr data-until="4"><td>42</td><td>PM</td><td>P32</td><td>14:32</td><td>active</td><td>no</td></tr><tr data-until="4"><td>43</td><td>PM</td><td>P33</td><td>14:33</td><td>active</td><td>no</td></tr><tr data-until="4"><td>44</td><td>PM</td><td>P34</td><td>14:34</td><td>active</td><td>no</td></tr><tr data-until="4"><td>45</td><td>PM</td><td>P35</td><td>14:35</td><td>active</td><td>no</td></tr><tr data-until="4"><td>46</td><td>PM</td><td>P36</td><td>14:36</td><td>active</td><td>no</td></tr><tr data-until="4"><td>47</td><td>PM</td><td>P37</td><td>14:37</td><td>active</td><td>no</td></tr><tr data-until="4"><td>48</td><td>PM</td><td>P38</td><td>14:38</td><td>active</td><td>no</td></tr><tr data-until="4"><td>49</td><td>PM</td><td>P39</td><td>14:39</td><td>active</td><td>no</td></tr><tr data-until="4"><td>50</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="1"><td>51</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="4"><td>52</td><td>AM</td><td>A01</td><td>09:45</td><td>active</td><td>yes</td></tr><tr data-until="2"><td>53</td><td>PM</td><td>P41</td><td>13:00</td><td>active</td><td>no</td></tr><tr data-until="3"><td>54</td><td>PM</td><td>P41</td><td>13:20</td><td>cancelled</td><td>no</td></tr></tbody></table>
+        </details>
+        <details class="recalculate"><summary>원본 CSV로 직접 계산하기</summary>
+          <p>원본을 먼저 불러오고 정리한 CSV와 한 행씩 대조해 보세요.</p>
+          <p class="project-instruction">첨부한 54행 CSV에서 slot과 id의 조합으로 신청을 구분하세요. 완전히 같은 행을 제거한 뒤 updated가 가장 늦은 행을 선택하고 취소를 제외하세요. 같은 시각에 내용이 충돌하면 따로 표시하세요. 단계별로 남은 행 수와 제외한 ID 및 이유를 쓰고 시간대별 유효 신청, 참석 인원, 참석률을 계산하세요. 파일을 읽을 수 없으면 알려 주세요.</p>
+        </details>
+        <p class="reference"><a href="https://datacarpentry.github.io/spreadsheet-ecology-lesson/" target="_blank" rel="noopener">Data Carpentry · Spreadsheets ↗</a></p>
+      </article>
       <div class="sample-block csv-input">
-        <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
+        <h3>7행으로 예외 직접 확인하기</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">하루 행사 신청 내역을 시점별로 저장한 표입니다. slot과 id의 조합별로 가장 최근 행을 남겨 주세요. 완전히 같은 행은 하나만 남기고, 같은 시각에 내용이 충돌하면 별도로 표시하세요. 중복을 정리한 다음 cancelled를 제외하고 빈 출석 칸은 미확인으로 남기세요. 단계별 행 수, 유효 명단, 미확인 항목과 검산식을 보여 주세요. 원본은 유지하고 id는 앞자리 영을 보존하도록 텍스트로 처리하세요.
 
 slot,id,updated,status,attended
@@ -88,7 +111,7 @@ AM,02,09:10,cancelled,no
 AM,03,09:11,active,
 PM,01,12:00,active,yes
 PM,04,12:03,active,no
-PM,04,12:03,active,no</code></pre><a class="download-data" href="../assets/downloads/workshop-attendance.csv" download>원본 CSV 다운로드</a>
+PM,04,12:03,active,no</code></pre><a class="download-data" href="../assets/downloads/workshop-attendance.csv" download>7행 연습 자료 받기(CSV)</a>
       </div>
       <details class="answer-key"><summary id="clean--solution">예시 답안과 수정 방법 보기</summary>
         <div class="worked-result">원본 7행 → 완전 중복 1행 제거 → 예전 기록 1행 제거 → 고유 신청 5건 → 취소 1건 제외 → 유효 신청 4건.
@@ -107,7 +130,8 @@ AM 01 참석, AM 03 미확인, PM 01 참석, PM 04 불참.
     </section><section id="metrics">
       <div class="sec-tag">데이터 정리와 분석 · 04</div>
       <h2>참석률을 정확히 계산하고 평균의 함정 피하기</h2>
-      <p class="workshop-lead">같은 표로도 서로 다른 세 가지 질문에 답할 수 있습니다. 여기서는 앞선 연습용 표와 별개인 전체 집계 자료를 사용합니다.</p>
+      <p class="workshop-lead">앞에서 정리한 유효 신청 50건 중 28명이 참석했습니다. 같은 자료로 참석 인원, 회차별 참석률, 전체 참석률을 차례로 비교하세요.</p>
+      <table class="tbl project-totals"><caption>시간대별 유효 신청</caption><thead><tr><th>시간대</th><th>신청 인원</th><th>참석 인원</th><th>참석률</th></tr></thead><tbody><tr><td>오전</td><td>10</td><td>8</td><td>80%</td></tr><tr><td>오후</td><td>40</td><td>20</td><td>50%</td></tr><tr><td>전체</td><td>50</td><td>28</td><td>56%</td></tr></tbody></table><p>실제 참석 인원이 목표이고 다음 달에도 모집 경로와 규모가 비슷하다면 오후를 우선 고려합니다. 오전은 참석률이 더 높았습니다. 신청 규모가 달라지면 다시 계산해야 합니다. 두 회차로는 시간대가 차이를 만들었다고 단정할 수 없습니다.</p><p class="project-note">아래 계산기에서 조건을 바꿔 볼 수 있습니다. 그래프와 발표 자료, 다운로드 파일은 원래 프로젝트 수치를 유지합니다.</p>
       <div class="sample-block csv-input">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">시간대별 참석률, 전체 신청자의 참석률, 두 참석률의 단순 평균을 각각 계산식과 함께 제시해 주세요. “신청자 100명 중 몇 명이 참석했나요?”라는 질문에는 어떤 수치를 써야 하나요? 시간대가 차이의 원인이라고 단정하지 마세요.
@@ -147,6 +171,7 @@ AM 01 참석, AM 03 미확인, PM 01 참석, PM 04 불참.
       <div class="sec-tag">데이터 정리와 분석 · 05</div>
       <h2>사용자 의견을 분석할 때 소수의 경험도 담기</h2>
       <p class="workshop-lead">의견 수, 특정 주제를 언급한 사람 수, 전체 참석자 수를 구분하세요. 각 의견에 번호를 붙인 다음 AI에게 분류를 요청합니다.</p>
+      <p class="project-note">참석자 4명이 별도로 남긴 익명 의견입니다. 나머지 24명의 생각까지 알 수는 없습니다.</p>
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">한 의견에 여러 태그를 붙일 수 있습니다. 같은 의견에서 같은 태그는 한 번만 세세요. 주제, 의견 번호, 언급한 사람 수와 권장 조치를 적어 주세요. 드물더라도 우선 확인할 문제를 하나 따로 적고 표본의 한계도 밝혀 주세요.
@@ -175,6 +200,29 @@ R4｜휠체어로 옆문에 들어가는 경로가 명확히 표시되지 않았
       <div class="sec-tag">데이터 정리와 분석 · 06</div>
       <h2>제목과 수치, 축이 일치하는 그래프 고르기</h2>
       <p class="workshop-lead">독자가 무엇을 비교할지 먼저 정하세요. 주 그래프는 질문 하나에만 답하고 나머지 정보는 주석이나 표로 옮깁니다.</p>
+      <figure class="project-chart">
+        <figcaption>같은 자료로 인원과 비율 비교하기</figcaption>
+        <div class="chart-switch"><label><input type="radio" name="chart-mode" value="counts" checked>
+            <span>참석 인원</span></label><label><input type="radio" name="chart-mode" value="rates">
+            <span>참석률</span></label></div>
+        <div aria-live="polite"><div data-chart="counts">
+            <div class="attendance-bar">
+              <div><b>오전</b><small>신청 인원 10</small></div>
+              <span aria-hidden="true"><i style="width:40.0%"></i></span>
+              <strong>8</strong></div><div class="attendance-bar">
+              <div><b>오후</b><small>신청 인원 40</small></div>
+              <span aria-hidden="true"><i style="width:100.0%"></i></span>
+              <strong>20</strong></div><p class="chart-insight">오후에 12명 더 왔습니다. 응대 규모는 인원으로 판단합니다. 가장 붐비는 시간에 필요한 인력은 도착 시각을 알아야 정할 수 있습니다.</p>
+          </div><div data-chart="rates" hidden>
+            <div class="attendance-bar">
+              <div><b>오전</b><small>신청 인원 10</small></div>
+              <span aria-hidden="true"><i style="width:80.0%"></i></span>
+              <strong>80%</strong></div><div class="attendance-bar">
+              <div><b>오후</b><small>신청 인원 40</small></div>
+              <span aria-hidden="true"><i style="width:50.0%"></i></span>
+              <strong>50%</strong></div><p class="chart-insight">오전 참석률이 30%포인트 높습니다. 신청 인원은 오전 10명, 오후 40명으로 분모가 다릅니다.</p>
+          </div></div>
+      </figure>
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">그래프 제작 지침을 작성해 주세요. 결론형 제목 한 문장, 주 그래프 유형, 막대 두 개의 수치와 축, 주석, 화면 읽기 프로그램용 대체 텍스트를 제시하세요. 그래프를 직접 만들 수 없다면 명세와 데이터를 제공하세요.
@@ -199,6 +247,7 @@ R4｜휠체어로 옆문에 들어가는 경로가 명확히 표시되지 않았
       <div class="sec-tag">결정과 전달 · 07</div>
       <h2>견적을 비교해 한 페이지로 의사결정 메모 작성하기</h2>
       <p class="workshop-lead">필수 조건부터 확인한 다음 선호 조건을 비교하세요. 정보가 부족하면 어떤 근거가 추가될 때 추천이 달라지는지 적으세요.</p>
+
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">정원, 총액, 계단 없는 입구를 먼저 확인한 뒤 책임자에게 보낼 짧은 메모를 써 주세요. 후보와 제외 이유, 추천을 바꿀 수 있는 근거, 다음 행동을 적어 주세요. 제안까지만 해 주세요.
@@ -227,6 +276,7 @@ R4｜휠체어로 옆문에 들어가는 경로가 명확히 표시되지 않았
       <div class="sec-tag">결정과 전달 · 08</div>
       <h2>내부 논의를 외부에 보낼 이메일로 다듬기</h2>
       <p class="workshop-lead">외부에 공유할 수 없는 판단부터 표시한 뒤 AI에게 초안을 맡기세요. 받는 사람이 무엇을 언제까지 확인해야 하는지 바로 알 수 있어야 합니다.</p>
+
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">나에 보낼 견적 문의 이메일 초안만 써 주세요. 제목에는 행사와 날짜를, 첫 문장에는 목적을 쓰고 본문에 답변이 필요한 항목을 나열하세요. 회신 기한과 시간대를 유지하고 행사 일정은 예정임을 밝혀 주세요. 다른 후보 정보와 예약을 확약하는 표현은 제외하세요.
@@ -256,6 +306,8 @@ R4｜휠체어로 옆문에 들어가는 경로가 명확히 표시되지 않았
       <div class="sec-tag">결정과 전달 · 09</div>
       <h2>PPT 세 장으로 제안하기: 결론을 제목에 쓰기</h2>
       <p class="workshop-lead">제목 세 개만 먼저 읽어 보세요. 관찰한 사실, 근거가 부족한 부분, 다음 행동이 이어지면 슬라이드를 만듭니다. 각 장에 발표자가 덧붙일 한 문장도 준비하세요.</p>
+      <div class="report-sheets"><h3>슬라이드 세 장 미리 보기</h3>
+          <ol><li><strong>참석자는 오후에 12명 더 많고 참석률은 오전이 높습니다</strong><p>표｜열은 신청, 참석, 참석률 순서입니다. 오전 10/8/80%, 오후 40/20/50%. 발표자 메모｜인원은 응대 규모를, 비율은 신청자 중 실제 참석한 비중을 보여 줍니다.</p></li><li><strong>2명이 대기 시간을 언급했지만 혼잡 시간은 모릅니다</strong><p>카드｜4건 중 2건이 대기 줄을 언급했고 별도로 경로 관련 의견 1건이 있습니다. 발표자 메모｜이 표본이 전체 28명을 대표하지는 않습니다.</p></li><li><strong>대기 시간을 재고 계단 없이 이동할 수 있는지 미리 점검합니다</strong><p>제안｜도착 시각과 출석 확인 완료 시각을 기록하고 10분마다 대기 인원을 집계합니다. 사전에 출입 경로를 직접 확인합니다. 발표자 메모｜담당자와 기록 방법을 정해 주세요.</p></li></ol><div class="project-files"><a href="../assets/downloads/workshop-report-ko.md" download>편집용 원고 받기(Markdown) ↓</a></div></div>
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">“관찰한 사실, 근거가 부족한 부분, 다음 단계” 순으로 제안서 세 장을 구성하세요. 각 장에 결론형 제목, 편집 가능한 그래프나 목록 한 개, 발표자 메모 한 문장을 넣으세요. 사실과 제안을 구분하세요.
@@ -284,6 +336,7 @@ R4｜휠체어로 옆문에 들어가는 경로가 명확히 표시되지 않았
       <div class="sec-tag">복습과 검증 · 10</div>
       <h2>AI를 코치로 삼아 직접 풀어 보기</h2>
       <p class="workshop-lead">먼저 기억을 떠올린 뒤 피드백을 확인하세요. 틀렸다면 다른 숫자로 다시 풀고 다음 날에는 필기를 보지 않고 한 번 더 풀어 보세요.</p>
+
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">학습 카드만 근거로 코치 역할을 해 주세요. 오류의 원인을 설명해야 하는 질문부터 한 가지 내고 답은 알려 주지 마세요. 제가 답하면 맞힌 부분을 짚고 틀리기 시작한 지점에 힌트를 주세요. 마지막으로 새 데이터로 응용 문제를 내고 제 답변을 기다린 뒤 해설하세요. 질문은 한 번에 하나씩 해 주세요.
@@ -308,6 +361,8 @@ R4｜휠체어로 옆문에 들어가는 경로가 명확히 표시되지 않았
       <div class="sec-tag">복습과 검증 · 11</div>
       <h2>보고서 전체를 검토하고 다음 검사용 기준 남기기</h2>
       <p class="workshop-lead">자주 발생한 오류를 고정된 예시로 만드세요. 모델이나 프롬프트를 바꾼 뒤에는 이전에 맞혔던 항목을 여전히 맞히는지 먼저 확인합니다.</p>
+      <div class="report-delivery"><h3>신청 자료, 보고서 초안과 검토 목록 받기</h3>
+          <p>참석자 4명이 별도로 남긴 익명 의견입니다. 나머지 24명의 생각까지 알 수는 없습니다.</p><div class="project-files"><a href="../assets/downloads/workshop-report-ko.md" download>편집용 원고 받기(Markdown) ↓</a><a href="../assets/downloads/workshop-raw.csv" download>원본 54행(CSV) ↓</a><a href="../assets/downloads/workshop-clean.csv" download>정리한 50행(CSV) ↓</a></div></div>
       <div class="sample-block">
         <h3>과제와 자료 복사</h3><p>처음에는 예시 데이터를 쓰고, 이후 자신의 자료로 바꾸세요.</p>
         <pre><code class="language-text">원고의 주장을 하나씩 분리해 “근거 있음 / 오류 / 근거 부족”으로 표시하세요. 자료를 인용하고 필요한 부분만 최소한으로 수정해 주세요. 수치에는 검산식을 붙이세요. 마지막에 원고를 대체할 요약문과 다음 작성 전 확인할 항목을 적어 주세요.

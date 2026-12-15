@@ -32,25 +32,49 @@
   li input:checked+span { color:var(--muted); text-decoration:line-through; }
   #warning { border-left:3px solid #bd752c; padding-left:12px; }
   #empty { border:1px dashed var(--line); text-align:center; padding:32px 14px; border-radius:12px; }
+  .language-switcher { display:flex; justify-content:flex-end; gap:6px; margin-bottom:18px; }
+  .language-switcher a { color:var(--muted); border:1px solid var(--line); border-radius:7px; padding:4px 9px; text-decoration:none; min-height:34px; }
+  .language-switcher a[aria-current] { color:var(--accent); background:var(--paper); font-weight:650; }
 </style>
 </head>
 <body>
 <main>
-  <h1>阅读清单</h1>
-  <p>试着添加《月亮》和《海边》，勾选第一本，再切换到未读列表。记录保存在当前浏览器。</p>
+  <nav class="language-switcher" aria-label="Language">
+    <a href="?lang=zh" data-lang="zh">中文</a><a href="?lang=en" data-lang="en">EN</a><a href="?lang=ja" data-lang="ja">日本語</a><a href="?lang=ko" data-lang="ko">한국어</a>
+  </nav>
+  <h1 id="heading"></h1>
+  <p id="intro"></p>
   <form>
-    <input id="book" type="text" aria-label="书名" placeholder="输入书名" required>
-    <button>添加</button>
+    <input id="book" type="text" required>
+    <button id="add"></button>
   </form>
   <p id="warning" role="alert" hidden></p>
   <div class="controls">
     <output id="counts" aria-live="polite"></output>
-    <label><input id="unread" type="checkbox">只看未读</label>
+    <label><input id="unread" type="checkbox"><span id="filter-label"></span></label>
   </div>
-  <ul aria-label="书目"></ul>
+  <ul id="list" aria-label=""></ul>
   <p id="empty"></p>
 </main>
 <script>
+  const language = new URLSearchParams(location.search).get('lang');
+  const lang = ['zh', 'en', 'ja', 'ko'].includes(language) ? language : 'zh';
+  const copy = {
+    zh: { heading:'阅读清单', intro:'试着添加《月亮》和《海边》，勾选第一本，再切换到未读列表。记录保存在当前浏览器。', placeholder:'输入书名', add:'添加', filter:'只看未读', list:'书目', warningRead:'无法读取原有清单。本次只能临时使用，原记录不会被覆盖。', warningSave:'保存失败，刷新后本次更改可能丢失。', emptyAll:'清单是空的，添加第一本书吧。', emptyUnread:'没有未读书目。取消筛选即可查看全部。', count:(all,read)=>'共 '+all+' 本 · 已读 '+read+' 本', remove:'删除 '},
+    en: { heading:'Reading list', intro:'Add “Moon” and “Seaside”, mark the first one as read, then switch to unread. Your list stays in this browser.', placeholder:'Book title', add:'Add', filter:'Unread only', list:'Reading list', warningRead:'The existing list could not be read. This session is temporary and will not overwrite it.', warningSave:'Saving failed. This change may be lost after refresh.', emptyAll:'Your list is empty. Add the first book.', emptyUnread:'There are no unread books. Turn off the filter to see all.', count:(all,read)=>all+' books · '+read+' read', remove:'Remove '},
+    ja: { heading:'読書リスト', intro:'「月」と「海辺」を追加し、最初の本を既読にして未読だけを表示します。リストはこのブラウザーに保存されます。', placeholder:'本のタイトル', add:'追加', filter:'未読のみ', list:'読書リスト', warningRead:'既存のリストを読み込めませんでした。今回の変更は一時的で、元の記録を上書きしません。', warningSave:'保存できませんでした。再読み込みで今回の変更が失われる可能性があります。', emptyAll:'リストは空です。最初の本を追加してください。', emptyUnread:'未読の本はありません。フィルターを解除すると全件を表示できます。', count:(all,read)=>all+'冊 · 既読 '+read+'冊', remove:'削除 '},
+    ko: { heading:'독서 목록', intro:'“달”과 “바닷가”를 추가하고 첫 번째 책을 읽음으로 표시한 뒤 미읽음만 보세요. 목록은 이 브라우저에 저장됩니다.', placeholder:'책 제목', add:'추가', filter:'읽지 않음만', list:'독서 목록', warningRead:'기존 목록을 읽을 수 없습니다. 이번 세션은 임시로만 사용하며 기존 기록을 덮어쓰지 않습니다.', warningSave:'저장하지 못했습니다. 새로고침하면 이번 변경이 사라질 수 있습니다.', emptyAll:'목록이 비어 있습니다. 첫 책을 추가하세요.', emptyUnread:'읽지 않은 책이 없습니다. 필터를 해제하면 전체를 볼 수 있습니다.', count:(all,read)=>'전체 '+all+'권 · 읽음 '+read+'권', remove:'삭제 '}
+  }[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  document.title = copy.heading + ' · Reading practice';
+  document.querySelector('#heading').textContent=copy.heading;
+  document.querySelector('#intro').textContent=copy.intro;
+  document.querySelector('#book').placeholder=copy.placeholder;
+  document.querySelector('#book').setAttribute('aria-label',copy.placeholder);
+  document.querySelector('#add').textContent=copy.add;
+  document.querySelector('#filter-label').textContent=copy.filter;
+  document.querySelector('#list').setAttribute('aria-label',copy.list);
+  document.querySelectorAll('[data-lang]').forEach(link=>{if(link.dataset.lang===lang)link.setAttribute('aria-current','page')});
   const storageKey = 'ai-workshop.reading-list.v1';
   const title = document.querySelector('#book');
   const filter = document.querySelector('#unread');
@@ -86,7 +110,7 @@
         localStorage.setItem(storageKey, JSON.stringify(books));
         warning.hidden = true;
       } catch {
-        warn('保存失败，刷新后本次更改可能丢失。');
+        warn(copy.warningSave);
       }
     }
     render();
@@ -96,9 +120,9 @@
     const visible = books.filter(book => !filter.checked || !book.read);
     list.replaceChildren();
     document.querySelector('#counts').textContent =
-      '共 ' + books.length + ' 本 · 已读 ' + books.filter(book => book.read).length + ' 本';
+      copy.count(books.length, books.filter(book => book.read).length);
     empty.hidden = visible.length !== 0;
-    empty.textContent = books.length ? '没有未读书目。取消筛选即可查看全部。' : '清单是空的，添加第一本书吧。';
+    empty.textContent = books.length ? copy.emptyUnread : copy.emptyAll;
 
     for (const book of visible) {
       const item = document.createElement('li');
@@ -110,7 +134,7 @@
       name.textContent = book.title;
       const remove = document.createElement('button');
       remove.textContent = '删除';
-      remove.setAttribute('aria-label', '删除 ' + book.title);
+      remove.setAttribute('aria-label', copy.remove + book.title);
       check.addEventListener('change', () => {
         book.read = check.checked;
         const place = visible.indexOf(book);

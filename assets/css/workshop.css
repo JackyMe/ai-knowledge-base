@@ -43,3 +43,90 @@
   .metric-row output { grid-area:1/2; text-align:right; }
   .metric-row input { font-size:16px; }
 }
+
+/* The open-day project keeps the original file, decisions and results side by side. */
+.workshop .project-dataset,
+.workshop .project-chart,
+.workshop .report-sheets,
+.workshop .report-delivery {
+  margin: 20px 0 30px;
+  padding: clamp(14px, 2.4vw, 24px);
+  border: 1px solid var(--border-2);
+  border-radius: 14px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.workshop :is(.project-dataset, .report-sheets, .report-delivery) > h3 { margin: 0; }
+.project-files { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; margin-top: 12px; }
+.project-files a { padding: 6px 0; font-weight: 600; }
+.project-steps, .chart-switch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+  margin: 18px 0 12px;
+  padding: 0;
+  border: 0;
+  gap: 6px;
+}
+.project-steps legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.project-steps label, .chart-switch label { position: relative; cursor: pointer; }
+.project-steps input, .chart-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.project-steps label > span, .chart-switch label > span {
+  border: 1px solid var(--border-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px;
+  height: 100%;
+  color: var(--text-2);
+  line-height: 1.5;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.project-steps strong { font-size: 23px; color: var(--text); font-variant-numeric: tabular-nums; }
+.workshop :is(.project-steps, .chart-switch) input:checked + span {
+  color: var(--accent); background: var(--accent-soft); border-color: var(--accent);
+}
+.workshop :is(.project-steps, .chart-switch) input:focus-visible + span {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+.workshop .step-evidence p, .workshop .project-note { color: var(--text-2); font-size: 15px; line-height: 1.75; }
+.workshop .all-records { padding: 10px 0 0; }
+.workshop .all-records summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.workshop .all-records .table-scroll { max-height: 360px; overflow: auto; }
+.workshop .audit-rows { width: 100%; font: 13px/1.6 var(--mono); border-collapse: collapse; margin: 0; }
+.workshop .audit-rows :is(th,td) { padding: 6px 8px; white-space: nowrap; text-align: left; border-bottom: 1px solid var(--border); }
+.workshop .audit-rows tr[data-until]:not([data-until="4"]) { background: var(--bg-side); }
+.workshop .audit-rows tr[hidden], .workshop [data-chart][hidden], .workshop [data-reason][hidden] { display: none !important; }
+.workshop .project-totals caption, .workshop .audit-rows caption { padding: 8px 0; color: var(--text-2); text-align: left; }
+.workshop .project-totals tbody tr:last-child { background: var(--accent-soft); font-weight: 650; }
+.project-chart figcaption { font-size: 17px; color: var(--text); font-weight: 650; }
+.chart-switch { grid-template-columns: repeat(2,minmax(0,1fr)); text-align: center; }
+.attendance-bar {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 4fr 60px;
+  gap: 14px;
+  align-items: center;
+  margin: 20px 0;
+  font-variant-numeric: tabular-nums;
+}
+.attendance-bar small { display: block; font-size: 12px; color: var(--text-2); }
+.attendance-bar > span { height: 22px; background: var(--bg-side); border-left: 1px solid var(--border-2); }
+.attendance-bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.attendance-bar strong { font-size: 20px; text-align: right; }
+.workshop .chart-insight { margin: 0; padding: 14px 0 0; border-top: 1px solid var(--border); }
+.report-sheets ol { list-style: decimal-leading-zero; padding-left: 28px; }
+.report-sheets li { padding-left: 6px; margin: 15px 0; }
+.report-sheets li::marker { color: var(--accent); }
+.report-sheets li p { white-space: pre-line; font-size: 14px; margin: 4px 0; }
+@media(max-width:660px) {
+  .project-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .attendance-bar { grid-template-columns: 1fr auto; gap: 6px; }
+  .attendance-bar > div { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .attendance-bar > span { grid-column: 1/-1; height: 17px; }
+  .attendance-bar strong { grid-area: 1 / 2; }
+}
+.workshop .recalculate { margin: 12px 0; }
+.workshop .recalculate summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.workshop .project-instruction { padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--bg-side); user-select: all; }

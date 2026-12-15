@@ -76,6 +76,7 @@ const isEn = !isKo && !isJa && (docLang === 'en' || location.pathname.endsWith('
 
 /* Load the localized route only when the reader arrived via a learning path. */
 const activeRouteId = new URL(location.href).searchParams.get('route');
+if (activeRouteId) document.body.classList.add('route-reading');
 let activeRoute = null;
 const routeNav = document.createElement('nav');
 routeNav.className = 'learning-path-nav';

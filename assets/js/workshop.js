@@ -43,3 +43,32 @@
   form.addEventListener('submit', event => event.preventDefault());
   calculate();
 })();
+
+(() => {
+  const dataset = document.querySelector('.project-dataset');
+  if (!dataset) return;
+  const chart = document.querySelector('.project-chart');
+  function showStep() {
+    const step = Number(dataset.querySelector('[name="clean-step"]:checked').value);
+    dataset.querySelectorAll('[data-reason]').forEach(note => {
+      note.hidden = Number(note.dataset.reason) !== step;
+    });
+    dataset.querySelectorAll('[data-until]').forEach(row => {
+      row.hidden = Number(row.dataset.until) <= step;
+    });
+    const full = dataset.querySelector('.all-records');
+    full.querySelector('output').value = full.querySelectorAll('tbody tr:not([hidden])').length;
+  }
+  function showChart() {
+    const mode = chart.querySelector('[name="chart-mode"]:checked').value;
+    chart.querySelectorAll('[data-chart]').forEach(panel => {
+      panel.hidden = panel.dataset.chart !== mode;
+    });
+  }
+  dataset.addEventListener('change', showStep);
+  chart.addEventListener('change', showChart);
+  // A browser may restore form selections when returning from another chapter.
+  window.addEventListener('pageshow', () => { showStep(); showChart(); });
+  showStep();
+  showChart();
+})();

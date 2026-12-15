@@ -409,6 +409,17 @@ private fun CartActionPreview() {
 <section id="verify">
 <div class="sec-tag">质量 06</div>
 <h2>验收清单：截图、点击与无障碍</h2>
+<p><a href="../assets/downloads/travel-cup.html" target="_blank" rel="noopener">打开旅行杯练习页</a>　<a href="../assets/downloads/travel-cup.html" download>下载单文件源码</a></p>
+<p>在这个网页里，切换响应后从 0 条请求开始计数。每项复测前可点“重置数据”。浅色或深色、字号与圆角只改变显示，不应改变统计值。</p>
+<pre><code>旅行杯验收记录（把“实际”替换为观察结果）
+正常｜预期：加购一次，库存 2、购物车 1、请求 1｜实际：
+慢响应｜预期：连点两次仍只有 1 次请求，等待结束后购物车 1｜实际：
+首次失败｜预期：失败后购物车 0，再次成功后购物车 1、请求 2｜实际：
+缺货｜预期：已售罄、按钮禁用、请求 0｜实际：
+深色和大字号｜预期：长标题完整、两个按钮可见、价格清楚｜实际：
+尚未验证：真实接口、登录后的购物车、服务端并发处理。</code></pre>
+<p>完成后保留一张正常图、一张失败图和这份记录。下面给的是迁移到真实项目时要补做的检查。</p>
+
 <p><b>先选基准：</b>同一页面、同一数据、同一窗口尺寸与密度、同一主题和字号。记录运行环境与基准版本。首次样图由负责人确认后再作为后续比较依据。</p>
 <h3>用五组样本覆盖最常见的失败</h3>
 <table class="tbl"><thead><tr><th>输入与环境</th><th>操作</th><th>通过条件</th></tr></thead><tbody><tr><td>常规宽度，浅色，有库存</td><td>点击加入购物车</td><td>数量只增加 1，按钮文案可见</td></tr><tr><td>相同数据，深色</td><td>检查背景和文字</td><td>文字、边界与错误提示都可辨认</td></tr><tr><td>窄屏，大字号，长商品名</td><td>放大系统字体，滚到底部</td><td>标题按约定换行，价格和主操作可见</td></tr><tr><td>模拟慢请求，连续点击两次</td><td>记录请求次数与界面变化</td><td>只发出 1 次请求，处理中明确反馈</td></tr><tr><td>缺货或请求失败</td><td>检查控件状态、焦点和读屏提示</td><td>缺货不可加购，失败时可重试，原因可理解</td></tr></tbody></table>
@@ -506,6 +517,11 @@ private fun CartActionPreview() {
 <section id="cases">
 <div class="sec-tag">实战 08</div>
 <h2>完整案例：商品详情页的加购按钮</h2>
+<p><b>先亲手试一遍。</b>下面的网页用本地计数模拟一次请求。电脑和手机都能直接打开，全程无需登录、填写地址或付款。准备跟着整条路线练习时，保留这个标签页。</p>
+<p><a href="../assets/downloads/travel-cup.html" target="_blank" rel="noopener">打开旅行杯练习页</a>　<a href="../assets/downloads/travel-cup.html" download>下载单文件源码</a></p>
+<ol class="steps"><li>选择“慢响应”，连续点两下加入购物车。等待时应显示“正在加入…”，模拟请求为 1。三秒后购物车为 1，库存为 2。</li><li>选择“首次失败”。第一次操作失败后购物车仍为 0；再次点击成功，累计请求为 2，购物车为 1。</li><li>选择“缺货”，按钮应禁用，模拟请求为 0。切换响应会自动重置数据。切换深色、字号和圆角时保留计数。</li></ol>
+<p>这一轮只检查界面和本地模拟计数。实际项目还要核对服务端请求、持久化和重新打开页面后的购物车。</p>
+
 <p>你接到一张商品详情页的正常态设计。商品名是「轻量旅行杯 450 mL」，价格 ¥89，初始库存为 3，购物车数量为 0。先在练习工程或测试环境使用模拟数据。</p>
 <h3>第一步：把设计稿没画的行为定下来</h3>
 <table class="tbl"><thead><tr><th>状态</th><th>按钮与页面</th><th>验收动作</th></tr></thead><tbody><tr><td>可购买</td><td>加入购物车，可点击</td><td>首次点击发起一次操作</td></tr><tr><td>提交中</td><td>正在加入，禁用</td><td>快速再点，检查请求计数保持 1</td></tr><tr><td>成功</td><td>数量从 0 到 1，操作恢复</td><td>返回页面核对当前购物车状态</td></tr><tr><td>失败</td><td>数量仍为 0，文案说明失败，可再次尝试</td><td>让第二次请求成功，数量变为 1</td></tr><tr><td>缺货</td><td>显示已售罄，无法提交</td><td>尝试操作，检查无加购请求</td></tr></tbody></table>
@@ -568,6 +584,15 @@ private fun CartActionPreview() {
 <section id="ios-web">
 <div class="sec-tag">附录 X</div>
 <h2>同一个加购动作，怎样迁移到 iOS 和 Web</h2>
+<h3>用一个文件理解加购行为</h3><p><a href="../assets/downloads/travel-cup.html" target="_blank" rel="noopener">打开旅行杯练习页</a>　<a href="../assets/downloads/travel-cup.html" download>下载单文件源码</a></p>
+<p>下载后用纯文本编辑器打开源码，搜索下列三个位置。没有编辑器时也可以在网页上直接做对应动作。</p>
+<table class="tbl"><thead><tr><th>看哪里</th><th>做一次什么操作</th><th>观察什么</th></tr></thead><tbody>
+<tr><td><code>render()</code></td><td>切到缺货或慢响应</td><td>同一个主按钮按库存和等待状态决定还能不能点。</td></tr>
+<tr><td><code>add.addEventListener</code></td><td>选择首次失败，再点两次，等第一次结束后才重试</td><td>发起操作就增加模拟请求次数，只有成功才改购物车与库存。</td></tr>
+<tr><td><code>reset()</code></td><td>慢响应尚未结束时切换为缺货，等三秒</td><td>旧计时器已取消，购物车仍为 0，缺货状态不会被旧结果覆盖。</td></tr>
+</tbody></table>
+<p>如果正在自己的练习工程实现，先照上面三组操作保存结果。真实的异步请求还要处理迟到响应，重置界面时应确认原操作实际是否已完成。随后按下表选择对应平台的实现方式。</p>
+
 <p>先把<a href="#cases">商品页案例</a>的业务约束复用到各端。按钮能否点、何时禁用、失败能否重试，在各端都要一致。平台已有的导航、字体、控件和读屏方式则分别实现。</p>
 <table class="tbl"><thead><tr><th>设计意图</th><th>Android Compose</th><th>iOS SwiftUI</th><th>Web</th></tr></thead><tbody><tr><td>主按钮</td><td>Material 3 Button</td><td>Button 与已有按钮样式</td><td>原生 button 或项目封装</td></tr><tr><td>深浅主题</td><td>MaterialTheme.colorScheme</td><td>语义色或带明暗值的颜色资源</td><td>语义 CSS 变量及明暗主题</td></tr><tr><td>禁用状态</td><td>enabled 参数</td><td>disabled 修饰符</td><td>disabled 属性</td></tr><tr><td>验收</td><td>截图样本 + Compose 行为测试</td><td>Preview + 设备或模拟器交互</td><td>浏览器截图 + 键盘和实际点击</td></tr></tbody></table>
 <h3>SwiftUI：让上层决定状态</h3>

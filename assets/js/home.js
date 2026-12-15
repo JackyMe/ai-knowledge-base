@@ -220,19 +220,70 @@
     const normalized = lang === 'zh'
       ? query.replace(/^(?:请问|请帮我|帮我|我想|我要|如何|怎样|怎么|请)+/u,'').replace(/[？?]+$/u,'').trim() || query
       : query;
-    const terms = normalized.split(/\s+/);
+    // Search by intent as well as literal words. Chinese questions often contain
+    // filler words (怎么、在哪、为什么) while the page uses the task name
+    // (配置、平均数、恢复). Keep technical tokens exact and expand only a
+    // small, visible vocabulary so results stay local and predictable.
+    const stopwords = new Set(['如何','怎么','怎样','在哪','哪里','为什么','能不能','可以吗','请问','帮我','我想','我要','一个','一下','怎么让','如何把','怎样写','怎么写','怎么用','的','了','吗','呢','啊','用','做','弄']);
+    const aliases = [
+      [['百分比','平均','比例','到场率','加权'],['workshop','metrics','charts','平均数','百分比','到场率','报名']],
+      [['命令找不到','安装','版本','codex'],['codex','setup','config','troubleshooting']],
+      [['deepseek','kimi','openrouter','国内模型'],['third-party-models','模型','供应商','API']],
+      [['配置文件','配置不生效','配置'],['config','configuration','config-examples','settings','project-rules']],
+      [['ppt','演示','汇报','幻灯片'],['slides','报告','workshop','演示稿','汇报','幻灯片']],
+      [['误删','删除','恢复'],['recovery','恢复','reset','backup']],
+      [['python','网页','浏览器'],['browser','html','web','computer-use']],
+      [['海报','图片','图像','文字错'],['image','text-rendering','gpt-image']],
+      [['figma','pencil','设计转代码'],['design','pencil','design-to-code','ai-ui-design']],
+      [['复习','学习计划','错题'],['study','学习','自测']],
+      [['prompt','提示词','提问'],['prompt','templates','context']],
+      [['docker','容器','端口'],['docker','lifecycle','ops']],
+      [['瞎编','幻觉','核对','引用'],['sources','fact','research','引用']],
+      [['claude.md','agents.md','项目规则'],['project-rules','rules','memory']],
+      [['继续上次','记忆','上下文'],['memory','context','resume']],
+      [['excel','表格','重复','去重'],['clean','workshop','表格']],
+      [['方案','比较','决策','报价'],['decision','比较','方案']],
+      [['anr','安卓','崩溃'],['android','anr','crash']],
+      [['移动端','验收','发布'],['verify','production','ship','发布']],
+      [['dots','your dot'],['dots','your dot','codex','持久','长任务']],
+      [['零基础','入门','开始学','新手'],['ai-leverage-guide','learning-path','first-task','入门']]
+    ];
+    const rawTerms = normalized.split(/\s+/).filter(t=>t && !stopwords.has(t));
+    const groups = rawTerms.map(t=>[t]);
+    const lowerQuery = normalized.toLowerCase();
+    for (const [needles, termsForMatch] of aliases) {
+      if (needles.some(n=>lowerQuery.includes(n))) groups.push(termsForMatch);
+    }
+    if (!groups.length) groups.push([normalized]);
+    const terms = rawTerms.length ? rawTerms : [normalized];
     const matches = new Map();
     for(const item of index){
-      if(!terms.every(t=>item.text.includes(t)))continue;
+      const itemText = item.text;
+      const matchedGroups = groups.filter(group=>group.some(t=>itemText.includes(t.toLowerCase())));
+      if(!matchedGroups.length || (rawTerms.length > 1 && matchedGroups.length < Math.min(2, groups.length))) continue;
       const key=item.topic.href+'#'+item.id;
       const label = item.label.toLowerCase();
       const content = item.raw?.toLowerCase() || '';
       const headingBoost = item.aliases?.split(' ').includes(normalized) ? 210 :
         item.isTopic && label.includes(normalized) ? 150 : 0;
       const topicTitle = item.topic.title.toLowerCase();
-      const score = terms.reduce((total, term) => total +
+      let score = matchedGroups.reduce((total, group) => total + Math.max(...group.map(term =>
         (label.includes(term) ? 100 : topicTitle.includes(term) ? 95 : 0) + (content.includes(term) ? 15 : 0) +
-        (content.startsWith(term) ? 20 : 0), headingBoost);
+        (content.startsWith(term) ? 20 : 0))), headingBoost);
+      // A few high-intent questions have a clearly preferred chapter. This is
+      // a ranking nudge only, never a hard-coded result, so other useful hits stay visible.
+      const keyText = (item.topic.href + '#' + item.id).toLowerCase();
+      if (/换账号|切换账号|切换账户/.test(lowerQuery)) {
+        if (keyText.includes('claude-code-guide.html#account-switch') || keyText.includes('codex-guide.html#account-switch')) score += 500;
+      }
+      if (/百分比|平均|到场率/.test(lowerQuery) && keyText.includes('workshop.html#metrics')) score += 450;
+      if (/ppt|演示|汇报|幻灯片/.test(lowerQuery) && keyText.includes('workshop.html#slides')) score += 450;
+      if (/误删|恢复|删除.*书/.test(lowerQuery) && keyText.includes('recovery')) score += 450;
+      if (/海报|画张|图片|文字错/.test(lowerQuery) && keyText.includes('gpt-image-guide.html')) score += 450;
+      if (/python.*网页|网页.*python|浏览器/.test(lowerQuery) && keyText.includes('ai-browser-computer-use.html')) score += 450;
+      if (/dots|your dot/.test(lowerQuery) && keyText.includes('codex-guide.html#dots')) score += 500;
+      if (/提示词|prompt/.test(lowerQuery) && keyText.includes('prompt-context-engineering.html#templates')) score += 450;
+      if (/继续上次|上次.*对话/.test(lowerQuery) && (keyText.includes('memory') || keyText.includes('context'))) score += 250;
       if(!matches.has(key)||matches.get(key).score<score)matches.set(key,{...item,score});
     }
     if(matches.size<8&&query.replace(/\s/g,'').length>=2){

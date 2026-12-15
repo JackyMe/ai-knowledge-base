@@ -171,7 +171,7 @@ C｜周二群聊（个人建议）
 如果某份来源没有相关信息，请写明，不要补全。</code></pre><p>如果没有看到周二变更单，回到来源列表检查是否选中、内容是否完整。若材料中缺少明确的决策关系，把两份冲突的原文留给负责人判断。</p><p class="src"><a href="https://support.google.com/gemininotebook/answer/17003757" target="_blank" rel="noopener">独立版与 Gemini 应用的差异</a></p>
 </section>
 <section id="ch2-1"><span id="ch6-1"></span><div class="sec-tag">资料与原型 · 04</div><h2>Gemini Notebook（原 NotebookLM）如何核对引用</h2>
-<p>Google 已把 NotebookLM 更名为 <b>Gemini Notebook</b>。核查一组固定材料时，优先使用独立版。它的问答围绕笔记本内的来源，Gemini 应用中的同一本笔记还可能结合网络搜索和其他工具。</p>
+<p>Google 已把 Gemini Notebook（原 NotebookLM） 更名为 <b>Gemini Notebook</b>。核查一组固定材料时，优先使用独立版。它的问答围绕笔记本内的来源，Gemini 应用中的同一本笔记还可能结合网络搜索和其他工具。</p>
 <h3>同一份材料分两轮问</h3><p>第一轮只查原文，第二轮再做判断。输入前先准备<a href="#ch2-2">拆分好的来源</a>。</p><pre><code>第一轮：列出每一处涉及原型、上线、测试、公告的说法。
 按来源分别记录，不合并相互冲突的版本。每条附引用。</code></pre><pre><code>第二轮：只把明确确认的变更作为当前决定。
 输出事项、负责人、时间、状态、依据五列。被替代的日期单独列在备注。
@@ -243,6 +243,9 @@ print(&quot;通过&quot;, row)</code></pre><p>故意把样本里的测试负责�
 </section>
 <section id="ch-error"><div class="sec-tag">程序接入与排错 · 11</div><h2>请求失败、答非所问或成本暴涨</h2>
 <p>先拿一段不含私人信息的短文本做对照，记录模型 ID、实际接口、失败时间和返回码。以下按第一处失败位置排查。</p><table class="tbl"><thead><tr><th>现象</th><th>先看哪里</th><th>恢复标准</th></tr></thead><tbody><tr><td>笔记答错时间</td><td>选中的来源里有没有变更单，引用是否来自草案</td><td>能同时找到旧值和最终依据</td></tr><tr><td>API 提示参数无效</td><td>是否把 GenerateContent 字段用于 Interactions，暂去掉可选配置</td><td>最小请求通过后逐项加回配置</td></tr><tr><td>权限或模型不可用</td><td>项目、授权、区域、模型列表和接口支持</td><td>同一账号和项目能用目标模型执行短请求</td></tr><tr><td>限流或短时故障</td><td>记录失败条目，按响应提示等待，限制重试次数和并发</td><td>单条恢复后逐批补跑，成功结果不重复写入</td></tr><tr><td>长文本变贵</td><td>检查模型迁移、重复前缀、实际命中和输出量</td><td>相同样本每条合格记录的总成本可解释</td></tr></tbody></table><p>追查成本时，先比较一条合格记录的总花费。模型回复更短但重试次数翻倍，同样可能更贵。需要排查多套环境变量时，参考<a href="env-auth-clinic.html">环境与登录</a>。</p>
+
+<h3>与前两门课的连接</h3>
+<p>这组会议材料也用于本库的提示词和数据练习。Notebook 负责按来源核对，Canvas 负责看筛选、空列表和状态，API 只在需要批量处理时加入。测试时沿用 A、B、C、D 编号，保证每次增量只影响对应的一行。</p>
 </section>
 <div class="footer">资料核对 2026-12-15 · 练习中的人名、数据和案例均为教学样本。</div></div></main>
 <button class="top-btn" id="topBtn" title="回到顶部" aria-label="回到顶部">↑</button>

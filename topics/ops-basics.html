@@ -243,13 +243,24 @@ pre .c{color:#7c8d92}
 <section id="intro">
 <div class="sec-tag">引子 00</div>
 <h2>第一次预览：看懂正常、404 和连接失败</h2>
-<p>用一个空练习目录和 Python 3 就可以开始。新建 <code>index.html</code>，粘贴下面一行并保存。先把版本标记写在页面中，稍后靠它区分新旧版本。</p>
-<pre><code>&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;h1&gt;星桥开放日 · v1&lt;/h1&gt;</code></pre>
-<h3>启动本机预览</h3><p>在练习目录打开终端，执行下面一条命令，保持窗口打开。Windows 安装了 Python Launcher 时可将 <code>python3</code> 换为 <code>py -3</code>。</p>
+<p><b>本次交付：</b>把星桥开放日的时间从 14:00 改为 15:30，保留地点和入场指引。完成一次核对、模拟发布和回退。全程可在电脑本地操作，无需账号。手机上可以先对照两版并检查交互。</p>
+<p><a href="../assets/downloads/release-lab.zip" download>下载开放日练习包</a>　<a href="../assets/downloads/release-lab-v1.html" target="_blank" rel="noopener">预览 v1</a>　<a href="../assets/downloads/release-lab-v2.html" target="_blank" rel="noopener">对照 v2 成品</a></p>
+<h3>第一步 · 留一份可恢复的原稿</h3>
+<p>解压后打开 <code>release-lab</code>。双击 <code>docs/index.html</code>，看到“星桥开放日 · v1”和 14:00。展开“查看入场指引”，确认写着从东门进入、乘电梯到二楼。只修改 docs 里的这份文件。</p>
+<table class="tbl"><thead><tr><th>文件</th><th>用途</th></tr></thead><tbody>
+<tr><td>docs/index.html</td><td>工作稿，当前显示 v1。</td></tr><tr><td>backup/v1.html</td><td>原始备用文件，留作回退。</td></tr>
+<tr><td>reference/v2.html</td><td>改好后的参考，做完再对照。</td></tr><tr><td>preview/index.html</td><td>模拟对外显示的版本，发布前仍为 v1。</td></tr></tbody></table>
+<h3>第二步 · 只改两个地方</h3>
+<p>用纯文本编辑器打开 <code>docs/index.html</code>，把 h1 中的 v1 改为 v2，把 14:00 改为 15:30。保存后刷新。也可以把下面这段交给已连接该练习目录的助手。</p>
+<pre><code>只编辑 docs/index.html。将页面里的活动时间从 14:00 改为 15:30，标题版本从 v1 改为 v2。
+保留日期、地点、入场指引和样式。不要改其他文件或对外发布。
+给出改动前后两行的差异，并说明哪些交互已实际验证。</code></pre>
+<p><b>成功标志：</b>docs 显示 v2 和 15:30，preview 仍显示 v1 和 14:00。仅学习发布流程时，完成这一步即可去<a href="ai-browser-computer-use.html?route=ship#production-sops">做发布前验收</a>。要观察 HTTP 状态码，可先做下方练习。</p>
+<h3>启动本机预览</h3><p>在解压后的 <code>release-lab/docs</code> 目录打开终端，执行下面一条命令，保持窗口打开。Windows 安装了 Python Launcher 时可将 <code>python3</code> 换为 <code>py -3</code>。</p>
 <pre><code>python3 -m http.server 8765 --bind 127.0.0.1</code></pre>
 <h3>亲手区分三类结果</h3>
 <table class="tbl"><thead><tr><th>动作</th><th>预期</th><th>说明</th></tr></thead><tbody>
-<tr><td>打开 http://127.0.0.1:8765/index.html</td><td>出现 v1，首次请求通常为 200</td><td>浏览器可以取到该路径的文件</td></tr>
+<tr><td>打开 http://127.0.0.1:8765/index.html</td><td>出现 v2，首次请求通常为 200</td><td>浏览器可以取到该路径的文件</td></tr>
 <tr><td>改为 /absent.html</td><td>404</td><td>服务可以回应，该路径没有这个文件</td></tr>
 <tr><td>回终端按 Ctrl+C，访问 /index.html?check=2</td><td>服务退出后连接失败</td><td>浏览器未获得 HTTP 响应，先检查进程和端口</td></tr></tbody></table>
 <h3>换成你的项目</h3><p>静态网页看<a href="#stage4">发布演练</a>。服务端接口看<a href="#m3-2">进程管理</a>和<a href="#m3-3">反向代理</a>。线上出现异常就从<a href="#stage5">故障分流</a>开始。这条命令用于本地演示。公网托管应使用适合生产的服务。</p>
@@ -309,11 +320,12 @@ python3 --version</code></pre>
 <section id="stage4">
 <div class="sec-tag">路线 R4</div>
 <h2>R4 · 发布一个能确认版本、能回退的网页</h2>
-<p>沿用 <a href="#intro">v1 示例网页</a>。第一次练习只在自己的测试仓库操作。发布前保存 v1，复制为可独立恢复的一版。</p>
-<h3>先让本地结果可识别</h3><p>把标题里的 v1 改为 v2，重新运行本地预览。刷新后确认文字已变，再故意输入一个不存在的文件名，记录 404。这样能区分“新版本确实在跑”和“旧页面还能打开”。</p>
-<h3>发布静态页面</h3><ol class="steps"><li>把测试页放在练习仓库的发布目录，比如 <code>docs/index.html</code>，提交到目标分支。先核对整个发布目录只包含准备公开的文件。</li><li>GitHub 仓库选择 Settings → Pages，在 Build and deployment 中选择 Deploy from a branch，选对应分支和 <code>/docs</code>，保存。</li><li>查看对应的 Pages 部署任务，确认它使用的提交与本次一致。从 Pages 给出的实际地址访问。</li><li>在手机宽度和桌面宽度核对 v2、样式、链接和刷新结果。有交互时再走一遍核心动作。</li></ol>
-<h3>回退演练</h3><p>在练习仓库提交一条恢复 v1 的变更，等部署完成后重新打开目标 URL，看版本文字、资源和动作是否都恢复。记录恢复提交和验证时间。涉及数据库时先核对兼容性和备份，页面回退只覆盖静态内容。</p>
-<p class="src"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages · 发布来源</a></p>
+<p>沿用<a href="#intro">开放日练习</a>。工作稿 <code>docs/index.html</code> 已改为 v2、15:30，原始版 <code>backup/v1.html</code> 是 v1、14:00。还没有文件时，<a href="../assets/downloads/release-lab.zip" download>下载开放日练习包</a>。用练习包中的 <code>reference/v2.html</code> 作对照。</p>
+<h3>本地模拟发布</h3><ol class="steps"><li>打开 <code>preview/index.html</code>。它代表当前对外的版本，先确认 v1、14:00。</li><li>把已经验收的 <code>docs/index.html</code> 复制到 <code>preview/</code>，只替换这个练习文件。</li><li>回到原来的 preview 标签刷新，看到 v2 和 15:30。再核对地点，展开指引，确认从东门进入。</li><li>演练回退。把 <code>backup/v1.html</code> 的内容复制回 <code>preview/index.html</code>，保存刷新，核对 v1、14:00 和原指引。保留 docs 的 v2，下一节用两者的差异排查问题。</li></ol>
+<p>这条本地路线验证了版本替换和恢复。浏览器地址以 file: 开头时，没有 HTTP 状态码。访问真实服务器还需检查网络和发布结果。</p>
+<details><summary>可选 · 在自己的 GitHub 测试仓库发布</summary>
+<ol class="steps"><li>把工作稿放在测试仓库 <code>docs/index.html</code>。核对 docs 中只有准备公开的内容，再提交并推送到目标分支。</li><li>进入仓库 Settings → Pages，在 Build and deployment 中选择 Deploy from a branch，选对应分支和 <code>/docs</code> 并保存。</li><li>核对 Pages 部署任务对应的提交。访问它给出的公开地址，在手机和桌面核对 v2、15:30、地点、指引和刷新结果。</li><li>需要回退时，另提交一版恢复 v1 的变更，等部署完成后再核对公开地址。记录版本、提交和验证时间。</li></ol>
+<p class="src"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages · 发布来源</a></p></details>
 </section>
 
 <div class="divider"></div>
@@ -321,6 +333,17 @@ python3 --version</code></pre>
 <section id="stage5">
 <div class="sec-tag">路线 R5</div>
 <h2>R5 · 从一次失败请求定位发布问题</h2>
+<h3>先查一个能亲自复现的“旧版本”</h3><p>第 4 阶段结束时，工作稿 docs 是 v2，模拟发布目录 preview 已回退到 v1。现在收到一条反馈：“时间已改，为什么我打开还是 14:00？”先记录实际打开的路径，保留两份文件。</p>
+<table class="tbl"><thead><tr><th>看到的结果</th><th>判断与下一步</th></tr></thead><tbody><tr><td>docs 为 v2，preview 为 v1</td><td>检查回退记录。若是刚才的演练，旧版符合预期。先明确下一次要发布的版本。</td></tr><tr><td>标题是 v2，时间仍为 14:00</td><td>版本标记和内容不一致。回到工作稿核对两个改动，再重新验收。</td></tr><tr><td>日期和时间正确，但指引丢失</td><td>内容回归。对照备用文件中的 details 区块，恢复原文并复查开合。</td></tr></tbody></table>
+<h3>恢复候选版本并交接</h3><p>在本地重新把已通过验收的 docs 文件复制到 preview，核对 v2、15:30 和东门指引。交接记录应包含具体路径，避免把工作稿的结果填成公开站点的状态。</p>
+<pre><code>环境｜本地 preview/index.html
+目标｜v2、12 月 20 日 15:30、社区二楼阅览室
+结果｜写明页面实际看到的版本与时间、指引能否开合
+恢复依据｜backup/v1.html，已验证 v1、14:00
+后续｜下次改期后重复上述检查；公开 URL 尚未验证</code></pre>
+<p>实际发布后可把公开地址、预期版本、检查周期和停止日期交给<a href="codex-guide.html#dots">Your dot</a>。本地文件的检查留在已连接的电脑上。</p>
+<h3>真实服务器上的另一种故障</h3>
+
 <p>先读这组模拟记录。昨天页面正常，今天部署后打开空白。首页请求为 200，脚本为 404，本地文件仍存在。先检查脚本的实际请求地址和发布目录。修正后重新加载，确认脚本成功并且页面可操作。</p><h3>同样是“打不开”，先判断到哪一步</h3>
 <ul><li>连接被拒绝：确认服务是否运行、地址和端口是否属于目标环境。</li><li>文档为 404：确认路径、大小写和发布目录。</li><li>文档为 200、内容还是旧的：核对响应中的版本标记、发布提交和缓存。</li><li>页面可见但操作无效：检查相关脚本是否加载、控制台的首条异常，以及触发问题的最小输入。</li></ul>
 <h3>交给 AI 的诊断任务</h3><pre><code>只分析提供的请求记录、控制台错误、发布配置与文件清单。

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>轻量旅行杯 · 加购交互练习</title>
+<style>
+  :root { color-scheme:light; --bg:#f1f3f0; --paper:#fff; --ink:#192e28; --muted:#486057; --line:#d2ddd8; --accent:#08614a; --on:#fff; --error:#a22d1e; --radius:8px; }
+  :root.dark { color-scheme:dark; --bg:#121b19; --paper:#192a25; --ink:#ecf5f1; --muted:#b4c9bf; --line:#41584f; --accent:#87d9b9; --on:#0b2820; --error:#ffac99; }
+  :root.large { font-size:130%; }
+  :root.round { --radius:16px; }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; margin:0; padding:clamp(14px,4vw,48px); }
+  main { margin:auto; max-width:850px; }
+  header, .summary, .controls, .actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px; }
+  header, .summary { justify-content:space-between; }
+  header { margin-bottom:20px; }
+  .secondary, small { color:var(--muted); }
+  article, fieldset { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:clamp(16px,3vw,32px); }
+  article { display:grid; grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr); gap:clamp(18px,4vw,36px); align-items:center; }
+  h1 { margin:0 0 12px; font-size:clamp(1.5rem,3vw,2rem); line-height:1.35; overflow-wrap:anywhere; }
+  .price { font-size:1.6rem; color:var(--accent); }
+  .summary { border-block:1px solid var(--line); margin:18px 0; padding:12px 0; }
+  .actions { gap:10px; }
+  .actions > * { flex:1 1 8rem; min-height:48px; }
+  button, select { font:inherit; color:inherit; background:var(--paper); border:1px solid var(--line); padding:8px 14px; border-radius:8px; cursor:pointer; }
+  .actions button { border-radius:var(--radius); }
+  button.primary { background:var(--accent); color:var(--on); border-color:var(--accent); font-weight:650; }
+  button:disabled { opacity:.6; cursor:default; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  fieldset { min-width:0; margin:24px 0; padding-top:12px; }
+  legend { font-weight:700; padding-inline:6px; }
+  label { cursor:pointer; padding:5px 0; }
+  input { accent-color:var(--accent); width:1.05rem; height:1.05rem; vertical-align:middle; }
+  select { max-width:100%; }
+  #message { min-height:1.7em; margin:12px 0 0; color:var(--accent); }
+  #message.error { color:var(--error); }
+  figure { display:grid; place-items:center; min-height:235px; height:100%; border-radius:12px; background:linear-gradient(135deg,#f3e9d8,#e2d4c0); margin:0; overflow:hidden; }
+  .cup { width:102px; height:174px; position:relative; background:linear-gradient(90deg,#17463e,#448477 28%,#31685c 60%,#123b35); border-radius:5px 5px 19px 19px; box-shadow:8px 12px 14px -8px #5a4b415c; }
+  .cup::before { content:""; position:absolute; top:-14px; left:-2px; width:106px; height:26px; border-radius:8px 8px 3px 3px; background:linear-gradient(90deg,#101d1c,#4c5d58,#152420); border-bottom:4px solid #d9d2c4; }
+  .cup::after { content:""; position:absolute; top:-19px; left:17px; width:50px; height:6px; border-radius:4px 4px 0 0; background:#2a4039; }
+  @media(max-width:660px){article {grid-template-columns:1fr} figure{min-height:202px} .cup{transform:scale(.8)}}
+</style>
+</head>
+<body>
+<main>
+  <header><strong>商品详情练习</strong><small>本地模拟 · 不会产生订单</small></header>
+  <article aria-labelledby="name">
+    <figure role="img" aria-label="深绿色直筒旅行杯，深色杯盖，浅米色背景"><div class="cup"></div></figure>
+    <div>
+      <h1 id="name">轻量旅行杯 450 mL</h1>
+      <strong class="price">¥89</strong>
+      <div class="summary"><span>库存 <b id="stock">3</b></span><span>购物车 <b id="count">0</b></span><span>模拟请求 <b id="calls">0</b></span></div>
+      <div class="actions">
+        <button type="button" class="primary" id="add">加入购物车</button>
+        <button type="button" id="info" aria-expanded="false" aria-controls="spec">查看详情</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <p id="spec" class="secondary" hidden>容量 450 mL，深绿色杯身，深色杯盖。本页用 CSS 绘制商品示意图。</p>
+    </div>
+  </article>
+  <fieldset>
+    <legend>切换测试条件</legend>
+    <div class="controls">
+      <label>响应
+        <select id="mode">
+          <option value="normal">正常</option>
+          <option value="slow">慢响应（3 秒）</option>
+          <option value="fail">首次失败</option>
+          <option value="empty">缺货</option>
+        </select>
+      </label>
+      <button type="button" id="reset">重置数据</button>
+    </div>
+    <div class="controls">
+      <label><input id="dark" type="checkbox"> 深色</label>
+      <label><input id="large" type="checkbox"> 大字号与长标题</label>
+      <label><input id="round" type="checkbox"> 商品按钮圆角 16 px</label>
+    </div>
+    <small>切换响应或重置数据会清空购物车和模拟请求次数。刷新页面从头开始。</small>
+  </fieldset>
+</main>
+<script>
+  const el = id => document.getElementById(id);
+  const mode = el('mode');
+  const add = el('add');
+  const message = el('message');
+  let stock = 3, count = 0, calls = 0, timer = null;
+
+  function render() {
+    el('stock').textContent = stock;
+    el('count').textContent = count;
+    el('calls').textContent = calls;
+    add.disabled = timer !== null || stock === 0;
+    add.textContent = timer !== null ? '正在加入…' : stock === 0 ? '已售罄' : '加入购物车';
+  }
+
+  function reset() {
+    clearTimeout(timer);
+    timer = null;
+    stock = mode.value === 'empty' ? 0 : 3;
+    count = calls = 0;
+    message.classList.remove('error');
+    message.textContent = stock ? '可以加入购物车。' : '已售罄，无法加购。';
+    render();
+  }
+
+  add.addEventListener('click', () => {
+    if (timer !== null || stock === 0) return;
+    calls++;
+    const fail = mode.value === 'fail' && calls === 1;
+    message.classList.remove('error');
+    message.textContent = '正在处理，请稍候。';
+    timer = setTimeout(() => {
+      timer = null;
+      if (fail) {
+        message.classList.add('error');
+        message.textContent = '本次加入失败，请重试。';
+      } else {
+        stock--;
+        count++;
+        message.textContent = '已加入，购物车共 ' + count + ' 件。';
+      }
+      render();
+    }, mode.value === 'slow' ? 3000 : 500);
+    render();
+  });
+
+  el('info').addEventListener('click', () => {
+    const spec = el('spec');
+    spec.hidden = !spec.hidden;
+    el('info').setAttribute('aria-expanded', String(!spec.hidden));
+    el('info').textContent = spec.hidden ? '查看详情' : '收起详情';
+  });
+  for (const id of ['dark', 'large', 'round']) {
+    el(id).addEventListener('change', () => {
+      document.documentElement.classList.toggle(id, el(id).checked);
+      el('name').textContent = el('large').checked
+        ? '轻量旅行杯 450 mL · 深绿色随行款（附可拆卸杯盖）'
+        : '轻量旅行杯 450 mL';
+    });
+  }
+  mode.addEventListener('change', reset);
+  el('reset').addEventListener('click', reset);
+  reset();
+</script>
+</body>
+</html>

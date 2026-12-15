@@ -666,7 +666,7 @@ const TOPICS = [
   },
   {
     "id": "tool-stack",
-    "label": "终端、Git 与浏览器：怎样独立复查交付"
+    "label": "交付前的独立复核：代码差异、证据与未验证项"
   },
   {
     "id": "extensions",
@@ -903,7 +903,7 @@ const TOPICS = [
   },
   {
     "id": "tool-stack",
-    "label": "终端、Git 与浏览器：怎样独立复查交付"
+    "label": "阅读清单交付验收：浏览器复测与代码交接"
   },
   {
     "id": "extensions",

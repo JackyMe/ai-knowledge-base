@@ -24,6 +24,7 @@
       <div class="sec-tag">目的と根拠 · 01</div>
       <h2>曖昧な依頼を、成果物が明確な仕事に変える</h2>
       <p class="workshop-lead">「オープンデーの様子をまとめて」と頼まれました。報告を読んだ人が何を決めるのかを先に書くと、確認すべき数字が見えてきます。</p>
+
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">依頼を5行に整理してください。決めること、読み手と期限、主な指標と集計方法、最低限必要な成果物、確認したいことを1行ずつ書いてください。解釈によって判断が変わる場合はその違いを示してください。
@@ -49,6 +50,7 @@
       <div class="sec-tag">目的と根拠 · 02</div>
       <h2>複数の資料を照合し、食い違う数字を整理する</h2>
       <p class="workshop-lead">意見が分かれている点を、検証できる1文にします。次に出典、日付、適用範囲を確認します。同じページの転送は独立した根拠にはなりません。</p>
+
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">A～Dだけを使い、今回受け付けられる参加者の上限を求めてください。結論、計算、直接の根拠、数字が食い違う理由、要確認事項を示し、同じ情報の転載も明記してください。
@@ -76,9 +78,30 @@ D｜当日のシフト表。スタッフは4人。</code></pre>
     </section><section id="clean">
       <div class="sec-tag">データの整理と分析 · 03</div>
       <h2>ExcelやCSVの重複と欠損を整理する</h2>
-      <p class="workshop-lead">最初に1行が何を表すかを決めます。同じ人が両方の回に参加できるなら、個人単位で重複を消すと正しい申込も失います。以下はこの演習専用のサンプルです。</p>
+      <p class="workshop-lead">本編では54行の申込データから報告書を作ります。下の7行の練習問題では、複数の回への申込みと欠損値を手計算で確認できます。</p>
+      <article class="project-dataset">
+        <h3>オープンデーの申込記録から3枚の提案資料へ</h3><p>来月は午前と午後のどちらか一方だけ開催できます。来場者を増やすなら、どちらを残しますか。各手順を選んで架空の申込データを確認してください。見出しを除いて54行あります。</p>
+        <div class="project-files"><a href="../assets/downloads/workshop-raw.csv" download>元データ・54行のCSV ↓</a><a href="../assets/downloads/workshop-clean.csv" download>整理後・50行のCSV ↓</a></div>
+        <fieldset class="project-steps"><legend>整理の手順を選ぶ</legend>
+          <label><input type="radio" name="clean-step" value="0" checked>
+               <span><strong>54</strong>元の記録</span></label><label><input type="radio" name="clean-step" value="1">
+               <span><strong>53</strong>完全な重複を除外</span></label><label><input type="radio" name="clean-step" value="2">
+               <span><strong>51</strong>最新の記録を採用</span></label><label><input type="radio" name="clean-step" value="3">
+               <span><strong>50</strong>キャンセルを除外</span></label>
+        </fieldset>
+        <div class="step-evidence" role="status"><p data-reason="0">1行はある時点の状態を表します。最初はキャンセルも含めて残します。行番号は見出しを除いた元データの番号です。</p><p data-reason="1" hidden>P40の2行はすべての値が一致するので先頭の1行だけを残します。IDが同じでも、途中で状態が変わった可能性があります。</p><p data-reason="2" hidden>時間帯とIDの組み合わせごとに最新の行を残します。A01の来場記録はnoからyesへ、P41はキャンセルに変わり、古い2行を除きます。</p><p data-reason="3" hidden>P41の最新状態はcancelledです。これを除くと有効申込は50件で、いずれも来場の有無が確定しています。</p></div>
+        <table class="audit-rows"><caption>A01 · P40 · P41</caption><thead><tr><th>#</th><th>slot</th><th>id</th><th>updated</th><th>status</th><th>attended</th></tr></thead><tbody><tr data-until="2"><td>1</td><td>AM</td><td>A01</td><td>09:01</td><td>active</td><td>no</td></tr><tr data-until="4"><td>50</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="1"><td>51</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="4"><td>52</td><td>AM</td><td>A01</td><td>09:45</td><td>active</td><td>yes</td></tr><tr data-until="2"><td>53</td><td>PM</td><td>P41</td><td>13:00</td><td>active</td><td>no</td></tr><tr data-until="3"><td>54</td><td>PM</td><td>P41</td><td>13:20</td><td>cancelled</td><td>no</td></tr></tbody></table>
+        <details class="all-records"><summary>この時点の明細を見る <output>54</output></summary>
+          <table class="audit-rows"><thead><tr><th>#</th><th>slot</th><th>id</th><th>updated</th><th>status</th><th>attended</th></tr></thead><tbody><tr data-until="2"><td>1</td><td>AM</td><td>A01</td><td>09:01</td><td>active</td><td>no</td></tr><tr data-until="4"><td>2</td><td>AM</td><td>A02</td><td>09:02</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>3</td><td>AM</td><td>A03</td><td>09:03</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>4</td><td>AM</td><td>A04</td><td>09:04</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>5</td><td>AM</td><td>A05</td><td>09:05</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>6</td><td>AM</td><td>A06</td><td>09:06</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>7</td><td>AM</td><td>A07</td><td>09:07</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>8</td><td>AM</td><td>A08</td><td>09:08</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>9</td><td>AM</td><td>A09</td><td>09:09</td><td>active</td><td>no</td></tr><tr data-until="4"><td>10</td><td>AM</td><td>A10</td><td>09:10</td><td>active</td><td>no</td></tr><tr data-until="4"><td>11</td><td>PM</td><td>P01</td><td>14:01</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>12</td><td>PM</td><td>P02</td><td>14:02</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>13</td><td>PM</td><td>P03</td><td>14:03</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>14</td><td>PM</td><td>P04</td><td>14:04</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>15</td><td>PM</td><td>P05</td><td>14:05</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>16</td><td>PM</td><td>P06</td><td>14:06</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>17</td><td>PM</td><td>P07</td><td>14:07</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>18</td><td>PM</td><td>P08</td><td>14:08</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>19</td><td>PM</td><td>P09</td><td>14:09</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>20</td><td>PM</td><td>P10</td><td>14:10</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>21</td><td>PM</td><td>P11</td><td>14:11</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>22</td><td>PM</td><td>P12</td><td>14:12</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>23</td><td>PM</td><td>P13</td><td>14:13</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>24</td><td>PM</td><td>P14</td><td>14:14</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>25</td><td>PM</td><td>P15</td><td>14:15</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>26</td><td>PM</td><td>P16</td><td>14:16</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>27</td><td>PM</td><td>P17</td><td>14:17</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>28</td><td>PM</td><td>P18</td><td>14:18</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>29</td><td>PM</td><td>P19</td><td>14:19</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>30</td><td>PM</td><td>P20</td><td>14:20</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>31</td><td>PM</td><td>P21</td><td>14:21</td><td>active</td><td>no</td></tr><tr data-until="4"><td>32</td><td>PM</td><td>P22</td><td>14:22</td><td>active</td><td>no</td></tr><tr data-until="4"><td>33</td><td>PM</td><td>P23</td><td>14:23</td><td>active</td><td>no</td></tr><tr data-until="4"><td>34</td><td>PM</td><td>P24</td><td>14:24</td><td>active</td><td>no</td></tr><tr data-until="4"><td>35</td><td>PM</td><td>P25</td><td>14:25</td><td>active</td><td>no</td></tr><tr data-until="4"><td>36</td><td>PM</td><td>P26</td><td>14:26</td><td>active</td><td>no</td></tr><tr data-until="4"><td>37</td><td>PM</td><td>P27</td><td>14:27</td><td>active</td><td>no</td></tr><tr data-until="4"><td>38</td><td>PM</td><td>P28</td><td>14:28</td><td>active</td><td>no</td></tr><tr data-until="4"><td>39</td><td>PM</td><td>P29</td><td>14:29</td><td>active</td><td>no</td></tr><tr data-until="4"><td>40</td><td>PM</td><td>P30</td><td>14:30</td><td>active</td><td>no</td></tr><tr data-until="4"><td>41</td><td>PM</td><td>P31</td><td>14:31</td><td>active</td><td>no</td></tr><tr data-until="4"><td>42</td><td>PM</td><td>P32</td><td>14:32</td><td>active</td><td>no</td></tr><tr data-until="4"><td>43</td><td>PM</td><td>P33</td><td>14:33</td><td>active</td><td>no</td></tr><tr data-until="4"><td>44</td><td>PM</td><td>P34</td><td>14:34</td><td>active</td><td>no</td></tr><tr data-until="4"><td>45</td><td>PM</td><td>P35</td><td>14:35</td><td>active</td><td>no</td></tr><tr data-until="4"><td>46</td><td>PM</td><td>P36</td><td>14:36</td><td>active</td><td>no</td></tr><tr data-until="4"><td>47</td><td>PM</td><td>P37</td><td>14:37</td><td>active</td><td>no</td></tr><tr data-until="4"><td>48</td><td>PM</td><td>P38</td><td>14:38</td><td>active</td><td>no</td></tr><tr data-until="4"><td>49</td><td>PM</td><td>P39</td><td>14:39</td><td>active</td><td>no</td></tr><tr data-until="4"><td>50</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="1"><td>51</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="4"><td>52</td><td>AM</td><td>A01</td><td>09:45</td><td>active</td><td>yes</td></tr><tr data-until="2"><td>53</td><td>PM</td><td>P41</td><td>13:00</td><td>active</td><td>no</td></tr><tr data-until="3"><td>54</td><td>PM</td><td>P41</td><td>13:20</td><td>cancelled</td><td>no</td></tr></tbody></table>
+        </details>
+        <details class="recalculate"><summary>元データから計算する</summary>
+          <p>先に元データを読み込み、整理後のCSVと1行ずつ照合してください。</p>
+          <p class="project-instruction">添付の54行のCSVを読み、slotとidの組み合わせで申込を識別してください。完全な重複を除いてから、updatedが最新の行を採用し、キャンセルを除外します。同時刻の矛盾は別に示してください。各手順で残った行数、除外したIDと理由、時間帯別の有効申込数・来場者数・来場率を報告してください。読めない場合はその旨を知らせてください。</p>
+        </details>
+        <p class="reference"><a href="https://datacarpentry.github.io/spreadsheet-ecology-lesson/" target="_blank" rel="noopener">Data Carpentry · Spreadsheets ↗</a></p>
+      </article>
       <div class="sample-block csv-input">
-        <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
+        <h3>7行で例外を確認する練習</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">これは1日分の申込履歴です。slotとidの組み合わせごとに最新の行を残します。完全に同じ行は1件にまとめ、同時刻で内容が違う場合は別に示してください。その後にcancelledを除き、受付欄の空白は不明とします。原表は変更せず、各段階の行数、有効な一覧、不明項目、検算式を出してください。idは文字列として先頭のゼロを残します。
 
 slot,id,updated,status,attended
@@ -88,7 +111,7 @@ AM,02,09:10,cancelled,no
 AM,03,09:11,active,
 PM,01,12:00,active,yes
 PM,04,12:03,active,no
-PM,04,12:03,active,no</code></pre><a class="download-data" href="../assets/downloads/workshop-attendance.csv" download>元の CSV をダウンロード</a>
+PM,04,12:03,active,no</code></pre><a class="download-data" href="../assets/downloads/workshop-attendance.csv" download>7行の練習用CSV</a>
       </div>
       <details class="answer-key"><summary id="clean--solution">解答例と修正方法を見る</summary>
         <div class="worked-result">元の7行 → 完全重複1行を除外 → 古い履歴1行を除外 → 申込5件 → キャンセル1件を除外 → 有効4件。
@@ -107,7 +130,8 @@ AM 01 来場、AM 03 不明、PM 01 来場、PM 04 欠席。
     </section><section id="metrics">
       <div class="sec-tag">データの整理と分析 · 04</div>
       <h2>来場率を求め、平均の落とし穴を見抜く</h2>
-      <p class="workshop-lead">同じ表から3種類の割合を計算できます。ここでは別の集計済みデータを使います。前の小さなサンプルとは分けて計算してください。</p>
+      <p class="workshop-lead">前の手順で残った有効申込50件のうち、来場は28人です。同じデータで来場者数、各回の来場率、全体の来場率を比較します。</p>
+      <table class="tbl project-totals"><caption>時間帯ごとの有効申込</caption><thead><tr><th>時間帯</th><th>申込人数</th><th>参加人数</th><th>来場率</th></tr></thead><tbody><tr><td>午前</td><td>10</td><td>8</td><td>80%</td></tr><tr><td>午後</td><td>40</td><td>20</td><td>50%</td></tr><tr><td>全体</td><td>50</td><td>28</td><td>56%</td></tr></tbody></table><p>来場者数を重視し、来月も同様の募集方法と規模が見込めるなら午後を優先します。来場率は午前の方が高く、申込数が変わる場合は再計算が必要です。この2回だけで時間帯が原因とは言えません。</p><p class="project-note">下の計算欄で条件を変えて試せます。グラフ、提案資料、ダウンロードには元の集計値を使います。</p>
       <div class="sample-block csv-input">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">各回の来場率、申込者全体の来場率、2つの来場率の単純平均を計算し、式を示してください。「申込者100人当たり何人来たか」と聞かれたらどの値を使いますか。時間帯が原因だとは仮定しないでください。
@@ -147,6 +171,7 @@ AM 01 来場、AM 03 不明、PM 01 来場、PM 04 欠席。
       <div class="sec-tag">データの整理と分析 · 05</div>
       <h2>感想を分類し、少数意見も拾う</h2>
       <p class="workshop-lead">意見の件数、ある話題に触れた人数、参加者総数はそれぞれ別です。感想に番号を振ってからAIに分類してもらいます。</p>
+      <p class="project-note">来場した4人が匿名で感想を寄せました。残り24人の意見はこの資料からはわかりません。</p>
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">1件に複数のタグを付けられます。同じタグは1件につき1回だけ数えてください。テーマ、感想番号、言及した人数、提案する対応を示してください。件数が少なくても優先して確認すべき問題を1つ挙げ、標本の限界も説明してください。
@@ -175,6 +200,29 @@ R4｜車いすで使える側面入口への案内がわかりにくいです。
       <div class="sec-tag">データの整理と分析 · 06</div>
       <h2>伝えたい数字に合うグラフと見出しを選ぶ</h2>
       <p class="workshop-lead">読み手が比較する対象を決めます。主なグラフで答える問いは1つに絞り、補足は注記かデータ表にまとめます。</p>
+      <figure class="project-chart">
+        <figcaption>同じデータを人数と割合で比較</figcaption>
+        <div class="chart-switch"><label><input type="radio" name="chart-mode" value="counts" checked>
+            <span>来場者数</span></label><label><input type="radio" name="chart-mode" value="rates">
+            <span>来場率</span></label></div>
+        <div aria-live="polite"><div data-chart="counts">
+            <div class="attendance-bar">
+              <div><b>午前</b><small>申込人数 10</small></div>
+              <span aria-hidden="true"><i style="width:40.0%"></i></span>
+              <strong>8</strong></div><div class="attendance-bar">
+              <div><b>午後</b><small>申込人数 40</small></div>
+              <span aria-hidden="true"><i style="width:100.0%"></i></span>
+              <strong>20</strong></div><p class="chart-insight">午後は午前より12人多く来場しました。対応規模は人数で見積もれます。混雑時の必要人員には到着時刻の記録も必要です。</p>
+          </div><div data-chart="rates" hidden>
+            <div class="attendance-bar">
+              <div><b>午前</b><small>申込人数 10</small></div>
+              <span aria-hidden="true"><i style="width:80.0%"></i></span>
+              <strong>80%</strong></div><div class="attendance-bar">
+              <div><b>午後</b><small>申込人数 40</small></div>
+              <span aria-hidden="true"><i style="width:50.0%"></i></span>
+              <strong>50%</strong></div><p class="chart-insight">午前の来場率が30ポイント高くなっています。分母は午前10人、午後40人です。</p>
+          </div></div>
+      </figure>
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">作図用の指示書を作ってください。結論を示す見出し、グラフの種類、2本の棒の値と軸、注記、スクリーンリーダー用の代替テキストを含めます。作図できない場合は仕様とデータを出してください。
@@ -199,6 +247,7 @@ R4｜車いすで使える側面入口への案内がわかりにくいです。
       <div class="sec-tag">判断と伝達 · 07</div>
       <h2>見積もりを比較し、判断材料を1ページにまとめる</h2>
       <p class="workshop-lead">必須条件を先に確認してから希望条件を比較します。情報が足りないときは、何がわかれば提案を変えるか明記します。</p>
+
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">定員、総額、段差のない入口の3点を確認し、責任者向けの短いメモを作ってください。候補と除外理由、提案を変えうる根拠、次の行動を示します。今回は提案までとします。
@@ -227,6 +276,7 @@ R4｜車いすで使える側面入口への案内がわかりにくいです。
       <div class="sec-tag">判断と伝達 · 08</div>
       <h2>社内の検討内容から取引先へのメールを作る</h2>
       <p class="workshop-lead">外部に伝えない情報を先に決めてから下書きを依頼します。相手が何をいつまでに確認すべきか、ひと目でわかる構成にします。</p>
+
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">乙に送る問い合わせメールを1通だけ下書きしてください。件名に行事と日付、冒頭に目的、本文に回答が必要な項目を入れます。期限、時間帯、予定段階であることを明示し、他社の情報と予約の確約は含めません。
@@ -258,6 +308,11 @@ R4｜車いすで使える側面入口への案内がわかりにくいです。
       <div class="sec-tag">判断と伝達 · 09</div>
       <h2>3枚のスライドで提案する。まず結論を見出しに</h2>
       <p class="workshop-lead">まず3つの見出しを続けて読みます。観察、根拠、行動がつながったらスライドを作り、それぞれに話し手の補足を1文用意します。</p>
+      <div class="report-sheets"><h3>3枚のスライド案</h3>
+          <ol><li><strong>午後は12人多く、午前の来場率が高い</strong><p>表｜申込・来場・来場率の順に、午前10人／8人／80%、午後40人／20人／50%。
+メモ｜人数から対応規模が、割合から申込者の参加状況がわかります。</p></li><li><strong>2人が待ち時間に言及。混雑のピークは不明</strong><p>カード｜感想4件中2件が行列に言及。経路の問題1件も別に記載。
+メモ｜回答者は28人全員を代表していません。</p></li><li><strong>次回は待ち時間を計測し、段差のない経路を事前に確認</strong><p>提案｜到着と受付終了の時刻を記録し、10分ごとに待ち人数を集計。事前に入口を確認。
+メモ｜担当者と記録方法を決めてください。</p></li></ol><div class="project-files"><a href="../assets/downloads/workshop-report-ja.md" download>編集用原稿を保存（Markdown） ↓</a></div></div>
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">「観察、足りない根拠、次の行動」の順に3枚の提案を作ってください。各ページに結論を示す見出し、編集できる図表かリストを1つ、発表者用のメモを1文入れます。事実と提案を区別してください。
@@ -289,6 +344,7 @@ R4｜車いすで使える側面入口への案内がわかりにくいです。
       <div class="sec-tag">復習と検証 · 10</div>
       <h2>AIをコーチにして理解を確かめる</h2>
       <p class="workshop-lead">まず自分で思い出し、その後でフィードバックを受けます。間違えたら別のデータで試し、翌日はノートを見ずにもう一度解きます。</p>
+
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">このカードだけを使ってコーチ役をしてください。最初は間違いの理由を説明する問題を1つ出し、答えは伏せます。私が答えたら正しい部分を伝え、最初の間違いに絞ってヒントをください。最後は別のデータで応用問題を出し、私の回答を待ってから解説してください。1問ずつ進めてください。
@@ -313,6 +369,8 @@ R4｜車いすで使える側面入口への案内がわかりにくいです。
       <div class="sec-tag">復習と検証 · 11</div>
       <h2>報告書を検証し、次回も使えるチェック項目を残す</h2>
       <p class="workshop-lead">よくある誤りを固定のテスト例にします。モデルやプロンプトを変えたら、以前できていたことも確認します。</p>
+      <div class="report-delivery"><h3>元データ・原稿・確認項目を保存</h3>
+          <p>来場した4人が匿名で感想を寄せました。残り24人の意見はこの資料からはわかりません。</p><div class="project-files"><a href="../assets/downloads/workshop-report-ja.md" download>編集用原稿を保存（Markdown） ↓</a><a href="../assets/downloads/workshop-raw.csv" download>元データ・54行のCSV ↓</a><a href="../assets/downloads/workshop-clean.csv" download>整理後・50行のCSV ↓</a></div></div>
       <div class="sample-block">
         <h3>課題と資料</h3><p>まずは例のデータを使い、次に自分の資料に置き換えます。</p>
         <pre><code class="language-text">原稿の主張を分け、1つずつ「根拠あり／誤り／根拠不足」と判定してください。根拠資料を示し、最小限の修正を提案します。数字には検算式を付けます。最後に差し替え用の要約と、次回作成前の確認項目を書いてください。

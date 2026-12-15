@@ -24,6 +24,7 @@
       <div class="sec-tag">理清需求和证据 · 01</div>
       <h2>把模糊需求变成可以交付的任务</h2>
       <p class="workshop-lead">负责人说“看看开放日办得怎么样”。先写下他读完之后要做的决定，才能筛出必须核实的数字。</p>
+
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">把下面的需求写成五行任务说明。列出决策、读者与期限、主指标和口径、最低交付物、仍需询问的一件事。若有不同解释，指出会怎样改变选择。
@@ -49,6 +50,7 @@
       <div class="sec-tag">理清需求和证据 · 02</div>
       <h2>核对多份资料，解决数字冲突</h2>
       <p class="workshop-lead">先把争议写成一句可核查的主张，再核对来源、日期和适用范围。转发同一个网页不会增加独立证据。</p>
+
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">只依据 A–D，判断这次最多能确认多少位参加者。写出结论、计算、直接证据、冲突解释、仍需核实。标出重复转述。
@@ -76,9 +78,30 @@ D｜排班表：该工作坊有 4 位工作人员。</code></pre>
     </section><section id="clean">
       <div class="sec-tag">整理与分析数据 · 03</div>
       <h2>清洗 Excel 或 CSV，找出重复和缺失</h2>
-      <p class="workshop-lead">先约定一行代表什么。同一个人可以参加两个场次，按人去重会误删真实报名。以下是独立练习的小样本。</p>
+      <p class="workshop-lead">先用 54 行主表完成报告。下方另有 7 行热身题，适合手算跨场次报名和空白签到。</p>
+      <article class="project-dataset">
+        <h3>开放日复盘：从报名表到三页提案</h3><p>两场活动只能保留一场。若目标是让更多人参加，该保留哪场？先用这份合成数据核对报名口径。依次选择各步，看明细和人数怎样变化。原表不含表头共 54 行。</p>
+        <div class="project-files"><a href="../assets/downloads/workshop-raw.csv" download>主表 · 54 行 CSV ↓</a><a href="../assets/downloads/workshop-clean.csv" download>清洗结果 · 50 行 CSV ↓</a></div>
+        <fieldset class="project-steps"><legend>选择清洗步骤</legend>
+          <label><input type="radio" name="clean-step" value="0" checked>
+               <span><strong>54</strong>原始记录</span></label><label><input type="radio" name="clean-step" value="1">
+               <span><strong>53</strong>删完全重复</span></label><label><input type="radio" name="clean-step" value="2">
+               <span><strong>51</strong>取最新状态</span></label><label><input type="radio" name="clean-step" value="3">
+               <span><strong>50</strong>排除取消</span></label>
+        </fieldset>
+        <div class="step-evidence" role="status"><p data-reason="0">每条记录代表一个时间点。先保留所有状态，尤其是取消。明细中的序号按原表数据行计算，不含表头。</p><p data-reason="1" hidden>P40 的两行字段完全相同，只计第一行。若只看编号相同就删除，会丢掉状态更新。</p><p data-reason="2" hidden>同场次、同编号只保留最新记录。A01 的签到从 no 更新成 yes，P41 后来取消。两条旧记录退出统计。</p><p data-reason="3" hidden>P41 的最新状态为 cancelled，剔除后剩 50 条有效报名。所有有效行都写明是否到场。</p></div>
+        <table class="audit-rows"><caption>A01 · P40 · P41</caption><thead><tr><th>#</th><th>slot</th><th>id</th><th>updated</th><th>status</th><th>attended</th></tr></thead><tbody><tr data-until="2"><td>1</td><td>AM</td><td>A01</td><td>09:01</td><td>active</td><td>no</td></tr><tr data-until="4"><td>50</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="1"><td>51</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="4"><td>52</td><td>AM</td><td>A01</td><td>09:45</td><td>active</td><td>yes</td></tr><tr data-until="2"><td>53</td><td>PM</td><td>P41</td><td>13:00</td><td>active</td><td>no</td></tr><tr data-until="3"><td>54</td><td>PM</td><td>P41</td><td>13:20</td><td>cancelled</td><td>no</td></tr></tbody></table>
+        <details class="all-records"><summary>展开本步明细 <output>54</output></summary>
+          <table class="audit-rows"><thead><tr><th>#</th><th>slot</th><th>id</th><th>updated</th><th>status</th><th>attended</th></tr></thead><tbody><tr data-until="2"><td>1</td><td>AM</td><td>A01</td><td>09:01</td><td>active</td><td>no</td></tr><tr data-until="4"><td>2</td><td>AM</td><td>A02</td><td>09:02</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>3</td><td>AM</td><td>A03</td><td>09:03</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>4</td><td>AM</td><td>A04</td><td>09:04</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>5</td><td>AM</td><td>A05</td><td>09:05</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>6</td><td>AM</td><td>A06</td><td>09:06</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>7</td><td>AM</td><td>A07</td><td>09:07</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>8</td><td>AM</td><td>A08</td><td>09:08</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>9</td><td>AM</td><td>A09</td><td>09:09</td><td>active</td><td>no</td></tr><tr data-until="4"><td>10</td><td>AM</td><td>A10</td><td>09:10</td><td>active</td><td>no</td></tr><tr data-until="4"><td>11</td><td>PM</td><td>P01</td><td>14:01</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>12</td><td>PM</td><td>P02</td><td>14:02</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>13</td><td>PM</td><td>P03</td><td>14:03</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>14</td><td>PM</td><td>P04</td><td>14:04</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>15</td><td>PM</td><td>P05</td><td>14:05</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>16</td><td>PM</td><td>P06</td><td>14:06</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>17</td><td>PM</td><td>P07</td><td>14:07</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>18</td><td>PM</td><td>P08</td><td>14:08</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>19</td><td>PM</td><td>P09</td><td>14:09</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>20</td><td>PM</td><td>P10</td><td>14:10</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>21</td><td>PM</td><td>P11</td><td>14:11</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>22</td><td>PM</td><td>P12</td><td>14:12</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>23</td><td>PM</td><td>P13</td><td>14:13</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>24</td><td>PM</td><td>P14</td><td>14:14</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>25</td><td>PM</td><td>P15</td><td>14:15</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>26</td><td>PM</td><td>P16</td><td>14:16</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>27</td><td>PM</td><td>P17</td><td>14:17</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>28</td><td>PM</td><td>P18</td><td>14:18</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>29</td><td>PM</td><td>P19</td><td>14:19</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>30</td><td>PM</td><td>P20</td><td>14:20</td><td>active</td><td>yes</td></tr><tr data-until="4"><td>31</td><td>PM</td><td>P21</td><td>14:21</td><td>active</td><td>no</td></tr><tr data-until="4"><td>32</td><td>PM</td><td>P22</td><td>14:22</td><td>active</td><td>no</td></tr><tr data-until="4"><td>33</td><td>PM</td><td>P23</td><td>14:23</td><td>active</td><td>no</td></tr><tr data-until="4"><td>34</td><td>PM</td><td>P24</td><td>14:24</td><td>active</td><td>no</td></tr><tr data-until="4"><td>35</td><td>PM</td><td>P25</td><td>14:25</td><td>active</td><td>no</td></tr><tr data-until="4"><td>36</td><td>PM</td><td>P26</td><td>14:26</td><td>active</td><td>no</td></tr><tr data-until="4"><td>37</td><td>PM</td><td>P27</td><td>14:27</td><td>active</td><td>no</td></tr><tr data-until="4"><td>38</td><td>PM</td><td>P28</td><td>14:28</td><td>active</td><td>no</td></tr><tr data-until="4"><td>39</td><td>PM</td><td>P29</td><td>14:29</td><td>active</td><td>no</td></tr><tr data-until="4"><td>40</td><td>PM</td><td>P30</td><td>14:30</td><td>active</td><td>no</td></tr><tr data-until="4"><td>41</td><td>PM</td><td>P31</td><td>14:31</td><td>active</td><td>no</td></tr><tr data-until="4"><td>42</td><td>PM</td><td>P32</td><td>14:32</td><td>active</td><td>no</td></tr><tr data-until="4"><td>43</td><td>PM</td><td>P33</td><td>14:33</td><td>active</td><td>no</td></tr><tr data-until="4"><td>44</td><td>PM</td><td>P34</td><td>14:34</td><td>active</td><td>no</td></tr><tr data-until="4"><td>45</td><td>PM</td><td>P35</td><td>14:35</td><td>active</td><td>no</td></tr><tr data-until="4"><td>46</td><td>PM</td><td>P36</td><td>14:36</td><td>active</td><td>no</td></tr><tr data-until="4"><td>47</td><td>PM</td><td>P37</td><td>14:37</td><td>active</td><td>no</td></tr><tr data-until="4"><td>48</td><td>PM</td><td>P38</td><td>14:38</td><td>active</td><td>no</td></tr><tr data-until="4"><td>49</td><td>PM</td><td>P39</td><td>14:39</td><td>active</td><td>no</td></tr><tr data-until="4"><td>50</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="1"><td>51</td><td>PM</td><td>P40</td><td>14:40</td><td>active</td><td>no</td></tr><tr data-until="4"><td>52</td><td>AM</td><td>A01</td><td>09:45</td><td>active</td><td>yes</td></tr><tr data-until="2"><td>53</td><td>PM</td><td>P41</td><td>13:00</td><td>active</td><td>no</td></tr><tr data-until="3"><td>54</td><td>PM</td><td>P41</td><td>13:20</td><td>cancelled</td><td>no</td></tr></tbody></table>
+        </details>
+        <details class="recalculate"><summary>从原表独立复算</summary>
+          <p>复算时请先导入主表，再用清洗结果文件逐行对照。</p>
+          <p class="project-instruction">请读取我附上的 54 行报名表。按 slot 和 id 判断同一报名。先去掉完全相同的行，再按 updated 取最新状态，最后排除取消。若同一时间同一编号出现冲突，单独列出。给出各步剩余行数、剔除原因和对应编号，再按场次统计有效报名、到场人数、到场率。不能读取文件时请明确说明。</p>
+        </details>
+        <p class="reference"><a href="https://datacarpentry.github.io/spreadsheet-ecology-lesson/" target="_blank" rel="noopener">Data Carpentry · Spreadsheets ↗</a></p>
+      </article>
       <div class="sample-block csv-input">
-        <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
+        <h3>7 行热身题 · 手算例外</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">这是一日活动的报名快照。按 slot 与 id 组合去重，保留更新时间最晚的一条。完全相同的行只留一条，同一时间若有冲突就单列。去重后排除 cancelled，空签到保留为未知。逐步给出行数、有效清单、未知项和核对式，不改原表。id 按文本保留前导零。
 
 slot,id,updated,status,attended
@@ -88,7 +111,7 @@ AM,02,09:10,cancelled,no
 AM,03,09:11,active,
 PM,01,12:00,active,yes
 PM,04,12:03,active,no
-PM,04,12:03,active,no</code></pre><a class="download-data" href="../assets/downloads/workshop-attendance.csv" download>下载原始 CSV</a>
+PM,04,12:03,active,no</code></pre><a class="download-data" href="../assets/downloads/workshop-attendance.csv" download>下载 7 行热身题 CSV</a>
       </div>
       <details class="answer-key"><summary id="clean--solution">查看参考结果和纠错方法</summary>
         <div class="worked-result">原始 7 行 → 去掉 1 行完全重复 → 去掉 1 行旧快照 → 5 条唯一报名 → 排除 1 条取消 → 4 条有效。
@@ -107,7 +130,8 @@ AM 01 已到，AM 03 未知，PM 01 已到，PM 04 未到。
     </section><section id="metrics">
       <div class="sec-tag">整理与分析数据 · 04</div>
       <h2>算对到场率，识别平均数陷阱</h2>
-      <p class="workshop-lead">同一张表能回答三种不同问题。这里使用另一份完整汇总，和上一节的小样本分开计算。</p>
+      <p class="workshop-lead">上一步的 50 条有效报名中，有 28 人到场。用同一份数据，分别回答哪场人多、哪场到场率高、全体到场率是多少。</p>
+      <table class="tbl project-totals"><caption>两场活动的有效记录</caption><thead><tr><th>场次</th><th>报名人数</th><th>到场人数</th><th>到场率</th></tr></thead><tbody><tr><td>上午</td><td>10</td><td>8</td><td>80%</td></tr><tr><td>下午</td><td>40</td><td>20</td><td>50%</td></tr><tr><td>合计</td><td>50</td><td>28</td><td>56%</td></tr></tbody></table><p>若以实际到场人数为目标，且下月招募渠道和规模相近，优先考虑下午。上午到场率更高。若可获得的报名人数变了，需要重新估算，两场数据无法证明时段本身造成差异。</p><p class="project-note">下方计算器用于试算。修改数字只影响试算区，图表、提案和下载均采用主表实数。</p>
       <div class="sample-block csv-input">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">计算各场到场率、全体报名者的到场率和两个场次到场率的简单平均。每个结果都给出算式。若问“每 100 名报名者中多少人到场”，该报哪个数？不要推断时间段造成了差异。
@@ -147,6 +171,7 @@ AM 01 已到，AM 03 未知，PM 01 已到，PM 04 未到。
       <div class="sec-tag">整理与分析数据 · 05</div>
       <h2>分析用户反馈，保留少数意见</h2>
       <p class="workshop-lead">意见条数、提到某个议题的人数和所有参加者人数是三种口径。逐条编号后，再让 AI 分类。</p>
+      <p class="project-note">4 位到场者的匿名反馈是独立补充材料。可以解释其中的体验，无法据此推断另外 24 人的态度。</p>
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">一条反馈可以有多个标签，同一标签在同一条只计一次。给出主题、反馈编号、提及人数、建议动作。另列一项即使低频也值得优先核查的问题。明确样本局限。
@@ -175,6 +200,29 @@ R4｜轮椅从侧门进入的路线标识不清。
       <div class="sec-tag">整理与分析数据 · 06</div>
       <h2>选对图表，让标题、数据和坐标一致</h2>
       <p class="workshop-lead">先决定读者要比较什么。主图只回答一个问题，其余信息放进旁注或数据表。</p>
+      <figure class="project-chart">
+        <figcaption>切换问题，比较同一份数据</figcaption>
+        <div class="chart-switch"><label><input type="radio" name="chart-mode" value="counts" checked>
+            <span>到场人数</span></label><label><input type="radio" name="chart-mode" value="rates">
+            <span>到场比例</span></label></div>
+        <div aria-live="polite"><div data-chart="counts">
+            <div class="attendance-bar">
+              <div><b>上午</b><small>报名人数 10</small></div>
+              <span aria-hidden="true"><i style="width:40.0%"></i></span>
+              <strong>8</strong></div><div class="attendance-bar">
+              <div><b>下午</b><small>报名人数 40</small></div>
+              <span aria-hidden="true"><i style="width:100.0%"></i></span>
+              <strong>20</strong></div><p class="chart-insight">下午比上午多 12 人。安排接待规模时用人数，确定高峰人手还需要到达时刻。</p>
+          </div><div data-chart="rates" hidden>
+            <div class="attendance-bar">
+              <div><b>上午</b><small>报名人数 10</small></div>
+              <span aria-hidden="true"><i style="width:80.0%"></i></span>
+              <strong>80%</strong></div><div class="attendance-bar">
+              <div><b>下午</b><small>报名人数 40</small></div>
+              <span aria-hidden="true"><i style="width:50.0%"></i></span>
+              <strong>50%</strong></div><p class="chart-insight">上午高 30 个百分点。两场的分母分别是 10 和 40，比较比例时保留报名基数。</p>
+          </div></div>
+      </figure>
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">生成制图说明。给出一句结论标题、主图类型、两根条形的数值和轴、旁注和屏幕阅读器替代文本。若无法实际生成图，就输出规格和数据。
@@ -199,6 +247,7 @@ R4｜轮椅从侧门进入的路线标识不清。
       <div class="sec-tag">从分析到交付 · 07</div>
       <h2>比较报价，写一页决策备忘</h2>
       <p class="workshop-lead">先筛硬条件，再比较偏好。缺少信息时，明确哪条新证据会改变建议。</p>
+
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">先筛容量、总价和无台阶入口，再写给负责人的短备忘。列出候选与淘汰理由、能改变推荐的证据、下一步。只提供建议。
@@ -227,6 +276,7 @@ R4｜轮椅从侧门进入的路线标识不清。
       <div class="sec-tag">从分析到交付 · 08</div>
       <h2>把内部讨论改成对外邮件</h2>
       <p class="workshop-lead">先标出不能对外分享的判断，再让 AI 起草。收件人必须知道该确认什么、何时回复。</p>
+
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">只拟一封给乙的询价邮件。主题写事件与日期，首句写目的，正文列出需要答复的信息。保留期限、时区和拟定状态。不给竞争对手信息，不作预订承诺。
@@ -256,6 +306,8 @@ R4｜轮椅从侧门进入的路线标识不清。
       <div class="sec-tag">从分析到交付 · 09</div>
       <h2>做三页 PPT，先把结论写成页标题</h2>
       <p class="workshop-lead">先只看三个标题。标题连起来能讲明观察、证据和行动，再生成演示稿。每页准备一句口头补充。</p>
+      <div class="report-sheets"><h3>三页汇报预览</h3>
+          <ol><li><strong>下午多到场 12 人，上午到场率更高</strong><p>表格：上午 10/8/80%，下午 40/20/50%，列名为报名、到场、到场率。备注：人数反映服务量，比例反映报名兑现。</p></li><li><strong>两人提到排队，高峰时段仍未知</strong><p>卡片：4 条中有 2 条提到排队，另列 1 条路线问题。备注：样本不能代表全部 28 人。</p></li><li><strong>记录等候时长，提前走查无障碍路线</strong><p>建议：记录到达与签到完成时间、每 10 分钟汇总排队量、提前走查入口。备注：请确认执行人和记录方式。</p></li></ol><div class="project-files"><a href="../assets/downloads/workshop-report-zh.md" download>下载可编辑汇报稿（Markdown） ↓</a></div></div>
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">按“观察、证据缺口、下一步”做三页提案。每页写一个结论标题、一项可编辑的图表或清单、一句讲者备注。区分事实和拟议方案。
@@ -284,6 +336,7 @@ R4｜轮椅从侧门进入的路线标识不清。
       <div class="sec-tag">复习与验收 · 10</div>
       <h2>让 AI 当教练，检查自己是否真的会了</h2>
       <p class="workshop-lead">先回忆，再看反馈。做错就换一组数据检验，隔天脱离笔记再做一次。</p>
+
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">只依据学习卡当教练。先问一道需要解释错误原因的问题，不给答案。等我作答后指出答对的部分，针对第一处错因给提示。最后换一组数据检验迁移，等我回答后再公布解析。一次只问一题。
@@ -308,6 +361,8 @@ R4｜轮椅从侧门进入的路线标识不清。
       <div class="sec-tag">复习与验收 · 11</div>
       <h2>验收整份报告，留下下次能复用的检查</h2>
       <p class="workshop-lead">把常见错误变成固定样本。换了模型或提示词后，先检查原先做对的地方有没有退步。</p>
+      <div class="report-delivery"><h3>拿走主表、汇报稿和复核步骤</h3>
+          <p>4 位到场者的匿名反馈是独立补充材料。可以解释其中的体验，无法据此推断另外 24 人的态度。</p><div class="project-files"><a href="../assets/downloads/workshop-report-zh.md" download>下载可编辑汇报稿（Markdown） ↓</a><a href="../assets/downloads/workshop-raw.csv" download>主表 · 54 行 CSV ↓</a><a href="../assets/downloads/workshop-clean.csv" download>清洗结果 · 50 行 CSV ↓</a></div></div>
       <div class="sample-block">
         <h3>复制任务和材料</h3><p>练习时保留原始数据。用到自己的工作时，替换最后的材料。</p>
         <pre><code class="language-text">拆分待审稿中的主张，逐条标记“有证据／错误／证据不足”，引用材料并给出最小修订。数字要有复算式。最后写可直接替换的摘要，列出下次生成前的检查。
