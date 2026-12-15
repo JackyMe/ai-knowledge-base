@@ -7,8 +7,8 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="pen.dev Documentation English Guide · Based on Official Docs">
 <meta property="og:description" content="Covers all 16 pages of docs.pencil.dev, including official videos and images, with original links for each section.">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/pencil-docs-zh.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/pencil-docs-zh.en.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>pen.dev Documentation English Guide · Based on Official Docs</title>
 <style>
@@ -226,7 +226,7 @@ figure figcaption a{color:var(--text-3)}
 <div class="wrap">
 
 <div class="hero" id="home">
-  <div class="badge">⚡ Unofficial English Guide · Covers all pages of official docs</div>
+  <div class="badge">⚡ English guide · Installation and authentication updated December 2026</div>
   <h1>pen.dev Documentation<br><span class="grad">Complete English Guide</span></h1>
   <p class="lead">pen.dev is a powerful vector design tool embedded directly in your IDE: design on the canvas, implement in code. This guide is based on the official docs.pencil.dev (updated Verified August 17, 2026, including the rebrand to pen.dev and CLI/MCP terminology updates), translated section by section with original links for reference.</p>
   <div class="meta">
@@ -331,75 +331,13 @@ chmod +x pencil-*.AppImage
 <section id="authentication">
 <div class="sec-tag">Quick Start 02</div>
 <h2>Authentication</h2>
-<p class="origin">Original: <a href="https://docs.pencil.dev/getting-started/authentication" target="_blank">Getting Started / Authentication</a></p>
-
-<p>pen.dev requires two layers of identity verification: <strong>Activation</strong> (using pen.dev itself) + <strong>Claude Code Authentication</strong> (to use AI features).</p>
-
-<h3 data-reveal>pen.dev Activation</h3>
-<ol class="steps">
-  <li>On first launch, follow the prompt to <strong>enter your email</strong></li>
-  <li><strong>Check your email</strong> to get the activation code</li>
-  <li><strong>Enter the activation code</strong> in pen.dev to complete activation</li>
-</ol>
-<h4>Activation Common Issues</h4>
-<ul>
-  <li><strong>Not receiving activation email</strong>: Check your spam folder; try another email; wait a few minutes (emails can be delayed).</li>
-  <li><strong>"Invite for your email address was not found. Please join the waitlist."</strong>: Try reinstalling the Cursor/VS Code extension, contact support if it persists.</li>
-  <li><strong>Repeatedly asked to activate</strong>: Known issue in some versions—restart your IDE, reinstall the extension if it persists.</li>
-  <li><strong>Activation stuck during migration</strong>: Reinstall the extension, clear extension data, and try again.</li>
-</ul>
-
-<h3 data-reveal>Claude Code Authentication</h3>
-<p>Logging in via CLI is recommended:</p>
-<pre><code><span class="c"># Launch Claude Code, follow browser auth flow</span>
-claude</code></pre>
-<p>This flow opens the browser → log in with Anthropic account → save credentials locally. Verification: run <code>claude --version</code>, or confirm there's no "Claude Code not connected" warning in pen.dev and the AI panel (<kbd>Cmd/Ctrl + K</kbd>) works normally.</p>
-
-<h3 data-reveal>Common Authentication Issues</h3>
-<h4>"Claude Code isn't connected / not logged in"</h4>
-<p>Open the terminal in your project directory → run <code>claude</code> to complete auth → return to pen.dev and try again.</p>
-<h4>"Invalid API key" or "Please run /login"</h4>
-<p><strong>Cause</strong>: Authentication incomplete; conflicting auth methods (Console login + env var key + custom Provider); expired credentials.<br>
-<strong>Solution</strong>: Run <code>claude</code> to complete auth; if using CLI auth, remove the <code>ANTHROPIC_API_KEY</code> environment variable, clear unneeded custom Provider configurations; do a clean fresh login if necessary.</p>
-<h4>"Claude CLI works, but pen.dev still shows not logged in"</h4>
-<p>Usually caused by auth conflicts from third-party/custom Providers or the extension failing to detect the CLI auth: keep a clean Claude Code login session (no custom Provider), restart the IDE after auth, and check for conflicting environment variables.</p>
-
-<h3 data-reveal>Authentication Methods Comparison</h3>
-<table class="tbl">
-  <tr><th>Method</th><th>Description</th><th>Recommendation</th></tr>
-  <tr><td><strong>Claude CLI (Recommended)</strong></td><td>Run <code>claude</code> in terminal, browser login, all features automatically available</td><td>Simplest and most reliable</td></tr>
-  <tr><td>API Key</td><td>Set <code>ANTHROPIC_API_KEY</code> environment variable</td><td>May conflict with CLI auth, generally not recommended</td></tr>
-</table>
-
-<h3 data-reveal>A Complete Viable Workflow</h3>
-<ol class="steps">
-  <li>Install pen.dev (extension or desktop app)</li>
-  <li>Complete pen.dev activation (email verification code)</li>
-  <li>Install Claude Code CLI</li>
-  <li>Authenticate Claude Code (<code>claude</code> command)</li>
-  <li>Create a <code>.pen</code> file in your project</li>
-  <li>Start working — pen.dev and AI features should both be ready</li>
-</ol>
-
-<h3 data-reveal>Permissions and Access</h3>
-<ul>
-  <li><strong>"pen.dev / Claude cannot access other folders"</strong>: Mostly due to folder permissions or system security settings—accept the authorization prompt when it appears; update folder permissions in system settings; run the IDE/pen.dev with appropriate permissions.</li>
-  <li><strong>"Never saw the permission prompt"</strong>: Try executing the action in a standalone Claude Code session outside pen.dev; check system notification settings and IDE permissions.</li>
-</ul>
-
-<h3 data-reveal>Security and Privacy</h3>
-<ul>
-  <li>The pen.dev MCP server <strong>runs locally on your machine</strong>; aside from using AI features (prompts sent to Claude), design data is not sent to remote servers. The repository is currently private.</li>
-  <li>You can view MCP tool definitions in your IDE: Settings → Tools &amp; MCP in Cursor; check MCP configuration in VS Code. Tool definitions show what the AI can do to your designs.</li>
-</ul>
-
-<h3 data-reveal>Still Have Issues?</h3>
-<p>If authentication issues remain unresolved:</p>
-<ul>
-  <li>Consult the <a href="#troubleshooting">Troubleshooting</a> doc</li>
-  <li>Confirm you are using the latest versions of pen.dev and Claude Code</li>
-  <li>Try completely reinstalling both pen.dev and Claude Code CLI</li>
-</ul>
+<p>Check the pen.dev account under Settings → Account. You can sign in with an email code or a password. For the CLI, <code>pen login</code> signs you in and <code>pen status</code> confirms the session.</p>
+<h3>Choose the connection that matches the task</h3>
+<ul><li>For an assistant inside the canvas, open Settings → Agents. Choose an available provider, connect it, then select its model in the composer.</li>
+<li>For an external Claude Code or Codex client, open the target .pen document. Enable the client in Settings → MCP, restart the client and look for <code>pencil</code>.</li></ul>
+<h3>Verify a real operation</h3>
+<p>Use a practice document. Ask the assistant to identify the selected object, change its fill, and confirm you can save and reopen it. If the connection fails, check the selected provider and account. For an existing Codex or Claude Code setup, verify the CLI login first and use Re-check connection in pen.dev.</p>
+<p class="src"><a href="https://docs.pencil.dev/getting-started/authentication">Provider sign-in</a> · <a href="https://docs.pencil.dev/getting-started/installation">Installation and MCP</a></p>
 </section>
 
 <div class="divider"></div>
@@ -1309,7 +1247,7 @@ pen --out onboarding.pen --prompt "Create a 3-step onboarding flow"</code></pre>
 <div class="divider"></div>
 
 <div class="footer">
-  <p><strong>Note</strong>: This page is an unofficial Chinese summary based on the official English documentation at <a href="https://docs.pencil.dev/" target="_blank">docs.pencil.dev</a> (updated to 2026-07-27), and was updated on 2026-07-28 to reflect the official rebranding (Pencil → pen.dev), syncing terms like CLI commands, env vars, and MCP tool names. The documentation continues to evolve; please refer to the official English original as the authoritative source.</p>
+  <p><strong>Note</strong>: This page is an unofficial English summary based on the official English documentation at <a href="https://docs.pencil.dev/" target="_blank">docs.pencil.dev</a> (updated to 2026-07-27), and was updated on 2026-07-28 to reflect the official rebranding (Pencil → pen.dev), syncing terms like CLI commands, env vars, and MCP tool names. The documentation continues to evolve; please refer to the official English original as the authoritative source.</p>
 </div><b class="t">Unverified Operation Names</b>The <code>Insert(...)</code> syntax inside <code>execute</code> above is an inferred illustrative example based on the official documentation's "Insert / Copy / Update / Replace / Move / Delete" operation family—the official docs themselves do not provide a complete JSON example of <code>execute</code> parameters. Please run <code>pen interactive</code> to verify the actual signature yourself before copying this snippet directly into production scripts.</div>
 
 <h3 data-reveal>Batch Processing</h3>
@@ -1356,7 +1294,7 @@ pen --out onboarding.pen --prompt "Create a 3-step onboarding flow"</code></pre>
 <div class="divider"></div>
 
 <div class="footer">
-  <p><strong>Note</strong>: This page is an unofficial Chinese compilation, reorganized and written based on the official English documentation of <a href="https://docs.pencil.dev/" target="_blank">docs.pencil.dev</a> (updated to 2026-07-27), and updated on 2026-07-28 to synchronize CLI commands, environment variables, MCP tool names and other terms according to the official brand name change (Pencil → pen.dev). The documentation is continuously updated, please refer to the official English original version.</p>
+  <p><strong>Note</strong>: This page is an unofficial English compilation, reorganized and written based on the official English documentation of <a href="https://docs.pencil.dev/" target="_blank">docs.pencil.dev</a> (updated to 2026-07-27), and updated on 2026-07-28 to synchronize CLI commands, environment variables, MCP tool names and other terms according to the official brand name change (Pencil → pen.dev). The documentation is continuously updated, please refer to the official English original version.</p>
 </div>
 
 </div>

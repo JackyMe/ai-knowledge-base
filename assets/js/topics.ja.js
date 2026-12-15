@@ -16,10 +16,8 @@ const LEARN = [
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "体系的チュートリアル", color: "#f59e0b", featured: true,
     title: "AI 開発ガイド (stormzhang)",
-    desc: "初心者向けの体系的チュートリアル92編：Claude Code 53編 ＋ Codex 39編。GitHubでオープンソース公開され継続メンテナンス中。入門に最適で、ステップバイステップで学習可能。本ナレッジベースと相互補完関係（入門は本サイト、日々のリファレンスは本ナレッジベース）。",
+    desc: "初期設定、ログイン、最初の実装を順に学べる中国語のチュートリアル。",
     links: [
-      { label: "Claude Code 編 (53編) →", href: "https://coding.stormzhang.ai/claude-code/01-what-is-claude-code" },
-      { label: "Codex 編 (39編) →", href: "https://coding.stormzhang.ai/codex/01-what-is-codex" },
       { label: "GitHub リポジトリ", href: "https://github.com/stormzhang/ai-coding-guide" }
     ]
   },
@@ -30,10 +28,10 @@ const LEARN = [
     links: [ { label: "ベストプラクティス →", href: "https://code.claude.com/docs/en/best-practices" } ]
   },
   {
-    href: "https://developers.openai.com/codex", icon: "📗", tag: "公式 · 第一情報源", color: "#0d9373",
+    href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "公式 · 第一情報源", color: "#0d9373",
     title: "Codex 公式ドキュメント",
     desc: "CLI / IDE / Cloud の全形態を網羅した権威あるリファレンス。Config と Authentication の章は頻繁に参照されます。",
-    links: [ { label: "ベストプラクティス →", href: "https://developers.openai.com/codex/learn/best-practices" } ]
+    links: [ { label: "ベストプラクティス →", href: "https://learn.chatgpt.com/guides/best-practices" } ]
   },
   {
     href: "https://codexguide.io/paths", icon: "🚀", tag: "実践 · 学習パス", color: "#10b981",
@@ -65,7 +63,7 @@ const PATHS = [
     steps: [
       { label: "AI活用全体像 · 可能性とマインドセット", href: "topics/ai-leverage-guide.ja.html", note: "前提認識の確立: 活用シナリオ、境界線、7つのコア思考法" },
       { label: "プロンプト & コンテキストエンジニアリング", href: "topics/prompt-context-engineering.ja.html", note: "的確なアウトプットを得る技術: 7つの基本技法 + 12パターン + 6つの実例" },
-      { label: "stormzhang 体系的チュートリアル (外部)", href: "https://coding.stormzhang.ai/", note: "初心者向け92編、最初のツールをセットアップ", ext: true },
+
       { label: "Claude Code ガイド · 導入と初期設定", href: "topics/claude-code-guide.ja.html#setup", note: "コマンド、権限設定、テンプレートで段階的に習得" },
       { label: "環境トラブル応急救急マニュアル (必携)", href: "topics/env-auth-clinic.ja.html", note: "ログインや認証エラー時の30秒セルフレスキュー" }
     ]
@@ -97,7 +95,7 @@ const PATHS = [
     icon: "🌐", color: "#1a73e8", title: "フルスタックエコシステム & 発展",
     desc: "Google AI (Gemini/Antigravity)、xAI (Grok/Grok Build) の活用とクロスドメインな技術力拡張",
     steps: [
-      { label: "Google AI エコシステム徹底解剖", href: "topics/google-ai-ecosystem.ja.html", note: "Gemini 2.5/3.0 + NotebookLM + Antigravity" },
+      { label: "Google AI エコシステム徹底解剖", href: "topics/google-ai-ecosystem.ja.html", note: "Gemini API · NotebookLM · Antigravity" },
       { label: "xAI & Grok エコシステム完全攻略", href: "topics/grok-ecosystem-guide.ja.html", note: "Colossus 超巨大スパコン + Grok Build クラウドサンドボックス + リアルタイムX検索" },
       { label: "Antigravity 完全ガイド", href: "topics/antigravity-usage.ja.html", note: "CLI / IDE / SDK / サブエージェント / MCP 実践" },
       { label: "AI 技術力拡張ガイド", href: "topics/ai-capability-expansion.ja.html", note: "5ステップ拡張エンジン + 異分野マッピング + ソロプレナー実践" },
@@ -402,26 +400,30 @@ const TOPICS = [
   {
     href: "topics/claude-code-guide.ja.html", icon: "⛏️", tag: "コーディングツールとモデル", color: "#d9634a",
     title: "Claude Code 利用ガイド",
-    desc: "現在のモデル、コマンド、設定、認証、権限と実務。",
+    desc: "導入、設定、実習、レビューとチーム運用を手順に沿って学びます。",
     keywords: "claude code settings.json authentication permissions model skills hooks MCP",
-    meta: ["2026-10-20", "settings.json", "Official sources"],
+    meta: ["2026-12-15", "settings.json", "日本語要点版"],
     sections: [
   {
-    "id": "mental-model",
-    "label": "コンテキストと実行場所",
+    "id": "learning-paths",
+    "label": "目的別の学習ルート",
     "group": "導入と基本操作"
   },
   {
-    "id": "golden-rules",
-    "label": "五つの原則"
-  },
-  {
-    "id": "whats-new",
-    "label": "最新情報とローカル版"
+    "id": "mental-model",
+    "label": "コンテキストと実行場所"
   },
   {
     "id": "setup",
     "label": "導入と確認"
+  },
+  {
+    "id": "first-task",
+    "label": "最初の実習・読書リストを作る"
+  },
+  {
+    "id": "whats-new",
+    "label": "最新情報とローカル版"
   },
   {
     "id": "commands",
@@ -434,55 +436,151 @@ const TOPICS = [
     "label": "入力とショートカット"
   },
   {
-    "id": "extensions",
-    "label": "目的に応じた拡張",
-    "group": "拡張と実践"
+    "id": "golden-rules",
+    "label": "五つの原則"
   },
   {
-    "id": "skills-hooks",
-    "label": "拡張の設定関係"
+    "id": "official-practice",
+    "label": "公式の実践法・検証できる依頼を書く",
+    "group": "依頼とプロジェクト設定"
   },
   {
-    "id": "subscription-quotas",
-    "label": "利用量と費用"
-  },
-  {
-    "id": "vision-artifacts-guide",
-    "label": "画像、Artifacts、PC 操作"
-  },
-  {
-    "id": "playbook",
-    "label": "八つの実務場面"
+    "id": "community-practice",
+    "label": "実務の工夫・同じ手戻りを減らす"
   },
   {
     "id": "context",
-    "label": "コンテキストと記憶",
-    "group": "設定と安全性"
+    "label": "コンテキストと記憶"
   },
   {
-    "id": "permissions",
-    "label": "権限と隔離"
+    "id": "scratchpad-workflow",
+    "label": "途中で止めたタスクを再開する"
+  },
+  {
+    "id": "project-rules",
+    "label": "CLAUDE.md に書くプロジェクトの約束"
+  },
+  {
+    "id": "claude-memory",
+    "label": "CLAUDE.md・rules・自動メモリ"
   },
   {
     "id": "config-auth",
     "label": "設定と認証"
   },
   {
+    "id": "config-examples",
+    "label": "最初の設定例・既定のモード"
+  },
+  {
+    "id": "settings-lab",
+    "label": "一回だけ設定を変えて検証する"
+  },
+  {
+    "id": "account-switch",
+    "label": "個人用と仕事用を切り替える"
+  },
+  {
+    "id": "permissions",
+    "label": "権限と隔離"
+  },
+  {
+    "id": "third-party-models",
+    "label": "DeepSeek・Kimi・OpenRouter の接続"
+  },
+  {
+    "id": "config-debug",
+    "label": "設定が反映されないとき"
+  },
+  {
+    "id": "troubleshooting",
+    "label": "エラー別の切り分け"
+  },
+  {
+    "id": "pitfalls",
+    "label": "よくある誤解"
+  },
+  {
+    "id": "hidden-config",
+    "label": "診断"
+  },
+  {
+    "id": "model-cost",
+    "label": "モデルと推論の強度を選ぶ",
+    "group": "開発の実践"
+  },
+  {
+    "id": "subscription-quotas",
+    "label": "利用量と費用"
+  },
+  {
+    "id": "safe-change-workflow",
+    "label": "既存のプロジェクトを安全に変更する"
+  },
+  {
+    "id": "bug-workflow",
+    "label": "不具合を再現して修正する"
+  },
+  {
+    "id": "feature-workflow",
+    "label": "新機能の仕様と受け入れ条件"
+  },
+  {
+    "id": "existing-code-lab",
+    "label": "実習・既存の集計関数に割引を追加する"
+  },
+  {
+    "id": "design-workflow",
+    "label": "Figma から実装と比較へ"
+  },
+  {
+    "id": "pencil-workflow",
+    "label": "pen.dev の画面とコードを照合する"
+  },
+  {
+    "id": "vision-artifacts-guide",
+    "label": "画像、Artifacts、PC 操作"
+  },
+  {
+    "id": "tool-stack",
+    "label": "Git・ブラウザー・資料を組み合わせる"
+  },
+  {
     "id": "ecosystem",
     "label": "他ツールとの連携"
   },
   {
-    "id": "pitfalls",
-    "label": "よくある誤解",
-    "group": "トラブル対応と資料"
+    "id": "playbook",
+    "label": "八つの実務場面"
   },
   {
     "id": "templates",
     "label": "依頼テンプレート"
   },
   {
-    "id": "hidden-config",
-    "label": "診断"
+    "id": "extensions",
+    "label": "目的に応じた拡張",
+    "group": "拡張とチーム運用"
+  },
+  {
+    "id": "skills-hooks",
+    "label": "拡張の設定関係"
+  },
+  {
+    "id": "skill-engineering",
+    "label": "反復するレビューを Skill にする"
+  },
+  {
+    "id": "automation",
+    "label": "非対話モードで確認を自動化する"
+  },
+  {
+    "id": "team-quality",
+    "label": "チームで成果と品質を測る"
+  },
+  {
+    "id": "claude-recovery",
+    "label": "計画・会話の再開・変更の取り消し"
   },
   {
     "id": "resources",
@@ -493,22 +591,26 @@ const TOPICS = [
   {
     href: "topics/codex-guide.ja.html", icon: "🟢", tag: "コーディングツールとモデル", color: "#0d9373",
     title: "Codex 利用ガイド",
-    desc: "現在のモデル、コマンド、設定、認証、権限と実務。",
+    desc: "基本操作から、Persistent、Your dot、モデルの切り替え、設定と検証まで。",
     keywords: "codex config.toml model_provider requires_openai_auth base_url env_key responses profile permissions MCP",
-    meta: ["2026-10-20", "config.toml", "Official sources"],
+    meta: ["2026-12-15", "config.toml", "日本語要点版"],
     sections: [
   {
-    "id": "overview",
-    "label": "実行場所とモデルの選択",
+    "id": "learning-paths",
+    "label": "四つの学習ルート",
     "group": "使い始める"
   },
   {
-    "id": "learning-paths",
-    "label": "四つの学習ルート"
+    "id": "overview",
+    "label": "実行場所とモデルの選択"
   },
   {
     "id": "setup",
     "label": "インストールとログイン"
+  },
+  {
+    "id": "first-task",
+    "label": "最初の実習・読書リストを作る"
   },
   {
     "id": "whats-new",
@@ -521,30 +623,64 @@ const TOPICS = [
     "quickLabel": "CLI と会話コマンド"
   },
   {
-    "id": "sandbox",
-    "label": "サンドボックスと承認",
-    "group": "機能と作業方法"
+    "id": "official-practice",
+    "label": "公式の実践法・検証できる依頼を書く",
+    "group": "依頼と作業の進め方"
+  },
+  {
+    "id": "community-practice",
+    "label": "実務の工夫・同じ手戻りを減らす"
   },
   {
     "id": "methodology",
     "label": "最小の実装と検証"
   },
   {
-    "id": "long-tasks",
-    "label": "長期タスクと分担"
+    "id": "best-practices",
+    "label": "タスクと受入条件"
+  },
+  {
+    "id": "context",
+    "label": "長い会話を引き継ぐ"
   },
   {
     "id": "memory-system",
     "label": "指示、記憶、履歴"
   },
   {
-    "id": "skills-mcp",
-    "label": "Skills、MCP、プラグイン、Hooks"
+    "id": "project-rules",
+    "label": "AGENTS.md に書くプロジェクトの約束"
+  },
+  {
+    "id": "sandbox",
+    "label": "サンドボックスと承認"
+  },
+  {
+    "id": "permissions",
+    "label": "読み取りから始める権限設定"
+  },
+  {
+    "id": "long-tasks",
+    "label": "長期タスクと分担"
+  },
+  {
+    "id": "automation",
+    "label": "Persistent と自動化の使いどころ"
+  },
+  {
+    "id": "dots",
+    "label": "Your dot で更新を追跡する",
+    "quick": true,
+    "quickLabel": "Your dot の使い方"
+  },
+  {
+    "id": "remote-work",
+    "label": "ローカル・別作業ツリー・クラウドの確認"
   },
   {
     "id": "config-auth",
     "label": "設定 1 · ファイル・優先順位・構文",
-    "group": "config.toml 設定ガイド"
+    "group": "設定と認証"
   },
   {
     "id": "config-provider",
@@ -557,12 +693,24 @@ const TOPICS = [
     "label": "設定 3 · ログインと認証情報"
   },
   {
+    "id": "account-switch",
+    "label": "アカウントと組織の切り替え"
+  },
+  {
     "id": "config-examples",
     "label": "設定 4 · 7 つの設定例"
   },
   {
     "id": "config-behavior",
     "label": "設定 5 · モデル・権限・ツール"
+  },
+  {
+    "id": "profiles",
+    "label": "用途に応じて profile を使い分ける"
+  },
+  {
+    "id": "third-party-models",
+    "label": "DeepSeek・Kimi・OpenRouter を切り替える"
   },
   {
     "id": "config-reference",
@@ -575,25 +723,57 @@ const TOPICS = [
     "label": "設定 7 · 問題解決と出典"
   },
   {
-    "id": "best-practices",
-    "label": "タスクと受入条件",
-    "group": "実践と参考"
+    "id": "troubleshooting",
+    "label": "エラー別の切り分け"
+  },
+  {
+    "id": "hidden-config",
+    "label": "環境確認と注意点"
+  },
+  {
+    "id": "model-cost",
+    "label": "Sol と Astra の選び方",
+    "group": "開発の実践と資料"
   },
   {
     "id": "subscription-quotas",
     "label": "利用枠、API、コンテキスト"
   },
   {
+    "id": "bug-workflow",
+    "label": "不具合を再現して修正する"
+  },
+  {
+    "id": "feature-workflow",
+    "label": "新機能の仕様と受け入れ条件"
+  },
+  {
+    "id": "design-workflow",
+    "label": "Figma から実装と比較へ"
+  },
+  {
+    "id": "pencil-workflow",
+    "label": "pen.dev の画面とコードを照合する"
+  },
+  {
     "id": "image-guide",
     "label": "画像タスクの範囲"
   },
   {
-    "id": "playbook",
-    "label": "エンジニアリングの流れ"
+    "id": "tool-stack",
+    "label": "Git・ブラウザー・資料を組み合わせる"
   },
   {
-    "id": "hidden-config",
-    "label": "環境確認と注意点"
+    "id": "skills-mcp",
+    "label": "Skills、MCP、プラグイン、Hooks"
+  },
+  {
+    "id": "extensions",
+    "label": "どの拡張を使うかを決める"
+  },
+  {
+    "id": "playbook",
+    "label": "エンジニアリングの流れ"
   },
   {
     "id": "resources",

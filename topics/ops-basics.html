@@ -5,8 +5,8 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="独立开发者运维基座 · 服务器 × 网络 × 部署 · 2026.08">
 <meta property="og:description" content="5 阶段路线 + 3 模块 24 节(网络 13 节详尽版) + 5 类故障 30 秒对症表。零起点也能从 SaaS 托管升级到自托管。">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/ops-basics.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>独立开发者运维基座 · 服务器 × 网络 × 部署 · 2026.08</title>
 <style>
@@ -192,7 +192,7 @@ pre .c{color:#7c8d92}
   <div class="nav-group">
     <div class="gt">模块 1 · Linux</div>
     <a href="#m1-1"><span class="no">1.1</span>什么是服务器</a>
-    <a href="#m1-2"><span class="no">1.2</span>三大抽级概念</a>
+    <a href="#m1-2"><span class="no">1.2</span>三个基础概念</a>
     <a href="#m1-3"><span class="no">1.3</span>SSH 不只是登录</a>
     <a href="#m1-4"><span class="no">1.4</span>包管理器速查</a>
     <a href="#m1-5"><span class="no">1.5</span>权限与用户</a>
@@ -240,9 +240,9 @@ pre .c{color:#7c8d92}
 <div class="wrap">
 
 <div class="hero" id="top">
-  <div class="badge">🛠️ 零起点 → 自托管 · 5 阶段路线 + 3 模块 24 节(网络 13 节详尽版)· 结构审计至 2026-09-10；事实以页面来源日期为准</div>
+  <div class="badge">工程基础 · Linux 与网络</div>
   <h1>独立开发者运维基座<br><span class="grad">服务器 × 网络 × 部署</span></h1>
-  <p class="lead">如果你一直用 Vercel/Netlify 一键部署,这一页就是你的"升级路线":从买 VPS 到 git push 自动部署,中间所有你不好意思问的运维黑话都被掰开了讲。3 模块 + 5 阶段路线 + 5 类故障 30 秒对症表——只讲独立开发者用得上的 30%,不堆 k8s 也不背 OSI 七层。</p>
+  <p class="lead">用一条完整的访问路径学习服务器运维。先确认进程和端口，再看域名、HTTPS 与反向代理，最后练习部署、复查和恢复。</p>
   <div class="meta">
     <span>24 节正文</span><span>5 阶段路线</span><span>30+ 一手来源</span><span>5 项「没查到」诚实声明</span>
   </div>
@@ -403,10 +403,10 @@ pre .c{color:#7c8d92}
 
 <section id="m1-2">
 <div class="sec-tag">模块 1 · Linux</div>
-<h2>1.2 三大抽级概念:文件系统、进程、端口</h2>
-<p>把一台 Linux 服务器想成一座"公寓楼",住客是进程,门牌号是端口,房本归用户。<strong>运维 80% 的操作都围绕这三个东西</strong>:查谁在住(进程)、门牌号被谁占用(端口)、哪个房本归你(权限)。</p>
+<h2>1.2 三个基础概念:文件系统、进程、端口</h2>
+<p>把一台 Linux 服务器想成一座"公寓楼",住客是进程,门牌号是端口,房本归用户。<strong>先从这三项开始排查</strong>:查谁在住(进程)、门牌号被谁占用(端口)、哪个房本归你(权限)。</p>
 <h3 data-reveal="">文件系统:一切皆文件</h3>
-<p>Linux 的核心哲学:磁盘是文件、网卡是文件、鼠标是文件、进程信息也是文件。这听起来抽象,但用起来非常一致——所有东西都在 <code>/</code> 下面,都能用 <code>ls</code> <code>cat</code> <code>cd</code> 操作。</p>
+<p>Linux 通过统一路径访问普通文件、设备和部分内核信息。例如 <code>/proc/cpuinfo</code> 提供运行时的处理器信息。目录、设备和普通文件适用的操作不同。</p>
 <pre><code>ls /                  <span class="c"># 根目录</span>
 ls /home              <span class="c"># 用户的家</span>
 ls /etc/nginx/         <span class="c"># nginx 配置</span>
@@ -1336,10 +1336,10 @@ systemctl reload nginx    <span class="c"># 重载(不中断服务)</span></code
 <section id="m3-4">
 <div class="sec-tag">模块 3 · 部署</div>
 <h2>3.4 Docker 最小必要集</h2>
-<p>Docker 解决的是<strong>"在我机器上能跑"</strong>这个老问题——把应用 + 依赖打包成镜像,任何装了 Docker 的机器都能跑出一致结果。</p>
+<p>Docker 解决的是<strong>"在我机器上能跑"</strong>这个老问题——把应用 + 依赖打包成镜像,让相同镜像可以重复部署。CPU 架构、环境变量、数据卷与网络设置仍会影响结果。</p>
 <h3 data-reveal="">为什么独立开发者需要 Docker</h3>
 <ul>
-<li>本机开发用的是 macOS,线上是 Ubuntu——Docker 让两边一致</li>
+<li>本机开发用的是 macOS,线上是 Ubuntu——容器可以复用运行依赖，仍需核对目标平台与架构</li>
 <li>升级 Node 主版本时不用动系统,只换镜像</li>
 <li>多项目时不同 Node 版本不打架</li>
 </ul>

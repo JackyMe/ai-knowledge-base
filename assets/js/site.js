@@ -16,7 +16,8 @@ if(sidebar){
   addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('open')){sidebar.classList.remove('open');syncSb()}});
   window.__syncSb=syncSb;   /* 供下方链接点击关闭时同步遮罩 */
 }
-topBtn&&topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const scrollBehavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+topBtn?.addEventListener('click',()=>scrollTo({top:0,behavior:scrollBehavior()}));
 
 function onScroll(){topBtn&&topBtn.classList.toggle('show',scrollY>600);
   if(prog){const h=document.documentElement;
@@ -89,17 +90,28 @@ function showPage(id,anchor,historyMode='push'){
     pages[id].forEach(el=>{el.classList.remove('pg-anim');void el.offsetWidth;el.classList.add('pg-anim')});
     links.forEach(a=>{const active=a.getAttribute('href')==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     updatePager();
-    try{localStorage.setItem('pkb-last',JSON.stringify({
-      page:location.pathname.split('/').pop(),anchor:id,label:labelOf(id),
-      doc:document.title.split('·')[0].trim(),ts:Date.now()}))}catch(e){}
   }
+  const target=anchor && document.getElementById(anchor);
+  const subheading=target?.matches('h3,h4,summary') ? target.textContent.trim() : '';
+  try {
+    localStorage.setItem('pkb-last',JSON.stringify({
+      page:location.pathname.split('/').pop(),
+      anchor:target && target.closest('section')?.id===id ? anchor : id,
+      label:[labelOf(id),subheading].filter(Boolean).join(' › '),
+      doc:document.title.split('·')[0].trim(),ts:Date.now()
+    }));
+  } catch {}
   const hash='#'+encodeURIComponent(anchor||id);
   if(historyMode==='replace')history.replaceState(null,'',hash);
   else if(historyMode==='push'&&location.hash!==hash)history.pushState(null,'',hash);
   updateChapterNav();
-  if(anchor&&anchor!==id){const el=document.getElementById(anchor);
-    if(el){setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),40)}}
-  else scrollTo({top:0});
+  if(target && anchor!==id) {
+    target.scrollIntoView({behavior:historyMode==='push'?scrollBehavior():'instant',block:'start'});
+    if (historyMode==='push' && target.matches('h3,h4,summary')) {
+      if (!target.hasAttribute('tabindex')) target.tabIndex=-1;
+      target.focus({preventScroll:true});
+    }
+  } else scrollTo({top:0,behavior:'instant'});
   onScroll();
   setTimeout(()=>{
     if(window.renderMermaid){
@@ -142,18 +154,6 @@ $$('figure img').forEach(im=>{
     if(fb){im.removeAttribute('data-fallback');im.src=fb;return}
     const f=im.closest('figure');if(f)f.style.display='none'});
   im.addEventListener('click',()=>{lbImg.src=im.src;lb.classList.add('on')})});
-
-/* ---------- 代码块复制 ---------- */
-const copyText = isKo ? '복사' : (isJa ? 'コピー' : (isEn ? 'Copy' : '复制'));
-const copiedText = isKo ? '복사됨 ✓' : (isJa ? 'コピー完了 ✓' : (isEn ? 'Copied ✓' : '已复制 ✓'));
-$$('pre').forEach(p=>{const b=document.createElement('button');b.className='copy-btn';b.textContent=copyText;
-  b.addEventListener('click',async()=>{const c=p.querySelector('code');const t=(c||p).innerText;
-    try{await navigator.clipboard.writeText(t)}
-    catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
-      ta.select();document.execCommand('copy');ta.remove()}
-    b.textContent=copiedText;b.classList.add('ok');
-    setTimeout(()=>{b.textContent=copyText;b.classList.remove('ok')},1600)});
-  p.appendChild(b)});
 
 /* ---------- 侧栏章节筛选 ---------- */
 const filterStatus=document.createElement('p');filterStatus.className='chapter-filter-status';filterStatus.setAttribute('role','status');
@@ -201,7 +201,16 @@ let paletteOpener=null;
 pal.setAttribute('role','dialog');pal.setAttribute('aria-modal','true');pal.setAttribute('aria-label',palPlaceholder);
 pin.setAttribute('aria-label',palPlaceholder);pin.setAttribute('role','combobox');pin.setAttribute('aria-controls','chapterResults');pin.setAttribute('aria-expanded','true');pin.setAttribute('aria-autocomplete','list');
 plist.id='chapterResults';plist.setAttribute('role','listbox');
-function openPal(){paletteOpener=document.activeElement;pal.classList.add('on');pin.value='';sel=0;renderPal();setTimeout(()=>pin.focus(),30)}
+function openPal(){
+  paletteOpener=document.activeElement;
+  if(sidebar?.classList.contains('open')){
+    sidebar.classList.remove('open');
+    window.__syncSb?.();
+    paletteOpener=menuBtn;
+  }
+  pal.classList.add('on');
+  pin.value='';sel=0;renderPal();pin.focus();
+}
 function closePal(){pal.classList.remove('on');paletteOpener?.focus({preventScroll:true})}
 function go(i){const it=shown[i];if(!it)return;closePal();revealAnchor(it.id)}
 pin.addEventListener('input',()=>{sel=0;renderPal()});
@@ -222,6 +231,7 @@ const tr=$('.topbar .right');tr&&tr.prepend(kb);
 
 /* ---------- 全局键盘 ---------- */
 addEventListener('keydown',e=>{
+  if(e.isComposing||e.defaultPrevented)return;
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
     pal.classList.contains('on')?closePal():openPal();return}
   if(e.key==='Escape'){
@@ -254,6 +264,14 @@ if(order.length){
     if(column.querySelector('a'))map.append(column);
   });
   chapterDetails.append(map);chapterNav.append(chapterDetails);wrap.before(chapterNav);
+  chapterDetails.addEventListener('toggle',()=>{
+    if(!chapterDetails.open)return;
+    const item=map.querySelector('[aria-current="page"]');
+    if(item){
+      const offset=item.getBoundingClientRect().top-map.getBoundingClientRect().top;
+      map.scrollTop+=offset-(map.clientHeight-item.offsetHeight)/2;
+    }
+  });
   chapterNav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();chapterDetails.open=false;revealAnchor(a.hash.slice(1));chapterSummary.focus({preventScroll:true});});
 }
 function updateChapterNav(){
@@ -271,6 +289,15 @@ addEventListener('popstate',restoreChapter);addEventListener('hashchange',restor
 if(order.length){
   let hash;try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash='';}
   if(hash)revealAnchor(hash,'replace');
-  else showPage(firstId,null,document.body.dataset.course?'none':'replace');
+  else showPage(firstId,null,'none');
+  // Native fragment scrolling happens after the initial layout and can hide
+  // the chapter switcher behind the fixed header. Keep deep links precise.
+  if (pages[hash]) {
+    window.addEventListener('load', () => {
+      if (curPage===hash && location.hash==='#'+encodeURIComponent(hash)) {
+        scrollTo({top:0,behavior:'instant'});
+      }
+    }, {once:true});
+  }
 }
 onScroll();

@@ -5,8 +5,8 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="GPT 图像生成指南 · 从入门到精通全景实战手册">
 <meta property="og:description" content="GPT 会员图像生成完全指南: 进化路线、六要素提示词框架、15+ 场景模板、风格词汇表、图像编辑、文字渲染、竞品对比与企业合规。">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/gpt-image-guide.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/gpt-image-guide.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>GPT 图像生成指南 · 从入门到精通全景实战手册</title>
 <style>
@@ -189,7 +189,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
     </div>
     <a href="../index.html">◂ 主题中心</a>
-    <span>核对至 2026-09-09</span>
+    <span>图像接口 · 2026-12-15</span>
   </div>
 </header>
 
@@ -234,9 +234,9 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <div class="wrap">
 
 <div class="hero" id="top">
-  <div class="badge">图像生成与编辑：方法、示例和官方参考。</div>
-  <h1>GPT 图像生成<br><span class="grad">从入门到精通 · 全景实战手册</span></h1>
-  <p class="lead">图像生成与编辑：方法、示例和官方参考。</p>
+  <div class="badge">图像生成 · 编辑 · 验收</div>
+  <h1>GPT 图像生成<br><span class="grad">从构图到交付</span></h1>
+  <p class="lead">用同一张宣传海报练习构图、准确文字和局部修改。需要把图像能力接入应用时，先选接口和模型，再用既有样本验证迁移。</p>
   <div class="meta">
     <span>技术进化全景</span><span>六要素框架</span><span>15+ 场景模板</span><span>风格词汇表</span><span>文字渲染攻略</span><span>竞品对比</span><span>企业合规</span>
   </div>
@@ -255,7 +255,9 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <section id="evolution"><h2>图像模型与接口选择</h2><p>先区分 ChatGPT 中的图像功能与开发者 API。模型目录中的 ID、编辑输入、尺寸、质量、透明背景和输出格式支持以具体模型文档为准；历史上的 DALL-E 与 GPT Image 型号不能混称为同一接口。</p><p class="src"><a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noopener">developers.openai.com · models</a> · 2026-09-10</p>
 <h3>2026 年 12 月的图像 API 选型</h3>
 <p>交互草稿或快速筛选构图可以先试 <code>gpt-image-2.6-flare</code>。海报、复杂版式和细节要求较高时，用相同提示与参考图对比 <code>gpt-image-2.6-sunburst</code>。<code>complexity</code> 控制生成前规划的力度，<code>quality</code> 控制渲染质量。先固定一项，再调整另一项，才能判断差异来自哪里。</p>
-<p><code>chatgpt-image-latest</code> 已于 12 月 1 日停用。如果 Image API 代码还引用它，改用上述实际可用的模型 ID，并复测一次生成和一次编辑。迁移时核对尺寸、输出格式、透明背景和你实际用到的选项。Responses API 的生图工具配置应按对应接口文档单独核对。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">OpenAI 图像生成指南</a> · 2026-12-03</p><p class="src"><a href="https://developers.openai.com/api/docs/models/chatgpt-image-latest" target="_blank" rel="noopener">chatgpt-image-latest 停用通知</a> · 2026-12-03</p></section>
+<p><code>chatgpt-image-latest</code> 已于 12 月 1 日停用。如果 Image API 代码还引用它，改用上述实际可用的模型 ID，并复测一次生成和一次编辑。迁移时核对尺寸、输出格式、透明背景和你实际用到的选项。Responses API 的生图工具配置应按对应接口文档单独核对。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">OpenAI 图像生成指南</a> · 2026-12-03</p><p class="src"><a href="https://developers.openai.com/api/docs/models/chatgpt-image-latest" target="_blank" rel="noopener">chatgpt-image-latest 停用通知</a> · 2026-12-03</p>
+<h3>选接口时，先看下一步是否继续编辑</h3><p>单次出图或修改一张现成图片，可选 Image API 的生成或编辑接口。需要在对话中多轮修改时，可选 Responses API 的图像工具，顶层使用支持该工具的主模型。两种入口的模型参数位置不同。</p><p>在 GPT-Image-2.6 的 Image API 中，<code>complexity</code> 可取 <code>low</code>、<code>medium</code>、<code>high</code>。改招牌文字时先用较低档，排版关系复杂时再提高。每次只变一项，观察原有视觉元素是否被误改。需要可缩放图形或动图时可查对应的 SVG、GIF 输出选项。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/image-generation" target="_blank" rel="noopener">OpenAI 图像接口与复杂度</a> · 2026-12-15</p>
+</section>
 
 <div class="divider"></div>
 
@@ -490,13 +492,9 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   <li><strong>迭代修复</strong>：拼写错了不要重生成全图！直接说"保持图片完全一致，只把招牌上的字改成 'HELLO'"</li>
 </ul>
 
-<h3>多语言文字渲染（中日韩）</h3>
-<div class="callout note">
-  <b class="t">🌐 2025-2026 重大突破</b>
-  最新模型对中日韩（CJK）复杂字符的渲染实现了质的飞跃。直接在提示词中放入中文即可：<br>
-  <code>A neon sign that reads "你好未来"</code>，模型能准确将中文融入海报设计或书法作品中。
-</div>
-
+<h3>实战：校对一张中文活动海报</h3><pre><code>制作一张竖版社区书展海报。顶部标题严格写“周末换书会”。
+中部是一张浅木桌和两摞旧书。底部只写“周六 14:00｜一楼大厅”。
+不要出现其他文字，给上下两行留足边距，适合在手机上阅读。</code></pre><p>先按正常手机大小看层次，再放大逐字核对标题、时间与楼层。只错一处时标记那一行，注明保留其他文字和构图。正式活动的日期、价格和标识需要精确排版时，保留干净底图，用设计工具增加可编辑文字层。</p>
 <h3>字体风格控制词汇表</h3>
 <table class="tbl">
   <tbody><tr><th>字体类型</th><th>英文关键词</th></tr>
@@ -781,7 +779,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <div class="divider"></div>
 
 <div class="footer">
-  <p><strong>免责与更新说明</strong>：本指南基于 OpenAI 官方文档、社区优质实践及 100+ 篇高质量文章提炼整理。GPT 图像生成功能随版本快速演进，具体以 ChatGPT 应用内最新功能和 <a href="https://platform.openai.com/docs/guides/images" target="_blank">官方文档</a> 为准。</p>
+  <p>图像 API 参考<a href="https://developers.openai.com/api/docs/guides/image-generation">官方图像指南</a>。在 ChatGPT 中，请查看当前账号的模型和实际可选项。</p>
 </div>
 
 </div>

@@ -2,11 +2,11 @@
 
 聚合 AI 使用方法、编程工具、设计创作和工程基础的静态知识网站，提供中文、英文、日文、韩文四种语言。
 
-[在线网站](https://aidoc-zq.netlify.app) · [English](README.en.md)
+[在线网站](https://jackyme.github.io/ai-knowledge-base) · [English](README.en.md)
 
 ## 内容与使用
 
-6 类目录、18 个主题、每种语言 55 个 HTML 文件（含 1 个旧配置地址的跳转页）；中文 306 个章节入口，英文/韩文 284 个、日文 288 个（含日文补充检查章节）。其中 Docker 包含 35 课。首页支持主题筛选、章节展开、全文搜索、快捷键与继续阅读；文章提供目录、分页、深色模式和可滚动表格。
+7 类目录、18 个主题、每种语言 55 个 HTML 文件（含 1 个旧配置地址的跳转页）；中文 306 个章节入口，英文/韩文 329 个、日文 333 个（含日文补充检查章节）。其中 Docker 包含 35 课。首页支持主题筛选、章节展开、全文搜索、快捷键与继续阅读；文章提供目录、分页、深色模式和可滚动表格。
 
 | 分类 | 主题 |
 | --- | --- |
@@ -15,9 +15,10 @@
 | 设计与创作 | Pencil 文档、Pencil × Claude Code、UI 协作、GPT 图像 |
 | 问题排查 | 环境与登录、Android Crash / ANR |
 | 工程基础 | 服务器与网络、Docker |
+| 自动化与智能体 | 浏览器与桌面操作实战 |
 | 更新日志 | 官方更新入口、参数变化、升级检查 |
 
-Codex / Claude Code 中文主题已于 2026-10-23 全面重构，现共 64 个学习单元（2026-10-24 新增两章第三方模型接入）：学习路线、官方方法、社区经验、首次交付练习、配置与换号、故障诊断、设计工具协作及自动化。每章都有学习目标、可执行步骤、过关标准和来源；浏览器保存手动学习进度。英文、日文、韩文仍保留明确标注的旧版，尚未同步新课程。旧 Codex 字段数据仅作为 2026-10-20 历史快照保留。
+Codex / Claude Code 中文主题已于 2026-10-23 全面重构，现共 64 个学习单元（2026-10-24 新增两章第三方模型接入）：学习路线、官方方法、社区经验、首次交付练习、配置与换号、故障诊断、设计工具协作及自动化。每章都有学习目标、可执行步骤、过关标准和来源；浏览器保存手动学习进度。英文、日文、韩文保留独立章节结构和有日期的配置快照。旧 Codex 字段数据仅作为 2026-10-20 历史快照保留。
 
 [本次重构与维护说明](docs/learning-guides-rebuild-2026-10-23.md)。正文来源为 `content/learning-guides/*.json`，使用 `python3 scripts/build-learning-guides.py` 生成页面与中文注册表，再运行搜索索引生成脚本。不要直接修改生成后的两份中文 HTML。
 
@@ -44,10 +45,12 @@ npm run dev -- --listen 4173
 修改正文或章节后，同步四语言注册表，并重建搜索索引：
 
 ```sh
+python3 scripts/build-learning-guides.py
 python3 scripts/build-search-index.py
 python3 scripts/build-sitemap.py
 python3 scripts/check_content_structure.py
 python3 scripts/check_static_links.py
+python3 scripts/check_translation_parity.py
 python3 scripts/check_codex_reference.py
 python3 scripts/check-learning-content.py
 git diff --check
@@ -65,11 +68,15 @@ git diff --check
 ```sh
 # With a local server on port 4173 and Playwright available
 node scripts/check_navigation.cjs
+node scripts/check-learning-guides.cjs
+node scripts/check_language_routes.cjs
 node scripts/check_site_layout.cjs
+LAYOUT_BROWSER=firefox node scripts/check_site_layout.cjs
+LAYOUT_BROWSER=webkit node scripts/check_site_layout.cjs
 # After committing: package public files from HEAD
 python3 scripts/package_site.py /tmp/ai-knowledge-base.zip
 ```
 
-2026-12-03 更新 [工具迁移与验收](topics/toolchain-changelog.html#breaking)，新增 [Your dot 完整实战](topics/codex-guide.html#dots)。
+2026-12-15 更新 [工具迁移与验收](topics/toolchain-changelog.html#breaking)，新增 [Your dot 完整实战](topics/codex-guide.html#dots)。
 
 2026-10-27：Claude Code 补充已有项目修改流程、任务接续、可下载安全修改练习、技能实作与团队质量门槛；提示方法与项目规则融入具体示例。

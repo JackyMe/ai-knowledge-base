@@ -15,10 +15,8 @@ const LEARN = [
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "Chinese · System Tutorial", color: "#f59e0b", featured: true,
     title: "AI Coding Guide (stormzhang)",
-    desc: "92 beginner-friendly systematic tutorials: 53 for Claude Code + 39 for Codex, open-sourced on GitHub and continuously maintained. Top choice for beginners—just follow step by step; complementary to this repo: use it for learning, use this for daily reference.",
+    desc: "Chinese tutorials on setup, sign-in and a first coding task.",
     links: [
-      { label: "Claude Code Section (53 articles) →", href: "https://coding.stormzhang.ai/claude-code/01-what-is-claude-code" },
-      { label: "Codex Section (39 articles) →", href: "https://coding.stormzhang.ai/codex/01-what-is-codex" },
       { label: "GitHub Repo", href: "https://github.com/stormzhang/ai-coding-guide" }
     ]
   },
@@ -29,10 +27,10 @@ const LEARN = [
     links: [ { label: "Best Practices →", href: "https://code.claude.com/docs/en/best-practices" } ]
   },
   {
-    href: "https://developers.openai.com/codex", icon: "📗", tag: "Official · Primary Source", color: "#0d9373",
+    href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "Official · Primary Source", color: "#0d9373",
     title: "Codex Official Docs",
     desc: "Authoritative reference for CLI / IDE / Cloud all forms; Config and Authentication chapters are the most frequently checked.",
-    links: [ { label: "Best Practices →", href: "https://developers.openai.com/codex/learn/best-practices" } ]
+    links: [ { label: "Best Practices →", href: "https://learn.chatgpt.com/guides/best-practices" } ]
   },
   {
     href: "https://codexguide.io/paths", icon: "🚀", tag: "Practical · Learning Paths", color: "#10b981",
@@ -63,7 +61,7 @@ const PATHS = [
     steps: [
       { label: "What AI Can Do · Overview & Mindset", href: "topics/ai-leverage-guide.en.html", note: "Build awareness: scenarios, boundaries, and 7 core mindsets" },
       { label: "Prompts & Context Engineering", href: "topics/prompt-context-engineering.en.html", note: "Speak effectively for output: 7 techniques + 12 templates + 6 cases" },
-      { label: "stormzhang System Tutorial (External)", href: "https://coding.stormzhang.ai/", note: "92 beginner tutorials, install your first tool", ext: true },
+
       { label: "Claude Code Guide · Setup & Config", href: "topics/claude-code-guide.en.html#setup", note: "Commands, permissions, and templates to get started" },
       { label: "Environment First-Aid Manual (Bookmark)", href: "topics/env-auth-clinic.en.html", note: "30-second self-rescue when login fails" }
     ]
@@ -95,7 +93,7 @@ const PATHS = [
     icon: "🌐", color: "#1a73e8", title: "Full-Stack Ecosystem & Advanced",
     desc: "Master Google AI (Gemini/Antigravity), xAI (Grok/Grok Build), and cross-domain capability expansion",
     steps: [
-      { label: "Google AI Ecosystem Deep Dive", href: "topics/google-ai-ecosystem.en.html", note: "Gemini 2.5/3.0 + NotebookLM + Antigravity" },
+      { label: "Google AI Ecosystem Deep Dive", href: "topics/google-ai-ecosystem.en.html", note: "Gemini API · NotebookLM · Antigravity" },
       { label: "xAI & Grok Ecosystem Master Guide", href: "topics/grok-ecosystem-guide.en.html", note: "Colossus Supercluster + Grok Build + Real-Time X" },
       { label: "Antigravity Complete Guide", href: "topics/antigravity-usage.en.html", note: "CLI / IDE / SDK / Subagents / MCP Practice" },
       { label: "AI Capability Expansion Guide", href: "topics/ai-capability-expansion.en.html", note: "5-step expansion engine + cross-domain mapping + solopreneur" },
@@ -107,88 +105,87 @@ const PATHS = [
 const TOPICS = [
   {
     href: "topics/ai-browser-computer-use.en.html", icon: "🌐", tag: "Automation & Agents", color: "#2563eb",
-    title: "AI Computer & Browser Automation Guide",
-    desc: "A practical guide to DOM, vision, authentication, context, verification and sandboxing for browser automation.",
-    keywords: "browser automation computer use playwright cdp stagehand browser-use agentql crawl4ai mcp auth cookie 2fa dom sandbox testing",
-    meta: ["18 chapters", "DOM vs vision", "Auth and verification", "2026-09-11"],
+    title: "Browser and desktop testing with AI",
+    desc: "Test search, navigation and form controls on desktop and mobile, then turn a reliable sequence into a repeatable check.",
+    keywords: "Playwright browser UI desktop E2E QA 自动化 测试 浏览器 桌面",
     sections: [
   {
     "id": "overview",
-    "label": "The scope of AI browser automation",
-    "group": "Panorama & Architecture"
+    "label": "Learning to test a search flow",
+    "group": "Start a check"
   },
   {
     "id": "architecture-duel",
-    "label": "DOM/protocol vs vision flows"
+    "label": "When to inspect structure or use a screenshot"
   },
   {
     "id": "best-companions",
-    "label": "Choosing the toolchain",
-    "group": "Companion Toolchains"
+    "label": "Choosing a tool for a repeatable task",
+    "group": "Choose a tool"
   },
   {
     "id": "stagehand-deep",
-    "label": "Stagehand: deterministic code and model assistance"
+    "label": "Turning exploration into a stable check"
   },
   {
     "id": "browser-use-deep",
-    "label": "browser-use: autonomous agents"
+    "label": "Give an agent a stopping condition"
   },
   {
     "id": "agentql-crawl4ai",
-    "label": "AgentQL and Crawl4AI"
+    "label": "Collect evidence from a page"
   },
   {
     "id": "codex-tutorial",
-    "label": "Codex browser verification",
-    "group": "Tutorials & Setup"
+    "label": "Ask Codex to reproduce an issue",
+    "group": "Delegate a task"
   },
   {
     "id": "claude-mcp-tutorial",
-    "label": "Claude Code and Playwright MCP"
+    "label": "Check a page with Claude Code"
   },
   {
     "id": "tips-and-hacks",
-    "label": "High-frequency engineering patterns",
-    "group": "Hacks & Hardcore Solutions"
+    "label": "Waiting, pop-ups and downloads",
+    "group": "Common interactions"
   },
   {
     "id": "auth-persistence",
-    "label": "Cookie and 2FA state"
+    "label": "Sign-in and manual handoff"
   },
   {
     "id": "context-distillation",
-    "label": "DOM distillation and context"
+    "label": "Keep the evidence concise"
   },
   {
     "id": "anti-bot-shadowdom",
-    "label": "Shadow DOM and site protections"
+    "label": "A button is missing or obscured"
   },
   {
     "id": "execution-modes",
-    "label": "Four execution modes",
-    "group": "Playbooks & Case Studies"
+    "label": "Local, cloud or continuous integration",
+    "group": "Design a test"
   },
   {
     "id": "use-case-matrix",
-    "label": "Use-case matrix"
+    "label": "Choose evidence by role"
   },
   {
     "id": "strategic-playbooks",
-    "label": "Advanced playbooks"
+    "label": "Pick cases that can reveal a defect"
   },
   {
     "id": "production-sops",
-    "label": "Production codebase structure"
+    "label": "Exercise · Search and return"
   },
   {
     "id": "safety-sandboxing",
-    "label": "Docker / Xvfb sandbox",
-    "group": "Security & Troubleshooting"
+    "label": "Repeat a test without affecting real data",
+    "group": "Practice and diagnose"
   },
   {
     "id": "faq-resources",
-    "label": "FAQ and sources"
+    "label": "Troubleshoot a failed run"
   }
 ]
   },
@@ -398,14 +395,18 @@ const TOPICS = [
   {
     href: "topics/claude-code-guide.en.html", icon: "⛏️", tag: "Coding tools & models", color: "#d9634a",
     title: "Claude Code guide",
-    desc: "Current models, commands, configuration, authentication and verified workflows.",
+    desc: "Practice a safe code change, switch accounts and learn to verify a reusable workflow.",
     keywords: "claude code settings.json authentication permissions model skills hooks MCP",
-    meta: ["2026-10-20", "settings.json", "Official sources"],
+    meta: ["2026-12-15", "settings.json", "Official sources"],
     sections: [
   {
     "id": "mental-model",
     "label": "Context, tools and execution location",
     "group": "Getting started"
+  },
+  {
+    "id": "learning-paths",
+    "label": "Choose your starting point"
   },
   {
     "id": "golden-rules",
@@ -420,6 +421,10 @@ const TOPICS = [
     "label": "Install and verify"
   },
   {
+    "id": "first-task",
+    "label": "Build a small reading list"
+  },
+  {
     "id": "commands",
     "label": "Command reference",
     "quick": true,
@@ -430,17 +435,41 @@ const TOPICS = [
     "label": "Input and shortcuts"
   },
   {
+    "id": "official-practice",
+    "label": "Write a task with a testable outcome",
+    "group": "Workflows and practice"
+  },
+  {
+    "id": "community-practice",
+    "label": "Reduce rework with a second pass"
+  },
+  {
+    "id": "safe-change-workflow",
+    "label": "Change an existing project safely"
+  },
+  {
+    "id": "scratchpad-workflow",
+    "label": "Resume a task with a short work log"
+  },
+  {
     "id": "extensions",
-    "label": "Choose extensions by need",
-    "group": "Extensions and practice"
+    "label": "Choose extensions by need"
   },
   {
     "id": "skills-hooks",
     "label": "Skills, hooks, MCP and subagents"
   },
   {
+    "id": "skill-engineering",
+    "label": "Create and evaluate a reusable review skill"
+  },
+  {
     "id": "subscription-quotas",
     "label": "Usage, costs and context"
+  },
+  {
+    "id": "model-cost",
+    "label": "Compare models on a real workload"
   },
   {
     "id": "vision-artifacts-guide",
@@ -451,9 +480,41 @@ const TOPICS = [
     "label": "Eight engineering scenarios"
   },
   {
+    "id": "bug-workflow",
+    "label": "Trace a bug from a reproducible example"
+  },
+  {
+    "id": "feature-workflow",
+    "label": "Add a feature without expanding its scope"
+  },
+  {
+    "id": "existing-code-lab",
+    "label": "Lab: add a discount without breaking callers"
+  },
+  {
+    "id": "design-workflow",
+    "label": "Turn a Figma frame into a working page"
+  },
+  {
+    "id": "pencil-workflow",
+    "label": "Connect pen.dev and check a design change"
+  },
+  {
+    "id": "tool-stack",
+    "label": "Combine Git, the terminal and browser checks"
+  },
+  {
     "id": "context",
     "label": "Context and memory",
-    "group": "Configuration and safety"
+    "group": "Configuration and accounts"
+  },
+  {
+    "id": "project-rules",
+    "label": "CLAUDE.md for recurring project conventions"
+  },
+  {
+    "id": "claude-memory",
+    "label": "Decide where instructions belong"
   },
   {
     "id": "permissions",
@@ -464,13 +525,49 @@ const TOPICS = [
     "label": "Settings and authentication"
   },
   {
+    "id": "config-examples",
+    "label": "A reversible settings exercise"
+  },
+  {
+    "id": "settings-lab",
+    "label": "Test settings precedence and recovery"
+  },
+  {
+    "id": "account-switch",
+    "label": "Switch accounts and check the billing route"
+  },
+  {
+    "id": "third-party-models",
+    "label": "Try DeepSeek, Kimi or OpenRouter"
+  },
+  {
     "id": "ecosystem",
     "label": "Working with Codex and other tools"
   },
   {
-    "id": "pitfalls",
-    "label": "Common pitfalls",
+    "id": "troubleshooting",
+    "label": "Diagnose a failure by its symptoms",
     "group": "Troubleshooting and reference"
+  },
+  {
+    "id": "config-debug",
+    "label": "Find the setting that actually changed"
+  },
+  {
+    "id": "pitfalls",
+    "label": "Common pitfalls"
+  },
+  {
+    "id": "claude-recovery",
+    "label": "Plan, resume or roll back a change"
+  },
+  {
+    "id": "automation",
+    "label": "Run one job before starting a batch"
+  },
+  {
+    "id": "team-quality",
+    "label": "Measure a workflow before expanding it"
   },
   {
     "id": "templates",
@@ -489,9 +586,9 @@ const TOPICS = [
   {
     href: "topics/codex-guide.en.html", icon: "🟢", tag: "Coding tools & models", color: "#0d9373",
     title: "Codex guide",
-    desc: "Current models, commands, configuration, authentication and verified workflows.",
+    desc: "Set up a project, choose a model, try Persistent mode and delegate ongoing work to Your dot.",
     keywords: "codex config.toml model_provider requires_openai_auth base_url env_key responses profile permissions MCP",
-    meta: ["2026-10-20", "config.toml", "Official sources"],
+    meta: ["2026-12-15", "config.toml", "Official sources"],
     sections: [
   {
     "id": "overview",
@@ -507,6 +604,10 @@ const TOPICS = [
     "label": "Installation and first sign-in"
   },
   {
+    "id": "first-task",
+    "label": "Build a small reading list"
+  },
+  {
     "id": "whats-new",
     "label": "What changed in this update"
   },
@@ -517,30 +618,68 @@ const TOPICS = [
     "quickLabel": "CLI and interactive commands"
   },
   {
-    "id": "sandbox",
-    "label": "Sandboxing and approvals",
-    "group": "Capabilities & workflow"
+    "id": "official-practice",
+    "label": "Write a task with a testable outcome",
+    "group": "Working effectively"
+  },
+  {
+    "id": "community-practice",
+    "label": "Reduce rework with a second pass"
   },
   {
     "id": "methodology",
     "label": "Small, verifiable implementation"
   },
   {
-    "id": "long-tasks",
-    "label": "Long tasks and delegation"
+    "id": "context",
+    "label": "Keep the right context across sessions"
+  },
+  {
+    "id": "project-rules",
+    "label": "AGENTS.md for recurring project conventions"
   },
   {
     "id": "memory-system",
     "label": "Instructions, memory and history"
   },
   {
+    "id": "permissions",
+    "label": "Choose the smallest useful permission scope"
+  },
+  {
+    "id": "sandbox",
+    "label": "Sandboxing and approvals"
+  },
+  {
     "id": "skills-mcp",
     "label": "Skills, MCP, plugins and hooks"
   },
   {
+    "id": "extensions",
+    "label": "Pick one extension for the problem"
+  },
+  {
+    "id": "long-tasks",
+    "label": "Long tasks and delegation"
+  },
+  {
+    "id": "automation",
+    "label": "Persistent mode and repeatable automation"
+  },
+  {
+    "id": "remote-work",
+    "label": "Locate changes across computers and worktrees"
+  },
+  {
+    "id": "dots",
+    "label": "Your dot and Codex: follow a release",
+    "quick": true,
+    "quickLabel": "Your dot and Codex"
+  },
+  {
     "id": "config-auth",
     "label": "Config 1 · Files, precedence & syntax",
-    "group": "config.toml chapters"
+    "group": "Configuration and accounts"
   },
   {
     "id": "config-provider",
@@ -553,8 +692,20 @@ const TOPICS = [
     "label": "Config 3 · Login & credentials"
   },
   {
+    "id": "account-switch",
+    "label": "Switch accounts or billing routes"
+  },
+  {
     "id": "config-examples",
     "label": "Config 4 · Seven configuration recipes"
+  },
+  {
+    "id": "profiles",
+    "label": "Switch task settings with a named profile"
+  },
+  {
+    "id": "third-party-models",
+    "label": "Connect DeepSeek, Kimi or OpenRouter"
   },
   {
     "id": "config-behavior",
@@ -562,7 +713,7 @@ const TOPICS = [
   },
   {
     "id": "config-reference",
-    "label": "Config 6 · Complete field lookup",
+    "label": "Configuration field archive · Oct 2026",
     "quick": true,
     "quickLabel": "Config 6 · Complete field lookup"
   },
@@ -571,13 +722,41 @@ const TOPICS = [
     "label": "Config 7 · Troubleshooting & sources"
   },
   {
-    "id": "best-practices",
-    "label": "Task and acceptance templates",
-    "group": "Practice & reference"
+    "id": "troubleshooting",
+    "label": "Diagnose a failure by its symptoms"
+  },
+  {
+    "id": "model-cost",
+    "label": "Choose Sol, Astra and reasoning effort",
+    "group": "Practice and reference"
   },
   {
     "id": "subscription-quotas",
     "label": "Subscription, API and context"
+  },
+  {
+    "id": "bug-workflow",
+    "label": "Trace a bug from a reproducible example"
+  },
+  {
+    "id": "feature-workflow",
+    "label": "Add a feature without expanding its scope"
+  },
+  {
+    "id": "design-workflow",
+    "label": "Turn a Figma frame into a working page"
+  },
+  {
+    "id": "pencil-workflow",
+    "label": "Connect pen.dev and check a design change"
+  },
+  {
+    "id": "tool-stack",
+    "label": "Combine Git, the terminal and browser checks"
+  },
+  {
+    "id": "best-practices",
+    "label": "Task and acceptance templates"
   },
   {
     "id": "image-guide",

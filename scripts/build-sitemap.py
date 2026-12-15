@@ -4,7 +4,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 root = Path(__file__).resolve().parent.parent
-base = 'https://aidoc-zq.netlify.app'
+base = 'https://jackyme.github.io/ai-knowledge-base'
 homepages = sorted(root.glob('index.*.html'))
 topics = sorted((root / 'topics').rglob('*.html'))
 active_topics = (

@@ -22,7 +22,16 @@ MAIN_RE = re.compile(r'<main[^>]*>(.*?)</main>', re.S)
 TAG_RE = re.compile(r'<[^>]+>')
 WS_RE = re.compile(r'\s+')
 
-MAX_TEXT_LEN = 8000  # 单章节正文安全上限
+LESSON_HEADING = re.compile(r'<(?:h3|h4|summary)\b[^>]*\bid="([^"]+)"[^>]*>', re.I)
+
+
+def lesson_parts(body):
+    # Preserve the heading that owns each paragraph, including collapsed answers.
+    headings = list(LESSON_HEADING.finditer(body))
+    for index, heading in enumerate(headings):
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(body)
+        yield [heading[1], strip_tags(body[heading.start():end])]
+
 
 def strip_tags(raw: str) -> str:
     text = TAG_RE.sub(" ", raw)
@@ -37,18 +46,19 @@ def extract_sections(html_path: Path):
         h2m = H2_RE.search(body)
         label = strip_tags(h2m.group(1)) if h2m else sec_id
         lesson = re.search(r'<div class="lesson-content">(.*?)<aside class="lesson-check">', body, re.S)
-        text = strip_tags(lesson[1] if lesson else body)
-        # The curated courses include long, searchable troubleshooting sections.
-        if not lesson and len(text) > MAX_TEXT_LEN:
-            text = text[:MAX_TEXT_LEN]
-        out.append({"id": sec_id, "label": label, "text": text})
+        chapter = {"id": sec_id, "label": label, "text": strip_tags(body)}
+        if lesson:
+            intro = LESSON_HEADING.split(lesson[1], maxsplit=1)[0]
+            chapter["text"] = strip_tags(intro)
+            chapter["parts"] = list(lesson_parts(lesson[1]))
+        out.append(chapter)
     # Large reference chapters expose individual fields and folded schema groups.
-    # Each result links directly to a visible entry, beyond the chapter text limit.
+    # Each field links to the individual reference entry.
     for match in LOOKUP_RE.finditer(raw):
         _, entry_id, body = match.groups()
         heading = re.search(r'<(?:h4|summary)[^>]*>(.*?)</(?:h4|summary)>', body, re.S)
         label = strip_tags(heading[1]) if heading else entry_id
-        out.append({"id": entry_id, "label": label, "text": strip_tags(body)[:MAX_TEXT_LEN]})
+        out.append({"id": entry_id, "label": label, "text": strip_tags(body)})
     return out
 
 def matches_lang(filename: str, lang: str) -> bool:
@@ -71,7 +81,7 @@ def build_index(lang: str):
             
         href = f"topics/{f.name}"
         for sec in extract_sections(f):
-            if not sec["text"]:
+            if not sec["text"] and not sec.get("parts"):
                 continue
             entries.append({"href": href, **sec})
 
@@ -89,8 +99,6 @@ def build_index(lang: str):
         if mainm:
             label = strip_tags(h1m.group(1)) if h1m else sub_html.stem
             body_text = strip_tags(mainm.group(1))
-            if len(body_text) > MAX_TEXT_LEN:
-                body_text = body_text[:MAX_TEXT_LEN]
             entries.append({
                 "href": rel_href,
                 "id": "",

@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="2026-10-20 공식 자료를 확인한 요약본입니다. 항목별 상세 해설은 중국어판에 수록되어 있습니다.">
+<meta name="description" content="첫 웹페이지부터 프로젝트 규칙과 설정, 할인 계산 기능 추가, 팀 검증까지 실습합니다.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Claude Code 사용 가이드">
-<meta property="og:description" content="2026-10-20 공식 자료를 확인한 요약본입니다. 항목별 상세 해설은 중국어판에 수록되어 있습니다.">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/claude-code-guide.ko.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:description" content="첫 웹페이지부터 프로젝트 규칙과 설정, 할인 계산 기능 추가, 팀 검증까지 실습합니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/claude-code-guide.ko.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Claude Code 사용 가이드 · AI 知识库</title>
+<title>Claude Code 사용 가이드 · AI 지식 베이스</title>
 <style>
 :root{
   --accent:#0d9373; --accent-2:#34d399; --accent-soft:#e7f7f1;
@@ -174,141 +174,280 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <link rel="stylesheet" href="../assets/css/reading.css">
 <style>.tbl td:first-child code{overflow-wrap:anywhere}.tbl{table-layout:auto}details{margin:14px 0}summary{cursor:pointer;font-weight:650}h3[id]{scroll-margin-top:84px}.ref-search{width:100%;padding:12px;border:1px solid var(--border-2);border-radius:8px;background:var(--bg);color:var(--text)}.ref-count{color:var(--text-2);font-size:13px}.schema-index{max-height:520px;overflow:auto}.schema-index td{font-size:12px}</style><link rel="stylesheet" href="../assets/css/guide-reading.css">
 </head>
-<body><header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="logo"><span class="mark">AI</span>Claude Code 사용 가이드</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn">JA</button><button type="button" data-lang="ko" class="lang-btn">KO</button></div><a href="../index.ko.html">◂ 주제 목록</a><span>확인일 2026-10-20</span></div></header>
-<div class="progress" id="prog"></div><nav class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="장 필터…" aria-label="장 필터…"></div><div class="nav-group"><div class="gt">시작과 기본 사용</div><a href="#mental-model"><span class="no">01</span>컨텍스트와 실행 위치</a><a href="#golden-rules"><span class="no">02</span>다섯 가지 원칙</a><a href="#whats-new"><span class="no">03</span>변경 사항과 로컬 버전</a><a href="#setup"><span class="no">04</span>설치와 확인</a><a href="#commands"><span class="no">05</span>명령 참고</a><a href="#shortcuts"><span class="no">06</span>입력과 단축키</a></div><div class="nav-group"><div class="gt">확장과 실전</div><a href="#extensions"><span class="no">07</span>필요에 맞는 확장</a><a href="#skills-hooks"><span class="no">08</span>확장 설정 관계</a><a href="#subscription-quotas"><span class="no">09</span>사용량과 비용</a><a href="#vision-artifacts-guide"><span class="no">10</span>이미지, Artifacts, 컴퓨터 조작</a><a href="#playbook"><span class="no">11</span>여덟 가지 실무 시나리오</a></div><div class="nav-group"><div class="gt">설정과 안전</div><a href="#context"><span class="no">12</span>컨텍스트와 메모리</a><a href="#permissions"><span class="no">13</span>권한과 격리</a><a href="#config-auth"><span class="no">14</span>설정과 인증</a><a href="#ecosystem"><span class="no">15</span>다른 도구와 협업</a></div><div class="nav-group"><div class="gt">문제 해결과 참고</div><a href="#pitfalls"><span class="no">16</span>자주 하는 실수</a><a href="#templates"><span class="no">17</span>작업 요청 템플릿</a><a href="#hidden-config"><span class="no">18</span>로컬 진단</a><a href="#resources"><span class="no">19</span>자료와 검증 범위</a></div></nav>
-<main class="main"><div class="wrap"><div class="hero" id="top"><p class="translation-status" role="note">이전 판 자료(2026-10-20 확인). 중국어 과정은 2026-10-23에 전면 개편되었으며 이 번역은 아직 업데이트되지 않았습니다.</p><div class="badge">공식 자료 확인 · 로컬 설정 예제 · 2026-10-20</div><h1>Claude Code 사용 가이드</h1><p class="lead">2026-10-20 공식 자료를 확인한 요약본입니다. 항목별 상세 해설은 중국어판에 수록되어 있습니다.</p>
-</div><section id="mental-model"><div class="sec-tag">01 / 19</div><h2>컨텍스트와 실행 위치</h2>
+<body><header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="logo"><span class="mark">AI</span>Claude Code 사용 가이드</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn">JA</button><button type="button" data-lang="ko" class="lang-btn">KO</button></div><a href="../index.ko.html">◂ 주제 목록</a><span>업데이트 2026-12-15</span></div></header>
+<div class="progress" id="prog"></div><nav class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="장 필터…" aria-label="장 필터…"></div><div class="nav-group"><div class="gt">시작과 첫 실습</div><a href="#mental-model"><span class="no">01</span><span>컨텍스트와 실행 위치</span></a><a href="#learning-paths"><span class="no">02</span><span>지금 필요한 과정 고르기</span></a><a href="#setup"><span class="no">03</span><span>설치와 확인</span></a><a href="#first-task"><span class="no">04</span><span>첫 실습 · 브라우저에서 독서 목록 만들기</span></a><a href="#golden-rules"><span class="no">05</span><span>다섯 가지 원칙</span></a><a href="#whats-new"><span class="no">06</span><span>변경 사항과 로컬 버전</span></a><a href="#commands"><span class="no">07</span><span>명령 참고</span></a><a href="#shortcuts"><span class="no">08</span><span>입력과 단축키</span></a></div><div class="nav-group"><div class="gt">요청과 인계</div><a href="#official-practice"><span class="no">09</span><span>작업을 맡길 때 결과와 검증 방법 전달하기</span></a><a href="#safe-change-workflow"><span class="no">10</span><span>기존 프로젝트 변경 범위 정하기</span></a><a href="#community-practice"><span class="no">11</span><span>다음 작업에서 설명을 덜 반복하는 법</span></a><a href="#context"><span class="no">12</span><span>컨텍스트와 메모리</span></a><a href="#project-rules"><span class="no">13</span><span>CLAUDE.md에 남길 프로젝트 규칙</span></a><a href="#scratchpad-workflow"><span class="no">14</span><span>중간에 멈춘 작업을 TASK.md로 이어 가기</span></a><a href="#claude-memory"><span class="no">15</span><span>CLAUDE.md, 경로별 규칙, 자동 메모리</span></a><a href="#templates"><span class="no">16</span><span>작업 요청 템플릿</span></a><a href="#pitfalls"><span class="no">17</span><span>자주 하는 실수</span></a></div><div class="nav-group"><div class="gt">설정과 문제 해결</div><a href="#config-auth"><span class="no">18</span><span>설정과 인증</span></a><a href="#config-examples"><span class="no">19</span><span>settings.json의 첫 설정 바꾸기</span></a><a href="#settings-lab"><span class="no">20</span><span>설정 우선순위와 목록 병합 실험</span></a><a href="#account-switch"><span class="no">21</span><span>개인 계정과 업무 계정 전환하기</span></a><a href="#permissions"><span class="no">22</span><span>권한과 격리</span></a><a href="#third-party-models"><span class="no">23</span><span>DeepSeek·Kimi·OpenRouter 연결과 복구</span></a><a href="#troubleshooting"><span class="no">24</span><span>401·403·429 오류를 구분하는 순서</span></a><a href="#config-debug"><span class="no">25</span><span>설정 출처를 단계별로 확인하기</span></a><a href="#hidden-config"><span class="no">26</span><span>로컬 진단</span></a><a href="#model-cost"><span class="no">27</span><span>모델 선택과 실제 비용 비교</span></a><a href="#subscription-quotas"><span class="no">28</span><span>사용량과 비용</span></a><a href="#claude-recovery"><span class="no">29</span><span>계획 세우기, 대화 이어 가기, 되돌리기</span></a></div><div class="nav-group"><div class="gt">실전과 자동화</div><a href="#bug-workflow"><span class="no">30</span><span>버그 수정 · 재현부터 회귀 확인까지</span></a><a href="#feature-workflow"><span class="no">31</span><span>기능 추가 · 즐겨찾기를 끝까지 구현하기</span></a><a href="#existing-code-lab"><span class="no">32</span><span>실습 · 기존 합계 계산에 할인 추가하기</span></a><a href="#design-workflow"><span class="no">33</span><span>Figma 화면을 코드로 옮기고 비교하기</span></a><a href="#pencil-workflow"><span class="no">34</span><span>pen.dev에서 선택한 화면만 수정하기</span></a><a href="#tool-stack"><span class="no">35</span><span>터미널·Git·브라우저 결과 연결하기</span></a><a href="#vision-artifacts-guide"><span class="no">36</span><span>이미지, Artifacts, 컴퓨터 조작</span></a><a href="#ecosystem"><span class="no">37</span><span>다른 도구와 협업</span></a><a href="#playbook"><span class="no">38</span><span>여덟 가지 실무 시나리오</span></a><a href="#extensions"><span class="no">39</span><span>필요에 맞는 확장</span></a><a href="#skills-hooks"><span class="no">40</span><span>확장 설정 관계</span></a><a href="#skill-engineering"><span class="no">41</span><span>직접 호출하는 검토 스킬 작성하기</span></a><a href="#automation"><span class="no">42</span><span>보고서 한 건을 시험한 뒤 일괄 처리하기</span></a><a href="#team-quality"><span class="no">43</span><span>팀 도입 전 검토 시간과 오류 비교하기</span></a><a href="#resources"><span class="no">44</span><span>예전 문서와 현재 동작이 다를 때</span></a></div></nav>
+<main class="main"><div class="wrap"><div class="hero" id="top"><p class="translation-status" role="note">한국어 핵심판 · 2026년 12월 15일 업데이트. 기존 참고 자료에는 2026년 10월 20일 기준의 설명이 포함되어 있습니다.</p><h1>Claude Code 사용 가이드</h1><p class="lead">첫 웹페이지부터 프로젝트 규칙과 설정, 할인 계산 기능 추가, 팀 검증까지 실습합니다.</p>
+</div>
+<section id="mental-model"><div class="sec-tag">01 / 44</div><h2>컨텍스트와 실행 위치</h2>
 
 <p>Claude Code는 모델, 정보와 도구를 결합합니다. CLI, IDE, 데스크톱과 클라우드가 같은 환경변수나 인증을 읽는다고 가정하지 않습니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 
 </section>
 
-<section id="golden-rules"><div class="sec-tag">02 / 19</div><h2>다섯 가지 원칙</h2>
-
-<p>목표, 범위, 근거, 인수 기준을 제시합니다. 실질적인 설계 선택이 있을 때 계획하고 필요한 수정을 검증합니다. 구현 요청은 배포나 메시지 전송의 포괄적 허가가 아닙니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
+<section id="learning-paths"><div class="sec-tag">02 / 44</div><h2>지금 필요한 과정 고르기</h2>
+<ul><li>처음이라면 <a href="#setup">설치와 로그인</a>을 마친 뒤 <a href="#first-task">독서 목록 페이지</a>를 만들어 보세요.</li><li>기존 프로젝트를 수정할 때는 <a href="#project-rules">프로젝트 규칙</a>과 <a href="#bug-workflow">오류 재현</a>부터 확인하세요.</li><li>모델을 바꾸려면 <a href="#account-switch">계정과 인증</a>을 확인하고 <a href="#third-party-models">외부 모델 연결</a>을 따라가세요.</li><li>반복 작업은 먼저 <a href="#automation">자동화</a>에서 한 건을 시험한 뒤 범위를 넓히세요.</li></ul><p><strong>확인할 점</strong>　완성할 파일이나 확인할 동작 하나를 정하고, 통과 조건을 한 문장으로 써 보세요.</p><p class="src"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335">공식 문서 2</a></p>
 </section>
 
-<section id="whats-new"><div class="sec-tag">03 / 19</div><h2>변경 사항과 로컬 버전</h2>
-
-<p>공식 변경 기록은 2026-10-19의 2.1.304를 확인했습니다. 로컬은 2.1.283이며 업그레이드하지 않았습니다. 새 기능을 로컬 지원으로 단정하지 않습니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
-</section>
-
-<section id="setup"><div class="sec-tag">04 / 19</div><h2>설치와 확인</h2>
+<section id="setup"><div class="sec-tag">03 / 44</div><h2>설치와 확인</h2>
 
 <p>OS별 공식 경로를 사용합니다. 네이티브 설치와 Homebrew는 업데이트 방식이 다르며 Windows와 WSL은 도구와 격리 지원이 다릅니다. 로그인 후 /status를 확인합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 
 </section>
 
-<section id="commands"><div class="sec-tag">05 / 19</div><h2>명령 참고</h2>
+<section id="first-task"><div class="sec-tag">04 / 44</div><h2>첫 실습 · 브라우저에서 독서 목록 만들기</h2>
+<p>빈 연습 폴더에서 Claude Code를 열고 아래 요청을 보내세요. 파일을 직접 열어 확인할 수 있도록 외부 라이브러리 없이 시작합니다.</p><pre><code class="language-text">reading-list.html 한 파일로 독서 목록을 만들어 주세요.
+제목을 입력하고 Enter를 누르면 항목을 추가하고, 빈 입력은 무시하세요.
+각 항목에 읽음 표시와 삭제 버튼을 넣고, 새로 고쳐도 상태를 유지하세요.
+이 폴더에만 작업하고 완성된 파일 경로와 직접 확인한 결과를 알려 주세요.</code></pre><p>파일을 열어 같은 제목을 두 번 추가하세요. 한 항목만 읽음으로 바꾼 뒤 새로 고치고 다른 한 항목을 삭제해 보세요.</p><p><strong>확인할 점</strong>　남은 항목의 읽음 상태가 그대로이고, 빈 제목이 추가되지 않아야 합니다. 저장 문제가 생기면 브라우저의 사이트 저장 권한과 실행 주소를 확인하세요.</p>
+</section>
+
+<section id="golden-rules"><div class="sec-tag">05 / 44</div><h2>다섯 가지 원칙</h2>
+
+<p>목표, 범위, 근거, 인수 기준을 제시합니다. 실질적인 설계 선택이 있을 때 계획하고 필요한 수정을 검증합니다. 구현 요청은 배포나 메시지 전송의 포괄적 허가가 아닙니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
+
+</section>
+
+<section id="whats-new"><div class="sec-tag">06 / 44</div><h2>변경 사항과 로컬 버전</h2><p>2026-12-15 · Claude Code 2.1.347은 403 오류 진단을 개선했습니다. 다시 로그인하기 전에 계정, 조직, 게이트웨이 정책을 확인하세요. VS Code와 백그라운드 세션에는 계정 전환 시 확인 절차가 순차 적용됩니다.</p><p class="src"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">업데이트 기록</a> · <a href="toolchain-changelog.ko.html#breaking">버전 및 환경 확인</a></p></section>
+
+<section id="commands"><div class="sec-tag">07 / 44</div><h2>명령 참고</h2>
 
 <p>claude -p는 비대화형입니다. JSON과 stream-json을 구분하고 스키마, 예산, 권한 플래그는 --help를 봅니다. /status는 설정 출처를 표시하지만 키별 최종 출처는 아닙니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 
 </section>
 
-<section id="shortcuts"><div class="sec-tag">06 / 19</div><h2>입력과 단축키</h2>
+<section id="shortcuts"><div class="sec-tag">08 / 44</div><h2>입력과 단축키</h2>
 
 <p>Esc는 중단, Ctrl+O는 기록 펼치기입니다. 모드 전환과 여러 줄 입력은 터미널 설정에 따라 달라 공식 대화 가이드와 호스트 충돌을 확인합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 
 </section>
 
-<section id="extensions"><div class="sec-tag">07 / 19</div><h2>필요에 맞는 확장</h2>
-
-<p>규칙은 CLAUDE.md, 절차는 Skills, 외부 도구는 MCP, 독립 탐색은 하위 에이전트, 이벤트는 Hooks, 배포는 플러그인으로 구분합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
+<section id="official-practice"><div class="sec-tag">09 / 44</div><h2>작업을 맡길 때 결과와 검증 방법 전달하기</h2>
+<p>실행 결과를 볼 수 있는 자료를 제공하세요. “검색을 개선해 줘”라는 요청에 실패 입력과 보존할 동작을 추가하면 수정 범위가 분명해집니다.</p><pre><code class="language-text">제목 검색에 요약 검색을 추가하세요. 제목에만 있는 단어와
+요약에만 있는 단어를 각각 시험하고, 제목 일치 항목을 먼저 표시하세요.
+기존 필터와 링크는 유지하고 검색어를 지우면 전체 목록이 돌아오는지 확인하세요.</code></pre><p><strong>확인할 점</strong>　수정 전후의 같은 입력을 비교하고, 실행한 검사와 실행하지 못한 검사를 구분하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">공식 문서 2</a></p>
 </section>
 
-<section id="skills-hooks"><div class="sec-tag">08 / 19</div><h2>확장 설정 관계</h2>
-
-<p>스킬 frontmatter, Hook 실패 처리, MCP 전송과 OAuth, 역할별 모델과 도구를 확인합니다. 공유 .mcp.json과 개인 설정의 범위는 다르며 옛 중첩·한도 수치를 복사하지 않습니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
+<section id="safe-change-workflow"><div class="sec-tag">10 / 44</div><h2>기존 프로젝트 변경 범위 정하기</h2>
+<p>바꾸려는 버튼이나 함수 하나에서 출발하세요. 입력, 처리 함수, 저장 위치, 결과를 보여 주는 화면까지 따라갑니다. 관련 테스트를 먼저 실행하고 기존에 실패한 항목을 기록하세요.</p><pre><code class="language-text">검색 결과에 요약 일치 항목도 표시하세요. 제목 우선순위는 유지하세요.
+수정에 앞서 진입점과 호출 경로를 찾고, 바뀌어야 할 동작과 유지할 동작을 정리하세요.
+변경 후 두 경우를 모두 검사하고 차이를 보여 주세요.</code></pre><p><strong>확인할 점</strong>　관련 없는 파일이나 의존성이 바뀌지 않았는지 확인하고 <a href="#existing-code-lab">결제 금액 실습</a>에서도 같은 순서를 적용하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">공식 문서 2</a></p>
 </section>
 
-<section id="subscription-quotas"><div class="sec-tag">09 / 19</div><h2>사용량과 비용</h2>
-
-<p>/usage와 /context는 다른 지표입니다. 구독이 Console이나 클라우드 API를 무료로 만들지 않으며 /compact는 사용량을 환급하지 않습니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
+<section id="community-practice"><div class="sec-tag">11 / 44</div><h2>다음 작업에서 설명을 덜 반복하는 법</h2>
+<p>반복해서 바로잡은 실수 하나를 고르세요. 예를 들어 생성된 HTML을 직접 고쳤다면 “원본을 수정한 뒤 기존 빌드를 실행한다”는 한 줄과 실제 명령을 <code>CLAUDE.md</code>에 적으세요.</p><p>새 대화에서 파일을 바꾸기 전에 수정할 원본과 검증 명령을 찾아 달라고 요청하세요. 경로가 틀리면 규칙을 고치고, 이번 작업에만 필요한 메모는 인계 기록으로 옮기세요.</p><p><strong>확인할 점</strong>　같은 실수를 방지하는지 다음 변경에서 확인한 뒤 효과가 있는 규칙만 남기세요.</p><p class="src"><a href="https://www.humanlayer.dev/blog/writing-a-good-claude-md">참고 자료 2</a> · <a href="https://github.com/shanraisshan/claude-code-best-practice">참고 자료 3</a></p>
 </section>
 
-<section id="vision-artifacts-guide"><div class="sec-tag">10 / 19</div><h2>이미지, Artifacts, 컴퓨터 조작</h2>
-
-<p>웹 Artifacts와 터미널 도구는 다릅니다. 도구, 계정과 실행 컴퓨터를 확인하고 요청한 파일 형식과 상호작용을 검증합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
-</section>
-
-<section id="playbook"><div class="sec-tag">11 / 19</div><h2>여덟 가지 실무 시나리오</h2>
-
-<p>저장소 탐색, 장애 분석, 수정, 기능, 리팩터링, 리뷰, 문서와 CI에는 서로 다른 근거가 필요합니다. 현재 소스와 목표 동작을 검증합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
-</section>
-
-<section id="context"><div class="sec-tag">12 / 19</div><h2>컨텍스트와 메모리</h2>
+<section id="context"><div class="sec-tag">12 / 44</div><h2>컨텍스트와 메모리</h2>
 
 <p>안정적인 규칙은 CLAUDE.md와 rules에 저장합니다. 자동 메모리와 압축은 오래되거나 일부 누락될 수 있으며 새 대화도 한도를 초기화하지 않습니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 
 </section>
 
-<section id="permissions"><div class="sec-tag">13 / 19</div><h2>권한과 격리</h2>
+<section id="project-rules"><div class="sec-tag">13 / 44</div><h2>CLAUDE.md에 남길 프로젝트 규칙</h2>
+<p>저장소의 CLAUDE.md 파일에는 자주 쓰는 경로, 확인 방법, 반드시 지킬 호환 조건을 적으세요. 다음은 이 사이트와 같은 정적 문서 프로젝트의 예입니다.</p><pre><code class="language-markdown"># 문서 변경 규칙
+- content/learning-guides/에서 원본을 수정합니다.
+- python3 scripts/build-learning-guides.py로 페이지를 생성합니다.
+- python3 scripts/build-search-index.py로 검색 결과를 갱신합니다.
+- python3 scripts/check_static_links.py로 링크를 검사합니다.
+- 기존 문서의 공유 링크와 앵커를 유지합니다.</code></pre><p><strong>확인할 점</strong>　새 대화에서 검증 명령을 물어보고 실제 저장소의 경로와 대조하세요. 다른 프로젝트에서는 예시 경로를 그 프로젝트의 명령으로 바꾸세요.</p><p class="src"><a href="https://code.claude.com/docs/en/memory">공식 문서 2</a> · <a href="https://www.humanlayer.dev/blog/writing-a-good-claude-md">참고 자료 3</a></p>
+</section>
 
-<p>도구 규칙과 OS 격리는 별개입니다. deny가 allow보다 우선합니다. 현재 auto와 bypassPermissions 기본값은 프로젝트/local 파일에서 활성화할 수 없습니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<section id="scratchpad-workflow"><div class="sec-tag">14 / 44</div><h2>중간에 멈춘 작업을 TASK.md로 이어 가기</h2>
+<p>단기 작업은 프로젝트 규칙과 구분해 <code>TASK.md</code>에 적고 다음 대화에서 명시적으로 읽어 달라고 요청하세요.</p><pre><code class="language-text">목표: 기존 합계 함수에 선택적 할인 적용
+범위: totals.py만 구현 변경, 원래 테스트 유지
+결정: 합산한 뒤 할인하고 마지막에 한 번 반올림
+확인: 기본 테스트 3개 통과, 할인 인수 추가 전이라 새 검사 실패
+다음: 할인율 0과 100의 경계를 확인하고 구현</code></pre><p>위 기록은 실습 예시입니다. 실제 프로젝트에서는 마지막 검사 명령과 변경 시점도 적어 두세요.</p><p><strong>확인할 점</strong>　현재 코드와 메모가 일치할 때만 다음 단계로 넘어가세요.</p><p class="src"><a href="https://code.claude.com/docs/en/memory">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/permissions">공식 문서 3</a></p>
+</section>
+
+<section id="claude-memory"><div class="sec-tag">15 / 44</div><h2>CLAUDE.md, 경로별 규칙, 자동 메모리</h2>
+<p>저장소 전반의 약속은 <code>CLAUDE.md</code>에, 일부 경로에만 필요한 규칙은 <code>.claude/rules/</code>에 두세요. 자동 메모리에 남긴 선호는 검토할 수 있지만 팀 공통 규칙은 버전 관리되는 파일에 기록하는 편이 좋습니다.</p><p>실험 중인 기능의 진행 상황은 <a href="#scratchpad-workflow">인계 기록</a>으로 분리하세요.</p><p><strong>확인할 점</strong>　새 대화에서 실제 테스트 명령을 찾아 달라고 요청하고 적힌 경로가 지금도 유효한지 확인하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/memory">공식 문서 2</a></p>
+</section>
+
+<section id="templates"><div class="sec-tag">16 / 44</div><h2>작업 요청 템플릿</h2>
+
+<p>목표, 허용 범위, 불변 조건, 근거와 검증을 명시합니다. 리뷰 전용이면 수정 금지와 비교 기준을 함께 제공합니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 
 </section>
 
-<section id="config-auth"><div class="sec-tag">14 / 19</div><h2>설정과 인증</h2>
+<section id="pitfalls"><div class="sec-tag">17 / 44</div><h2>자주 하는 실수</h2>
+
+<p>설정 삭제나 재로그인 전에 버전과 출처를 확인합니다. URL 변경은 비용이나 자격 증명을 고르지 않습니다. 직접 만든 local 설정의 Git 제외도 확인합니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
+
+</section>
+
+<section id="config-auth"><div class="sec-tag">18 / 44</div><h2>설정과 인증</h2>
 
 <p>관리 설정, --settings, 프로젝트 local, 공유 프로젝트, 사용자 순입니다. 환경변수 우선순위는 키별로 다릅니다. 구독, Console, API, 클라우드와 기업 게이트웨이를 구분합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 <p><a href="codex-guide.ko.html#config-auth">config.toml →</a></p>
 
 </section>
 
-<section id="ecosystem"><div class="sec-tag">15 / 19</div><h2>다른 도구와 협업</h2>
+<section id="config-examples"><div class="sec-tag">19 / 44</div><h2>settings.json의 첫 설정 바꾸기</h2>
+<p>프로젝트에서 본인에게만 적용할 설정은 <code>.claude/settings.local.json</code>에 둡니다. 기존 파일이 있으면 해당 키만 합치고 변경 전 값을 기록하세요.</p><pre><code class="language-json">{&quot;spinnerTipsEnabled&quot;: false}</code></pre><p>JSON에는 주석이나 마지막 쉼표를 넣지 마세요. 파일을 직접 만들었다면 Git 제외 여부도 확인하세요.</p><p><strong>확인할 점</strong>　새 세션을 시작해 설정 오류가 없는지 확인하세요. 실험이 끝나면 바꾼 키만 원래대로 돌리세요.</p><p class="src"><a href="https://code.claude.com/docs/en/settings">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/cli-reference">공식 문서 3</a></p>
+</section>
 
-<p>같은 비교 기준으로 구현자와 리뷰어를 정합니다. 설정과 Hook을 기계적으로 복사하지 않고 claude import codex --dry-run으로 변환을 미리 검토합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<section id="settings-lab"><div class="sec-tag">20 / 44</div><h2>설정 우선순위와 목록 병합 실험</h2>
+<p>연습 프로젝트에서 공유 설정의 <code>spinnerTipsEnabled</code>를 true로, 로컬 설정에서는 false로 지정하세요. 로컬 키만 잠시 제거하면 공유 설정을 다시 따릅니다. 조직 관리 설정이나 시작 옵션도 결과에 영향을 줄 수 있습니다.</p><p>권한의 <code>permissions.allow</code>처럼 여러 파일에서 합쳐지는 목록도 있습니다. 모델 선택 목록 <code>modelPicker</code>와 대체 순서 <code>fallbackModel</code>은 각 키의 규칙을 확인하세요.</p><p><strong>확인할 점</strong>　일반 키를 덮어쓰는 경우와 목록을 합치는 경우를 구분하고 실험용 설정을 복구하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/settings">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/cli-reference">공식 문서 3</a></p>
+</section>
+
+<section id="account-switch"><div class="sec-tag">21 / 44</div><h2>개인 계정과 업무 계정 전환하기</h2>
+<p>진행 중인 작업을 저장한 뒤 이메일, 조직, 로그인 방식 중 바꾸려는 항목을 정하세요. 아래 명령은 터미널에서 위에서부터 한 줄씩 실행하세요.</p><pre><code class="language-shell">claude auth status --text
+claude auth logout
+claude auth login
+claude auth status --text</code></pre><p>두 계정을 자주 오갈 때는 Bash 또는 Zsh에서 <code>CLAUDE_CONFIG_DIR="$HOME/.claude-work" claude</code>로 업무용 설정과 대화 기록을 분리할 수 있습니다. API 키 없이 로그인하는 Console 계정은 이 방법만으로 분리되지 않습니다.</p><p><strong>확인할 점</strong>　새 대화에서 계정·조직과 요청 경로를 확인하고 짧은 읽기 요청을 보내세요. IDE도 다시 열어 같은 계정인지 확인하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/authentication">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/troubleshoot-install">공식 문서 3</a></p>
+</section>
+
+<section id="permissions"><div class="sec-tag">22 / 44</div><h2>권한과 격리</h2>
+
+<p>도구 규칙과 OS 격리는 별개입니다. deny가 allow보다 우선합니다. 현재 auto와 bypassPermissions 기본값은 프로젝트/local 파일에서 활성화할 수 없습니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 
 </section>
 
-<section id="pitfalls"><div class="sec-tag">16 / 19</div><h2>자주 하는 실수</h2>
-
-<p>설정 삭제나 재로그인 전에 버전과 출처를 확인합니다. URL 변경은 비용이나 자격 증명을 고르지 않습니다. 직접 만든 local 설정의 Git 제외도 확인합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
+<section id="third-party-models"><div class="sec-tag">23 / 44</div><h2>DeepSeek·Kimi·OpenRouter 연결과 복구</h2>
+<p>Claude Code에는 공급자의 Anthropic 호환 주소가 필요합니다. Bash 또는 Zsh에서 <code>DEEPSEEK_API_KEY</code>를 현재 터미널에 안전하게 준비하세요. 아래 예시는 새 하위 셸에서만 공급자를 바꿉니다. 외부 API 비용이 발생할 수 있습니다.</p><pre><code class="language-shell">(
+  export ANTHROPIC_BASE_URL=&quot;https://api.deepseek.com/anthropic&quot;
+  export ANTHROPIC_AUTH_TOKEN=&quot;${DEEPSEEK_API_KEY:?DEEPSEEK_API_KEY is required}&quot;
+  export ANTHROPIC_API_KEY=&quot;&quot;
+  unset CLAUDE_CODE_OAUTH_TOKEN
+  claude --model deepseek-flash
+)</code></pre><p><code>/status</code>에서 요청 주소와 인증 방식을 확인하세요. OpenRouter는 <code>https://openrouter.ai/api</code>와 OpenRouter 토큰을 함께 사용하고, Kimi Code는 해당 요금제의 모델과 전용 주소를 확인하세요. 세션 종료 후 평소 <code>claude</code>를 실행해 이전 연결을 확인합니다.</p><p><strong>확인할 점</strong>　연습 폴더의 파일 하나를 읽어 달라고 요청한 뒤 내용과 공급자의 사용 기록을 함께 대조하세요. 응답에 표시된 모델 이름만으로는 경로를 확인하기 어렵습니다.</p><p class="src"><a href="https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/">DeepSeek</a> · <a href="https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html">Kimi Code</a> · <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">OpenRouter</a></p>
 </section>
 
-<section id="templates"><div class="sec-tag">17 / 19</div><h2>작업 요청 템플릿</h2>
-
-<p>목표, 허용 범위, 불변 조건, 근거와 검증을 명시합니다. 리뷰 전용이면 수정 금지와 비교 기준을 함께 제공합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
+<section id="troubleshooting"><div class="sec-tag">24 / 44</div><h2>401·403·429 오류를 구분하는 순서</h2>
+<ul><li><b>401</b>　현재 인증 수단과 키의 발급처가 요청 주소와 맞는지 확인하세요. 만료된 로그인만 갱신합니다.</li><li><b>403</b>　해당 조직에서 모델을 사용할 수 있는지, 게이트웨이에서 차단했는지 확인하세요.</li><li><b>429</b>　사용량 한도와 재시도 가능 시각을 확인하고 병렬 요청을 줄이세요.</li></ul><p>업데이트 후 한 프로젝트만 실패하면 <a href="#config-debug">설정 출처</a>를 확인하세요. 공유할 오류 기록에는 버전, 증상, 발생 시각과 재현 순서만 남기세요.</p><p><strong>확인할 점</strong>　같은 실행 위치와 모델로 원래 실패한 작은 요청을 다시 실행하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/authentication">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/settings">공식 문서 3</a></p>
 </section>
 
-<section id="hidden-config"><div class="sec-tag">18 / 19</div><h2>로컬 진단</h2>
+<section id="config-debug"><div class="sec-tag">25 / 44</div><h2>설정 출처를 단계별로 확인하기</h2>
+<p>문제가 생기는 디렉터리에서 다음 명령을 한 줄씩 실행하세요.</p><pre><code class="language-shell">claude --version
+claude auth status --text
+claude doctor
+claude --safe-mode</code></pre><p>같은 입력으로 일반 실행과 안전 모드를 비교하세요. 안전 모드에서만 정상이라면 최근 추가한 플러그인, MCP 서버, Hook을 하나씩 확인하세요. 조직 정책과 인증은 여전히 적용됩니다.</p><p><strong>확인할 점</strong>　설정 하나를 되돌린 뒤 정상 모드에서도 처음 실패한 요청이 성공하는지 확인하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/settings">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/authentication">공식 문서 3</a></p>
+</section>
+
+<section id="hidden-config"><div class="sec-tag">26 / 44</div><h2>로컬 진단</h2>
 
 <p>--version, --help, auth status, doctor, mcp list를 사용합니다. 지원 버전의 safe mode에서도 조직 정책은 유지되며 비밀과 환경변수 값을 공유하지 않습니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
 
 </section>
 
-<section id="resources"><div class="sec-tag">19 / 19</div><h2>자료와 검증 범위</h2>
+<section id="model-cost"><div class="sec-tag">27 / 44</div><h2>모델 선택과 실제 비용 비교</h2>
+<p>현재 계정에서 지원하는 모델을 확인하세요. 복잡한 구현에는 Opus, 반복 수정에는 Sonnet, 정해진 형식의 분류에는 Haiku를 먼저 시험할 수 있습니다.</p><p><code>/model</code>에서 모델과 추론 단계를 확인합니다. 같은 자료, 같은 시간 한도, 같은 통과 조건으로 두 번 실행하고 검토·수정 시간과 실제 사용량을 기록하세요.</p><p><strong>확인할 점</strong>　한 번의 응답 속도와 별개로 최종 결과를 얻기까지의 총시간과 재작업 횟수도 비교하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/authentication">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/best-practices">공식 문서 3</a></p>
+</section>
 
-<p>2026-10-20 공식 자료와 로컬 도움말을 확인했습니다. 개인 설정, 인증, 제공자, 권한과 설치 버전은 변경하지 않았습니다. 실제 연결은 대상 환경 검증이 필요합니다.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<section id="subscription-quotas"><div class="sec-tag">28 / 44</div><h2>사용량과 비용</h2>
 
+<p>/usage와 /context는 다른 지표입니다. 구독이 Console이나 클라우드 API를 무료로 만들지 않으며 /compact는 사용량을 환급하지 않습니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
+
+</section>
+
+<section id="claude-recovery"><div class="sec-tag">29 / 44</div><h2>계획 세우기, 대화 이어 가기, 되돌리기</h2>
+<p>다음 중 목적에 맞는 명령 한 줄만 실행하세요. 첫 줄은 계획 모드로 시작하고, 둘째 줄은 최근 대화를 이어 가고, 셋째 줄은 이전 대화를 선택합니다.</p><pre><code class="language-shell">claude --permission-mode plan
+claude --continue
+claude --resume</code></pre><p>잘못된 변경을 되돌리기 전에 <code>git diff</code>와 <code>/rewind</code>에 표시된 복원 범위를 확인하세요. 외부 서비스에 보낸 요청이나 다른 프로그램에서 수정한 파일은 따로 확인해야 합니다.</p><p><strong>확인할 점</strong>　이전 대화를 연 뒤 현재 파일 상태를 대조하고 보존할 변경을 먼저 표시하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/cli-reference">공식 문서 3</a></p>
+</section>
+
+<section id="bug-workflow"><div class="sec-tag">30 / 44</div><h2>버그 수정 · 재현부터 회귀 확인까지</h2>
+<p>첫 실습에서 같은 제목을 두 번 추가했을 때 두 항목이 같이 삭제된다고 가정합니다. 동작을 먼저 재현한 다음 삭제 기준이 제목인지 항목별 식별자인지 확인하세요.</p><pre><code class="language-text">같은 제목의 두 항목 중 두 번째만 삭제해 보세요.
+클릭 처리부터 저장, 다시 불러오기까지 따라가며 원인을 설명하세요.
+기존 저장 데이터를 보존하며 수정한 뒤 중복 제목과 서로 다른 제목을 모두 시험하세요.</code></pre><p><strong>확인할 점</strong>　새로 고쳐도 남은 항목의 개수와 읽음 상태가 정확한지 확인하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">공식 문서 2</a></p>
+</section>
+
+<section id="feature-workflow"><div class="sec-tag">31 / 44</div><h2>기능 추가 · 즐겨찾기를 끝까지 구현하기</h2>
+<p>기존 읽기 목록에 즐겨찾기를 추가해 보세요. 먼저 이 브라우저에만 저장할지, 계정 간 동기화가 필요한지 결정하세요. 이 실습에서는 기존 로컬 저장 방식을 재사용합니다.</p><ol><li>기존 데이터에 즐겨찾기 필드가 없으면 해제 상태로 읽습니다.</li><li>버튼으로 표시를 전환하고 즐겨찾기만 보는 필터를 추가합니다.</li><li>빈 목록과 저장 실패 상태를 직접 확인합니다.</li></ol><p><strong>확인할 점</strong>　마우스와 키보드로 각각 전환한 뒤 새로 고쳐 상태가 유지되는지, 예전 항목도 열리는지 확인하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/commands">공식 문서 3</a></p>
+</section>
+
+<section id="existing-code-lab"><div class="sec-tag">32 / 44</div><h2>실습 · 기존 합계 계산에 할인 추가하기</h2>
+<p><a href="../assets/downloads/claude-safe-change.zip" download>연습 파일 내려받기</a> 후 압축을 풀고 <code>claude-safe-change</code> 폴더를 여세요. Python 3.8 이상에서 실행합니다.</p><pre><code class="language-shell">python3 -m unittest test_totals -v
+python3 -m unittest acceptance_discount -v</code></pre><p>기존 테스트 3개가 통과하고 새 검사에서 알 수 없는 인수 오류가 나면 출발점이 맞습니다. 같은 폴더에서 Claude Code에 다음과 같이 요청하세요.</p><pre><code class="language-text">totals.py의 total에 키워드 전용 인수 discount_percent를 추가하세요.
+기본값은 0입니다. 0~100 사이의 유한한 수만 허용하고 범위를 벗어나면 ValueError를 발생시키세요.
+Decimal로 전체 금액을 합산한 뒤 할인하고 마지막에만 ROUND_HALF_UP으로 소수 둘째 자리까지 반올림하세요.
+테스트는 그대로 두고 두 테스트 묶음을 실행하세요.</code></pre><pre><code class="language-shell">python3 -m unittest test_totals acceptance_discount -v</code></pre><p><strong>확인할 점</strong>　테스트 7개가 모두 통과하고 0.05 두 개를 합해 10% 할인하면 0.09가 나와야 합니다.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">공식 문서 2</a></p>
+</section>
+
+<section id="design-workflow"><div class="sec-tag">33 / 44</div><h2>Figma 화면을 코드로 옮기고 비교하기</h2>
+<p>원하는 프레임의 링크와 실제로 확인할 화면 폭을 준비하세요. 이미 연결된 플러그인이 있으면 그 연결을 사용하세요. CLI에서 서버를 직접 추가하려면 다음 명령을 실행합니다.</p><pre><code class="language-shell">claude mcp add --transport http figma https://mcp.figma.com/mcp</code></pre><p>Figma 인증을 마치고 작은 노드 하나의 크기와 색상을 읽어 보세요. 기존 컴포넌트와 대응시킨 뒤 기본·로딩·오류 상태를 구현하세요.</p><p><strong>확인할 점</strong>　브라우저에서 390px와 1440px로 열고 줄바꿈, 클릭 영역, 탭 이동, 디자인과 다른 부분을 확인하세요.</p><p class="src"><a href="https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/">공식 문서 2</a> · <a href="https://developers.figma.com/docs/figma-mcp-server/">공식 문서 3</a></p>
+</section>
+
+<section id="pencil-workflow"><div class="sec-tag">34 / 44</div><h2>pen.dev에서 선택한 화면만 수정하기</h2>
+<p>pen.dev 데스크톱이나 IDE에서 대상 <code>.pen</code> 파일을 엽니다. Settings → MCP에서 Claude Code CLI를 활성화하고 클라이언트를 다시 시작하세요. 서버 목록에서 <code>pencil</code>을 확인합니다.</p><pre><code class="language-text">현재 파일과 선택된 노드 이름을 먼저 알려 주세요.
+선택한 카드만 수정하고 기존 색상 변수와 버튼을 재사용하세요.
+긴 제목과 모바일 폭에서 잘리지 않는지 캡처로 보여 주세요.</code></pre><p><strong>확인할 점</strong>　변경 전후의 노드와 화면을 비교하세요. pen.dev 내장 에이전트의 공급자는 Settings → Agents에서 관리합니다.</p><p class="src"><a href="https://docs.pencil.dev/getting-started/ai-integration">공식 문서 2</a> · <a href="https://docs.pencil.dev/getting-started/installation">공식 문서 3</a></p>
+</section>
+
+<section id="tool-stack"><div class="sec-tag">35 / 44</div><h2>터미널·Git·브라우저 결과 연결하기</h2>
+<p>작업을 시작한 폴더에서 아래 두 명령으로 변경 전 상태를 기록하세요. 기존 수정이 있는 파일은 다른 사람의 변경과 이번 작업을 구분해 둡니다.</p><pre><code class="language-shell">git status --short
+git diff --stat</code></pre><p>수정 후 기존 테스트를 실행하고 브라우저에서 실제 조작을 재현하세요. 마지막에는 <code>git diff</code>와 <code>git status --short</code>를 함께 확인해 새로 만든 파일까지 검토하세요.</p><p><strong>확인할 점</strong>　수정된 파일, 검증에 사용한 입력, 실제 결과를 한 묶음으로 전달하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/mcp">공식 문서 2</a></p>
+</section>
+
+<section id="vision-artifacts-guide"><div class="sec-tag">36 / 44</div><h2>이미지, Artifacts, 컴퓨터 조작</h2>
+
+<p>웹 Artifacts와 터미널 도구는 다릅니다. 도구, 계정과 실행 컴퓨터를 확인하고 요청한 파일 형식과 상호작용을 검증합니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
+
+</section>
+
+<section id="ecosystem"><div class="sec-tag">37 / 44</div><h2>다른 도구와 협업</h2>
+
+<p>같은 비교 기준으로 구현자와 리뷰어를 정합니다. 설정과 Hook을 기계적으로 복사하지 않고 claude import codex --dry-run으로 변환을 미리 검토합니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
+
+</section>
+
+<section id="playbook"><div class="sec-tag">38 / 44</div><h2>여덟 가지 실무 시나리오</h2>
+
+<p>저장소 탐색, 장애 분석, 수정, 기능, 리팩터링, 리뷰, 문서와 CI에는 서로 다른 근거가 필요합니다. 현재 소스와 목표 동작을 검증합니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
+
+</section>
+
+<section id="extensions"><div class="sec-tag">39 / 44</div><h2>필요에 맞는 확장</h2>
+
+<p>규칙은 CLAUDE.md, 절차는 Skills, 외부 도구는 MCP, 독립 탐색은 하위 에이전트, 이벤트는 Hooks, 배포는 플러그인으로 구분합니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
+
+</section>
+
+<section id="skills-hooks"><div class="sec-tag">40 / 44</div><h2>확장 설정 관계</h2>
+
+<p>스킬 frontmatter, Hook 실패 처리, MCP 전송과 OAuth, 역할별 모델과 도구를 확인합니다. 공유 .mcp.json과 개인 설정의 범위는 다르며 옛 중첩·한도 수치를 복사하지 않습니다.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">공식 문서</a></p>
+
+</section>
+
+<section id="skill-engineering"><div class="sec-tag">41 / 44</div><h2>직접 호출하는 검토 스킬 작성하기</h2>
+<p>연습 프로젝트에 <code>.claude/skills/change-audit/SKILL.md</code>를 만들고 다음 내용을 저장합니다.</p><pre><code class="language-markdown">---
+name: change-audit
+description: 현재 변경 범위와 검증 기록을 대조합니다.
+disable-model-invocation: true
+---
+요청과 코드 차이를 비교하세요. 파일을 수정하지 마세요.
+문제가 있으면 위치, 영향, 판단 근거를 제시하세요.
+현재 코드에서 실행하지 않은 검사는 미검증으로 표시하세요.</code></pre><p>세션에서 <code>/change-audit</code>를 직접 실행하세요. 수동 호출 설정은 실행 시점을 정하며 실제 도구 권한은 별도로 관리됩니다.</p><p><strong>확인할 점</strong>　수정 전의 검사 결과만 전달한 경우 증거가 오래됐다는 점을 지적하는지 확인하세요.</p><p class="src"><a href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/skills">공식 문서 3</a></p>
+</section>
+
+<section id="automation"><div class="sec-tag">42 / 44</div><h2>보고서 한 건을 시험한 뒤 일괄 처리하기</h2>
+<p>README.md가 있는 연습 폴더에서 아래 명령으로 읽기 작업을 시험합니다.</p><pre><code class="language-shell">claude -p &quot;README.md에서 테스트 명령과 근거 문장을 찾아 주세요.&quot; --tools &quot;Read&quot; --disallowedTools &quot;mcp__*&quot;</code></pre><p>출력과 원문을 대조한 뒤 입력 파일, 결과 경로, 종료 상태를 기록하세요. 여러 건을 처리할 때는 동시 실행 수를 제한하고 실패한 입력만 다시 시도하세요.</p><p><strong>확인할 점</strong>　두 번 실행해도 결과가 중복 저장되지 않도록 파일명과 덮어쓰기 기준을 정하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/cli-reference">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/best-practices">공식 문서 3</a></p>
+</section>
+
+<section id="team-quality"><div class="sec-tag">43 / 44</div><h2>팀 도입 전 검토 시간과 오류 비교하기</h2>
+<p>비슷한 실제 작업 열 건에 같은 완료 조건을 적용하세요. 구현 시간과 사람의 검토·수정 시간을 합산하고, 누락된 오류와 잘못된 경고를 각각 기록합니다.</p><p>리뷰 규칙을 바꿀 때는 과거에 놓친 문제와 정상 사례를 함께 시험하세요. 테스트와 빌드는 자동 검사 결과를 따르고 실제 화면과 배포 여부는 담당자가 확인합니다.</p><p><strong>확인할 점</strong>　재작업을 포함한 총시간과 놓친 문제 수를 비교해 적용 범위를 정하세요.</p><p class="src"><a href="https://claude.com/resources/articles/claude-code-guide-for-startups">공식 문서 2</a> · <a href="https://code.claude.com/docs/en/best-practices">공식 문서 3</a></p>
+</section>
+
+<section id="resources"><div class="sec-tag">44 / 44</div><h2>예전 문서와 현재 동작이 다를 때</h2>
+<p>오류가 발생한 터미널에서 <code>claude --version</code>과 <code>claude --help</code>를 확인하세요. <a href="#whats-new">변경 기록</a>에서 해당 기능의 실행 환경과 지원 조건을 찾은 뒤 작은 프로젝트로 재현합니다.</p><p>계정에서 아직 열리지 않은 기능은 모델 선택기와 조직 설정을 확인하세요. 이 요약판에서 제공하는 실습의 결과는 실제 설치 환경에서 다시 검사해야 합니다.</p><p><strong>확인할 점</strong>　비교한 문서의 날짜와 버전, 현재 실행 위치, 재현 결과를 함께 기록하세요.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">공식 문서 2</a> · <a href="https://github.com/shanraisshan/claude-code-best-practice">참고 자료 3</a></p>
 </section>
 </div></main><button class="top-btn" id="topBtn" title="맨 위로">↑</button>
 <script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/motion.js"></script><script src="../assets/js/theme-toggle.js"></script>

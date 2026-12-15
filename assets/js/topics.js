@@ -14,35 +14,33 @@ const LEARN = [
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "中文 · 系统教程", color: "#f59e0b", featured: true,
     title: "AI 编程指南(stormzhang)",
-    desc: "92 篇小白友好的系统教程:Claude Code 53 篇 + Codex 39 篇,GitHub 开源、持续维护。入门首选——跟着一篇篇走完即可;与本库互补:入门跟它走,日常查这里。",
+    desc: "从安装、登录到第一个编程任务的中文分步教程。",
     links: [
-      { label: "Claude Code 篇(53 篇)→", href: "https://coding.stormzhang.ai/claude-code/01-what-is-claude-code" },
-      { label: "Codex 篇(39 篇)→", href: "https://coding.stormzhang.ai/codex/01-what-is-codex" },
       { label: "GitHub 仓库", href: "https://github.com/stormzhang/ai-coding-guide" }
     ]
   },
   {
     href: "https://code.claude.com/docs", icon: "📖", tag: "官方 · 第一信源", color: "#d9634a",
     title: "Claude Code 官方文档",
-    desc: "一切争议以它为准。Best practices 一页值得逐字精读;/release-notes 跟进每周新特性。",
+    desc: "按场景查找安装、权限、项目记忆与自动化配置。",
     links: [ { label: "Best Practices →", href: "https://code.claude.com/docs/en/best-practices" } ]
   },
   {
-    href: "https://developers.openai.com/codex", icon: "📗", tag: "官方 · 第一信源", color: "#0d9373",
+    href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "官方 · 第一信源", color: "#0d9373",
     title: "Codex 官方文档",
     desc: "CLI / IDE / Cloud 全形态权威参考;Config 与 Authentication 两章最常回查。",
-    links: [ { label: "Best Practices →", href: "https://developers.openai.com/codex/learn/best-practices" } ]
+    links: [ { label: "Best Practices →", href: "https://learn.chatgpt.com/guides/best-practices" } ]
   },
   {
     href: "https://codexguide.io/paths", icon: "🚀", tag: "实战 · 系统教程", color: "#10b981",
     title: "CodexGuide 实战指南",
-    desc: "4 条目标导向学习路径、选型三棱镜、长任务四权分立、收尾记忆闭环、浏览器 E2E 验收与实战案例库。",
+    desc: "按目标选择练习，涵盖长任务、工具选择与浏览器验收。",
     links: [ { label: "学习路线 →", href: "https://codexguide.io/paths" } ]
   },
   {
     href: "https://blakecrosley.com/guides/claude-code", icon: "🧭", tag: "英文 · 实战通关", color: "#6366f1",
     title: "Blake Crosley Guides",
-    desc: "Claude Code 与 Codex 各一篇长文通关:Hooks / MCP / Skills 讲得最透的单页,示例即抄即用。",
+    desc: "作者分享 Claude Code 和 Codex 的项目规则、工具接入与任务经验。",
     links: [ { label: "Codex 篇 →", href: "https://blakecrosley.com/guides/codex" } ]
   },
   {
@@ -58,49 +56,122 @@ const LEARN = [
    ------------------------------------------------------------ */
 const PATHS = [
   {
-    icon: "🌱", color: "#0d9373", title: "新手起步",
-    desc: "从零认识 AI 能干什么,到装好工具跑通第一个任务",
-    steps: [
-      { label: "AI 能干什么 · 全景与心法", href: "topics/ai-leverage-guide.html", note: "先建认知:场景、边界、七条心法" },
-      { label: "提示词与上下文工程", href: "topics/prompt-context-engineering.html", note: "会说话才有产出:七技法 + 12 式模板 + 6 个案例" },
-      { label: "stormzhang 系统教程(外站)", href: "https://coding.stormzhang.ai/", note: "92 篇小白教程,装好第一个工具", ext: true },
-      { label: "Claude Code 指南 · 安装与配置", href: "topics/claude-code-guide.html#setup", note: "命令、权限、模板逐步上手" },
-      { label: "环境急救手册(收藏备查)", href: "topics/env-auth-clinic.html", note: "登录报错时 30 秒对症自救" }
-    ]
-  },
-
-  {
-    icon: "⚙️", color: "#d9634a", title: "工具精通",
-    desc: "把 Claude Code 与 Codex 用到专业水准,双代理协同",
-    steps: [
-      { label: "Claude Code · 从入门到实战", href: "topics/claude-code-guide.html", note: "官方方法 → 社区技巧 → 配置与换号 → 项目实战" },
-      { label: "Codex · 从入门到实战", href: "topics/codex-guide.html", note: "首次交付 → 配置排错 → 工具协作 → 自动化" },
-      { label: "pen.dev × Claude Code 实践", href: "topics/pencil-claude-code-best-practices.html", note: "设计到代码的完整流水线" },
-      { label: "AI × UI 设计协同全景(新)", href: "topics/ai-ui-design-collab.html", note: "Figma + pen.dev + Material 3 + 视觉回归,Android 端到端" },
-      { label: "上下文工程与反模式(内功)", href: "topics/prompt-context-engineering.html#context", note: "注意力预算、长任务三板斧、安全与成本、鉴别偏方" }
-    ]
-  },
-  {
-    icon: "🛠️", color: "#a16207", title: "运维基座",
-    desc: "从 SaaS 托管毕业,独立负责一个中小项目的服务器/部署/网络",
-    steps: [
-      { label: "服务器 / 部署 / 网络扫盲", href: "topics/ops-basics.html", note: "5 阶段路线 + Linux/网络/部署 3 模块 24 节(网络 13 节详尽版)+ 5 类故障对症表" },
-      { label: "R2 起步:装好一台 VPS", href: "topics/ops-basics.html#stage2", note: "1核1G Ubuntu + SSH + Nginx" },
-      { label: "R3 网络:域名 + DNS + HTTPS", href: "topics/ops-basics.html#stage3", note: "yourdomain.dev + 绿锁 + 反代" },
-      { label: "R4 部署:git push 自动上线", href: "topics/ops-basics.html#stage4", note: "systemd + GitHub Actions" },
-      { label: "R5 容器:Docker 零基础闯关", href: "topics/docker/01-intro.html", note: "彻底告别环境坑,多页闯关实战" },
-      { label: "附录 A:故障 30 秒对症表", href: "topics/ops-basics.html#appA", note: "收藏备查:502/SSH/磁盘满/OOM/SSL 过期" }
+    "title": "第一次使用 AI",
+    "desc": "从一条可执行的需求开始，交付一个能打开的小作品。",
+    "steps": [
+      {
+        "label": "先判断任务是否合适",
+        "href": "topics/ai-leverage-guide.html",
+        "note": "明确交付物、可用材料和判断标准"
+      },
+      {
+        "label": "写好第一条提示",
+        "href": "topics/prompt-context-engineering.html",
+        "note": "把目标和约束写成几个可验证的动作"
+      },
+      {
+        "label": "完成阅读清单网页",
+        "href": "topics/codex-guide.html#first-task",
+        "note": "在浏览器里添加、删除并刷新检查"
+      },
+      {
+        "label": "复查实际操作",
+        "href": "topics/ai-browser-computer-use.html#overview",
+        "note": "用另一组输入复测，记录失效环节"
+      }
     ]
   },
   {
-    icon: "🌐", color: "#1a73e8", title: "全栈生态与进阶",
-    desc: "打通 Google AI (Gemini/Antigravity)、xAI (Grok/Grok Build) 与全栈能力扩展",
-    steps: [
-      { label: "Google AI 生态深度实战", href: "topics/google-ai-ecosystem.html", note: "Gemini 2.5/3.0 + NotebookLM + Antigravity" },
-      { label: "xAI & Grok 全生态实战", href: "topics/grok-ecosystem-guide.html", note: "Grok Bot 数字员工 + Grok Build 沙箱 + 实时 X" },
-      { label: "Antigravity 深度使用指南", href: "topics/antigravity-usage.html", note: "CLI / IDE / SDK / Subagents / MCP 实战" },
-      { label: "AI 能力边界扩展指南", href: "topics/ai-capability-expansion.html", note: "五步扩展引擎 + 跨域映射 + 一人公司" },
-      { label: "Android 稳定性与 AI 分诊", href: "topics/android-crash-anr.html", note: "Crash/ANR 图鉴 + 原创 AI triage 技能" }
+    "title": "接手已有项目",
+    "desc": "先理解旧行为，再做一次有证据的修改。",
+    "steps": [
+      {
+        "label": "读懂已有代码",
+        "href": "topics/claude-code-guide.html#safe-change-workflow",
+        "note": "找入口、调用链和需要保留的行为"
+      },
+      {
+        "label": "下载练习项目",
+        "href": "topics/claude-code-guide.html#existing-code-lab",
+        "note": "用已有测试和新增验收检查改动"
+      },
+      {
+        "label": "让复杂任务持续到验收",
+        "href": "topics/codex-guide.html#automation",
+        "note": "写清完成条件，了解 Persistent 的适用范围"
+      },
+      {
+        "label": "跨会话交接",
+        "href": "topics/claude-code-guide.html#scratchpad-workflow",
+        "note": "让下一次工作从已核实的结果接着走"
+      }
+    ]
+  },
+  {
+    "title": "从设计稿到发布",
+    "desc": "用真实设计验证布局，再检查发布环境。",
+    "steps": [
+      {
+        "label": "设计协作",
+        "href": "topics/ai-ui-design-collab.html",
+        "note": "确认状态、尺寸和组件约束"
+      },
+      {
+        "label": "用 Figma 节点实现页面",
+        "href": "topics/codex-guide.html#design-workflow",
+        "note": "对照参考图检查间距、字体与交互"
+      },
+      {
+        "label": "用 pen.dev 调整组件",
+        "href": "topics/claude-code-guide.html#pencil-workflow",
+        "note": "有 .pen 文件时按此分支操作"
+      },
+      {
+        "label": "验证浏览器行为",
+        "href": "topics/ai-browser-computer-use.html#production-sops",
+        "note": "检查窄屏、刷新和返回路径"
+      },
+      {
+        "label": "部署与回退",
+        "href": "topics/ops-basics.html#stage4",
+        "note": "核对目标环境、发布结果和恢复方法"
+      },
+      {
+        "label": "用 Docker 统一运行环境",
+        "href": "topics/docker/01-intro.html",
+        "note": "按需学习镜像、容器、存储和部署"
+      }
+    ]
+  },
+  {
+    "title": "升级和排错",
+    "desc": "从症状出发，区分版本、账号、模型和项目配置。",
+    "steps": [
+      {
+        "label": "核对版本变化",
+        "href": "topics/toolchain-changelog.html#breaking",
+        "note": "找出当前工作流真正受影响的部分"
+      },
+      {
+        "label": "排查环境与登录",
+        "href": "topics/env-auth-clinic.html",
+        "note": "确认在哪个客户端、哪个账号出现错误"
+      },
+      {
+        "label": "确认第三方模型是否生效",
+        "href": "topics/codex-guide.html#third-party-models",
+        "note": "按五步练习核验文件读取、计算和实际用量"
+      },
+      {
+        "label": "排查 Claude Code 自定义配置",
+        "href": "topics/claude-code-guide.html#config-debug",
+        "note": "用同一输入比较普通启动与安全模式"
+      },
+      {
+        "label": "跟踪后续变化",
+        "href": "topics/codex-guide.html#dots",
+        "note": "设置有期限和通知条件的跟进任务"
+      }
     ]
   }
 ];
@@ -312,13 +383,13 @@ const TOPICS = [
   {
     href: "topics/claude-code-guide.html", icon: "⛏️", tag: "编程工具与模型", color: "#d9634a",
     title: "Claude Code 使用指南",
-    desc: "Claude Code 从入门到实战：官方方法、社区经验、配置与换号、故障诊断、Figma 与 pen.dev 协作。",
+    desc: "安装、换号、写项目规则，跟着示例修改旧项目并验证结果。",
     keywords: "Claude Code 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
-    meta: ["2026-10-23", "34 个学习单元", "官方 × 社区 × 实操"],
+    meta: ["2026-12-15", "34 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
     "id": "learning-paths",
-    "label": "从这里开始：选一条能走完的学习路线",
+    "label": "从任务选起点，按需补齐步骤",
     "group": "01 起步与认知"
   },
   {
@@ -344,7 +415,7 @@ const TOPICS = [
   },
   {
     "id": "community-practice",
-    "label": "真实使用的妙点：少重复、少返工、好接手"
+    "label": "社区实践：减少重复说明和返工"
   },
   {
     "id": "context",
@@ -356,12 +427,12 @@ const TOPICS = [
   },
   {
     "id": "project-rules",
-    "label": "CLAUDE.md 怎么写：一页项目说明胜过一百条咒语",
+    "label": "CLAUDE.md：写清项目约定、入口与验证命令",
     "group": "03 配置与账号"
   },
   {
     "id": "config-auth",
-    "label": "配置文件到底是什么：先看作用域，再看字段",
+    "label": "settings.json：配置放哪里，哪一层生效",
     "quick": true,
     "quickLabel": "配置入门"
   },
@@ -393,7 +464,7 @@ const TOPICS = [
   },
   {
     "id": "troubleshooting",
-    "label": "问题解决入口：按症状定位，不盲目重装",
+    "label": "故障排查：从症状和错误码找到下一步",
     "group": "04 排错与恢复",
     "quick": true,
     "quickLabel": "故障排查"
@@ -417,7 +488,9 @@ const TOPICS = [
   },
   {
     "id": "existing-code-lab",
-    "label": "完整实例：改好一个旧项目，并证明没有改坏"
+    "label": "完整实例：改好一个旧项目，并证明没有改坏",
+    "quick": true,
+    "quickLabel": "下载实战项目"
   },
   {
     "id": "design-workflow",
@@ -455,116 +528,115 @@ const TOPICS = [
   },
   {
     "id": "commands",
-    "label": "常用操作速查：系统终端与会话命令分开",
+    "label": "命令速查：终端与会话分别怎么用",
     "group": "08 速查与更新"
   },
   {
     "id": "whats-new",
-    "label": "版本更新与升级验收"
+    "label": "近期变化与升级验收"
   },
   {
     "id": "resources",
-    "label": "证据与参考：官方、社区、本站分别负责什么"
+    "label": "遇到旧教程或冲突说明，怎样核实"
   }
 ]
   },
   {
     href: "topics/ai-browser-computer-use.html", icon: "🌐", tag: "自动化与智能体", color: "#2563eb",
-    title: "AI 电脑与浏览器操作完全指南 · Codex × Claude 旗舰实战手册",
-    desc: "深入 2026 年两大流派（DOM/协议流 vs 纯视觉像素流）、七大王牌搭档（Stagehand, browser-use, AgentQL, Crawl4AI, Playwright MCP, Browserbase, Steel）、七大工程绝技、Cookie/2FA 登录态持久化、DOM 脱水防爆术、四大运行范式与五套生产级代码库。",
-    keywords: "浏览器操作 电脑操作 computer use browser automation playwright puppeteer cdp stagehand browser-use agentql crawl4ai browserbase steel cookie session 2fa 自动化 测试 验收 爬虫 抓取 dom 脱水 xvfb docker 沙箱 工程绝技 运行范式",
-    meta: ["两大底层流派", "7 大最佳搭档", "7 大工程绝技", "4 大运行范式", "5 套工业代码库", "核对至 2026-09-10"],
+    title: "AI 浏览器与桌面操作实战",
+    desc: "从一次站内搜索开始，跟着示例检查手机和桌面表现，把操作步骤写成可复测的用例。",
+    keywords: "Playwright browser UI desktop E2E QA 自动化 测试 浏览器 桌面",
     sections: [
   {
     "id": "overview",
-    "label": "01 2026 电脑操作大势",
-    "group": "全景与技术路径"
+    "label": "先做一次搜索验收",
+    "group": "开始一次验收"
   },
   {
     "id": "architecture-duel",
-    "label": "02 双雄对决:DOM流 vs 视觉流"
+    "label": "看结构、看画面，还是操作桌面"
   },
   {
     "id": "best-companions",
-    "label": "03 七大王牌工具链",
-    "group": "最佳搭档与生态"
+    "label": "按任务选择工具",
+    "group": "选择工具"
   },
   {
     "id": "stagehand-deep",
-    "label": "04 Stagehand 生产级实战"
+    "label": "从探索动作到稳定步骤"
   },
   {
     "id": "browser-use-deep",
-    "label": "05 browser-use 自主代理"
+    "label": "给多步助手设好终点"
   },
   {
     "id": "agentql-crawl4ai",
-    "label": "06 AgentQL 与 Crawl4AI"
+    "label": "从页面提取可核查的资料"
   },
   {
     "id": "codex-tutorial",
-    "label": "07 Codex 零到一流水线",
-    "group": "入门教程与环境"
+    "label": "让 Codex 复现并修复一个问题",
+    "group": "交给编码助手"
   },
   {
     "id": "claude-mcp-tutorial",
-    "label": "08 Claude Code 挂载 MCP"
+    "label": "让 Claude Code 检查页面行为"
   },
   {
     "id": "tips-and-hacks",
-    "label": "09 七大高频工程绝技",
-    "group": "技巧与破局攻坚"
+    "label": "等待、弹窗和下载的验收办法",
+    "group": "常见交互"
   },
   {
     "id": "auth-persistence",
-    "label": "10 Cookie / 2FA 登录态持久化"
+    "label": "登录与人工接手"
   },
   {
     "id": "context-distillation",
-    "label": "11 DOM 脱水与上下文防爆"
+    "label": "把长页面整理成一份检查清单"
   },
   {
     "id": "anti-bot-shadowdom",
-    "label": "12 Shadow DOM 与 Cloudflare 破局"
+    "label": "控件不可见或点不到时"
   },
   {
     "id": "execution-modes",
-    "label": "13 四大运行范式深度对比",
-    "group": "玩法矩阵与工业范例"
+    "label": "选本机、云端还是持续集成",
+    "group": "环境与验收设计"
   },
   {
     "id": "use-case-matrix",
-    "label": "14 五大角色使用场景矩阵"
+    "label": "不同岗位要看哪些结果"
   },
   {
     "id": "strategic-playbooks",
-    "label": "15 最合适的高阶玩法心法"
+    "label": "设计能查出问题的验收样本"
   },
   {
     "id": "production-sops",
-    "label": "16 五套生产级实战代码库"
+    "label": "完整练习：自动检查搜索与返回"
   },
   {
     "id": "safety-sandboxing",
-    "label": "17 Docker Xvfb 安全沙箱军规",
-    "group": "安全与排错索引"
+    "label": "隔离测试数据与重复执行",
+    "group": "完整练习与排错"
   },
   {
     "id": "faq-resources",
-    "label": "18 高频排错 FAQ 与信源索引"
+    "label": "按症状定位失败"
   }
 ]
   },
   {
     href: "topics/codex-guide.html", icon: "🟢", tag: "编程工具与模型", color: "#0d9373",
     title: "Codex 使用指南",
-    desc: "Codex 从入门到实战：官方方法、社区经验、配置与换号、故障诊断、Figma 与 pen.dev 协作。",
+    desc: "从首次编程到长期跟进，学会配置、切换模型和使用 Your dot。",
     keywords: "Codex 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
-    meta: ["2026-10-23", "30 个学习单元", "官方 × 社区 × 实操"],
+    meta: ["2026-12-15", "30 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
     "id": "learning-paths",
-    "label": "从这里开始：选一条能走完的学习路线",
+    "label": "从任务选起点，按需补齐步骤",
     "group": "01 起步与认知"
   },
   {
@@ -586,7 +658,7 @@ const TOPICS = [
   },
   {
     "id": "community-practice",
-    "label": "真实使用的妙点：少重复、少返工、好接手"
+    "label": "社区实践：减少重复说明和返工"
   },
   {
     "id": "context",
@@ -594,12 +666,12 @@ const TOPICS = [
   },
   {
     "id": "project-rules",
-    "label": "AGENTS.md 怎么写：一页项目说明胜过一百条咒语",
+    "label": "AGENTS.md：写清项目约定、入口与验证命令",
     "group": "03 配置与账号"
   },
   {
     "id": "config-auth",
-    "label": "配置文件到底是什么：先看作用域，再看字段",
+    "label": "config.toml：配置放哪里，哪一层生效",
     "quick": true,
     "quickLabel": "配置入门"
   },
@@ -631,7 +703,7 @@ const TOPICS = [
   },
   {
     "id": "troubleshooting",
-    "label": "问题解决入口：按症状定位，不盲目重装",
+    "label": "故障排查：从症状和错误码找到下一步",
     "group": "04 排错与恢复",
     "quick": true,
     "quickLabel": "故障排查"
@@ -642,7 +714,7 @@ const TOPICS = [
   },
   {
     "id": "model-cost",
-    "label": "模型与成本：选能稳定完成任务的组合",
+    "label": "模型怎么选：Sol、Astra、推理强度与用量",
     "group": "05 实战与进阶"
   },
   {
@@ -673,7 +745,7 @@ const TOPICS = [
   },
   {
     "id": "automation",
-    "label": "长任务、批量工作与自动化：先让一次运行可靠"
+    "label": "Persistent 持续工作模式与批量自动化"
   },
   {
     "id": "remote-work",
@@ -687,16 +759,16 @@ const TOPICS = [
   },
   {
     "id": "commands",
-    "label": "常用操作速查：系统终端与会话命令分开",
+    "label": "命令速查：终端与会话分别怎么用",
     "group": "08 速查与更新"
   },
   {
     "id": "whats-new",
-    "label": "版本雷达：知道什么变了，也知道什么没验证"
+    "label": "近期变化与升级验收"
   },
   {
     "id": "resources",
-    "label": "证据与参考：官方、社区、本站分别负责什么"
+    "label": "遇到旧教程或冲突说明，怎样核实"
   }
 ]
   },
@@ -785,33 +857,33 @@ const TOPICS = [
   },
   {
     "id": "diagnose",
-    "label": "五层诊断法 + 一键体检脚本"
+    "label": "五层诊断：先确认来源，再做最小修改"
   },
   {
     "id": "claude-cred",
-    "label": "Claude Code · 凭证机制与优先级",
+    "label": "Claude Code · 认证与凭据入口",
     "group": "Claude Code"
   },
   {
     "id": "claude-config",
-    "label": "Claude Code · settings.json 全解:最小可跑 → 全量字典"
+    "label": "Claude Code · 设置文件与字段入口"
   },
   {
     "id": "claude-er",
-    "label": "Claude Code · 症状急救表"
+    "label": "Claude Code · 分层排错入口"
   },
   {
     "id": "codex-cred",
-    "label": "Codex · 凭证机制与存储",
+    "label": "Codex · 认证与凭据入口",
     "group": "Codex"
   },
   {
     "id": "codex-config",
-    "label": "Codex · config.toml 全解:最小可跑 → 全量字典"
+    "label": "Codex · config.toml 配置专题"
   },
   {
     "id": "codex-er",
-    "label": "Codex · 症状急救表"
+    "label": "Codex · 分层排错入口"
   },
   {
     "id": "shared",
@@ -961,7 +1033,7 @@ const TOPICS = [
   },
   {
     "id": "resources",
-    "label": "资源索引(按可信度排序)"
+    "label": "资源索引（按来源类型与使用场景）"
   }
 ]
   },
@@ -1098,7 +1170,7 @@ const TOPICS = [
     title: "AI 工具更新日志",
     desc: "查看官方更新入口、已核对的参数变化，以及升级与回退方法。",
     keywords: "更新 变化 版本 changelog 发布 release notes 升级 破坏性变更 breaking change 新功能 新版本 弃用 deprecated 迁移 opus 5 sonnet 5 gpt-5.6 subtask fork 权限模式 manual 新特性 最新 时效",
-    meta: ["破坏性变更索引", "按产品归档", "迁移检查清单", "核对至 2026-09-10"],
+    meta: ["破坏性变更索引", "按产品归档", "迁移检查清单", "核对至 2026-12-15"],
     sections: [
   {
     "id": "how-to-read",
@@ -1164,7 +1236,7 @@ const TOPICS = [
   },
   {
     "id": "m1-2",
-    "label": "1.2 三大抽级概念:文件系统、进程、端口"
+    "label": "1.2 三个基础概念:文件系统、进程、端口"
   },
   {
     "id": "m1-3",

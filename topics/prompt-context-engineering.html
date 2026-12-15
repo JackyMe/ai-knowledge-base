@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="全站的地基学科:基础七技法(每个配 ❌/✅ 对照)、多模态与 RAG 场景怎么喂材料、三大模型提示词差异图鉴、模型路由与自动切换现状核查、Prompt 注入与安全防御、Token 经济学与成本控制、6 个完整改写案例、12 式逐字模板、失败集迭代与版本管理、反模式图鉴,以及在 CC/Codex 里内容该放哪层。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="提示词与上下文工程 · 从技法到心法 · 2026.07">
+<meta property="og:title" content="提示词与上下文工程 · 从一句需求到可验证的结果 · 2026.07">
 <meta property="og:description" content="全站的地基学科:基础七技法(每个配 ❌/✅ 对照)、多模态与 RAG 场景怎么喂材料、三大模型提示词差异图鉴、模型路由与自动切换现状核查、Prompt 注入与安全防御、Token 经济学与成本控制、6 个完整改写案例、12 式逐字模板、失败集迭代与版本管理、反模式图鉴,以及在 CC/Codex 里内容该放哪层。">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/prompt-context-engineering.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>提示词与上下文工程 · 从技法到心法 · 2026.07</title>
+<title>提示词与上下文工程 · 从一句需求到可验证的结果 · 2026.07</title>
 <style>
 :root{
   --accent:#0891b2; --accent-2:#22d3ee; --accent-soft:#e6f7fb;
@@ -232,9 +232,9 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <div class="wrap">
 
 <div class="hero" id="top">
-  <div class="badge">🎯 全站的地基学科 · 官方文档 2026 版核对</div>
-  <h1>提示词与上下文工程<br><span class="grad">从技法到心法</span></h1>
-  <p class="lead">本库每个主题都在说"上下文是第一资源""提示词要具体"——这一页把散装的常识变成体系:七个基础技法(每个配 ❌/✅ 真实对照)、多模态与 RAG 场景怎么喂材料、三大模型的提示词差异、Prompt 注入怎么防、Token 经济学怎么省、六个完整改写案例、十二个逐字模板——覆盖从"怎么说一句话"到"怎么管一整个上下文"的全部。</p>
+  <div class="badge">提示词 · 上下文 · 评估</div>
+  <h1>提示词与上下文工程<br><span class="grad">从一句需求到可验证的结果</span></h1>
+  <p class="lead">先用一个具体样例定义好结果。随后按需要补材料、约束格式、处理长任务，最后用一组固定样本检验改写有没有帮助。</p>
   <div class="meta">
     <span>7 大技法对照</span><span>12 式逐字模板</span><span>6 个完整案例</span><span>3 模型对比</span><span>安全 · 成本 · RAG</span><span>CC × Codex 落地</span>
   </div>
@@ -354,7 +354,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <h3 data-reveal="">技法⑥ 预填充：版本敏感的兼容技巧</h3>
 <div class="callout warn"><b class="t">先查迁移文档</b>assistant 预填充是否可用取决于具体 API、模型和版本。不要把旧项目的 prefill 习惯迁移到新模型；若端点不支持，可能直接返回参数错误。优先使用当前官方的结构化输出能力，并在目标版本上保留一个最小回归请求。</div>
 <div class="duo">
-  <div class="bad"><b>❌ 旧技巧(新模型已失效)</b>API 里把 assistant 回复开头预填成 <code>{</code> 逼模型顺着补完 JSON——新版模型会直接报 400 错误,不是"效果变差",是请求根本不通过。</div>
+  <div class="bad"><b>❌ 旧技巧(新模型已失效)</b>API 里把 assistant 回复开头预填成 <code>{</code> 逼模型顺着补完 JSON——部分模型或接口会拒绝这种预填方式。迁移前按对应模型文档核对。</div>
   <div class="good"><b>✅ 现在该用的方式</b>格式约束交给 <a href="#structured">02 章</a>的 Structured Outputs / JSON Schema 强约束;消除开场白直接在 system prompt 写"直接回答,不要用'好的'这类句子开头"。</div>
 </div>
 
@@ -496,7 +496,10 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 
 <div class="divider"></div>
 
-<section id="models"><h2>不同模型的提示词适配</h2><p>先检查模型对应的官方提示词指南，尤其是推理参数、工具调用、结构化输出与多模态输入。历史模型上的技巧不能自动推广到新模型。保持目标、材料和验收标准稳定，用小样本对比是否需要额外解释、示例或格式约束。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noopener">developers.openai.com · prompt-engineering</a> · 2026-09-09</p></section>
+<section id="models"><h2>不同模型的提示词适配</h2><p>先检查模型对应的官方提示词指南，尤其是推理参数、工具调用、结构化输出与多模态输入。历史模型上的技巧不能自动推广到新模型。保持目标、材料和验收标准稳定，用小样本对比是否需要额外解释、示例或格式约束。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noopener">developers.openai.com · prompt-engineering</a> · 2026-09-09</p>
+<h3>一条提示词换模型后，怎样查出问题</h3><ol class="steps"><li>留出三个输入样本，分别包含正常资料、关键信息缺失和来源相互矛盾的情况。</li><li>固定工具、可读资料和输出格式。先比较同一条任务在两种模型上的结果，记录实际使用的模型 ID。</li><li>只改一个因素。如果错误是凭空补日期，先加一句“缺日期就标明未知”，再跑原样本和一个新样本。</li></ol><pre><code>资料 A：原定 4 月 6 日上线。资料 B：测试延期，上线日待定。
+只根据资料说明当前状态、原计划和还需确认的问题，给每项标明来源。</code></pre><p>预期能分清原计划和当前待定状态。若把 4 月 6 日写成确定上线日期，检查模型是否丢失了资料 B，以及指令中是否强制要求填写日期。</p>
+</section>
 
 <div class="divider"></div>
 

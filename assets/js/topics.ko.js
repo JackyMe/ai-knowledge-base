@@ -16,10 +16,8 @@ const LEARN = [
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "체계적 튜토리얼", color: "#f59e0b", featured: true,
     title: "AI 코딩 가이드 (stormzhang)",
-    desc: "초보자 친화적 체계적 튜토리얼 92편: Claude Code 53편 + Codex 39편. GitHub 오픈소스로 지속 관리. 입문에 최적 — 차근차근 따라하기 좋으며 본 지식 베이스와 상호보완적(입문은 튜토리얼, 일상적 레퍼런스는 본 지식 베이스).",
+    desc: "설치, 로그인, 첫 코딩 작업을 다루는 중국어 튜토리얼입니다.",
     links: [
-      { label: "Claude Code 편 (53편) →", href: "https://coding.stormzhang.ai/claude-code/01-what-is-claude-code" },
-      { label: "Codex 편 (39편) →", href: "https://coding.stormzhang.ai/codex/01-what-is-codex" },
       { label: "GitHub 저장소", href: "https://github.com/stormzhang/ai-coding-guide" }
     ]
   },
@@ -30,10 +28,10 @@ const LEARN = [
     links: [ { label: "모범 사례 (Best Practices) →", href: "https://code.claude.com/docs/en/best-practices" } ]
   },
   {
-    href: "https://developers.openai.com/codex", icon: "📗", tag: "공식 · 1차 출처", color: "#0d9373",
+    href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "공식 · 1차 출처", color: "#0d9373",
     title: "Codex 공식 문서",
     desc: "CLI / IDE / Cloud 전 형태를 아우르는 권위 있는 레퍼런스. Config 및 Authentication 장이 가장 자주 참조됨.",
-    links: [ { label: "모범 사례 (Best Practices) →", href: "https://developers.openai.com/codex/learn/best-practices" } ]
+    links: [ { label: "모범 사례 (Best Practices) →", href: "https://learn.chatgpt.com/guides/best-practices" } ]
   },
   {
     href: "https://codexguide.io/paths", icon: "🚀", tag: "실전 · 학습 경로", color: "#10b981",
@@ -65,7 +63,7 @@ const PATHS = [
     steps: [
       { label: "AI로 무엇을 할 수 있는가 · 활용 전경과 핵심 마인드셋", href: "topics/ai-leverage-guide.ko.html", note: "사전 인식 구축: 활용 시나리오, 한계와 경계, 7가지 핵심 사고법" },
       { label: "프롬프트 & 컨텍스트 엔지니어링", href: "topics/prompt-context-engineering.ko.html", note: "정확한 결과물을 얻는 대화 기술: 7가지 기본 기법 + 12가지 템플릿 + 6가지 실전 사례" },
-      { label: "stormzhang 체계적 튜토리얼 (외부)", href: "https://coding.stormzhang.ai/", note: "초보자용 92편 튜토리얼, 첫 도구 설치 및 설정", ext: true },
+
       { label: "Claude Code 가이드 · 설치 및 설정", href: "topics/claude-code-guide.ko.html#setup", note: "명령어, 권한 설정, 템플릿으로 단계별 습득" },
       { label: "환경 응급 처치 매뉴얼 (필독 즐겨찾기)", href: "topics/env-auth-clinic.ko.html", note: "로그인 오류 시 30초 맞춤 자가 복구" }
     ]
@@ -97,7 +95,7 @@ const PATHS = [
     icon: "🌐", color: "#1a73e8", title: "풀스택 에코시스템 & 심화",
     desc: "Google AI (Gemini/Antigravity), xAI (Grok/Grok Build) 연동 및 크로스 도메인 역량 확장",
     steps: [
-      { label: "Google AI 에코시스템 심층 분석", href: "topics/google-ai-ecosystem.ko.html", note: "Gemini 2.5/3.0 + NotebookLM + Antigravity" },
+      { label: "Google AI 에코시스템 심층 분석", href: "topics/google-ai-ecosystem.ko.html", note: "Gemini API · NotebookLM · Antigravity" },
       { label: "xAI & Grok 에코시스템 완전 정복", href: "topics/grok-ecosystem-guide.ko.html", note: "Colossus 초거대 슈퍼컴퓨터 + Grok Build 클라우드 샌드박스 + 실시간 X 검색" },
       { label: "Antigravity 완전 가이드", href: "topics/antigravity-usage.ko.html", note: "CLI / IDE / SDK / 서브에이전트 / MCP 실전" },
       { label: "AI 기술 역량 확장 가이드", href: "topics/ai-capability-expansion.ko.html", note: "5단계 확장 엔진 + 이종 도메인 매핑 + 1인 개발/솔로프리너" },
@@ -394,14 +392,26 @@ const TOPICS = [
   {
     href: "topics/claude-code-guide.ko.html", icon: "⛏️", tag: "코딩 도구와 모델", color: "#d9634a",
     title: "Claude Code 사용 가이드",
-    desc: "현재 모델, 명령, 설정, 인증, 권한과 실무.",
+    desc: "첫 웹페이지부터 프로젝트 규칙과 설정, 할인 계산 기능 추가, 팀 검증까지 실습합니다.",
     keywords: "claude code settings.json authentication permissions model skills hooks MCP",
-    meta: ["2026-10-20", "settings.json", "Official sources"],
+    meta: ["2026-12-15", "settings.json", "한국어 핵심판"],
     sections: [
   {
     "id": "mental-model",
     "label": "컨텍스트와 실행 위치",
-    "group": "시작과 기본 사용"
+    "group": "시작과 첫 실습"
+  },
+  {
+    "id": "learning-paths",
+    "label": "지금 필요한 과정 고르기"
+  },
+  {
+    "id": "setup",
+    "label": "설치와 확인"
+  },
+  {
+    "id": "first-task",
+    "label": "첫 실습 · 브라우저에서 독서 목록 만들기"
   },
   {
     "id": "golden-rules",
@@ -412,95 +422,189 @@ const TOPICS = [
     "label": "변경 사항과 로컬 버전"
   },
   {
-    "id": "setup",
-    "label": "설치와 확인"
-  },
-  {
     "id": "commands",
     "label": "명령 참고",
     "quick": true,
-    "quickLabel": "Claude Code 사용 가이드 · 명령 참고"
+    "quickLabel": "Claude Code 명령"
   },
   {
     "id": "shortcuts",
     "label": "입력과 단축키"
   },
   {
-    "id": "extensions",
-    "label": "필요에 맞는 확장",
-    "group": "확장과 실전"
+    "id": "official-practice",
+    "label": "작업을 맡길 때 결과와 검증 방법 전달하기",
+    "group": "요청과 인계"
   },
   {
-    "id": "skills-hooks",
-    "label": "확장 설정 관계"
+    "id": "safe-change-workflow",
+    "label": "기존 프로젝트 변경 범위 정하기"
   },
   {
-    "id": "subscription-quotas",
-    "label": "사용량과 비용"
-  },
-  {
-    "id": "vision-artifacts-guide",
-    "label": "이미지, Artifacts, 컴퓨터 조작"
-  },
-  {
-    "id": "playbook",
-    "label": "여덟 가지 실무 시나리오"
+    "id": "community-practice",
+    "label": "다음 작업에서 설명을 덜 반복하는 법"
   },
   {
     "id": "context",
-    "label": "컨텍스트와 메모리",
-    "group": "설정과 안전"
+    "label": "컨텍스트와 메모리"
   },
   {
-    "id": "permissions",
-    "label": "권한과 격리"
+    "id": "project-rules",
+    "label": "CLAUDE.md에 남길 프로젝트 규칙"
   },
   {
-    "id": "config-auth",
-    "label": "설정과 인증"
+    "id": "scratchpad-workflow",
+    "label": "중간에 멈춘 작업을 TASK.md로 이어 가기"
   },
   {
-    "id": "ecosystem",
-    "label": "다른 도구와 협업"
-  },
-  {
-    "id": "pitfalls",
-    "label": "자주 하는 실수",
-    "group": "문제 해결과 참고"
+    "id": "claude-memory",
+    "label": "CLAUDE.md, 경로별 규칙, 자동 메모리"
   },
   {
     "id": "templates",
     "label": "작업 요청 템플릿"
   },
   {
+    "id": "pitfalls",
+    "label": "자주 하는 실수"
+  },
+  {
+    "id": "config-auth",
+    "label": "설정과 인증",
+    "group": "설정과 문제 해결"
+  },
+  {
+    "id": "config-examples",
+    "label": "settings.json의 첫 설정 바꾸기"
+  },
+  {
+    "id": "settings-lab",
+    "label": "설정 우선순위와 목록 병합 실험"
+  },
+  {
+    "id": "account-switch",
+    "label": "개인 계정과 업무 계정 전환하기"
+  },
+  {
+    "id": "permissions",
+    "label": "권한과 격리"
+  },
+  {
+    "id": "third-party-models",
+    "label": "DeepSeek·Kimi·OpenRouter 연결과 복구"
+  },
+  {
+    "id": "troubleshooting",
+    "label": "401·403·429 오류를 구분하는 순서"
+  },
+  {
+    "id": "config-debug",
+    "label": "설정 출처를 단계별로 확인하기"
+  },
+  {
     "id": "hidden-config",
     "label": "로컬 진단"
   },
   {
+    "id": "model-cost",
+    "label": "모델 선택과 실제 비용 비교"
+  },
+  {
+    "id": "subscription-quotas",
+    "label": "사용량과 비용"
+  },
+  {
+    "id": "claude-recovery",
+    "label": "계획 세우기, 대화 이어 가기, 되돌리기"
+  },
+  {
+    "id": "bug-workflow",
+    "label": "버그 수정 · 재현부터 회귀 확인까지",
+    "group": "실전과 자동화"
+  },
+  {
+    "id": "feature-workflow",
+    "label": "기능 추가 · 즐겨찾기를 끝까지 구현하기"
+  },
+  {
+    "id": "existing-code-lab",
+    "label": "실습 · 기존 합계 계산에 할인 추가하기",
+    "quick": true,
+    "quickLabel": "Claude Code 실습"
+  },
+  {
+    "id": "design-workflow",
+    "label": "Figma 화면을 코드로 옮기고 비교하기"
+  },
+  {
+    "id": "pencil-workflow",
+    "label": "pen.dev에서 선택한 화면만 수정하기"
+  },
+  {
+    "id": "tool-stack",
+    "label": "터미널·Git·브라우저 결과 연결하기"
+  },
+  {
+    "id": "vision-artifacts-guide",
+    "label": "이미지, Artifacts, 컴퓨터 조작"
+  },
+  {
+    "id": "ecosystem",
+    "label": "다른 도구와 협업"
+  },
+  {
+    "id": "playbook",
+    "label": "여덟 가지 실무 시나리오"
+  },
+  {
+    "id": "extensions",
+    "label": "필요에 맞는 확장"
+  },
+  {
+    "id": "skills-hooks",
+    "label": "확장 설정 관계"
+  },
+  {
+    "id": "skill-engineering",
+    "label": "직접 호출하는 검토 스킬 작성하기"
+  },
+  {
+    "id": "automation",
+    "label": "보고서 한 건을 시험한 뒤 일괄 처리하기"
+  },
+  {
+    "id": "team-quality",
+    "label": "팀 도입 전 검토 시간과 오류 비교하기"
+  },
+  {
     "id": "resources",
-    "label": "자료와 검증 범위"
+    "label": "예전 문서와 현재 동작이 다를 때"
   }
 ]
   },
   {
     href: "topics/codex-guide.ko.html", icon: "🟢", tag: "코딩 도구와 모델", color: "#0d9373",
     title: "Codex 사용 가이드",
-    desc: "현재 모델, 명령, 설정, 인증, 권한과 실무.",
+    desc: "환경별 설정과 계정 전환, 외부 모델 연결, Persistent와 Your dot 실습을 다룹니다.",
     keywords: "codex config.toml model_provider requires_openai_auth base_url env_key responses profile permissions MCP",
-    meta: ["2026-10-20", "config.toml", "Official sources"],
+    meta: ["2026-12-15", "config.toml", "한국어 핵심판"],
     sections: [
   {
     "id": "overview",
     "label": "실행 위치와 모델 선택",
-    "group": "시작하기"
+    "group": "시작과 첫 실습"
   },
   {
     "id": "learning-paths",
-    "label": "네 가지 학습 경로"
+    "label": "지금 필요한 과정 고르기"
   },
   {
     "id": "setup",
     "label": "설치와 로그인"
+  },
+  {
+    "id": "first-task",
+    "label": "첫 실습 · 브라우저에서 독서 목록 만들기"
   },
   {
     "id": "whats-new",
@@ -510,24 +614,44 @@ const TOPICS = [
     "id": "commands",
     "label": "CLI와 대화 명령",
     "quick": true,
-    "quickLabel": "CLI와 대화 명령"
+    "quickLabel": "Codex 명령"
   },
   {
-    "id": "sandbox",
-    "label": "샌드박스와 승인",
-    "group": "기능과 작업 방법"
+    "id": "official-practice",
+    "label": "작업을 맡길 때 결과와 검증 방법 전달하기",
+    "group": "작업 방식과 프로젝트 규칙"
+  },
+  {
+    "id": "community-practice",
+    "label": "다음 작업에서 설명을 덜 반복하는 법"
   },
   {
     "id": "methodology",
     "label": "최소 구현과 검증"
   },
   {
-    "id": "long-tasks",
-    "label": "장기 작업과 위임"
+    "id": "best-practices",
+    "label": "작업과 인수 조건"
+  },
+  {
+    "id": "context",
+    "label": "긴 대화를 이어갈 때 남길 정보"
+  },
+  {
+    "id": "project-rules",
+    "label": "AGENTS.md에 남길 프로젝트 규칙"
   },
   {
     "id": "memory-system",
     "label": "규칙, 메모리, 기록"
+  },
+  {
+    "id": "long-tasks",
+    "label": "긴 작업을 나누고 인계하기"
+  },
+  {
+    "id": "extensions",
+    "label": "반복 절차와 외부 도구의 역할 나누기"
   },
   {
     "id": "skills-mcp",
@@ -536,13 +660,11 @@ const TOPICS = [
   {
     "id": "config-auth",
     "label": "설정 1 · 파일, 우선순위와 문법",
-    "group": "config.toml 설정 안내"
+    "group": "설정과 문제 해결"
   },
   {
     "id": "config-provider",
-    "label": "설정 2 · 공급자와 요청 주소",
-    "quick": true,
-    "quickLabel": "설정 2 · 공급자와 요청 주소"
+    "label": "설정 2 · 공급자와 요청 주소"
   },
   {
     "id": "config-login",
@@ -560,36 +682,94 @@ const TOPICS = [
     "id": "config-reference",
     "label": "설정 6 · 전체 필드 찾기",
     "quick": true,
-    "quickLabel": "설정 6 · 전체 필드 찾기"
+    "quickLabel": "Codex 설정 필드"
   },
   {
     "id": "config-debug",
     "label": "설정 7 · 문제 해결과 출처"
   },
   {
-    "id": "best-practices",
-    "label": "작업과 인수 조건",
-    "group": "실습과 참고"
+    "id": "account-switch",
+    "label": "개인 계정과 업무 계정 전환하기"
   },
   {
-    "id": "subscription-quotas",
-    "label": "구독, API, 컨텍스트"
+    "id": "permissions",
+    "label": "읽기 전용으로 시작하고 필요한 권한만 추가하기"
   },
   {
-    "id": "image-guide",
-    "label": "이미지 작업의 범위"
+    "id": "sandbox",
+    "label": "샌드박스와 승인"
   },
   {
-    "id": "playbook",
-    "label": "엔지니어링 흐름"
+    "id": "third-party-models",
+    "label": "DeepSeek·Kimi·OpenRouter 연결과 복구"
+  },
+  {
+    "id": "profiles",
+    "label": "작업별 profile을 분리해 쓰기"
+  },
+  {
+    "id": "troubleshooting",
+    "label": "401·403·429 오류를 구분하는 순서"
   },
   {
     "id": "hidden-config",
     "label": "환경 확인과 주의점"
   },
   {
+    "id": "model-cost",
+    "label": "모델 선택과 실제 비용 비교",
+    "group": "실전과 자동화"
+  },
+  {
+    "id": "subscription-quotas",
+    "label": "구독, API, 컨텍스트"
+  },
+  {
+    "id": "bug-workflow",
+    "label": "버그 수정 · 재현부터 회귀 확인까지"
+  },
+  {
+    "id": "feature-workflow",
+    "label": "기능 추가 · 즐겨찾기를 끝까지 구현하기"
+  },
+  {
+    "id": "design-workflow",
+    "label": "Figma 화면을 코드로 옮기고 비교하기"
+  },
+  {
+    "id": "pencil-workflow",
+    "label": "pen.dev에서 선택한 화면만 수정하기"
+  },
+  {
+    "id": "image-guide",
+    "label": "이미지 작업의 범위"
+  },
+  {
+    "id": "tool-stack",
+    "label": "터미널·Git·브라우저 결과 연결하기"
+  },
+  {
+    "id": "playbook",
+    "label": "엔지니어링 흐름"
+  },
+  {
+    "id": "automation",
+    "label": "Persistent로 구현과 검증을 이어 가기"
+  },
+  {
+    "id": "remote-work",
+    "label": "로컬·작업 트리·SSH·클라우드 구분하기"
+  },
+  {
+    "id": "dots",
+    "label": "Your dot · 업데이트를 추적하고 Codex에 맡기기",
+    "quick": true,
+    "quickLabel": "Your dot 실습"
+  },
+  {
     "id": "resources",
-    "label": "공식 자료와 확인 범위"
+    "label": "예전 문서와 현재 동작이 다를 때"
   }
 ]
   },

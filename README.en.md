@@ -2,11 +2,11 @@
 
 A static reference website for AI workflows, coding tools, design, troubleshooting, and engineering fundamentals. Available in Chinese, English, Japanese, and Korean.
 
-[Website](https://aidoc-zq.netlify.app) · [中文](README.md)
+[Website](https://jackyme.github.io/ai-knowledge-base) · [中文](README.md)
 
-Six categories contain 18 topics, with 284 chapter destinations in Chinese, English and Korean, and 288 in Japanese, including 35 Docker lessons. The homepage supports category filtering, expandable chapters, full-text search, keyboard shortcuts, and reading history. Articles share navigation, pagination, dark mode, and scrollable tables.
+Seven categories contain 18 topics, with 306 chapter destinations in Chinese, 329 in English and Korean, and 333 in Japanese, including 35 Docker lessons. The homepage supports category filtering, expandable chapters, full-text search, keyboard shortcuts, and reading history. Articles share navigation, pagination, dark mode, and scrollable tables.
 
-The Codex and Claude Code guides were reviewed on 2026-10-20. The seven integrated [config.toml chapters](topics/codex-guide.en.html#config-auth) provide a localized setup digest and complete structural inventory; detailed per-field commentary is available in the Chinese edition. The 2026-10-21 reading update adds searchable field entries, folded schema details, mobile table cards and separate code-copy toolbars.
+The December 15 update covers release notes, long-running tasks and cross-browser navigation. The Chinese courses contain 64 learning units. Localized reference tables retain their October 20, 2026 snapshot.
 
 ## Run locally
 

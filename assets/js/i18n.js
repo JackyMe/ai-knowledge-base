@@ -85,7 +85,26 @@
         if (lang === currentLang) return;
         storage.set('site_lang', lang);
         const targetPath = getPathForLang(lang);
-        window.location.href = targetPath + window.location.search + window.location.hash;
+        const hash = window.location.hash;
+        const chapter = document.getElementById(hash.slice(1))?.closest('section[id]');
+        const fragment = chapter && /(?:codex|claude-code)-guide/.test(targetPath) && lang === 'zh'
+          ? '#' + chapter.id : hash;
+        window.location.href = targetPath + window.location.search + fragment;
+      });
+    });
+
+    // A rebuilt course and a localized reference share some, but not all, anchors.
+    const alternates = document.querySelectorAll('.guide-languages a[hreflang]');
+    alternates.forEach(link => {
+      function syncChapter() {
+        const target = document.getElementById(window.location.hash.slice(1));
+        const chapter = target?.closest('section[id]');
+        link.hash = chapter?.id || '';
+      }
+      syncChapter();
+      link.addEventListener('click', () => {
+        syncChapter();
+        storage.set('site_lang', link.hreflang);
       });
     });
 

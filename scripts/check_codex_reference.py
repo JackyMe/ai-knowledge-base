@@ -50,7 +50,12 @@ for suffix in ('', '.en', '.ja', '.ko'):
         assert all(key in searchable for key in keys), f'Unsearchable public key in {page.name}'
         assert raw.count('class="config-field"') == 306, f'Missing field cards in {page.name}'
         assert raw.count('class="reference-group"') == 13, f'Missing field groups in {page.name}'
-        assert raw.count('<section id=') == 23, f'Expected 16 original chapters plus 7 configuration chapters in {page.name}'
+        sections = set(re.findall(r'<section id="([^"]+)"', raw))
+        reference_ids = {'config-auth','config-provider','config-login','config-examples',
+                         'config-behavior','config-reference','config-debug'}
+        course = json.loads((ROOT / 'content/learning-guides/codex.json').read_text())
+        required = reference_ids | {lesson['id'] for lesson in course['chapters']}
+        assert required <= sections, f'Missing lessons in {page.name}: {required - sections}'
     else:
         # Chinese course now links dated reference data instead of teaching the snapshot as current.
         assert 'codex-config-reference-2026-10-20.json' in raw

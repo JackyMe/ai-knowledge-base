@@ -8,41 +8,98 @@
   const search=document.getElementById('guideSearch');
   const results=document.getElementById('guideSearchResults');
   const status=document.getElementById('guideSearchStatus');
-  const records=[];
-  document.querySelectorAll('section').forEach(section=>{
-    const title=section.querySelector('h2').textContent;
-    let target=section.id,heading=title;
-    section.querySelectorAll('.lesson-content h3,.lesson-content h4,.lesson-content summary,.lesson-content p,.lesson-content li,.lesson-content pre,.lesson-content tr').forEach(node=>{
-      if(node.matches('h3,h4,summary')){target=node.id;heading=node.textContent;}
-      if(node.matches('li')&&node.querySelector('p,pre,li'))return;
-      const text=node.textContent.replace(/\s+/g,' ').trim();
-      if(text)records.push({title,heading,target,text});
-    });
-  });
-  function runSearch(){
-    const query=search.value.trim().toLocaleLowerCase();
-    results.replaceChildren();results.hidden=!query;
-    if(!query){status.textContent='搜索本套指南全部正文，包括折叠内容。';return;}
-    const terms=query.split(/\s+/).filter(Boolean),seen=new Set();
-    const relevance=record=>terms.reduce((score,term)=>score+(record.heading.toLocaleLowerCase().includes(term)?6:0)+(record.title.toLocaleLowerCase().includes(term)?3:0)+(record.text.toLocaleLowerCase().includes(term)?1:0),0);
-    const matches=[...records].sort((a,b)=>relevance(b)-relevance(a)).filter(record=>{
-      const haystack=(record.title+' '+record.heading+' '+record.text).toLocaleLowerCase();
-      if(!terms.every(term=>haystack.includes(term))||seen.has(record.target))return false;
-      seen.add(record.target);return true;
-    });
-    status.textContent=matches.length?`找到 ${matches.length} 处内容${matches.length>12?'，显示前 12 处；可增加关键词缩小范围':''}。点击直接定位。`:'没有找到。试试模型名、错误码或配置字段，例如 Kimi、401、env_key。';
-    for(const record of matches.slice(0,12)){
-      const link=document.createElement('a');link.href='#'+record.target;
-      const title=document.createElement('strong');title.textContent=record.title+' › '+record.heading;
-      const snippet=document.createElement('span');
-      const at=record.text.toLocaleLowerCase().indexOf(terms[0]);
-      const start=Math.max(0,at-35);
-      snippet.textContent=(start?'…':'')+record.text.slice(start,start+160)+(record.text.length>start+160?'…':'');
-      link.append(title,snippet);results.append(link);
+  const clear = document.getElementById('clearGuideSearch');
+  const records = [];
+  document.querySelectorAll('section').forEach(section => {
+    const title = section.querySelector('h2').textContent.trim();
+    let target = section.id, heading = '';
+    const nodes = section.querySelectorAll('.lesson-content :is(h3,h4,summary,p,li,pre,tr)');
+    for (const node of nodes) {
+      if (node.matches('h3,h4,summary')) {
+        target = node.id;
+        heading = node.textContent.trim();
+      }
+      if (node.matches('li') && node.querySelector('p,pre,li')) continue;
+      const text = (node.querySelector('code') && node.matches('pre') ? node.querySelector('code') : node)
+        .textContent.replace(/\s+/g, ' ').trim();
+      const fields = [heading, title, text].map(value => value.toLowerCase());
+      if (text) records.push({title, heading, target, text, fields});
     }
+  });
+
+  function runSearch() {
+    const query = search.value.trim().toLowerCase();
+    results.replaceChildren();
+    results.hidden = !query;
+    clear.hidden = !search.value;
+    status.textContent = '';
+    if (!query) return;
+    const terms = query.split(/\s+/);
+    const best = new Map();
+    for (const record of records) {
+      const [heading, title, text] = record.fields;
+      let score = 0;
+      for (const term of terms) {
+        const weight = (heading.includes(term) ? 6 : 0) + (title.includes(term) ? 3 : 0) + (text.includes(term) ? 1 : 0);
+        if (!weight) { score = 0; break; }
+        score += weight;
+      }
+      if (score > (best.get(record.target)?.score || 0)) best.set(record.target, {record,score});
+    }
+    const matches = [...best.values()].sort((a,b) => b.score-a.score);
+    status.textContent = matches.length ? `找到 ${matches.length} 处内容` : '没有找到。试试模型名、错误码或配置字段。';
+    function append(start) {
+      const batch = matches.slice(start, start + 10);
+      for (const {record} of batch) {
+        const link = document.createElement('a');
+        link.href = '#' + record.target;
+        const title = document.createElement('strong');
+        title.textContent = [record.title,record.heading].filter(Boolean).join(' › ');
+        const snippet = document.createElement('span');
+        const offsets = terms.map(term => record.fields[2].indexOf(term)).filter(offset => offset >= 0);
+        const at = Math.max(0, (offsets.length ? Math.min(...offsets) : 0) - 35);
+        snippet.textContent = (at ? '…' : '') + record.text.slice(at,at+150) + (record.text.length>at+150 ? '…' : '');
+        link.append(title, snippet);
+        results.append(link);
+      }
+      const next = start + batch.length;
+      if (next < matches.length) {
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.textContent = `显示更多（${next} / ${matches.length}）`;
+        more.onclick = () => { more.remove(); append(next); results.children[next]?.focus(); };
+        results.append(more);
+      }
+    }
+    append(0);
   }
-  search.addEventListener('input',runSearch);
-  document.getElementById('clearGuideSearch').addEventListener('click',()=>{search.value='';runSearch();search.focus();});
+  search.addEventListener('input', runSearch);
+  search.addEventListener('keydown', event => {
+    if (event.isComposing || event.keyCode === 229 || results.hidden) return;
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      results.querySelector('a')?.focus();
+    }
+    if (event.key === 'Enter') results.querySelector('a')?.click();
+  });
+  clear.addEventListener('click', () => { search.value = ''; runSearch(); search.focus(); });
+  function focusSearch() {
+    if (location.hash === '#course-finder') search.focus({preventScroll:true});
+  }
+  document.addEventListener('click', event => {
+    if (event.target.closest('a[href="#course-finder"]')) focusSearch();
+    const menu = document.querySelector('.guide-languages[open]');
+    if (menu && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    const menu = document.querySelector('.guide-languages[open]');
+    if (event.key === 'Escape' && menu) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  window.addEventListener('hashchange', focusSearch);
+  focusSearch();
   const boxes=[...document.querySelectorAll('[data-lesson]')];
   const key='learning-guide-v2:'+course;
   const progress=document.getElementById('courseProgress');
@@ -57,6 +114,16 @@
     });
     progress.textContent=`${count} / ${boxes.length} 章已完成${storageAvailable?'':'（本次会话）'}`;
     bar.value=count;
+    const next = boxes.find(box => !box.checked && !['learning-paths','overview','mental-model'].includes(box.dataset.lesson))
+      || boxes.find(box => !box.checked);
+    const start = document.getElementById('courseStart');
+    if (count && next) {
+      start.href = '#' + next.dataset.lesson;
+      start.textContent = '继续学习 · ' + next.closest('section').querySelector('h2').textContent + ' →';
+    } else {
+      start.href = count ? '#course-map' : '#first-task';
+      start.textContent = count ? '回顾全部章节 →' : '开始第一个练习 →';
+    }
   }
   boxes.forEach(box=>box.addEventListener('change',()=>{
     if(box.checked)completed.add(box.dataset.lesson);else completed.delete(box.dataset.lesson);

@@ -7,8 +7,8 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Android Crash &amp; ANR 排查根治 × AI 提效 · 小白到大神 · 2026.07">
 <meta property="og:description" content="小白到大神:崩溃图鉴、ANR 解剖、Native 崩溃、全工具链、GP/Firebase 后台、疑难侦查术,以及 AI 分诊工作流与原创 crash-triage 技能。">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/android-crash-anr.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>Android Crash & ANR 排查根治 × AI 提效 · 小白到大神 · 2026.07</title>
 <style>
@@ -221,9 +221,9 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <div class="wrap">
 
 <div class="hero" id="top">
-  <div class="badge">🤖 Android 稳定性 · 小白到大神进阶式 · 官方文档核对至 2026-08-17</div>
+  <div class="badge">Android 稳定性 · 证据与复现</div>
   <h1>Crash & ANR 排查根治<br><span class="grad">× AI 提效实战</span></h1>
-  <p class="lead">从读懂第一行堆栈,到根治线上疑难杂症,再到让 AI 代理接管崩溃工单——一条完整的进阶路径。覆盖 Crash 图鉴、ANR 解剖、Native 崩溃、全套工具链、Play Console / Firebase 后台用法、测试机取数,以及本库原创的 crash-triage AI 技能。</p>
+  <p class="lead">从一条线上记录开始，核对版本和原始堆栈，找到源码中的触发条件，再用可复现的样例验证修复。</p>
   <div class="meta">
     <span>12 章渐进式</span><span>20+ 崩溃类型图鉴</span><span>全工具链命令速查</span><span>原创 AI Skill 可直接抄</span>
   </div>
@@ -232,7 +232,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <div class="stats">
   <div class="stat"><b>1.09%</b><span>Play 崩溃率红线:超过即全局降低曝光(官方阈值)</span></div>
   <div class="stat"><b>0.47%</b><span>Play ANR 率红线;单机型红线均为 8%</span></div>
-  <div class="stat"><b>5 秒</b><span>输入事件无响应即 ANR——主线程的生死线</span></div>
+  <div class="stat"><b>5 秒</b><span>输入分发超时的常见默认值，具体看系统与类型</span></div>
   <div class="stat"><b>5 步法</b><span>现象→定位→归因→根治→防复发,全文的骨架</span></div>
 </div>
 
@@ -241,15 +241,15 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <h2>全景与方法论</h2>
 
 <h3 data-reveal>稳定性问题分类地图</h3>
-<p>先建立地图,再谈排查。Android 的"闪退/卡死"只有四大类,每类的证据、工具、章节都不同:</p>
+<p>用户说“退出”或“卡住”时，先从以下四类常见情况找线索。</p>
 <table class="tbl">
   <tr><th>类型</th><th>表现</th><th>本质</th><th>关键证据</th><th>详见</th></tr>
-  <tr><td><span class="pill c">Java/Kotlin Crash</span></td><td>应用闪退</td><td>未捕获异常沿调用栈上抛到主线程顶层</td><td>logcat 里的 <code>FATAL EXCEPTION</code> 堆栈</td><td><a href="#crash-catalog">02</a></td></tr>
+  <tr><td><span class="pill c">Java/Kotlin Crash</span></td><td>应用闪退</td><td>主线程或工作线程出现未处理的异常</td><td>logcat 里的 <code>FATAL EXCEPTION</code> 堆栈</td><td><a href="#crash-catalog">02</a></td></tr>
   <tr><td><span class="pill c">Native Crash</span></td><td>应用闪退</td><td>C/C++ 层信号(SIGSEGV/SIGABRT…)</td><td>tombstone 文件、<code>*** ***</code> 段日志</td><td><a href="#native">04</a></td></tr>
   <tr><td><span class="pill b">ANR</span></td><td>卡死→系统弹窗"无响应"</td><td>主线程被占用,超时未处理关键事件</td><td><code>/data/anr/</code> trace、Vitals ANR 报告</td><td><a href="#anr">03</a></td></tr>
   <tr><td><span class="pill d">系统杀进程</span></td><td>"用着用着回到桌面"、后台丢进程</td><td>OOM/LMK 低内存杀、后台限制、用户强停</td><td><code>ApplicationExitInfo</code> 退出原因</td><td><a href="#detective">08</a></td></tr>
 </table>
-<div class="callout note"><b class="t">新手最常见的误判</b>"没有崩溃日志的闪退"多半不是 Crash:要么是 Native 崩溃(去看 tombstone),要么是系统杀进程(去查 ExitInfo)。先分类,再排查——用错地图,努力全部白费。</div>
+<div class="callout note"><b class="t">没有 Java 堆栈时</b>先按出错时间、应用版本和进程名关联 Native 崩溃、ANR 与系统退出记录。还要确认采集是否开启、日志是否被截断。证据不足时只记录现象。</div>
 
 <h3 data-reveal>为什么必须治:平台的硬红线</h3>
 <p>Google Play 的 Android Vitals 定义了"坏行为阈值":<strong>用户感知崩溃率 ≥1.09%</strong> 或 <strong>用户感知 ANR 率 ≥0.47%</strong>(全设备口径),应用在<strong>整个商店的曝光都会被降权</strong>;任一单机型上 ≥8%,该机型降权且商店页可能挂警告。稳定性不是技术洁癖,是流量问题。</p>
@@ -442,6 +442,8 @@ adb shell monkey -p com.example.app --throttle 300 -v 5000 <span class="c"># mon
   <li>ANR-Watchdog 能在线程长时间不响应时提前抓自有线程栈，但会误报 debugger、系统饿死和长帧，也看不到系统完整 ANR 上下文；它是补充观测，不替代 Vitals、ExitInfo 和 bugreport。</li>
 </ul>
 <p class="src">来源：<a href="https://developer.android.com/topic/performance/anrs/diagnose-and-fix-anrs" target="_blank">Android：Diagnose and fix ANRs</a> · <a href="https://developer.android.com/reference/android/content/SharedPreferences" target="_blank">SharedPreferences API</a> · <a href="https://developer.android.com/topic/performance/vitals/anr" target="_blank">Android Vitals：ANR</a></p>
+
+<h3>快照里只有 nativePollOnce，下一步看哪里</h3><p>输入分发超时后，采集堆栈时主线程可能已回到等待状态。此时用相同版本的其他事件、线程调度和系统时间线补齐故障当时的证据。</p><p>如果是广播接收器超时，即使主线程显示空闲，也需核对接收器实际回调线程、异步任务排队和 <code>goAsync()</code> 之后是否按时完成。从事件类型和具体广播组件找执行链，避免把主线程最后一帧当成致因。</p><p class="src"><a href="https://developer.android.com/topic/performance/anrs/diagnose-and-fix-anrs" target="_blank" rel="noopener">Android 官方 ANR 分类诊断</a> · 2026-12-15</p>
 </section>
 
 <div class="divider"></div>

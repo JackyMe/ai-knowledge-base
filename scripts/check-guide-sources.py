@@ -36,7 +36,13 @@ def fetch(item):
         with urllib.request.urlopen(request,timeout=15) as response:
             payload=response.read(8_000_001)
             if len(payload)>8_000_000:raise ValueError('Source exceeds 8 MB limit')
-            body=normalized(payload.decode('utf-8'),response.headers.get('Content-Type',''))
+            content_type = response.headers.get_content_type()
+            if content_type == 'application/pdf' or url.lower().endswith('.pdf'):
+                if not payload.startswith(b'%PDF-') or b'%%EOF' not in payload[-2048:]:
+                    raise ValueError('Invalid or incomplete PDF')
+                result.update(sha256=hashlib.sha256(payload).hexdigest(), bytes=len(payload), resolved_url=response.url)
+                return result
+            body=normalized(payload.decode('utf-8'), content_type)
             if len(body)<80:raise ValueError('Empty or unexpectedly short source')
             if any(x in body[:500].lower() for x in ('just a moment...','verify you are human','checking your browser')):raise ValueError('Access challenge instead of article')
             result.update(sha256=hashlib.sha256(body.encode()).hexdigest(),characters=len(body),resolved_url=response.url)

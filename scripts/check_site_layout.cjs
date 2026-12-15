@@ -1,6 +1,70 @@
-/* Checks every active page and chapter at mobile and desktop widths. Requires Playwright. */
-const fs=require('fs'),path=require('path');const {chromium}=require('playwright');
-(async()=>{process.chdir(path.join(__dirname,'..'));const b=await chromium.launch({headless:true,...(process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{})});const p=await b.newPage({reducedMotion:'reduce'});const failures=[],errors=[];p.on('pageerror',e=>errors.push({url:p.url(),error:String(e)}));
-const files=[...fs.readdirSync('.').filter(x=>/^(index|404)(\.(en|ja|ko))?\.html$/.test(x)),...fs.readdirSync('topics',{recursive:true}).filter(x=>x.endsWith('.html')&&!x.includes('_backup')).map(x=>'topics/'+x)];let layouts=0,chapters=0;
-for(const file of files){await p.goto((process.env.SITE_BASE_URL||'http://127.0.0.1:4173')+'/'+file,{waitUntil:'domcontentloaded'});for(const width of [390,1440]){await p.setViewportSize({width,height:940});const ids=await p.evaluate(()=>typeof order==='undefined'?[]:order);for(const id of ids.length?ids:[null]){if(id)await p.evaluate(id=>showPage(id,null,'none'),id);const state=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,topOverflow:[...document.querySelectorAll('.topbar a,.topbar button')].filter(x=>x.getClientRects().length).some(x=>{const r=x.getBoundingClientRect();return r.right>innerWidth+2||r.left< -2;})}));if(state.overflow||state.topOverflow)failures.push({file,width,id,...state});if(id)chapters++;}layouts++;}}
-if(process.env.LAYOUT_REPORT)fs.writeFileSync(process.env.LAYOUT_REPORT,JSON.stringify({files:files.length,layouts,chapters,failures,errors},null,2));console.log(JSON.stringify({files:files.length,layouts,chapters,failures:failures.slice(0,15),failureCount:failures.length,errors},null,2));await b.close();if(failures.length||errors.length)process.exitCode=1;})().catch(e=>{console.error(e);process.exit(1)});
+/* Check all public pages, including legacy redirects, with a selectable Playwright engine. */
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium, firefox, webkit } = require('playwright');
+const engine = process.env.LAYOUT_BROWSER || 'chromium';
+const browserType = { chromium, firefox, webkit }[engine];
+const base = process.env.SITE_BASE_URL || 'http://127.0.0.1:4173';
+const widths = [320, 390, 768, 1440];
+
+function checkViewport() {
+  const overflow = document.documentElement.scrollWidth > innerWidth + 2;
+  const controls = document.querySelectorAll('.topbar a,.topbar button');
+  const topOverflow = [...controls].some(element => {
+    if (!element.getClientRects().length) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.right > innerWidth + 2 || rect.left < -2;
+  });
+  return { overflow, topOverflow };
+}
+
+async function main() {
+  process.chdir(path.join(__dirname, '..'));
+  if (!browserType) throw new Error('Unknown LAYOUT_BROWSER: ' + engine);
+  const executablePath = engine === 'chromium' ? process.env.CHROME_EXECUTABLE : undefined;
+  const browser = await browserType.launch({headless:true, executablePath});
+  try {
+    const page = await browser.newPage({reducedMotion:'reduce'});
+    const failures = [], errors = [];
+    let layouts = 0, chapters = 0;
+    page.on('pageerror', error => errors.push({url:page.url(), error:String(error)}));
+    const files = [
+      ...fs.readdirSync('.').filter(file => /^(index|404)(\.(en|ja|ko))?\.html$/.test(file)),
+      ...fs.readdirSync('topics', {recursive:true})
+        .filter(file => file.endsWith('.html') && !file.includes('_backup'))
+        .map(file => 'topics/' + file)
+    ];
+    for (const file of files) {
+      const url = base + '/' + file;
+      const redirect = file.startsWith('topics/codex-config.');
+      if (redirect) {
+        const destination = url.replace('codex-config.', 'codex-guide.') + '#config-auth';
+        await Promise.all([
+          page.waitForURL(destination, {waitUntil:'domcontentloaded'}),
+          page.goto(url, {waitUntil:'commit'})
+        ]);
+        await page.locator('#config-auth').waitFor({state:'visible'});
+      } else {
+        await page.goto(url, {waitUntil:'domcontentloaded'});
+      }
+      const ids = await page.evaluate(() => typeof order === 'undefined' ? [] : order);
+      for (const width of widths) {
+        await page.setViewportSize({width, height:940});
+        for (const id of ids.length ? ids : [null]) {
+          if (id) await page.evaluate(id => showPage(id, null, 'none'), id);
+          const state = await page.evaluate(checkViewport);
+          if (state.overflow || state.topOverflow) failures.push({file,width,id,...state});
+          if (id) chapters++;
+        }
+        layouts++;
+      }
+    }
+    const report = {engine, files:files.length, layouts, chapters, failures, errors};
+    if (process.env.LAYOUT_REPORT) fs.writeFileSync(process.env.LAYOUT_REPORT, JSON.stringify(report,null,2));
+    console.log(JSON.stringify({...report, failures:failures.slice(0,10), failureCount:failures.length},null,2));
+    if (failures.length || errors.length) process.exitCode = 1;
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(error => {console.error(error);process.exitCode=1;});

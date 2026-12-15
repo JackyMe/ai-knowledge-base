@@ -5,8 +5,8 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI CLI 环境与登录急救手册 · Claude Code × Codex · 2026.07">
 <meta property="og:description" content="登录报错、配置打架、换机翻车一页治好:对症快查表 30 秒定位,五层诊断法 + 一键体检脚本、双工具五分类急救表、共用电脑/换电脑/无头机三大剧本、三级万能重置方案。">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/env-auth-clinic.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/env-auth-clinic.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>AI CLI 环境与登录急救手册 · Claude Code × Codex · 2026.07</title>
 <style>
@@ -432,30 +432,11 @@ claude doctor &amp;&amp; bash ai-env-check.sh</code></pre>
 
 <p>没有浏览器的环境,登录是另一套打法。两个工具的官方推荐路径不同,别互相套用。</p>
 
-<h3 data-reveal="">Claude Code:三条路径</h3>
-<ol class="steps">
-  <li><strong>SSH/WSL2/容器交互使用</strong>:正常跑 <code>claude</code>,把终端里的 OAuth URL 复制到<strong>本地浏览器</strong>完成登录,浏览器给出的 code 粘回终端(粘贴失灵就用 <code>claude auth login</code> 从 stdin 读)。</li>
-  <li><strong>CI / 脚本(订阅额度)</strong>:在本地跑 <code>claude setup-token</code> 生成<strong>一年期 OAuth token</strong>,存进 CI Secret,运行环境设 <code>CLAUDE_CODE_OAUTH_TOKEN</code>。注意 <code>--bare</code> 模式不读它,bare 场景改用 <code>ANTHROPIC_API_KEY</code> 或 <code>apiKeyHelper</code>。</li>
-  <li><strong>CI(API 计费)</strong>:直接 <code>ANTHROPIC_API_KEY</code> 环境变量——最简单,但走按量计费。</li>
-</ol>
-
-<h3 data-reveal="">Codex:官方三方案按优先级</h3>
-<ol class="steps">
-  <li><strong>设备码(首选)</strong>:<code>codex login --device-auth</code>,本地任意浏览器输一次性码。工作区可能需要管理员先启用设备码权限。</li>
-  <li><strong>拷贝 auth.json(官方兜底)</strong>:有浏览器的机器登录后把 <code>~/.codex/auth.json</code> 安全复制到目标机(scp / docker cp)。若本机凭证在钥匙串而非文件,先把 <code>cli_auth_credentials_store</code> 设为 <code>file</code> 重登一次。</li>
-  <li><strong>SSH 端口转发</strong>:<code>ssh -L 1455:localhost:1455 user@remote</code> 后在远端 <code>codex login</code>,本地浏览器走标准流程。</li>
-</ol>
-
-<h3 data-reveal="">Codex CI 长期认证(官方 auth.json 续期循环)</h3>
-<p>ChatGPT 订阅额度跑 CI 的官方姿势——利用 Codex 运行时自动刷新 token 并回写 auth.json 的机制:</p>
-<ol class="steps">
-  <li>可信机器上 <code>codex login</code>(file 存储),把生成的 <code>auth.json</code> 存入 CI 的 Secret 管理;</li>
-  <li>每次任务:<strong>恢复</strong> auth.json → 跑 Codex(token 约 8 天不刷会失效,运行中自动续期)→ <strong>回写</strong>刷新后的 auth.json 到 Secret;</li>
-  <li>红线:不要多个并发任务共享同一份 auth.json;不要每次都用最初的旧文件覆盖新文件;刷新链断了就回可信机器重新登录播种。自托管 runner 直接给个持久 <code>CODEX_HOME</code> 更省事。</li>
-</ol>
-
-<div class="callout tip"><b class="t">容器 / DevContainer 持久化登录</b>把"老家目录"做成挂载卷,容器重建不用重登:Claude Code 挂 <code>CLAUDE_CONFIG_DIR</code> 指向的卷(Linux 凭证就在其中的 <code>.credentials.json</code>);Codex 挂 <code>CODEX_HOME</code> 卷。红线:凭证只进卷,<strong>永远不要烤进镜像层</strong>。</div>
-
+<h3>有人操作的 SSH 和容器</h3>
+<p>先确认命令实际运行在哪台设备，以及将要访问哪个组织。在远端执行 <code>codex login status</code> 或 <code>claude auth status --text</code>。浏览器登录无法回调时，Codex 可在账号和组织允许的情况下使用 <code>codex login --device-auth</code>。Claude Code 按终端登录提示完成认证，企业网关用户先核对组织规定的登录入口。</p>
+<h3>无人值守的 CI</h3>
+<p>优先采用团队已经批准的自动化身份。OpenAI 官方将 API Key 作为通用自动化的推荐默认途径。需要企业工作区权益时，在符合条件的环境中可使用管理员允许的 Codex 访问令牌。平台计费和工作区权益需分别核对。</p>
+<p>排错时保留执行环境、工具版本、身份类型、状态码与请求时间。使用 CI 平台的受控凭据入口，避免在日志、构建产物或项目仓库中留下认证内容。成功标准是同一个执行环境能完成一条真实、低影响的检查。</p><p class="src"><a href="https://learn.chatgpt.com/docs/auth" target="_blank" rel="noopener">Codex 认证与自动化</a> · 2026-12-15</p><p class="src"><a href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener">Claude Code 认证</a> · 2026-12-15</p>
 <h3 data-reveal="">公司网络(代理 / 私有 CA)速查</h3>
 <table class="tbl">
   <tbody><tr><th></th><th>Claude Code</th><th>Codex</th></tr>
@@ -498,15 +479,9 @@ claude doctor &amp;&amp; bash ai-env-check.sh</code></pre>
   <tr><td><strong>教训</strong></td><td><strong>集体性、时间点诡异的现象,先查版本与 changelog</strong>,而不是折腾自己的配置——官方已修的 bug,你在本地怎么排查都排不出根因。</td></tr>
 </tbody></table>
 
-<h3 data-reveal="">案例四 · "Codex 在 CI 里稳定跑了一周,突然全线 401"</h3>
-<table class="tbl">
-  <tbody><tr><td style="width:72px"><strong>现场</strong></td><td>用 ChatGPT 订阅额度跑 CI:把本机 <code>auth.json</code> 存进 Secret,每次任务恢复后运行。一周后所有流水线开始 401,本机重新导出一份,又能撑几天,循环往复。</td></tr>
-  <tr><td><strong>排查</strong></td><td>L3 凭证层命中:Codex 的 token 约 8 天不刷新就 stale。运行中它其实自动续期并<strong>回写</strong>了 auth.json——但流水线每次都用 Secret 里那份"出厂旧档"覆盖,续期成果全被丢弃,刷新链一断就全线失效。</td></tr>
-  <tr><td><strong>修复</strong></td><td>按官方 CI 方案补上闭环:恢复 → 运行 → <strong>把刷新后的 auth.json 写回 Secret</strong>;并发任务不共享同一份凭证。自托管 runner 则直接给持久 <code>CODEX_HOME</code> 一劳永逸。</td></tr>
-  <tr><td><strong>教训</strong></td><td><strong>凭证是活的,不是配置常量</strong>。任何"每隔 N 天准时坏一次"的问题,先怀疑某个会过期的东西没有续命通道。</td></tr>
-</tbody></table>
-<p class="src">案例依据:官方 troubleshoot-install / authentication 文档、anthropics/claude-code#12204、Codex CI/CD auth 官方指南(2026-07 核对);机器与人物细节做了场景化改写,排查路径与根因均为真实机制。</p>
-</section>
+<h3>案例四 · 本地正常，CI 里突然出现 401</h3>
+<p>在最后一次成功和第一次失败的记录中对比运行器、组织、使用的提供商和授权类型。检查是否更换过执行镜像、变量作用域或身份提供方。若缺少可核对的时间线，不能只凭“一周后失败”推断固定过期时间。</p>
+<p>让有权限的管理员核验项目使用的自动化身份及有效期，修正绑定后从原任务环境发起一次最小请求。跨多个运行器时分别验证，保留失败样本用于回归。</p></section>
 
 <div class="divider"></div>
 
@@ -528,7 +503,7 @@ claude doctor &amp;&amp; bash ai-env-check.sh</code></pre>
   <tr><td>看当前凭证/状态</td><td><code>/status</code></td><td><code>codex login status</code>、<code>/status</code></td></tr>
   <tr><td>配置体检</td><td><code>claude doctor</code>、<code>/doctor</code>、<code>--safe-mode</code></td><td><code>/debug-config</code>、<code>codex-login.log</code></td></tr>
   <tr><td>环境变量劫持源</td><td><code>ANTHROPIC_API_KEY</code>、<code>ANTHROPIC_AUTH_TOKEN</code></td><td><code>OPENAI_API_KEY</code>(API 计费模式)</td></tr>
-  <tr><td>CI 长期认证</td><td><code>claude setup-token</code> → <code>CLAUDE_CODE_OAUTH_TOKEN</code>(一年)</td><td>auth.json 恢复→运行→回写循环;或 API Key</td></tr>
+  <tr><td>CI 长期认证</td><td>按组织授权方式和运行环境选择</td><td>平台 API Key 或组织批准的企业自动化身份</td></tr>
   <tr><td>无浏览器登录</td><td>复制 URL 本地登录 + 粘 code / <code>claude auth login</code></td><td><code>--device-auth</code> / SSH 转发 1455</td></tr>
   <tr><td>私有 CA</td><td><code>NODE_EXTRA_CA_CERTS</code></td><td><code>CODEX_CA_CERTIFICATE</code></td></tr>
   <tr><td>企业强制策略</td><td><code>forceLoginMethod</code> / <code>forceLoginOrgUUID</code></td><td><code>forced_login_method</code> / <code>forced_chatgpt_workspace_id</code></td></tr>
@@ -542,7 +517,7 @@ claude doctor &amp;&amp; bash ai-env-check.sh</code></pre>
   <tr><td><a href="https://code.claude.com/docs/en/authentication" target="_blank">Claude Code · Authentication</a></td><td>官方认证机制全解,凭证优先级顺序的唯一权威出处</td></tr>
   <tr><td><a href="https://code.claude.com/docs/en/settings" target="_blank">Claude Code · Settings</a> · <a href="https://code.claude.com/docs/en/claude-directory" target="_blank">~/.claude 目录详解</a></td><td>配置层叠与目录内容的官方口径</td></tr>
   <tr><td><a href="https://developers.openai.com/codex/auth" target="_blank">Codex · Authentication</a>(→ learn.chatgpt.com)</td><td>Codex 官方认证文档:登录方式、凭证存储、无头方案</td></tr>
-  <tr><td><a href="https://developers.openai.com/codex/auth/ci-cd-auth" target="_blank">Codex · CI/CD auth</a></td><td>官方 CI 长期认证方案(auth.json 续期循环)</td></tr>
+  <tr><td><a href="https://learn.chatgpt.com/docs/auth" target="_blank" rel="noopener">Codex 认证</a></td><td>登录、工作区授权和自动化身份</td></tr>
   <tr><td><a href="https://support.claude.com/en/articles/14552646-troubleshoot-claude-code-installation-and-authentication" target="_blank">Claude 帮助中心 · 安装与认证排障</a></td><td>官方支持视角的补充,含求助渠道</td></tr>
   <tr><td><a href="https://madewithlove.com/blog/running-multiple-claude-accounts-without-logging-out/" target="_blank">madewithlove · 多账号不登出方案</a> · <a href="https://joshcgrossman.com/2026/02/04/claude-two-accounts-windows/" target="_blank">Josh Grossman · Windows 双账号</a></td><td>社区实战:CLAUDE_CONFIG_DIR 隔离方案的两篇代表作</td></tr>
   <tr><td><a href="https://claudelog.com/troubleshooting/" target="_blank">ClaudeLog Troubleshooting</a> · <a href="https://github.com/ndycode/codex-multi-auth" target="_blank">codex-multi-auth</a></td><td>社区排障速查与 Codex 多账号管理工具</td></tr>

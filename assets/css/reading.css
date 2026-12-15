@@ -57,3 +57,125 @@ html.dark .hotcmd.must::after{color:#14213a}.hotcmd{box-shadow:none;border-radiu
 .chapter-navigation>details>summary{margin:0;border:0;background:none;text-align:left}
 @media(max-width:640px){body.reader-paginated .topbar .right>a[target="_blank"]{display:none}}
 .stats .stat span{overflow-wrap:anywhere;min-width:0}
+
+/* Reserve a clear first line for the copy control on every code sample. */
+main pre:has(> .copy-btn), .main-wrap pre:has(> .copy-btn) {
+  padding-top: 52px;
+}
+pre:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+pre .copy-btn {
+  min-height: 32px;
+  max-width: calc(100% - 24px);
+  line-height: 1.35;
+  white-space: normal;
+  user-select: none;
+}
+pre .copy-btn.ok { color: #85efb1; border-color: #56b387; }
+body.reader-paginated .wrap :is(h3,h4,summary,[data-search-entry])[id] {
+  scroll-margin-top: 86px;
+}
+@media(max-width:640px) {
+  body.reader-paginated:not(.learning-guide) .wrap :is(h3,h4,summary,[data-search-entry])[id] {
+    scroll-margin-top: 122px;
+  }
+}
+
+/* The Docker reader uses a separate header and a multi-page chapter list. */
+body:has(.topbar-left .menu-toggle) .main-wrap {
+  padding-top: 74px;
+}
+.topbar-left .menu-toggle, .topbar-left .logo-icon { flex-shrink: 0; }
+.topbar-left .logo > span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html.dark .topbar-left .menu-toggle { color: var(--text); }
+html.dark .back-to-top { background: var(--bg-side); color: var(--text); border-color: var(--border-2); }
+html.dark .topbar-right .lang-switcher .lang-btn:not(.active) {
+  background: transparent;
+  color: var(--text-2);
+}
+@media(max-width:640px) {
+  .topbar:has(.topbar-left) { padding: 0 12px; gap: 10px; }
+  .topbar-left { gap: 8px; }
+  .topbar-left .logo { gap: 6px; }
+  .topbar-left .logo-icon { display: none; }
+  .topbar-right > a:has(> span:first-child) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border-2);
+    border-radius: 8px;
+    font-size: 0;
+    gap: 0;
+  }
+  .topbar-right > a > span:first-child { font-size: 18px; }
+  .palette .it { flex-direction: column; align-items: stretch; gap: 4px; overflow-wrap: anywhere; }
+  .palette .it .g { margin: 0; padding: 0; white-space: normal; }
+  .palette .hint { flex-wrap: wrap; gap: 5px 12px; }
+  .palette input, .side-search-input, .side-filter #sideFilter { font-size: 16px; }
+}
+
+/* Small screens read simple comparison tables one entry at a time. */
+@media(max-width:600px) {
+  .table-scroll:has(> .reader-list-table) { border: 0; border-radius: 0; overflow: visible; }
+  body .table-scroll > table.reader-list-table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .reader-list-table :is(thead,tbody) { display: block; }
+  .reader-list-table .reader-table-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .reader-list-table tr:not(.reader-table-head) {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    padding: 3px 14px;
+    margin-bottom: 12px;
+  }
+  .table-scroll .reader-list-table tr > td {
+    display: block;
+    min-width: 0;
+    width: auto;
+    padding: 10px 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .table-scroll .reader-list-table tr > td:first-child { font-weight: 650; color: var(--text); }
+  .table-scroll .reader-list-table tr > td + td { border-top: 1px solid var(--border); }
+  .reader-list-table td + td::before {
+    content: attr(data-reader-label);
+    display: block;
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+}
+
+/* Keep workflow examples inside the available reading column. */
+.main .flows { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.main .flow { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width:960px) {
+  .reader-paginated .topbar .right > span,
+  .reader-paginated .topbar .logo .sub { display:none; }
+  .reader-paginated .topbar .logo { min-width:0; overflow-wrap:anywhere; }
+  .reader-paginated .topbar .right { flex-shrink:0; }
+}
+@media (max-width:375px) {
+  .reader-paginated .topbar .lang-switcher { margin-right:0!important; }
+  .reader-paginated .topbar .right { gap:5px; }
+}

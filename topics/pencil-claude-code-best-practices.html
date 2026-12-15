@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="聚合 9+ 来源:四种核心工作流、提示词模板、设计系统工程化、CI/CD 玩法、避坑与真实案例(附实测截图)。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="pen.dev × Claude Code 最佳实践全景指南 · 2026.07">
+<meta property="og:title" content="pen.dev × Claude Code 组件设计与实现">
 <meta property="og:description" content="聚合 9+ 来源:四种核心工作流、提示词模板、设计系统工程化、CI/CD 玩法、避坑与真实案例(附实测截图)。">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/pencil-claude-code-best-practices.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>pen.dev × Claude Code 最佳实践全景指南 · 2026.07</title>
+<title>pen.dev × Claude Code 组件设计与实现</title>
 <style>
 :root{
   --accent:#0ea5e9; --accent-2:#6366f1; --accent-soft:#e8f6fe;
@@ -187,7 +187,7 @@ figure figcaption a{color:var(--text-3)}
       <button type="button" data-lang="en" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">EN</button>
       <button type="button" data-lang="ja" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">JA</button>
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
-    </div><a href="../index.html" style="color:var(--accent);text-decoration:none;font-weight:500">◂ 主题中心</a>&nbsp;&nbsp;全网聚合 · 2026-07-14    <span>核对至 2026-08-17</span>
+    </div><a href="../index.html" style="color:var(--accent);text-decoration:none;font-weight:500">◂ 主题中心</a>    <span>连接与导出 · 2026-12-15</span>
 
 
   </div>
@@ -228,9 +228,9 @@ figure figcaption a{color:var(--text-3)}
 <div class="wrap">
 
 <div class="hero" id="top">
-  <div class="badge">⚡ 全网最新实践聚合 · 核对至 2026-08-17</div>
+  <div class="badge">设计与实现 · pen.dev × Claude Code</div>
   <h1>pen.dev × Claude Code<br><span class="grad">最佳实践全景指南</span></h1>
-  <p class="lead">pen.dev 是住进 IDE 的 AI 设计画布,Claude Code 是终端里的智能编码代理,MCP 把两者连成一条「设计上下文零损耗」的流水线。本指南聚合官方文档、社区教程、实战博客与开源技能,整理出一套可直接落地的完整打法。</p>
+  <p class="lead">在测试画布里完成一个组件，核对变量和布局，再用现有代码组件实现。遇到工具缺失时，按连接方式排查。</p>
   <div class="meta">
     <span>9+ 来源交叉验证</span><span>覆盖入门到 CI/CD</span><span>附完整提示词模板</span>
   </div>
@@ -239,7 +239,7 @@ figure figcaption a{color:var(--text-3)}
 <div class="stats">
   <div class="stat"><b>0 损耗</b><span>设计上下文直达代码生成,无需截图猜测</span></div>
   <div class="stat"><b>.pen = JSON</b><span>设计文件可 Git 版本化、可 diff、可合并</span></div>
-  <div class="stat"><b>7 种</b><span>官方支持的 AI 助手(Claude Code / Cursor / Codex…)</span></div>
+  <div class="stat"><b>MCP</b><span>让外部客户端访问画布</span></div>
   <div class="stat"><b>本地运行</b><span>MCP 服务器跑在本机,设计数据不出本地</span></div>
 </div>
 
@@ -257,7 +257,7 @@ figure figcaption a{color:var(--text-3)}
   <tr><th>角色</th><th>提供什么</th></tr>
   <tr><td><strong>pen.dev</strong></td><td>无限画布、组件/变量/插槽体系、Figma 导入、内置 AI 聊天、.pen 文件格式、无头 CLI</td></tr>
   <tr><td><strong>Claude Code</strong></td><td>代理式编码:多文件读写、执行命令、计划模式、技能(Skills)与 MCP 扩展</td></tr>
-  <tr><td><strong>MCP</strong></td><td>桥梁协议:让 Claude Code 获得 <code>execute</code>、<code>get_app_state</code>、<code>get_screenshot</code>、<code>export_nodes</code>、<code>get_guidelines</code> 等设计操作工具(2026-07-27 官方文档已把工具集从 <code>batch_design</code>/<code>batch_get</code>/<code>snapshot_layout</code>/<code>get_variables</code> 等收拢为这 5 个,详见<a href="pencil-docs-zh.html#pencil-cli">《pen.dev 文档中文版》</a>)</td></tr>
+  <tr><td><strong>MCP</strong></td><td>连接已打开的文档，供外部客户端查看状态和执行设计操作。工具清单依宿主与版本而定。</td></tr>
 </table>
 <p class="src">来源:<a href="https://atalupadhyay.wordpress.com/2026/02/25/pencil-dev-claude-code-workflow-from-design-to-production-code-in-minutes/" target="_blank">Pencil.dev + Claude Code Workflow</a> · <a href="https://docs.pencil.dev/getting-started/ai-integration" target="_blank">官方 AI Integration 文档</a> · <a href="https://www.geeky-gadgets.com/pencil-dev-claude-code/" target="_blank">Geeky Gadgets</a></p>
 </section>
@@ -267,27 +267,9 @@ figure figcaption a{color:var(--text-3)}
 <section id="setup">
 <div class="sec-tag">上手 01</div>
 <h2>环境搭建标准流程</h2>
-<p>综合官方文档与 DevelopersIO 实测教程,这是社区验证过的最稳妥路径(以 VS Code 为例,Cursor 同理):</p>
-
-<ol class="steps">
-  <li><strong>安装 Claude Code 并认证</strong>:官方首推 native 安装器 <code>curl -fsSL https://claude.ai/install.sh | bash</code>(Windows 用 <code>irm https://claude.ai/install.ps1 | iex</code>);运行 <code>claude</code> 走浏览器登录。装不上/登不上查<a href="env-auth-clinic.html">环境急救手册</a>。</li>
-  <li><strong>安装 pen.dev 扩展</strong>:VS Code 扩展面板搜索 "pen.dev",认准发布者标识 <code>highagency.pencildev</code>。</li>
-  <li><strong>启动 pen.dev</strong>:点击状态栏左下角的 pen.dev 铅笔图标(不出现就重启 VS Code)。</li>
-  <li><strong>邮箱激活</strong>:首次启动输入邮箱 → 收验证码 → 填码登录。</li>
-  <li><strong>验证 MCP 连接</strong>:启动 Claude Code,执行 <code>/mcp</code>,确认 pencil 显示为 connected。MCP 配置在安装时已自动写好,无需手工配置。</li>
-  <li><strong>创建 <code>design.pen</code></strong>:放在项目工作区根目录,与代码同仓库——这是后续一切「AI 同时看到设计与代码」玩法的前提。</li>
-</ol>
-
-<p>自动写入 <code>.claude.json</code> 的 MCP 配置长这样(路径因平台而异):</p>
-<pre><code>"mcpServers": {
-  "pencil": {
-    "command": ".../highagency.pencildev-x.y.z/out/mcp-server-darwin-arm64",
-    "args": ["--app", "visual_studio_code"],
-    "type": "stdio"
-  }
-}</code></pre>
-
-<div class="img-grid">
+<ol class="steps"><li>在<a href="claude-code-guide.html#setup">Claude Code 安装章</a>完成登录，确认能在测试目录读到项目文件。</li><li>用 pen.dev 桌面应用或 IDE 扩展打开 <code>design.pen</code>。先手工放一个名为“示例按钮”的矩形，保存。</li><li>打开 Settings → MCP，启用 Claude Code CLI。重启 Claude Code，在会话里用 <code>/mcp</code> 确认 <code>pencil</code> 连接。</li><li>发下方指令，核对结果再修改。画布内使用已有模型的读者，可以直接到 Settings → Agents 选择供应商。</li></ol><pre><code>请读取当前打开的 design.pen，先报出当前文档和“示例按钮”的位置及尺寸。
+找到唯一目标后只把按钮文案改为“查看详情”，其余对象保持原样。
+若当前工具只能读取，请说明无法执行的步骤。</code></pre><p class="src"><a href="https://docs.pencil.dev/getting-started/installation" target="_blank" rel="noopener">pen.dev 外部客户端设置</a> · 2026-12-15</p><div class="img-grid">
   <figure>
     <img src="https://devio2024-media.developers.io/image/upload/f_auto/q_auto/v1772438866/2026/03/02/h7hqhqbkfv7xqcrwlsjj.png" alt="VS Code 状态栏中的 Pencil 图标" loading="lazy" referrerpolicy="no-referrer">
     <figcaption>装好扩展后,从状态栏左下角的 Pencil 图标启动 · 图:<a href="https://dev.classmethod.jp/en/articles/claude-code-pencil-mcp-web-design/" target="_blank">DevelopersIO</a></figcaption>
@@ -298,8 +280,8 @@ figure figcaption a{color:var(--text-3)}
   </figure>
 </div>
 
-<div class="callout tip"><b class="t">新项目接入的推荐姿势(官方)</b>先建 <code>design.pen</code> → 在 IDE 打开 → 激活 → 保持 .pen 与代码同仓库。首次可右键画布 → Open Welcome File 跟着内置练习走一遍。</div>
-<div class="callout warn"><b class="t">三个高频坑</b>① 一切 AI 功能的前提是 <code>claude</code> 已登录——大多数「连不上」都出在这;② 暂无自动保存,勤按 <kbd>Cmd/Ctrl + S</kbd>;③ 用 Codex 的用户注意 config.toml 可能被改动,先备份。</div>
+<div class="callout tip"><b class="t">第一次练习</b>先建 <code>design.pen</code> → 在 IDE 打开 → 激活 → 保持 .pen 与代码同仓库。首次可右键画布 → Open Welcome File 跟着内置练习走一遍。</div>
+<p>如果按钮名在多个画板上重复，先提供画板名称与文件路径。修改后保存并重新打开，确认作用范围只包含预期对象。</p>
 <p class="src">来源:<a href="https://dev.classmethod.jp/en/articles/claude-code-pencil-mcp-web-design/" target="_blank">DevelopersIO 实测教程</a> · <a href="https://docs.pencil.dev/getting-started/installation" target="_blank">官方 Installation</a> · <a href="https://docs.pencil.dev/troubleshooting" target="_blank">官方 Troubleshooting</a></p>
 </section>
 
@@ -407,20 +389,8 @@ index 8a1f3c2..44e9b7a 100644
 <p>结论是「介于两者之间」:比 Figma 的二进制/云端格式确实<strong>可读得多</strong>——审阅者能看出「按钮往下挪了、文案变了、颜色变量换了」;但比一段代码 diff<strong>噪音更大</strong>——组件实例的 <code>id</code>/<code>ref</code>/<code>descendants</code> 路径会占掉不少行,读起来更接近 review 一份 <code>package-lock.json</code> 而不是一段函数改动。<strong>「PR 里能看懂设计变了什么」成立,但「一眼看懂改得好不好」仍然做不到</strong>——这正是下方 <a href="#advanced">高级玩法 · 接入 CI/CD</a> 里「CI 自动出截图」要补的缺口。</p>
 
 <h4>2. 两人同时改一个 .pen,冲突怎么解</h4>
-<div class="callout warn"><b class="t">官方没有正面回答这个问题</b>本节参考了官方 <a href="https://docs.pencil.dev/core-concepts/design-as-code" target="_blank">Design as Code</a>、<a href="https://docs.pencil.dev/troubleshooting" target="_blank">Troubleshooting</a> 两篇文档以及两篇社区实测文章,<strong>没有任何一处给出「.pen 文件产生 Git 冲突标记后具体怎么解决」的操作步骤</strong>。以下先摆官方原话,再说清楚缺口在哪、目前能做的规避手段是什么——不把推测包装成官方结论。</div>
-<ul>
-  <li><strong>官方原话(乐观的一面)</strong>:「可分支合并——设计跟着功能分支走,一起合并、一起回滚」(Design as Code);「没有实时协作:目前通过 Git 协作——分支并行、pull → 编辑 → commit → push → PR」(Troubleshooting)。</li>
-  <li><strong>官方原话(矛盾的一面)</strong>:「官方明确:不要手动编辑 .pen,走编辑器或 MCP 工具」(见下方<a href="#pitfalls">避坑清单</a>)。</li>
-  <li><strong>缺口</strong>:.pen 是单棵 JSON 对象树,一旦两个分支都改了<strong>同一个 <code>id</code></strong> 的节点,Git 的三方合并会在 JSON 文本中间插入 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>/<code>=======</code>/<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 冲突标记——这和代码冲突的形态完全一样,但解决它需要手工编辑 JSON 文本,而这恰恰是官方明确劝阻的操作。截至本文核对(2026-07-28),<code>docs.pencil.dev</code> 与 Jerad Bitner、Tao An、Xinran Ma 等三篇被本站引用的社区文章均未提及这个场景的处理办法。</li>
-</ul>
-<p>在没有官方指引的情况下,以下是<strong>本文作者基于上述两条已发布规则反推出的可行规避思路,不是官方教程</strong>:</p>
-<ol class="steps">
-  <li><strong>优先靠流程规避,而不是靠合并技术解决</strong>:Troubleshooting 页给的协作方式本质是「分支并行 + PR 评审」,没有说「放心并发改同一文件」。同一个 Frame/页面同一时间只给一个人改,是目前唯一被官方认可的路径。</li>
-  <li><strong>用 <code>imports</code> 拆分文件,缩小冲突面</strong>:.pen 格式支持文档级 <code>imports</code> 字段(键为别名、值为相对路径,见 <a href="pencil-docs-zh.html#pen-format" target="_blank">.pen 文件格式</a>),可以把大设计拆成多个按页面/组件划分的 .pen 文件、在根文件里 import——和代码里拆模块减少合并冲突是同一个思路,只是官方文档没有把这一点明确写成「防冲突手段」,这是本文的推断用法。</li>
-  <li><strong>真出现冲突标记,别手改 JSON,改「二选一 + 重做」</strong>:<code>git checkout --ours</code>/<code>--theirs</code> 整体选一侧,再让对方回到编辑器/MCP 工具里把自己那部分改动重新做一遍——这样冲突解决过程始终没有绕开「只用编辑器或 MCP 工具改 .pen」这条官方红线,代价是重做一遍改动。</li>
-</ol>
-
-<h4>3. 变量双向同步跑完,两边各自长什么样</h4>
+<p>在 Git 中管理本地 .pen 文件时，先约定由谁负责每个画板。遇到合并冲突时，把双方原稿分别保存到可恢复的位置。用编辑器对照变化，再把双方需要的对象整合到一个副本。打开合并结果，核对组件引用、变量和导出图后再提交。</p>
+<h4>把 CSS 变量映射到设计稿</h4>
 <p>「Create pen.dev variables from my globals.css」执行前后,CSS 和 pen.dev 变量面板的对应关系(命名规则依据官方 <a href="pencil-docs-zh.html#variables" target="_blank">Variables</a> 与 <a href="pencil-docs-zh.html#pen-format" target="_blank">.pen 文件格式</a>两篇文档描述整理,<strong>非真实截图</strong>——官方文档也没有给出这条命令的实际运行截图):</p>
 <table class="tbl">
   <tr><th>globals.css(同步前)</th><th>pen.dev 变量面板(同步后)</th><th>类型</th></tr>
@@ -437,7 +407,7 @@ index 8a1f3c2..44e9b7a 100644
 <section id="prompts">
 <div class="sec-tag">实战 03</div>
 <h2>实战提示词范例集</h2>
-<p>以下范例来自社区实测与官方文档,可直接改造使用。经验规律:<strong>「页面类型 + 内容清单 + 配色气质」三要素</strong>的提示词,一次成型率最高。</p>
+<p>以下范例来自社区实测与官方文档,可直接改造使用。经验规律:<strong>「页面类型 + 内容清单 + 配色气质」三要素</strong>的提示词,便于先定范围，再做局部调整。</p>
 
 <h3 data-reveal>整页生成(三要素模板)</h3>
 <div class="prompt-box"><div class="pt">模板</div><code>设计一个〔页面类型/目标用户〕
@@ -545,8 +515,8 @@ Create 5 variations of this button component</code></div>
 <ol>
   <li>画布上<strong>目视检查</strong>;</li>
   <li>图层面板<strong>核对结构</strong>;</li>
-  <li>让 AI 调 <code>get_screenshot</code> <strong>截图自检</strong>复杂布局;</li>
-  <li>用 <code>get_app_state</code>(旧版工具名 <code>snapshot_layout</code>)排查<strong>重叠与错位</strong>。</li>
+  <li>通过当前可用的画布工具 <strong>截图自检</strong>复杂布局;</li>
+  <li>先用 <code>get_app_state</code> 核对目标文档，再结合截图排查<strong>重叠与错位</strong>。</li>
 </ol>
 <p class="src">来源:<a href="https://docs.pencil.dev/getting-started/ai-integration" target="_blank">官方 AI Integration / Best Practices</a> · <a href="https://atalupadhyay.wordpress.com/2026/02/25/pencil-dev-claude-code-workflow-from-design-to-production-code-in-minutes/" target="_blank">Pencil.dev + Claude Code Workflow</a> · <a href="https://dev.to/galian/claude-code-workflow-best-practices-that-ship-code-na" target="_blank">DEV: Claude Code Workflow Best Practices</a></p>
 </section>
@@ -557,98 +527,8 @@ Create 5 variations of this button component</code></div>
 <div class="sec-tag">进阶 06</div>
 <h2>高级玩法</h2>
 
-<h3 data-reveal>pen.dev CLI:无头设计与批量生产</h3>
-<div class="callout note"><b class="t">2026-07-28 编者注</b>官方 CLI 已从 <code>pencil</code> 更名为 <code>pen</code>(npm 包 <code>@pen.dev/cli</code>,环境变量 <code>PENCIL_CLI_KEY</code> → <code>PEN_CLI_KEY</code>),下面已按新版更新。CLI 与桌面应用共用同一编辑引擎,却完全不需要 GUI——这让「设计」变成可脚本化的构建步骤:</div>
-<pre><code><span class="c"># 一句话生成设计文件</span>
-pen --out login.pen --prompt "Create a modern login page with email, password, social login"
-
-<span class="c"># 修改既有设计并导出 2 倍图</span>
-pen --in dashboard.pen --out dashboard-v2.pen --prompt "Add a sidebar navigation"
-pen --in design.pen --export hero.png --export-scale 2
-
-<span class="c"># 批量任务(每个任务独立编辑器实例,顺序执行)</span>
-pen --tasks batch.json
-
-<span class="c"># 简单任务换便宜模型,控制成本</span>
-pen --out simple.pen --model claude-haiku-4-5 --prompt "Create a simple 404 page"</code></pre>
-
-<h3 data-reveal>接入 CI/CD</h3>
-<p>在组织设置的 Developer Keys 里创建 CLI Key,流水线中即可自动跑设计任务:</p>
-<pre><code>export PEN_CLI_KEY=pen_cli_...
-export ANTHROPIC_API_KEY=sk-ant-...
-pen --out onboarding.pen --prompt "Create a 3-step onboarding flow"</code></pre>
-<p>配合 <code>pen interactive</code> 交互 shell,还能在脚本里直接调 MCP 工具做精细操作(<code>execute</code> 建节点 → <code>get_screenshot</code> 出图 → <code>save()</code> 落盘;旧版工具名是 <code>batch_design</code>)。</p>
-
-<h4>CI 里跑设计,到底解决什么问题</h4>
-<p>不是「让 AI 在流水线里自动画设计」这种花活——最有说服力的用途是<strong>补上 <a href="#workflows">Workflow D 深挖</a>里提到的那个缺口:.pen 的文本 diff 能看出「改了什么节点」,但看不出「改完长什么样、好不好看」</strong>。让 CI 在每个改动 .pen 文件的 PR 里自动渲染一版截图,评审者不用装 pen.dev、不用切出 IDE,PR 页面里直接肉眼判断这版改动是否可接受——这是「设计变更能像代码一样被 review」这句话里,文本 diff 单独做不到、必须靠出图来补的那一半。</p>
-
-<div class="callout warn"><b class="t">下面这份 workflow 是本文作者按官方文档已核实的 CLI 参数(见<a href="pencil-docs-zh.html#pencil-cli" target="_blank">《pen.dev 文档中文版 · CLI》</a>)手工搭的示意流水线,不是官方发布的模板,用前请按自己仓库的实际情况调整。</b>PR 评论里贴的是「本次运行的 Artifacts 链接」而不是内联图片——GitHub Actions 的 Artifact 本身不提供公开直链,要做到评论里直接嵌图,还需要额外接一个图床/对象存储步骤,这里没有替你验证过那一步,所以没有写进示例。</div>
-
-<pre><code><span class="c"># .github/workflows/design.yml</span>
-name: pen.dev 设计预览
-
-on:
-  pull_request:
-    paths:
-      - '**/*.pen'
-
-jobs:
-  design-preview:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - name: 检出代码(需要能 diff 出改动的 .pen 文件)
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-<span class="c">      # CLI 要求 Node.js 18+,见官方 Installation</span>
-      - name: 安装 Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: 安装 pen.dev CLI
-        run: npm install -g @pen.dev/cli
-
-      - name: 导出本次 PR 改动的 .pen 文件为 PNG
-        env:
-          PEN_CLI_KEY: ${{ secrets.PEN_CLI_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          mkdir -p design-previews
-          git fetch origin "${{ github.base_ref }}"
-          for f in $(git diff --name-only "origin/${{ github.base_ref }}"...HEAD -- '*.pen'); do
-            [ -f "$f" ] || continue
-            name=$(echo "$f" | tr '/' '_' | sed 's/\.pen$//')
-            pen --in "$f" --export "design-previews/${name}.png" --export-scale 2
-          done
-
-      - name: 上传设计预览 artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: design-previews
-          path: design-previews/
-          if-no-files-found: ignore
-
-      - name: 在 PR 里留言,附本次运行的预览链接
-        if: always()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: `本次 PR 改动的 .pen 设计已渲染,预览图见[本次 workflow 运行的 Artifacts](${runUrl})。`
-            });</code></pre>
-<p>要点对照官方参数:<code>pen --in &lt;path&gt; --export &lt;path&gt;</code> 不加 <code>--out</code> 也合法(<code>--out</code> 仅在不使用 <code>--export</code> 时必填);<code>--export-scale 2</code> 出 2 倍图便于在小屏幕上看清细节;<code>PEN_CLI_KEY</code> 走 CI Key 而不是交互登录,<strong>优先于</strong>本机已存的会话令牌,这也是它能在无人值守的 runner 上工作的原因。</p>
-
-<h3 data-reveal>Script 节点:数据驱动的设计</h3>
+<h3>用 CLI 生成预览，避免误写原稿</h3><p>在已安装并认证的 CLI 中，分别导出原稿与修改稿，两次使用相同的页面、比例和字体。<a href="pencil-docs-zh.html#pencil-cli">安装、认证与参数速查</a></p><pre><code>pen --in design.pen --export before.png --export-scale 2
+pen --in review.pen --export after.png --export-scale 2</code></pre><h3>接入 CI 前先核对三件事</h3><ol><li>确认运行环境有 Node.js 22.19 或更高版本，依赖和字体与生成基准图时一致。</li><li>为每个变更文件指定独立输出目录，并确保旧图和新图使用同一目标页面。检查导出状态码，确认成品不是空白页面。</li><li>将预览和差异记录交给负责人复核。只有已接受的变化才更新基准图。设计文件中的字号、文案和交互变化分别记录。</li></ol><p class="src"><a href="https://docs.pencil.dev/for-developers/pen-cli" target="_blank" rel="noopener">pen.dev CLI</a> · 2026-12-15</p><h3 data-reveal>Script 节点:数据驱动的设计</h3>
 <p>对图表、网格、纹样这类「手搭很痛苦」的结构,用 Script 节点让代码生成图层:声明 <code>@input</code> 参数即可在属性面板获得可视化旋钮;把输入绑到变量(如 <code>$primary</code>)还能自动响应主题切换。官方示例仓库 <a href="https://github.com/highagency/pencil-scripts" target="_blank">highagency/pencil-scripts</a> 提供现成的图表/网格/纹样脚本。</p>
 <div class="prompt-box"><div class="pt">让 AI 直接写脚本</div><code>Create a script that renders a horizontal bar chart with 5 bars.
 Add inputs for the bar color, gap between bars, and an array of values.</code></div>

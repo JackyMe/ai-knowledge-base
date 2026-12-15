@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Updated from official documentation on 2026-10-20. This localized digest covers the current essentials; the Chinese edition contains the detailed commentary.">
+<meta name="description" content="Concise English edition · Updated December 15, 2026. The original reference material is a snapshot from October 20, 2026.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Claude Code guide">
-<meta property="og:description" content="Updated from official documentation on 2026-10-20. This localized digest covers the current essentials; the Chinese edition contains the detailed commentary.">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/claude-code-guide.en.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:description" content="Concise English edition · Updated December 15, 2026. The original reference material is a snapshot from October 20, 2026.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/claude-code-guide.en.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Claude Code guide · AI 知识库</title>
+<title>Claude Code guide · AI Knowledge Base</title>
 <style>
 :root{
   --accent:#0d9373; --accent-2:#34d399; --accent-soft:#e7f7f1;
@@ -174,140 +174,288 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 <link rel="stylesheet" href="../assets/css/reading.css">
 <style>.tbl td:first-child code{overflow-wrap:anywhere}.tbl{table-layout:auto}details{margin:14px 0}summary{cursor:pointer;font-weight:650}h3[id]{scroll-margin-top:84px}.ref-search{width:100%;padding:12px;border:1px solid var(--border-2);border-radius:8px;background:var(--bg);color:var(--text)}.ref-count{color:var(--text-2);font-size:13px}.schema-index{max-height:520px;overflow:auto}.schema-index td{font-size:12px}</style><link rel="stylesheet" href="../assets/css/guide-reading.css">
 </head>
-<body><header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="logo"><span class="mark">AI</span>Claude Code guide</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn">JA</button><button type="button" data-lang="ko" class="lang-btn">KO</button></div><a href="../index.en.html">◂ Library</a><span>Checked 2026-10-20</span></div></header>
-<div class="progress" id="prog"></div><nav class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="Filter chapters…" aria-label="Filter chapters…"></div><div class="nav-group"><div class="gt">Getting started</div><a href="#mental-model"><span class="no">01</span>Context, tools and execution location</a><a href="#golden-rules"><span class="no">02</span>Five working principles</a><a href="#whats-new"><span class="no">03</span>Recent changes and version boundaries</a><a href="#setup"><span class="no">04</span>Install and verify</a><a href="#commands"><span class="no">05</span>Command reference</a><a href="#shortcuts"><span class="no">06</span>Input and shortcuts</a></div><div class="nav-group"><div class="gt">Extensions and practice</div><a href="#extensions"><span class="no">07</span>Choose extensions by need</a><a href="#skills-hooks"><span class="no">08</span>Skills, hooks, MCP and subagents</a><a href="#subscription-quotas"><span class="no">09</span>Usage, costs and context</a><a href="#vision-artifacts-guide"><span class="no">10</span>Images, artifacts and computer use</a><a href="#playbook"><span class="no">11</span>Eight engineering scenarios</a></div><div class="nav-group"><div class="gt">Configuration and safety</div><a href="#context"><span class="no">12</span>Context and memory</a><a href="#permissions"><span class="no">13</span>Permissions, rules and sandbox</a><a href="#config-auth"><span class="no">14</span>Settings and authentication</a><a href="#ecosystem"><span class="no">15</span>Working with Codex and other tools</a></div><div class="nav-group"><div class="gt">Troubleshooting and reference</div><a href="#pitfalls"><span class="no">16</span>Common pitfalls</a><a href="#templates"><span class="no">17</span>A reusable task brief</a><a href="#hidden-config"><span class="no">18</span>Local diagnostics</a><a href="#resources"><span class="no">19</span>Sources and verification scope</a></div></nav>
-<main class="main"><div class="wrap"><div class="hero" id="top"><p class="translation-status" role="note">Historical edition (reviewed 2026-10-20). The Chinese courses were rebuilt on 2026-10-23; this translation has not yet been updated.</p><div class="badge">Official-source review · local examples · 2026-10-20</div><h1>Claude Code guide</h1><p class="lead">Updated from official documentation on 2026-10-20. This localized digest covers the current essentials; the Chinese edition contains the detailed commentary.</p>
-</div><section id="mental-model"><div class="sec-tag">01 / 19</div><h2>Context, tools and execution location</h2>
+<body><header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button><div class="logo"><span class="mark">AI</span>Claude Code guide</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn">JA</button><button type="button" data-lang="ko" class="lang-btn">KO</button></div><a href="../index.en.html">◂ Library</a><span>Updated 2026-12-15</span></div></header>
+<div class="progress" id="prog"></div><nav class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="Filter chapters…" aria-label="Filter chapters…"></div><div class="nav-group"><div class="gt">Getting started</div><a href="#mental-model"><span class="no">01</span><span>Context, tools and execution location</span></a><a href="#learning-paths"><span class="no">02</span><span>Choose your starting point</span></a><a href="#golden-rules"><span class="no">03</span><span>Five working principles</span></a><a href="#whats-new"><span class="no">04</span><span>Recent changes and version boundaries</span></a><a href="#setup"><span class="no">05</span><span>Install and verify</span></a><a href="#first-task"><span class="no">06</span><span>Build a small reading list</span></a><a href="#commands"><span class="no">07</span><span>Command reference</span></a><a href="#shortcuts"><span class="no">08</span><span>Input and shortcuts</span></a></div><div class="nav-group"><div class="gt">Workflows and practice</div><a href="#official-practice"><span class="no">09</span><span>Write a task with a testable outcome</span></a><a href="#community-practice"><span class="no">10</span><span>Reduce rework with a second pass</span></a><a href="#safe-change-workflow"><span class="no">11</span><span>Change an existing project safely</span></a><a href="#scratchpad-workflow"><span class="no">12</span><span>Resume a task with a short work log</span></a><a href="#extensions"><span class="no">13</span><span>Choose extensions by need</span></a><a href="#skills-hooks"><span class="no">14</span><span>Skills, hooks, MCP and subagents</span></a><a href="#skill-engineering"><span class="no">15</span><span>Create and evaluate a reusable review skill</span></a><a href="#subscription-quotas"><span class="no">16</span><span>Usage, costs and context</span></a><a href="#model-cost"><span class="no">17</span><span>Compare models on a real workload</span></a><a href="#vision-artifacts-guide"><span class="no">18</span><span>Images, artifacts and computer use</span></a><a href="#playbook"><span class="no">19</span><span>Eight engineering scenarios</span></a><a href="#bug-workflow"><span class="no">20</span><span>Trace a bug from a reproducible example</span></a><a href="#feature-workflow"><span class="no">21</span><span>Add a feature without expanding its scope</span></a><a href="#existing-code-lab"><span class="no">22</span><span>Lab: add a discount without breaking callers</span></a><a href="#design-workflow"><span class="no">23</span><span>Turn a Figma frame into a working page</span></a><a href="#pencil-workflow"><span class="no">24</span><span>Connect pen.dev and check a design change</span></a><a href="#tool-stack"><span class="no">25</span><span>Combine Git, the terminal and browser checks</span></a></div><div class="nav-group"><div class="gt">Configuration and accounts</div><a href="#context"><span class="no">26</span><span>Context and memory</span></a><a href="#project-rules"><span class="no">27</span><span>CLAUDE.md for recurring project conventions</span></a><a href="#claude-memory"><span class="no">28</span><span>Decide where instructions belong</span></a><a href="#permissions"><span class="no">29</span><span>Permissions, rules and sandbox</span></a><a href="#config-auth"><span class="no">30</span><span>Settings and authentication</span></a><a href="#config-examples"><span class="no">31</span><span>A reversible settings exercise</span></a><a href="#settings-lab"><span class="no">32</span><span>Test settings precedence and recovery</span></a><a href="#account-switch"><span class="no">33</span><span>Switch accounts and check the billing route</span></a><a href="#third-party-models"><span class="no">34</span><span>Try DeepSeek, Kimi or OpenRouter</span></a><a href="#ecosystem"><span class="no">35</span><span>Working with Codex and other tools</span></a></div><div class="nav-group"><div class="gt">Troubleshooting and reference</div><a href="#troubleshooting"><span class="no">36</span><span>Diagnose a failure by its symptoms</span></a><a href="#config-debug"><span class="no">37</span><span>Find the setting that actually changed</span></a><a href="#pitfalls"><span class="no">38</span><span>Common pitfalls</span></a><a href="#claude-recovery"><span class="no">39</span><span>Plan, resume or roll back a change</span></a><a href="#automation"><span class="no">40</span><span>Run one job before starting a batch</span></a><a href="#team-quality"><span class="no">41</span><span>Measure a workflow before expanding it</span></a><a href="#templates"><span class="no">42</span><span>A reusable task brief</span></a><a href="#hidden-config"><span class="no">43</span><span>Local diagnostics</span></a><a href="#resources"><span class="no">44</span><span>Sources and verification scope</span></a></div></nav>
+<main class="main"><div class="wrap"><div class="hero" id="top"><p class="translation-status" role="note">Concise English edition · Updated December 15, 2026. The original reference material is a snapshot from October 20, 2026.</p><div class="badge">Practical guide</div><h1>Claude Code guide</h1><p class="lead">Build a small page, work through a downloadable code exercise and learn how to troubleshoot your setup.</p>
+</div><section id="mental-model"><div class="sec-tag">01 / 44</div><h2>Context, tools and execution location</h2>
 
 <p>Claude Code combines a model, context and tools. CLI, IDE, desktop and cloud do not necessarily read the same environment or authentication backend. Confirm where code and tools execute.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="golden-rules"><div class="sec-tag">02 / 19</div><h2>Five working principles</h2>
+<section id="learning-paths"><div class="sec-tag">02 / 44</div><h2>Choose your starting point</h2>
+<ul><li>First time here? <a href="#setup">Sign in</a>, then <a href="#first-task">build a reading list</a>.</li><li>Maintaining an existing application? Try the <a href="#existing-code-lab">downloadable exercise</a>.</li><li>Changing how Claude connects? Read <a href="#account-switch">accounts</a> and <a href="#third-party-models">providers</a>.</li><li>Leading a team? Start with <a href="#team-quality">a measured pilot</a>.</li></ul>
+<p><strong>Check your result.</strong> Choose one task and describe the concrete result you expect to review.</p></section>
+
+<section id="golden-rules"><div class="sec-tag">03 / 44</div><h2>Five working principles</h2>
 
 <p>Give the goal, scope, evidence and acceptance criteria. Plan when there is a material design choice. Keep changes focused, verify the current result and report uncertainty. Authorization to implement does not automatically include publishing.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="whats-new"><div class="sec-tag">03 / 19</div><h2>Recent changes and version boundaries</h2>
+<section id="whats-new"><div class="sec-tag">04 / 44</div><h2>Recent changes and version boundaries</h2><p>2026-12-15 · Claude Code 2.1.347 improves 403 diagnostics. Check the account, organization and gateway policy before signing in again. Prompts for resuming a conversation under a different identity are rolling out in VS Code and background sessions.</p><p class="src"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347">Release notes</a> · <a href="toolchain-changelog.en.html#breaking">Check version and client</a></p></section>
 
-<p>Official release notes checked show 2.1.304 on October 19, 2026; the local installation was 2.1.283 and was not upgraded. Newer features such as allowedProviders must not be assumed available locally.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">Official reference</a></p>
-
-</section>
-
-<section id="setup"><div class="sec-tag">04 / 19</div><h2>Install and verify</h2>
+<section id="setup"><div class="sec-tag">05 / 44</div><h2>Install and verify</h2>
 
 <p>Use the official channel for your platform. Native installations and Homebrew have different update mechanisms and release channels. Check version and help, then use /status after sign-in. Native Windows and WSL have different tool and sandbox support.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="commands"><div class="sec-tag">05 / 19</div><h2>Command reference</h2>
+<section id="first-task"><div class="sec-tag">06 / 44</div><h2>Build a small reading list</h2>
+<p>Start in an empty folder. In the assistant, paste the request below. A single file keeps the first review small, and the result can run without a build system.</p><pre><code>Create reading-list.html with a title field and an Add button.
+Let me mark an item as read and remove it. Show a useful empty state.
+Keep the list in browser storage. Render every title as plain text.
+Use only HTML, CSS and JavaScript. Keep the buttons usable at 360px.
+Test adding, refreshing, toggling and deleting. Flag any check you cannot run.</code></pre><p>Open the page. Try spaces only, two copies of the same title and the literal string <code>&lt;b&gt;Title&lt;/b&gt;</code>. If storage is restricted for local files, serve the folder through the project’s local web server and repeat.</p>
+<p><strong>Check your result.</strong> A blank entry is rejected, the text stays literal and removing one duplicate leaves the other intact after a refresh.</p></section>
+
+<section id="commands"><div class="sec-tag">07 / 44</div><h2>Command reference</h2>
 
 <p>claude -p runs noninteractively; JSON and stream-json are different formats. Check --help for schema, budget and permission flags. Use auth status, mcp list and doctor for their separate purposes. /status lists loaded setting sources, not each key winner.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="shortcuts"><div class="sec-tag">06 / 19</div><h2>Input and shortcuts</h2>
+<section id="shortcuts"><div class="sec-tag">08 / 44</div><h2>Input and shortcuts</h2>
 
 <p>Esc interrupts generation; Ctrl+O expands the transcript. Mode switching and multiline keys depend on the terminal and current configuration. Use the official interactive reference and inspect host shortcut conflicts.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="extensions"><div class="sec-tag">07 / 19</div><h2>Choose extensions by need</h2>
+<section id="official-practice"><div class="sec-tag">09 / 44</div><h2>Write a task with a testable outcome</h2>
+<p>Give the agent a user action, an example input, what must stay compatible and a way to check the change. For an ambiguous feature, ask it to inspect the existing implementation before proposing a design.</p><pre><code>Search currently matches titles only. Match summaries too.
+Keep title matches first and preserve filters, keyboard controls and URLs.
+Use one title match, one summary-only match and one absent term.
+Report the checks that ran, the outcome and the files that changed.</code></pre>
+<p><strong>Check your result.</strong> Each requirement has a corresponding observation. Ask for the missing check if the report only lists edits.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">Official best practices</a></p></section>
+
+<section id="community-practice"><div class="sec-tag">10 / 44</div><h2>Reduce rework with a second pass</h2>
+<p>Try a small experiment on the next change. Ask the implementer for a short handoff, then give a fresh conversation the original request and the actual diff. Keep the review focused on a user-visible regression.</p><pre><code>Review the current diff against the original request.
+For each concern, provide a file location and an input that demonstrates it.
+List gaps in test coverage separately. Leave the files unchanged.</code></pre><p>Record how many issues you could reproduce and how much review time this added. Keep this pass for changes where it catches errors that your existing checks miss.</p>
+<p><strong>Check your result.</strong> Run one suggested counterexample yourself before accepting a finding.</p><p class="src"><a href="https://github.com/shanraisshan/claude-code-best-practice">Practitioner notes</a></p></section>
+
+<section id="safe-change-workflow"><div class="sec-tag">11 / 44</div><h2>Change an existing project safely</h2>
+<ol><li>Locate the user action, the code that handles it and its callers.</li><li>Run a relevant baseline check. Record any existing failure.</li><li>Write one example that should change and one that should remain compatible.</li><li>Change the smallest complete behavior, rerun both examples and inspect the diff.</li></ol><p>For example, adding summary search should still rank a matching title first. Keep a query that depends on the previous ordering.</p>
+<p><strong>Check your result.</strong> You can explain why the change belongs in the chosen layer and which old behavior the regression check protects.</p><p class="src"><a href="https://code.claude.com/docs/en/best-practices">Working with existing code</a></p></section>
+
+<section id="scratchpad-workflow"><div class="sec-tag">12 / 44</div><h2>Resume a task with a short work log</h2>
+<p>Use an ordinary file such as TASK.md for the current goal, decisions and next action. Ask Claude to read it explicitly in the next session.</p><pre><code>Goal: add an optional discount. Keep old calls compatible.
+Scope: totals.py and the task log. Keep test expectations intact.
+Decision: round once after applying the discount.
+Evidence: record the command, result and code revision here.
+Next: rerun the original and discount tests on the current files.</code></pre><p>Before resuming, compare each claim in the log with the current diff. Mark earlier test results stale if the relevant code changed afterward.</p>
+<p><strong>Check your result.</strong> A new session can pick up the next action without redoing the entire investigation.</p><p class="src"><a href="https://code.claude.com/docs/en/memory">Memory and instructions</a></p></section>
+
+<section id="extensions"><div class="sec-tag">13 / 44</div><h2>Choose extensions by need</h2>
 
 <p>Use CLAUDE.md for standing guidance, skills for reusable workflows, MCP for external tools, subagents for independent context, hooks for events and plugins for distribution. Validate the source and required permissions.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="skills-hooks"><div class="sec-tag">08 / 19</div><h2>Skills, hooks, MCP and subagents</h2>
+<section id="skills-hooks"><div class="sec-tag">14 / 44</div><h2>Skills, hooks, MCP and subagents</h2>
 
 <p>Check skill frontmatter and paths, hook matchers and failure behavior, MCP transport and OAuth, and each agent role model and tools. Shared .mcp.json and personal MCP settings have distinct scopes. Do not copy old nesting or quota numbers.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="subscription-quotas"><div class="sec-tag">09 / 19</div><h2>Usage, costs and context</h2>
+<section id="skill-engineering"><div class="sec-tag">15 / 44</div><h2>Create and evaluate a reusable review skill</h2>
+<p>Place this sample in <code>.claude/skills/change-audit/SKILL.md</code> in a practice repository. It defines a manually invoked review workflow.</p><pre><code>---
+name: change-audit
+description: Compare the current diff with the request and test evidence.
+disable-model-invocation: true
+---
+Review only. Report the requirement, file location and impact of each finding.
+Flag checks that ran before the latest relevant edit.
+Keep unverified concerns separate. Leave the working tree untouched.</code></pre><p>Invoke <code>/change-audit</code>. Compare its output on a clean change, an unrelated edit and a change that cites stale test results. The instructions describe behavior. Tool permissions are configured separately.</p>
+<p><strong>Check your result.</strong> The review catches the last two cases without inventing a problem in the first.</p><p class="src"><a href="https://code.claude.com/docs/en/skills">Skill reference</a></p></section>
+
+<section id="subscription-quotas"><div class="sec-tag">16 / 44</div><h2>Usage, costs and context</h2>
 
 <p>Consult /usage and /context for different measurements. Subscription plans do not make Console or cloud-provider calls free. /compact does not refund usage. Background execution and parallel agents may add costs.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="vision-artifacts-guide"><div class="sec-tag">10 / 19</div><h2>Images, artifacts and computer use</h2>
+<section id="model-cost"><div class="sec-tag">17 / 44</div><h2>Compare models on a real workload</h2>
+<p>Inspect <code>/model</code> for available options. Start with a representative coding request on Opus 5.5 when available. Compare Sonnet for routine edits or Haiku for repeated extraction. For a difficult cross-module problem, compare the strongest option your organization allows.</p><p>Keep the same source files and test criteria. Record the selected model, effort, time spent correcting outputs and the usage shown by your provider.</p>
+<p><strong>Check your result.</strong> Choose by the total cost of an accepted result. Use <code>/context</code> for conversation capacity and <code>/usage</code> for account consumption.</p><p class="src"><a href="https://code.claude.com/docs/en/model-config">Model selection</a></p></section>
+
+<section id="vision-artifacts-guide"><div class="sec-tag">18 / 44</div><h2>Images, artifacts and computer use</h2>
 
 <p>Claude web artifacts and computer-use capabilities are not synonymous with the terminal toolset. Confirm the tools, account and execution machine, then verify the requested file format and interactions.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="playbook"><div class="sec-tag">11 / 19</div><h2>Eight engineering scenarios</h2>
+<section id="playbook"><div class="sec-tag">19 / 44</div><h2>Eight engineering scenarios</h2>
 
 <p>Repository exploration, incident analysis, bug fixes, features, refactoring, review, documentation and CI require different evidence. Link findings to active sources and choose validation that proves the outcome.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="context"><div class="sec-tag">12 / 19</div><h2>Context and memory</h2>
+<section id="bug-workflow"><div class="sec-tag">20 / 44</div><h2>Trace a bug from a reproducible example</h2>
+<p>Suppose a title loses its read status on refresh. Identify the first point where the observed behavior diverges from the expected one. Check the click handler, the value saved and the state rebuilt on page load.</p><pre><code>Reproduce with two books with the same title. Mark only the second as read.
+Reload and compare the two entries. Find the first incorrect state.
+Make the smallest fix that preserves existing lists, then rerun this case
+and a list with distinct titles. Explain the cause using the changed lines.</code></pre>
+<p><strong>Check your result.</strong> Both tests pass after a reload. If the failure could not be reproduced, record the browser and original input before claiming a cause.</p></section>
+
+<section id="feature-workflow"><div class="sec-tag">21 / 44</div><h2>Add a feature without expanding its scope</h2>
+<p>For a local favorites feature, define how entries are identified, how long they should last and what the user sees when storage is unavailable. Reuse an existing button and storage helper if the project has them.</p><pre><code>Add local favorites. Use stable article IDs and support keyboard operation.
+Handle add, remove, reload, an empty list and storage failure.
+Keep the existing account flow and URLs. Report what happens in a second browser.</code></pre>
+<p><strong>Check your result.</strong> Reload after both adding and removing a favorite. Try unavailable storage. The interface explains any loss of persistence.</p></section>
+
+<section id="existing-code-lab"><div class="sec-tag">22 / 44</div><h2>Lab: add a discount without breaking callers</h2>
+<p><a href="../assets/downloads/claude-safe-change.zip" download>Download the practice project</a>. Extract it and open the directory containing <code>totals.py</code>. Python 3.8 or later is sufficient. The included task notes are in Chinese. The steps below cover the full exercise in English.</p><h3>Establish the baseline</h3><pre><code>python3 -m unittest test_totals -v
+python3 -m unittest acceptance_discount -v</code></pre><p>The original three tests should pass. The new checks should fail because the discount parameter is missing.</p><h3>Give Claude the task</h3><pre><code>Add a keyword-only discount_percent to total, defaulting to zero.
+Reject nonfinite discounts and values outside 0–100 with ValueError.
+Use Decimal. Apply the discount to the sum, then round once to cents,
+using ROUND_HALF_UP. Change only totals.py and record progress in TASK.md.
+Keep the original tests intact and run both suites.</code></pre><h3>Verify the final files</h3><pre><code>python3 -m unittest test_totals acceptance_discount -v</code></pre>
+<p><strong>Check your result.</strong> Seven tests should pass. Two 0.05 items with a 10% discount must total 0.09. Inspect the diff and confirm the expectations still match the starter files.</p></section>
+
+<section id="design-workflow"><div class="sec-tag">23 / 44</div><h2>Turn a Figma frame into a working page</h2>
+<p>Use the Figma plugin if available, or add the remote server from your terminal. Choose one route and sign in when prompted.</p><pre><code>claude mcp add --transport http figma https://mcp.figma.com/mcp</code></pre><p>Open <code>/mcp</code>, select Figma and choose Authenticate.</p><p>Share one exact frame link. Have the agent identify the frame, map its variables to the project’s existing components and compare a screenshot against the original at the same width. Specify missing loading, empty and error states before expanding the page.</p>
+<p><strong>Check your result.</strong> Test a long label, keyboard focus and a narrow screen. Compare behavior as well as spacing.</p><p class="src"><a href="https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/">Figma connection instructions</a></p></section>
+
+<section id="pencil-workflow"><div class="sec-tag">24 / 44</div><h2>Connect pen.dev and check a design change</h2>
+<p>Open a practice <code>.pen</code> document in the desktop app or IDE extension. Enable Claude Code CLI in Settings → MCP, restart the coding client and look for <code>pencil</code> in its MCP list. For a model running inside the design app, choose the provider in Settings → Agents.</p><pre><code>Identify the active file, frame and selected control before editing.
+In the practice copy, change only the selected button label to “View details”.
+Check the width, label clipping and alignment against its neighboring controls.</code></pre>
+<p><strong>Check your result.</strong> Save and reopen the practice copy. Check the target button and confirm that other instances still show their original labels.</p><p class="src"><a href="https://docs.pencil.dev/getting-started/installation">Installation</a> · <a href="https://docs.pencil.dev/getting-started/ai-integration">AI integration</a></p></section>
+
+<section id="tool-stack"><div class="sec-tag">25 / 44</div><h2>Combine Git, the terminal and browser checks</h2>
+<ol><li>In the intended working copy, inspect <code>git status --short</code> and identify any work already present.</li><li>Use the project’s documented preview command. Open the actual page in a browser and capture one failing input.</li><li>After editing, review <code>git diff</code>, check new files separately and repeat the same interaction.</li></ol><p>For a report or table, include source, unit and timestamp. When you transfer the result to another tool, verify a sample there as well.</p>
+<p><strong>Check your result.</strong> Your handoff includes the working directory, the input, the output and a repeatable check.</p></section>
+
+<section id="context"><div class="sec-tag">26 / 44</div><h2>Context and memory</h2>
 
 <p>Keep stable team guidance in CLAUDE.md and scoped rules. Auto memory and compressed context can be stale or incomplete. A new session does not reset usage, and resuming an old session can consume context.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="permissions"><div class="sec-tag">13 / 19</div><h2>Permissions, rules and sandbox</h2>
+<section id="project-rules"><div class="sec-tag">27 / 44</div><h2>CLAUDE.md for recurring project conventions</h2>
+<p>Put the rules a new contributor needs in <code>CLAUDE.md</code> at the project root. Use real commands already supported by the repository. The following sample fits this knowledge base.</p><pre><code># Editing this site
+Change learning-guide content in content/learning-guides/.
+Rebuild with python3 scripts/build-learning-guides.py.
+Rebuild search with python3 scripts/build-search-index.py.
+Run python3 scripts/check_static_links.py and inspect the affected page.
+Keep existing chapter IDs and preserve unrelated work.</code></pre><p>Open a new session in the repository and ask which file to edit and how to verify the result. A repeated misunderstanding usually calls for a clearer fact or a more precise scope.</p>
+<p><strong>Check your result.</strong> The answer identifies the editable source and a real verification command. Keep temporary progress in a separate task note.</p><p class="src"><a href="https://code.claude.com/docs/en/memory">Project instructions</a></p></section>
+
+<section id="claude-memory"><div class="sec-tag">28 / 44</div><h2>Decide where instructions belong</h2>
+<ul><li>Keep stable build instructions and project constraints in CLAUDE.md.</li><li>Put directory-specific conventions in scoped rules under <code>.claude/rules/</code>.</li><li>Use a task log for the latest investigation state. Recheck automatic notes against current files when project behavior changes.</li></ul><p>Try opening the repository at its root, then from a specific package. Ask for the applicable test command and its source in each place.</p>
+<p><strong>Check your result.</strong> The answers match the actual project layout. Remove obsolete guidance when commands move.</p><p class="src"><a href="https://code.claude.com/docs/en/memory">How memory works</a></p></section>
+
+<section id="permissions"><div class="sec-tag">29 / 44</div><h2>Permissions, rules and sandbox</h2>
 
 <p>Permission rules and OS isolation are separate layers. Deny rules take priority over allows. Current auto and bypassPermissions defaults cannot be enabled through project or local settings. File-tool rules alone are not a universal secret-access barrier.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="config-auth"><div class="sec-tag">14 / 19</div><h2>Settings and authentication</h2>
+<section id="config-auth"><div class="sec-tag">30 / 44</div><h2>Settings and authentication</h2>
 
 <p>Managed settings precede CLI --settings, local project, shared project and user settings. Environment precedence is decided per key; arrays have exceptions. Authentication includes subscriptions, Console, API credentials, cloud providers and enterprise gateways. Desktop/cloud do not simply inherit CLI helpers.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 <p><a href="codex-guide.en.html#config-auth">config.toml →</a></p>
 
 </section>
 
-<section id="ecosystem"><div class="sec-tag">15 / 19</div><h2>Working with Codex and other tools</h2>
+<section id="config-examples"><div class="sec-tag">31 / 44</div><h2>A reversible settings exercise</h2>
+<p>Try one visible change in <code>.claude/settings.local.json</code> inside a practice project. Preserve the previous file first. Merge this key into its existing JSON object, and keep the local file out of version control.</p><pre><code>{
+  &quot;spinnerTipsEnabled&quot;: false
+}</code></pre><p>This controls tips shown while Claude works. Open a fresh session, inspect the active setting and try a short task. If it appears unchanged, check whether a managed setting overrides it.</p>
+<p><strong>Check your result.</strong> Restore the previous value and confirm the original behavior returns.</p><p class="src"><a href="https://code.claude.com/docs/en/settings">Settings and precedence</a></p></section>
+
+<section id="settings-lab"><div class="sec-tag">32 / 44</div><h2>Test settings precedence and recovery</h2>
+<p>Use a practice project with no managed override for the test key. Set <code>spinnerTipsEnabled</code> to true in the shared project settings and false in the local project settings. Restart and check the effective value. Remove just the local key and confirm the shared value applies.</p><p>Permission arrays can merge across files. For a broken file, check JSON syntax, including quotes, commas and duplicated keys. Restore your last known working copy before adding other options.</p>
+<p><strong>Check your result.</strong> You can identify which file set the effective value and restore both files after the experiment.</p><p class="src"><a href="https://code.claude.com/docs/en/settings">Settings precedence</a></p></section>
+
+<section id="account-switch"><div class="sec-tag">33 / 44</div><h2>Switch accounts and check the billing route</h2>
+<p>Run <code>claude auth status --text</code> in the terminal and <code>/status</code> inside the session. To replace a stored login, use <code>/logout</code>, restart Claude and choose the intended browser account and organization.</p><p>For separate personal and work sign-ins, launch a second user directory from Bash or Zsh.</p><pre><code>CLAUDE_CONFIG_DIR=&quot;$HOME/.claude-work&quot; claude</code></pre><p>Complete the work login there. Starting <code>claude</code> normally returns to the original directory. Project settings and inherited environment variables can still affect routing. Keyless Console sign-ins are stored outside those directories.</p>
+<p><strong>Check your result.</strong> Verify the identity, workspace, authentication method and one read-only request in the intended client.</p><p class="src"><a href="https://code.claude.com/docs/en/authentication">Authentication</a></p></section>
+
+<section id="third-party-models"><div class="sec-tag">34 / 44</div><h2>Try DeepSeek, Kimi or OpenRouter</h2>
+<p>Pick one provider and check that your plan includes the intended model. The following Bash or Zsh exercise assumes your environment already supplies <code>DEEPSEEK_API_KEY</code>. Use an empty practice directory and a temporary subshell.</p><pre><code>(
+  : &quot;${DEEPSEEK_API_KEY:?Set your DeepSeek key first}&quot;
+  export ANTHROPIC_BASE_URL=&quot;https://api.deepseek.com/anthropic&quot;
+  export ANTHROPIC_AUTH_TOKEN=&quot;$DEEPSEEK_API_KEY&quot;
+  export ANTHROPIC_API_KEY=&quot;&quot;
+  export ANTHROPIC_MODEL=&quot;deepseek-flash&quot;
+  claude --model &quot;$ANTHROPIC_MODEL&quot;
+)</code></pre><p>Use <code>/status</code> to check routing. Ask Claude to read two sample rows, total them and explain the arithmetic. Exit the session to discard the subshell overrides.</p><p>For OpenRouter, use <code>https://openrouter.ai/api</code> with its own bearer token and an explicitly empty <code>ANTHROPIC_API_KEY</code>. Kimi Code has different regional endpoints, authentication settings and model tiers. Follow its own setup for your account.</p>
+<p><strong>Check your result.</strong> Check the provider request log, a second turn and an actual tool call. Open a normal session and verify that the original route is back.</p><p class="src"><a href="https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/">DeepSeek</a> · <a href="https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html">Kimi</a> · <a href="https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration">OpenRouter</a></p></section>
+
+<section id="ecosystem"><div class="sec-tag">35 / 44</div><h2>Working with Codex and other tools</h2>
 
 <p>Assign an implementer and a reviewer against the same base. Configuration and hook semantics differ between tools. Preview migration with claude import codex --dry-run, then inspect the proposed changes before applying them.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="pitfalls"><div class="sec-tag">16 / 19</div><h2>Common pitfalls</h2>
+<section id="troubleshooting"><div class="sec-tag">36 / 44</div><h2>Diagnose a failure by its symptoms</h2>
+<p>Record the first error, the product version and where the failing request ran. Reproduce with a small read-only task before changing settings.</p><ul><li><b>401</b> — check the active sign-in method and whether the selected endpoint accepts it.</li><li><b>403</b> — confirm the workspace, provider policy and permission for that model or resource.</li><li><b>429</b> — inspect the response and usage window. Respect the retry interval and reduce concurrency.</li><li><b>A command works only in the terminal</b> — check which executable and environment the editor inherited at startup.</li></ul><p>Continue with <a href="#config-debug">configuration diagnostics</a> if changing projects changes the outcome.</p>
+<p><strong>Check your result.</strong> Repeat the original request in the failing client and record which change resolved it.</p><p class="src"><a href="https://code.claude.com/docs/en/authentication">Authentication</a></p></section>
+
+<section id="config-debug"><div class="sec-tag">37 / 44</div><h2>Find the setting that actually changed</h2>
+<p>Compare two sessions from the same directory, starting one with <code>claude --safe-mode</code>. Use the same prompt and model. This temporarily disables many customizations while retaining authentication and normal permissions. Organization policy can still apply.</p><p>If the problem disappears, isolate one plugin, hook or MCP server at a time. If it persists, check the executable, active model, gateway and inherited environment. Record variable names only.</p>
+<p><strong>Check your result.</strong> A single change explains the difference on the original input. Restore any temporary test settings.</p><p class="src"><a href="https://code.claude.com/docs/en/cli-reference">CLI options</a> · <a href="https://code.claude.com/docs/en/settings">Settings</a></p></section>
+
+<section id="pitfalls"><div class="sec-tag">38 / 44</div><h2>Common pitfalls</h2>
 
 <p>Check version and loaded sources before deleting settings or logging in again. A custom base URL does not choose billing or credentials. Manually created local settings must be ignored by Git. Compression does not promise fixed savings.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="templates"><div class="sec-tag">17 / 19</div><h2>A reusable task brief</h2>
+<section id="claude-recovery"><div class="sec-tag">39 / 44</div><h2>Plan, resume or roll back a change</h2>
+<p>Choose a single command for the situation. Start in plan mode for a design decision, continue the latest conversation in this directory or choose an earlier task by name.</p><pre><code>claude --permission-mode plan
+claude --continue
+claude --resume</code></pre><p>Before using <code>/rewind</code>, inspect the working tree and the files offered for restoration. Preserve changes made independently. External messages, database writes and other side effects may require separate recovery.</p>
+<p><strong>Check your result.</strong> After restoring, inspect the actual files, identify any remaining external effects and rerun a focused check.</p><p class="src"><a href="https://code.claude.com/docs/en/commands">Interactive commands</a></p></section>
+
+<section id="automation"><div class="sec-tag">40 / 44</div><h2>Run one job before starting a batch</h2>
+<p>From a practice repository containing a README, run one non-interactive request with a narrow set of built-in tools. Exclude MCP tools separately.</p><pre><code>claude -p --tools &quot;Read&quot; --disallowedTools &quot;mcp__*&quot; &quot;Read README.md and report the test command or say it is missing.&quot;</code></pre><p>Check the exit status and compare the answer with the file. For a batch, give each input a stable ID and a separate output path. Cap retries and retain completed items if a later one fails.</p>
+<p><strong>Check your result.</strong> Repeat the job with an input that lacks a test command. The output should acknowledge the missing information.</p><p class="src"><a href="https://code.claude.com/docs/en/cli-reference">Non-interactive options</a></p></section>
+
+<section id="team-quality"><div class="sec-tag">41 / 44</div><h2>Measure a workflow before expanding it</h2>
+<p>Choose ten recent tasks with known acceptance criteria. Include typical cases and a few that needed rework. Compare completion time, review time, corrections and actual usage under the same criteria.</p><pre><code>Task and sample input:
+Model, version and enabled tools:
+Acceptance check and result:
+Human review time:
+What was missed or falsely flagged:
+Decision and owner:</code></pre><p>Keep a repeatable failing example for every missed requirement. Evaluate the next revision against the same cases before making it the team default.</p>
+<p><strong>Check your result.</strong> The team can explain when to use the workflow, when to stop and who owns the decision.</p><p class="src"><a href="https://claude.com/resources/articles/claude-code-guide-for-startups">Team practices</a></p></section>
+
+<section id="templates"><div class="sec-tag">42 / 44</div><h2>A reusable task brief</h2>
 
 <p>State the outcome, allowed scope, invariants, evidence and checks. Request a concrete result with validation and limitations. For review-only work, explicitly prohibit edits and supply the comparison baseline.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="hidden-config"><div class="sec-tag">18 / 19</div><h2>Local diagnostics</h2>
+<section id="hidden-config"><div class="sec-tag">43 / 44</div><h2>Local diagnostics</h2>
 
 <p>Use claude --version, --help, auth status, doctor and mcp list. Safe mode, when supported, disables customizations while managed policy still applies. Do not share raw tokens, credential files or full environment values.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 
-<section id="resources"><div class="sec-tag">19 / 19</div><h2>Sources and verification scope</h2>
+<section id="resources"><div class="sec-tag">44 / 44</div><h2>Sources and verification scope</h2>
 
-<p>Checked on 2026-10-20 against official documentation and local help. No personal configuration, login, provider, permission or installed version was changed. Real gateway and account behavior still requires target-environment validation.</p>
-<p class="src">依据：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
+<p>Use the current product documentation for changing command flags and account requirements. For integrations, check both the selected model and a real tool call in the target environment.</p>
+<p class="src"><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Official reference</a></p>
 
 </section>
 </div></main><button class="top-btn" id="topBtn" title="Back to top">↑</button>

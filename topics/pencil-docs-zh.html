@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="覆盖 docs.pencil.dev 全部 16 个页面,含官方视频与配图,每节附原文链接。">
+<meta name="description" content="pen.dev 安装、模型连接、MCP、画布设计、组件、CLI 导出与常见问题。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="pen.dev 文档中文指南 · 基于官方文档整理">
-<meta property="og:description" content="覆盖 docs.pencil.dev 全部 16 个页面,含官方视频与配图,每节附原文链接。">
-<meta property="og:url" content="https://aidoc-zq.netlify.app/topics/pencil-docs-zh.html">
-<meta property="og:image" content="https://aidoc-zq.netlify.app/assets/img/social-preview.png">
+<meta property="og:description" content="pen.dev 安装、模型连接、MCP、画布设计、组件、CLI 导出与常见问题。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/pencil-docs-zh.html">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>pen.dev 文档中文指南 · 基于官方文档整理</title>
 <style>
@@ -172,9 +172,9 @@ figure figcaption a{color:var(--text-3)}
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
     </div>
     <a href="../index.html">◂ 主题中心</a>
-    <span>整理于 2026-07-28</span>
+
     <a href="https://docs.pencil.dev/" target="_blank">官方英文原版 ↗</a>
-      <span>核对至 2026-08-17</span>
+      <span>安装、认证与 CLI · 2026-12-15</span>
 
 
   </div>
@@ -226,11 +226,11 @@ figure figcaption a{color:var(--text-3)}
 <div class="wrap">
 
 <div class="hero" id="home">
-  <div class="badge">⚡ 非官方中文指南 · 覆盖官方文档全部页面</div>
+  <div class="badge">pen.dev · 设计文件与工具连接</div>
   <h1>pen.dev 文档<br><span class="grad">中文完整指南</span></h1>
-  <p class="lead">pen.dev 是一款直接嵌入 IDE 的矢量设计工具:在画布上设计,在代码中落地。本指南基于 docs.pencil.dev 官方文档(更新至 2026-07-27,含品牌更名为 pen.dev 与 CLI/MCP 术语变更)逐页整理为中文,每节均附原文链接,便于对照。</p>
+  <p class="lead">先用桌面应用或扩展打开设计文件。想在画布里用 AI，配置 Agents。想从 Claude Code 或 Codex 操作画布，配置 MCP。批量导出与无界面任务看 CLI。</p>
   <div class="meta">
-    <span>来源 docs.pencil.dev</span><span>官方更新 2026-07-27</span><span>中文整理 2026-07-28</span>
+    <span>桌面应用</span><span>IDE 扩展</span><span>命令行</span>
   </div>
 </div>
 
@@ -238,9 +238,7 @@ figure figcaption a{color:var(--text-3)}
 <h2>什么是 pen.dev?</h2>
 <p class="origin">原文:<a href="https://docs.pencil.dev/" target="_blank">pen.dev Documentation(首页)</a></p>
 
-<p>pen.dev 是一款强大的矢量设计工具,<strong>直接集成在你的开发环境中</strong>。与运行在独立应用或浏览器标签页里的传统设计工具不同,pen.dev 就住在你的 IDE 里,与代码并肩工作。</p>
-<p><strong>为什么选择 pen.dev?</strong> 它把设计与开发放进同一个环境,弥合两者之间的鸿沟:在画布上设计组件、与代码保持同步,并让 AI 助手帮你维持设计与实现之间的一致性,从根本上提升工程速度。</p>
-
+<p>用桌面应用或 IDE 扩展编辑画布，用命令行批量生成预览。交接设计时，给出对应的 .pen 文件、目标画板和要检查的状态。</p>
 <div class="video"><iframe src="https://www.youtube.com/embed/mduKhXvmsyA" title="pen.dev 官方介绍视频" loading="lazy" allowfullscreen></iframe></div>
 <p class="video-cap">▶ 官方介绍视频(来自文档首页)</p>
 
@@ -257,73 +255,13 @@ figure figcaption a{color:var(--text-3)}
 <section id="installation">
 <div class="sec-tag">快速开始 01</div>
 <h2>安装</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/getting-started/installation" target="_blank">Getting Started / Installation</a></p>
-
-<p>pen.dev 提供 <strong>IDE 扩展</strong>与<strong>独立桌面应用</strong>两种形态,按你的工作流选择即可。</p>
-
-<h3 data-reveal>VS Code 扩展</h3>
-<ol class="steps">
-  <li>打开 VS Code,进入扩展面板(<kbd>Cmd/Ctrl + Shift + X</kbd>)</li>
-  <li>搜索 "pen.dev" 并点击 <strong>Install</strong></li>
-  <li>验证:新建一个 <code>.pen</code> 后缀文件(如 <code>test.pen</code>)并打开,编辑器右上角应出现 pen.dev 图标</li>
-</ol>
-<div class="callout note"><b class="t">看不到图标?</b>打开命令面板(<kbd>Cmd/Ctrl + Shift + P</kbd>)搜索 "pen.dev" 查看可用命令,并在扩展面板确认扩展已启用。</div>
-
-<h3 data-reveal>Cursor 扩展</h3>
-<p>安装方式与 VS Code 相同:扩展面板搜索 "pen.dev" 安装,再新建 <code>.pen</code> 文件验证图标是否出现。</p>
-<h4>常见问题</h4>
-<ul>
-  <li><strong>扩展无法连接</strong>:确认 Claude Code 已登录(运行 <code>claude</code>)、完成激活流程、检查 pen.dev MCP 服务器已连接。</li>
-  <li><strong>看不到提示输入框</strong>:检查激活/登录状态,重启 Cursor,仍不行则重装扩展。</li>
-  <li><strong>提示 "You need Cursor Pro"</strong>:可能与 Cursor 的套餐/工具限制有关,请检查订阅状态。</li>
-</ul>
-
-<h3 data-reveal>桌面应用</h3>
-<h4>macOS</h4>
-<ul>
-  <li>从官网或发布页下载最新 <code>.dmg</code>,拖入「应用程序」文件夹后启动。</li>
-  <li>首次启动如遇安全提示,右键 → 打开即可;随后完成激活,若要使用 AI 功能还需登录 Claude Code。</li>
-</ul>
-<h4>Linux</h4>
-<pre><code><span class="c"># .deb 包示例</span>
-sudo dpkg -i pencil-*.deb
-
-<span class="c"># .AppImage 示例</span>
-chmod +x pencil-*.AppImage
-./pencil-*.AppImage</code></pre>
-<div class="callout warn"><b class="t">已知问题</b>Wayland / Hyprland 环境可能出现 UI 异常,X11 环境更稳定。</div>
-<h4>Windows</h4>
-<p>pen.dev 可在 Windows 上运行;Windows 用户也可以直接使用 VS Code 或 Cursor 扩展,安装步骤与 macOS/Linux 完全一致。</p>
-
-<h3 data-reveal>连接你的编程助手</h3><p>使用 Claude Code 时，先按<a href="claude-code-guide.html#setup">安装章</a>完成安装和登录。打开 .pen 文件，在 Settings → MCP 启用 Claude Code CLI。重启 Claude Code 后，用 <code>/mcp</code> 确认 <code>pencil</code>。用 Codex 时启用 Codex CLI，再重启对应客户端。</p>
-
-<h3 data-reveal>MCP 服务器</h3>
-<p>pen.dev 的 MCP(Model Context Protocol)服务器会在你使用 pen.dev 时<strong>自动启动、本地运行</strong>,为 AI 助手提供读写 <code>.pen</code> 文件的工具,基础使用无需任何额外配置。</p>
-<ul>
-  <li><strong>Cursor 中验证</strong>:Settings → Tools &amp; MCP,确认列表中出现 pen.dev。</li>
-  <li><strong>Codex CLI 中验证</strong>:先运行 pen.dev,再在 Codex 中执行 <code>/mcp</code>,pen.dev 应出现在 MCP 列表。</li>
-</ul>
-
-<h3 data-reveal>安装完成后</h3>
-<ol class="steps">
-  <li><strong>完成激活</strong> — 使用邮箱激活 pen.dev</li>
-  <li><strong>连接选用的代理</strong> — 在 Settings → Agents 核对供应商，或在 Settings → MCP 连接外部客户端</li>
-  <li><strong>打开欢迎文件</strong> — 画布右键 → Open Welcome File</li>
-  <li><strong>创建第一个设计</strong> — 参见 <a href="#pen-files">.pen 文件</a></li>
-</ol>
-
-<h3 data-reveal>更新 pen.dev</h3>
-<ul>
-  <li><strong>VS Code / Cursor 扩展</strong>:默认自动更新;手动更新在扩展面板找到 pen.dev 点击 Update。</li>
-  <li><strong>桌面应用</strong>:有新版本时应用会提示,从官网下载安装最新版。</li>
-</ul>
-
-<h3 data-reveal>安装故障速查</h3>
-<ul>
-  <li><strong>扩展已装但不连接</strong>:确认 Claude Code 已登录 → 完成激活 → 重启 IDE。</li>
-  <li><strong>收不到激活邮件</strong>:检查垃圾邮件;换一个邮箱;重装扩展。</li>
-  <li><strong>"Invalid API key" 或 "Please run /login"</strong>:运行 <code>claude</code> 完成认证,并确保没有冲突的认证配置(环境变量密钥、自定义 Provider)。</li>
-</ul>
+<p>要看画布，请选桌面应用或 IDE 扩展。只需要从命令行导出、生成或修改设计，直接看 <a href="#pencil-cli">pen.dev CLI</a>。</p>
+<table class="tbl"><thead><tr><th>环境</th><th>安装</th><th>验证</th></tr></thead><tbody>
+<tr><td>macOS</td><td>下载对应芯片的 DMG，把应用拖入 Applications</td><td>打开 pen.dev 菜单，查看 About Pen</td></tr>
+<tr><td>Windows</td><td>使用 Windows 安装程序</td><td>打开 Help，检查版本并打开 .pen 文件</td></tr>
+<tr><td>Linux</td><td>按 x64 或 ARM64 选择 AppImage 或压缩包，对下载的 AppImage 赋予执行权限</td><td>确认应用能打开本地设计文件</td></tr>
+<tr><td>VS Code 或 Cursor</td><td>在扩展面板搜索并安装 pen.dev</td><td>打开 .pen 文件。若只有纯文本，运行命令面板中的 <code>pen.dev: Toggle Design Mode</code></td></tr>
+</tbody></table><p><a href="https://www.pen.dev/downloads">桌面应用下载</a>。安装后先创建一个练习文件，在画布画一个矩形，保存并重新打开。确认文件路径正确后，再配置 <a href="#authentication">账号与模型</a>。</p><p class="src"><a href="https://docs.pencil.dev/getting-started/installation" target="_blank" rel="noopener">安装、版本和更新</a> · 2026-12-15</p>
 </section>
 
 <div class="divider"></div>
@@ -331,75 +269,12 @@ chmod +x pencil-*.AppImage
 <section id="authentication">
 <div class="sec-tag">快速开始 02</div>
 <h2>认证与激活</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/getting-started/authentication" target="_blank">Getting Started / Authentication</a></p>
-
-<p>先登录 pen.dev。在 <b>Settings → Agents</b> 连接画布里使用的供应商，例如复用本机 Codex 或 Claude Code 设置，或按供应商支持方式单独授权。画布选择器里标有 pen.dev Pro 的模型使用 pen.dev 账号。</p>
-
-<h3 data-reveal>pen.dev 激活</h3>
-<ol class="steps">
-  <li>首次启动时按提示<strong>输入邮箱</strong></li>
-  <li><strong>查收邮件</strong>获取激活码</li>
-  <li>在 pen.dev 中<strong>输入激活码</strong>完成激活</li>
-</ol>
-<h4>激活常见问题</h4>
-<ul>
-  <li><strong>收不到激活邮件</strong>:检查垃圾邮件文件夹;换邮箱;稍等几分钟(邮件可能延迟)。</li>
-  <li><strong>"Invite for your email address was not found. Please join the waitlist."</strong>:尝试重装 Cursor/VS Code 扩展,持续出现请联系支持。</li>
-  <li><strong>反复要求激活</strong>:部分版本的已知问题——重启 IDE,持续出现则重装扩展。</li>
-  <li><strong>迁移过程中激活卡住</strong>:重装扩展并清除扩展数据后重试。</li>
-</ul>
-
-<h3 data-reveal>Claude Code 认证</h3>
-<p>推荐通过 CLI 登录:</p>
-<pre><code><span class="c"># 启动 Claude Code,跟随浏览器认证流程</span>
-claude</code></pre>
-<p>该流程会打开浏览器 → 使用 Anthropic 账号登录 → 将凭证保存在本地。使用 <code>claude auth status --text</code> 核对登录，再在 pen.dev 的 Settings → Agents 中检查连接。若走外部 MCP，重启 Claude Code 后另在 <code>/mcp</code> 确认。</p>
-
-<h3 data-reveal>常见认证问题</h3>
-<h4>"Claude Code isn't connected / not logged in"</h4>
-<p>在项目目录打开终端 → 运行 <code>claude</code> 完成认证 → 回到 pen.dev 重试。</p>
-<h4>"Invalid API key" 或 "Please run /login"</h4>
-<p><strong>原因</strong>:认证未完成;多种认证方式冲突(控制台登录 + 环境变量密钥 + 自定义 Provider);凭证过期。<br>
-<strong>解决</strong>:运行 <code>claude</code> 完成认证;若使用 CLI 认证,移除 <code>ANTHROPIC_API_KEY</code> 环境变量、清除不需要的自定义 Provider 配置;必要时重新干净登录一次。</p>
-<h4>"Claude CLI 正常,但 pen.dev 仍显示未登录"</h4>
-<p>通常由第三方/自定义 Provider 的认证冲突或扩展未识别 CLI 认证导致:保持一个干净的 Claude Code 登录会话(无自定义 Provider),认证后重启 IDE,并检查是否存在冲突的环境变量。</p>
-
-<h3 data-reveal>认证方式对比</h3>
-<table class="tbl">
-  <tr><th>方式</th><th>说明</th><th>建议</th></tr>
-  <tr><td><strong>Claude CLI(推荐)</strong></td><td>终端运行 <code>claude</code>,浏览器登录,所有功能自动可用</td><td>最简单可靠</td></tr>
-  <tr><td>API Key</td><td>设置 <code>ANTHROPIC_API_KEY</code> 环境变量</td><td>可能与 CLI 认证冲突,一般不推荐</td></tr>
-</table>
-
-<h3 data-reveal>一套可行的完整流程</h3>
-<ol class="steps">
-  <li>安装 pen.dev(扩展或桌面应用)</li>
-  <li>完成 pen.dev 激活(邮箱验证码)</li>
-  <li>安装 Claude Code CLI</li>
-  <li>认证 Claude Code(<code>claude</code> 命令)</li>
-  <li>在项目中创建 <code>.pen</code> 文件</li>
-  <li>开始工作 — pen.dev 与 AI 功能均应就绪</li>
-</ol>
-
-<h3 data-reveal>权限与访问</h3>
-<ul>
-  <li><strong>"pen.dev / Claude 无法访问其他文件夹"</strong>:多为文件夹权限或系统安全设置所致——出现授权提示时接受;在系统设置中更新文件夹权限;以合适的权限运行 IDE/pen.dev。</li>
-  <li><strong>"从未看到权限弹窗"</strong>:改在 pen.dev 之外的独立 Claude Code 会话中执行该操作;检查系统通知设置与 IDE 权限。</li>
-</ul>
-
-<h3 data-reveal>安全与隐私</h3>
-<ul>
-  <li>pen.dev MCP 服务器<strong>在本机运行</strong>;除使用 AI 功能(提示词发送给 Claude)外,设计数据不会发送到远程服务器。仓库目前为私有。</li>
-  <li>可在 IDE 中查看 MCP 工具定义:Cursor 为 Settings → Tools &amp; MCP;VS Code 查看 MCP 配置。工具定义展示了 AI 能对你的设计做什么。</li>
-</ul>
-
-<h3 data-reveal>还有问题?</h3>
-<p>如果认证问题仍未解决:</p>
-<ul>
-  <li>查阅<a href="#troubleshooting">故障排查</a>文档</li>
-  <li>确认你使用的是 pen.dev 与 Claude Code 的最新版本</li>
-  <li>尝试将 pen.dev 与 Claude Code CLI 都彻底重装一遍</li>
-</ul>
+<p>桌面应用可以用邮箱验证码或密码登录。在 <b>Settings → Account</b> 确认当前账号，检查 Current workspace 是否为目标团队。个人空间在 Personal 下。命令行运行 <code>pen login</code> 后用 <code>pen status</code> 核对会话。</p>
+<h3>在画布里选择自己的模型</h3>
+<ol class="steps"><li>进入 <b>Settings → Agents</b>，选择目标供应商。OpenAI 可使用已有 Codex 设置、支持的 ChatGPT 登录或 API Key。Claude Code 也可复用已有配置。Kimi、OpenRouter、DeepSeek 等按各自入口授权。</li>
+<li>回到供应商列表看连接状态，再到输入区的模型选择器选择已连接的模型。某些外部配置显示 External config，仍需发送一次实际请求验证。</li>
+<li>在练习文件中让模型描述当前画布，核对文件和对象，再要求修改一个矩形的颜色，检查修改结果能否保存。</li></ol>
+<h3>常见问题</h3><ul><li>收不到验证码，等重发倒计时结束，检查邮箱或使用已配置的密码登录。</li><li>复用 Codex 或 Claude 配置时，先确认 CLI 的实际登录状态，再用 Re-check connection 刷新连接。</li><li>有模型但外部助手看不到画布，请转到 <a href="#ai-integration">外部 MCP 步骤</a>。</li></ul><p class="src"><a href="https://docs.pencil.dev/getting-started/authentication" target="_blank" rel="noopener">账号与供应商认证</a> · 2026-12-15</p>
 </section>
 
 <div class="divider"></div>
@@ -411,80 +286,19 @@ claude</code></pre>
 
 <p>pen.dev 通过 <strong>MCP(Model Context Protocol)</strong>与 AI 助手深度集成,实现强大的设计自动化工作流。</p>
 
-<h3 data-reveal>支持的 AI 助手</h3>
-<p>Claude Code(CLI 与 IDE)、Claude Desktop、Cursor、Windsurf IDE(Codeium)、Codex CLI(OpenAI)、Antigravity IDE、OpenCode CLI。</p>
-
-<h3 data-reveal>MCP 是什么、如何工作</h3>
-<p>MCP 是一种让 AI 助手获得「操作你设计文件的工具」的协议——可以把它理解为一套让 AI 以编程方式读写 <code>.pen</code> 文件的 API。</p>
-<ol class="steps">
-  <li><strong>pen.dev MCP 服务器本地运行</strong> — 设计操作不依赖云端</li>
-  <li><strong>AI 助手通过 MCP 连接</strong> — pen.dev 运行时即可连上</li>
-  <li><strong>AI 调用工具</strong> — 读取、修改、生成设计</li>
-  <li><strong>你保持掌控</strong> — AI 提议,你来批准</li>
-</ol>
-
-<h3 data-reveal>在 Claude Code 中使用</h3>
-<p><strong>前置条件</strong>:安装 Claude Code CLI → 运行 <code>claude</code> 认证 → 保持 pen.dev 运行 → 打开一个 <code>.pen</code> 文件。</p>
-
-<div class="video"><iframe src="https://player.vimeo.com/video/1158682767" title="pen.dev in Antigravity / VS Code with Claude Code panel" loading="lazy" allowfullscreen></iframe></div>
-<p class="video-cap">▶ 官方演示:在 Antigravity / VS Code 的 Claude Code 面板中使用 pen.dev</p>
-
-<h4>基本工作流</h4>
-<ol class="steps">
-  <li>按 <kbd>Cmd/Ctrl + K</kbd> 打开 AI 提示面板</li>
-  <li>用自然语言描述需求,例如:"创建一个带邮箱和密码的登录表单"、"给这个页面加一个导航栏"</li>
-  <li>AI 通过 MCP 工具修改你的 <code>.pen</code> 文件</li>
-  <li>修改即时反映在画布上</li>
-</ol>
-<h4>提示词示例</h4>
-<table class="tbl">
-  <tr><th>场景</th><th>示例提示词</th></tr>
-  <tr><td>创建设计</td><td>"设计一个带侧边栏和主内容区的仪表盘" / "创建一个三档定价表" / "添加一个带标题和 CTA 按钮的 Hero 区域"</td></tr>
-  <tr><td>修改设计</td><td>"把所有主按钮改成蓝色" / "把侧边栏变窄" / "给这些元素之间加间距"</td></tr>
-  <tr><td>设计系统</td><td>"创建一个带变体的按钮组件" / "基于 #3b82f6 生成一套配色" / "构建一个字号阶梯"</td></tr>
-  <tr><td>代码联动</td><td>"为这个组件生成 React 代码" / "从我的代码库导入 Header" / "根据这些变量生成 Tailwind 配置"</td></tr>
-</table>
-
-<h3 data-reveal>在 Cursor 中使用</h3>
-<ol class="steps">
-  <li>在 Cursor 安装 pen.dev 扩展并完成激活</li>
-  <li>认证 Claude Code</li>
-  <li>验证 MCP 连接:Settings → Tools &amp; MCP</li>
-</ol>
-
-<div class="video"><iframe src="https://player.vimeo.com/video/1158019699" title="Using pen.dev Extension in Cursor" loading="lazy" allowfullscreen></iframe></div>
-<p class="video-cap">▶ 官方演示:在 Cursor 中使用 pen.dev 扩展</p>
-<ul>
-  <li><strong>内联编辑</strong>:在 pen.dev 中选中元素,用 Cursor 的 AI 聊天修改,变更直接写入 <code>.pen</code> 文件。</li>
-  <li><strong>代码库感知</strong>:Cursor 能同时看到代码和设计,可要求它在两者间同步组件、自动保持一致。</li>
-</ul>
-
-<h3 data-reveal>在 Codex CLI 中使用</h3>
-<ol class="steps">
-  <li>先运行 pen.dev(桌面应用或 IDE 扩展)</li>
-  <li>在终端打开 Codex,执行 <code>/mcp</code> 验证连接</li>
-  <li>pen.dev 应出现在 MCP 服务器列表中</li>
-</ol>
-<p>终端里即可直接下设计指令,好处是命令行工作流、可脚本化的设计生成、可与构建工具集成。</p>
-<div class="callout warn"><b class="t">已知问题</b>pen.dev 可能修改或重复写入 Codex 的 <code>config.toml</code>。官方已确认并在调查中——首次使用前请备份配置。</div>
-
-<h3 data-reveal>可用的 MCP 工具</h3>
-<p>2026-07-27 起官方文档把工具集从 5-6 个细分工具收拢成 5 个(执行/取状态/截图/导出/加载指南),完整新旧对照与「文档已改但你环境可能还没升级」的提醒见<a href="#pencil-cli">「pen.dev CLI」章 · 支持的 MCP 工具</a>。</p>
-<table class="tbl">
-  <tr><th>类别</th><th>工具</th><th>能力</th></tr>
-  <tr><td>设计</td><td><code>execute</code></td><td>创建/修改/操作设计元素:Insert/Copy/Update/Replace/Move/Delete 操作;通过 <code>GetVariables</code>/<code>SetVariables</code> 子操作设置变量与主题;生成并放置图片</td></tr>
-  <tr><td>分析</td><td><code>get_screenshot</code></td><td>渲染设计预览、核对视觉输出、前后对比</td></tr>
-  <tr><td>分析</td><td><code>get_app_state</code></td><td>当前编辑器上下文、选区信息、活动文件</td></tr>
-</table>
-
-<h3 data-reveal>高级工作流</h3>
+<h3>从外部客户端控制画布</h3>
+<ol class="steps"><li>在桌面应用或 IDE 扩展中打开目标 <code>.pen</code>。</li><li>在 <b>Settings → MCP</b> 启用 Claude Code CLI 或 Codex CLI。Codex CLI 的 MCP 配置也供同机的 ChatGPT 桌面应用与 Codex IDE 扩展使用。</li><li>重启对应客户端，查看 MCP 列表中有没有 <code>pencil</code>。让助手核对当前打开的文档名称与选区。</li></ol>
+<h3>从画布代理使用其他服务</h3><p>要给内置代理再接外部服务，在桌面应用里打开 Settings → MCP → Add MCP servers to pen.dev。按需选择服务并新开会话，执行一次只读操作。<code>pencil</code> 是保留名，移除单个配置时只删除对应条目。</p>
+<h3>桌面自定义供应商</h3><p>在 Settings → Agents → Add custom provider 填写名称和请求地址，按平台实际能力选 OpenAI Completions、OpenAI Responses 或 Anthropic Messages。填写平台提供的模型 ID、凭据和上下文限制。先发一条短请求，再验证它能否使用设计工具。只完成文字回复时还需继续验证工具调用。</p>
+<h3>工具缺失时按运行环境核对</h3><p>用 <code>get_app_state</code> 检查当前文档，用 <code>execute</code> 完成支持的画布操作。可用工具随宿主与启动方式变化，尤其是 <code>browser</code>、<code>save</code> 和文档开关工具。先看客户端实际列出的能力。</p>
+<p class="src"><a href="https://docs.pencil.dev/getting-started/ai-integration" target="_blank" rel="noopener">AI 集成与 MCP 工具</a> · 2026-12-15</p><h3 data-reveal>高级工作流</h3>
 <ul>
   <li><strong>自动化设计生成</strong>:指定风格("按 Material Design 原则创建仪表盘");批量操作("为这个按钮组件生成 5 个变体"、"设计一整页含 Hero、功能、定价与页脚的落地页")。</li>
   <li><strong>设计系统管理</strong>:一致性约束("确保所有按钮使用主色变量"、"给所有元素应用 8px 间距网格");组件库("创建含全部变体的按钮组件"、"生成文本/下拉/复选/单选等表单输入组件")。</li>
   <li><strong>代码-设计联动</strong>:导入既有应用("在 pen.dev 中重建 src/components 下的全部组件"、"从 Tailwind 配置导入设计系统");同步变更("让所有 React 组件与 pen.dev 设计保持一致"、"在 CSS 与 pen.dev 之间同步字体变量")。</li>
 </ul>
 
-<h3 data-reveal>官方最佳实践</h3>
+<h3 data-reveal>日常协作建议</h3>
 <ul>
   <li><strong>够具体</strong>:❌ "弄好看点" → ✅ "按钮内边距加到 16px,颜色改为蓝色"</li>
   <li><strong>给上下文</strong>:❌ "加个表单" → ✅ "添加登录表单:邮箱、密码、记住我复选框和提交按钮"</li>
@@ -973,21 +787,7 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
 <h2>故障排查</h2>
 <p class="origin">原文:<a href="https://docs.pencil.dev/troubleshooting" target="_blank">Troubleshooting</a></p>
 
-<h3 data-reveal>安装与设置</h3>
-<ul>
-  <li><strong>扩展已装但不工作</strong>(无图标 / 打不开 .pen):确认 Claude Code 已登录(<code>claude</code>)→ 完成邮箱激活 → 检查 MCP 已连接(Settings → MCP)→ 新建 .pen 文件试开 → 重启 IDE → 仍不行则重装。</li>
-  <li><strong>看不到 pen.dev 图标</strong>:新建并打开 <code>.pen</code> 文件;检查扩展版本;命令面板搜 "pen.dev";确认扩展已启用。</li>
-</ul>
-
-<h3 data-reveal>认证与激活</h3>
-<ul>
-  <li><strong>收不到激活邮件</strong>:查垃圾邮件 → 等几分钟 → 换邮箱 → 卡住就重装扩展。</li>
-  <li><strong>"Invite not found"</strong>:重装扩展重新激活,持续出现联系支持。</li>
-  <li><strong>反复要求激活</strong>:重启 IDE、重新激活一次、必要时重装。</li>
-  <li><strong>Claude Code 连接类问题</strong>:见<a href="#authentication">认证与激活</a>一节的完整排查步骤。</li>
-</ul>
-
-<h3 data-reveal>IDE 相关</h3>
+<h3>画布、账号、连接分别检查</h3><ul><li>文件打不开，先看扩展是否安装启用，试一个新建的 .pen 文件。</li><li>没有模型，核对 Settings → Agents 中所选供应商和登录状态。</li><li>外部工具不可见，先打开目标文件，再查 Settings → MCP 的客户端开关，重启对应客户端。</li></ul><h3 data-reveal>IDE 相关</h3>
 <ul>
   <li><strong>Cursor</strong>:提示框不出现 → 检查激活/登录、重启、验证 MCP、重装;"You need Cursor Pro" → 检查订阅,或先用基础功能。</li>
   <li><strong>VS Code</strong>:扩展不激活 → 确保打开了 .pen 文件、检查扩展启用状态、看开发者工具控制台报错、重装。</li>
@@ -1016,7 +816,7 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
 
 <h3 data-reveal>MCP 与 AI</h3>
 <ul>
-  <li><strong>MCP 是本地还是远程?</strong>本地运行,设计操作无云端依赖。验证:Cursor 在 Settings → Tools &amp; MCP;Codex 运行 <code>/mcp</code>。</li>
+  <li><strong>MCP 是本地还是远程?</strong>外部 MCP 服务连接本地宿主，模型、插件与共享文件仍可能使用云端服务。验证:Cursor 在 Settings → Tools &amp; MCP;Codex 运行 <code>/mcp</code>。</li>
   <li><strong>Codex config.toml 被改动</strong>:首次使用前备份;官方已在调查。</li>
   <li><strong>AI 无法访问文件夹 / 权限弹窗不出现</strong>:接受权限提示、检查系统权限,或换独立会话执行。</li>
 </ul>
@@ -1025,7 +825,7 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
 <ul>
   <li><strong>没有自动保存</strong>(计划中):勤按 <kbd>Cmd/Ctrl + S</kbd>,用 Git 提交做版本历史。</li>
   <li><strong>撤销/重做有限</strong>:大改动前先保存/提交;小步修改;需要时用 Git 回滚。</li>
-  <li><strong>没有实时协作</strong>:目前通过 Git 协作——分支并行、pull → 编辑 → commit → push → PR,用 PR 评审设计。</li>
+  <li><strong>用 Git 协作本地文件</strong>:可以采用分支并行、pull → 编辑 → commit → push → PR,用 PR 评审设计。</li>
 </ul>
 
 <h3 data-reveal>平台相关</h3>
@@ -1072,7 +872,7 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
   <li>接受权限提示</li>
   <li>使用受支持的工作流(不要手动编辑 .pen 文件)</li>
 </ol>
-<div class="callout tip"><b class="t">一句话总结</b>绝大多数问题都可以通过「确保 Claude Code 认证正常 + pen.dev 保持最新」解决;拿不准时,重启 IDE 并重新认证。</div>
+<p>复现问题时附上系统、客户端版本、运行位置和失败步骤。把登录、模型选择、能否读取目标文件三项结果分别写明。</p>
 </section>
 
 <div class="divider"></div>
@@ -1200,7 +1000,7 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
   <tr><td><code>ref</code></td><td>组件实例,支持覆盖与 <code>descendants</code> 定制</td></tr>
   <tr><td><code>note</code> / <code>prompt</code> / <code>context</code></td><td>便签、提示词、上下文等辅助节点</td></tr>
 </table>
-<p>文档级字段:<code>version</code>(当前为 "2.14")、<code>themes</code>、<code>imports</code>(导入其他 .pen 文件,键为别名、值为相对路径)、<code>variables</code>(boolean/color/number/string 四类)、<code>children</code>。完整 TypeScript Schema(所有属性、Fill/Effect/Layout 的全部取值)请见<a href="https://docs.pencil.dev/for-developers/the-pen-format#typescript-schema" target="_blank">官方原文</a>。</p>
+<p>文档级字段:<code>version</code>（以当前设计文件和版本规范为准）、<code>themes</code>、<code>imports</code>(导入其他 .pen 文件,键为别名、值为相对路径)、<code>variables</code>(boolean/color/number/string 四类)、<code>children</code>。完整 TypeScript Schema(所有属性、Fill/Effect/Layout 的全部取值)请见<a href="https://docs.pencil.dev/for-developers/the-pen-format#typescript-schema" target="_blank">官方原文</a>。</p>
 </section>
 
 <div class="divider"></div>
@@ -1208,139 +1008,22 @@ Add the Header component from src/layouts/Header.tsx</code></pre>
 <section id="pencil-cli">
 <div class="sec-tag">开发者 02</div>
 <h2>pen.dev CLI</h2>
-<p class="origin">原文:<a href="https://docs.pencil.dev/for-developers/pen-cli" target="_blank">For Developers / pen.dev CLI</a></p>
-<div class="callout note"><b class="t">2026-07-28 编者注:品牌更名</b>官方文档已从 "Pencil" 全面更名为 <strong>pen.dev</strong>:CLI 二进制名 <code>pencil</code> → <code>pen</code>,npm 包 <code>@pencil.dev/cli</code> → <code>@pen.dev/cli</code>,环境变量 <code>PENCIL_CLI_KEY</code>/<code>PENCIL_API_BASE</code> → <code>PEN_CLI_KEY</code>/<code>PEN_API_BASE</code>。以下已按新版更新;会话文件路径 <code>~/.pencil/session-cli.json</code> 官方未改,原样保留。</div>
-
-<p>pen.dev CLI 是独立的命令行工具,可在终端创建和编辑 <code>.pen</code> 文件。它运行与桌面应用/IDE 扩展<strong>相同的编辑器引擎</strong>,完全无头(headless)、无需 GUI。可用于:带提示词运行 AI 代理、在交互式 shell 中直接调用 MCP 工具、批量处理多个设计、导出 PNG/JPEG/WEBP/PDF。</p>
-
-<h3 data-reveal>安装</h3>
-<pre><code>npm install -g @pen.dev/cli
-
-<span class="c"># 验证安装(需要 Node.js 22.19+)</span>
-pen version</code></pre>
-
-<h3 data-reveal>认证</h3>
-<table class="tbl">
-  <tr><th>方式</th><th>说明</th></tr>
-  <tr><td><code>pen login</code></td><td>交互式登录(邮箱+密码 或 邮箱+OTP);会话令牌存于 <code>~/.pencil/session-cli.json</code></td></tr>
-  <tr><td><code>PEN_CLI_KEY</code></td><td>CI/CD 用 CLI Key,在 pen.dev 网页版组织设置的 Developer Keys 中创建;<strong>始终优先于</strong>已存会话令牌</td></tr>
-  <tr><td><code>pen status</code></td><td>显示当前认证方式、向后端校验会话、展示账户信息</td></tr>
-</table>
-
-<h3 data-reveal>快速开始</h3>
-<pre><code><span class="c"># 登录</span>
+<p>需要 Node.js 22.19 或更高版本。命令行可在没有图形界面的环境生成、编辑和导出 .pen 文件。下面各组命令按任务选择。</p>
+<h3>安装和登录</h3><pre><code>node --version
+npm install -g @pen.dev/cli
+pen version
 pen login
-
-<span class="c"># 从零创建设计</span>
-pen --out design.pen --prompt "Create a login page with email and password fields"
-
-<span class="c"># 修改现有设计</span>
-pen --in existing.pen --out modified.pen --prompt "Add a blue submit button"
-
-<span class="c"># 导出 PNG</span>
-pen --in design.pen --export design.png
-
-<span class="c"># 交互式 shell</span>
-pen interactive -o design.pen
-
-<span class="c"># 列出可用模型</span>
-pen --list-models</code></pre>
-
-<h3 data-reveal>Agent 模式选项</h3>
-<table class="tbl">
-  <tr><th>选项</th><th>说明</th></tr>
-  <tr><td><code>--in, -i &lt;path&gt;</code></td><td>输入 .pen 文件(可选,省略则从空画布开始)</td></tr>
-  <tr><td><code>--out, -o &lt;path&gt;</code></td><td>输出 .pen 文件路径(除非用 --export,否则必填)</td></tr>
-  <tr><td><code>--prompt, -p &lt;text&gt;</code></td><td>给 AI 代理的提示词</td></tr>
-  <tr><td><code>--model, -m &lt;id&gt;</code></td><td>模型(默认 <code>claude-opus-4-6</code>)</td></tr>
-  <tr><td><code>--custom, -c</code></td><td>使用自定义 Claude 模型配置(如 AWS Bedrock、Vertex AI)</td></tr>
-  <tr><td><code>--tasks, -t &lt;path&gt;</code></td><td>批量任务 JSON 文件</td></tr>
-  <tr><td><code>--workspace, -w &lt;path&gt;</code></td><td>代理的工作区目录</td></tr>
-  <tr><td><code>--export, -e &lt;path&gt;</code> / <code>--export-scale &lt;n&gt;</code> / <code>--export-type &lt;type&gt;</code></td><td>导出最终结果图片;缩放倍数(默认 1);格式 png/jpeg/webp/pdf(默认 png)</td></tr>
-  <tr><td><code>--list-models</code> / <code>--verbose-mcp</code> / <code>--help</code></td><td>列出模型 / 输出完整 MCP 错误 / 帮助</td></tr>
-</table>
-
-<h3 data-reveal>可用模型</h3>
-<table class="tbl">
-  <tr><th>模型 ID</th><th>特点</th><th>默认</th></tr>
-  <tr><td><code>claude-opus-4-6</code></td><td>能力最强,成本较高</td><td>✓</td></tr>
-  <tr><td><code>claude-sonnet-4-6</code></td><td>快速、性能均衡</td><td></td></tr>
-  <tr><td><code>claude-haiku-4-5</code></td><td>最快、成本最低</td><td></td></tr>
-</table>
-
-<h3 data-reveal>交互模式</h3>
-<p><code>pen interactive</code> 启动一个可直接对 .pen 文件调用 MCP 工具的 shell——适合脚本化、调试和需要精细控制设计操作的 agentic 工作流。</p>
-<table class="tbl">
-  <tr><th>参数</th><th>说明</th></tr>
-  <tr><td><code>--app, -a &lt;name&gt;</code></td><td>连接到正在运行的 pen.dev app(例如 desktop、vscode)</td></tr>
-  <tr><td><code>--in, -i &lt;path&gt;</code></td><td>输入 .pen 文件(可选——省略则从空画布开始)</td></tr>
-  <tr><td><code>--out, -o &lt;path&gt;</code></td><td>输出 .pen 文件(headless 模式下必填)</td></tr>
-  <tr><td><code>--help, -h</code></td><td>显示详细的工具参考文档</td></tr>
-</table>
-<ul>
-  <li><strong>App 模式</strong>:<code>pen interactive -a desktop -i my-design.pen</code> — 通过 WebSocket 连接正在运行的桌面应用/扩展,改动实时生效。</li>
-  <li><strong>Headless 模式</strong>:<code>pen interactive -i input.pen -o output.pen</code> — 本地拉起无 GUI 编辑器,用 <code>save()</code> 写盘。</li>
-</ul>
-<pre><code><span class="c"># shell 内可用命令</span>
-tool_name({ key: value })   <span class="c">// 带参调用 MCP 工具</span>
-tool_name()                 <span class="c">// 无参调用</span>
-save()                      <span class="c">// 保存文档到磁盘</span>
-exit()                      <span class="c">// 退出</span>
-
-<span class="c"># 示例会话(2026-07-27 起工具集已改为 execute / get_app_state / get_screenshot / export_nodes / get_guidelines 五个,见下方「支持的 MCP 工具」)</span>
-pen &gt; get_app_state({ include_schema: true })
-pen &gt; get_guidelines()
-pen &gt; execute({ operations: 'hero=Insert(document,{type:"frame",name:"Hero",x:0,y:0,width:1440,height:900,fill:"#0A0A0A"})' })
-pen &gt; get_screenshot({ nodeId: "hero" })
-pen &gt; save()
-pen &gt; exit()</code></pre>
-<div class="callout warn"><b class="t">操作名未经验证</b>上面 <code>execute</code> 里的 <code>Insert(...)</code> 写法是按官方文档"Insert / Copy / Update / Replace / Move / Delete"操作族推断的示意写法——官方文档本身没有给出 <code>execute</code> 的完整参数 JSON 示例,实际调用前请自己跑一遍 <code>pen interactive</code> 核对真实签名,不要直接照抄本段代码上生产脚本。</div>
-
-<h3 data-reveal>批量处理</h3>
-<p><code>pen --tasks batch.json</code> 按 JSON 文件顺序执行多个任务,每个任务独立的编辑器实例。任务字段:<code>out</code>(必填)、<code>prompt</code>(必填)、<code>in</code>、<code>model</code>。</p>
-<pre><code>{
-  "tasks": [
-    { "out": "landing-page.pen",
-      "prompt": "Create a SaaS landing page with hero, features, and pricing sections" },
-    { "in": "existing-app.pen", "out": "existing-app-v2.pen",
-      "prompt": "Add a dark mode toggle to the header" },
-    { "out": "mobile-menu.pen", "model": "claude-haiku-4-5",
-      "prompt": "Create a mobile hamburger menu component" }
-  ]
-}</code></pre>
-
-<h3 data-reveal>支持的 MCP 工具</h3>
-<div class="callout note"><b class="t">2026-07-27 起工具集大改</b>官方文档已把原来的 5-6 个细分工具收拢成 <strong>5 个</strong>(不是早前版本里写的 3 个,已核对官方页面原始 HTML 逐条修正):<code>batch_design</code>/<code>batch_get</code>/<code>get_editor_state</code>/<code>get_variables</code>/<code>snapshot_layout</code> 这些名字<strong>官方文档里已经查不到</strong>。但截至本次核对,本知识库作者实际连接的 pen.dev MCP 服务器<strong>仍然暴露的是旧版这一整套工具名</strong>——也就是说文档已经讲了新版,但不少人本地/线上实际装的可能还是旧版。用之前请先用 <code>pen interactive</code> 或你的 MCP 客户端实际列一遍工具,以你环境里真正拿到的名字为准。</div>
-<table class="tbl">
-  <tr><th>类别</th><th>工具(新版)</th><th>说明</th><th>对应的旧版工具(如果你环境还没升级)</th></tr>
-  <tr><td rowspan="2">Design Operations</td><td><code>execute</code></td><td>Insert/Update/Delete/Move/Copy/Replace 节点;读取节点与计算后的边界;通过 <code>GetVariables</code>/<code>SetVariables</code> 子操作读写变量</td><td>对应旧版 <code>batch_design</code> / <code>batch_get</code> / <code>get_variables</code> 的合并</td></tr>
-  <tr><td><code>get_app_state</code></td><td>获取文档元数据与结构</td><td>对应旧版 <code>get_editor_state</code> / <code>snapshot_layout</code></td></tr>
-  <tr><td rowspan="2">Visual Operations</td><td><code>get_screenshot</code></td><td>把节点渲染为 PNG 图片</td><td>名字未变</td></tr>
-  <tr><td><code>export_nodes</code></td><td>导出节点为 PNG/JPEG/WEBP/PDF</td><td>名字未变,官方仍单独保留</td></tr>
-  <tr><td>Image Generation</td><td><code>execute</code> 的 <code>G()</code> 操作</td><td><code>G(nodeId, "ai", prompt)</code> AI 生成图;<code>G(nodeId, "stock", keywords)</code> Unsplash 图库图</td><td>不是独立工具,挂在 <code>execute</code> 下</td></tr>
-  <tr><td>Style &amp; Guidelines</td><td><code>get_guidelines</code></td><td>加载 .pen 工作指南与风格</td><td>名字未变,官方仍单独保留</td></tr>
-</table>
-<p class="src">来源:<a href="https://docs.pencil.dev/for-developers/pen-cli" target="_blank">官方 pen.dev CLI · Supported MCP Tools</a>(核对方式:直接抓取页面原始 HTML 逐条比对,WebFetch 摘要在这个页面上给出过不一致的结果,不作为唯一依据)。官方文档未给出 <code>execute</code> 的完整参数 JSON 示例,示例会话里的操作名是根据文档文字描述转写的,不保证与实际调用签名逐字一致。</p>
-
-<h3 data-reveal>CI/CD 与环境变量</h3>
-<pre><code>export PEN_CLI_KEY=pen_cli_...
-export ANTHROPIC_API_KEY=sk-ant-...
-
-pen --out onboarding.pen --prompt "Create a 3-step onboarding flow"</code></pre>
-<table class="tbl">
-  <tr><th>变量</th><th>说明</th></tr>
-  <tr><td><code>PEN_CLI_KEY</code></td><td>CI/CD 用 CLI Key(优先于已存会话)</td></tr>
-  <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Anthropic API 密钥</td></tr>
-  <tr><td><code>PEN_API_BASE</code></td><td>后端 API 地址(默认 <code>https://api.pen.dev</code>)</td></tr>
-  <tr><td><code>DEBUG</code></td><td>启用调试日志</td></tr>
-</table>
-<p>CLI 与桌面应用使用不同的会话文件(<code>~/.pencil/session-cli.json</code>,这个路径官方未随品牌更名调整),便于后端区分客户端类型。</p>
+pen status</code></pre><p>登录后先核对组织与工作区。若计划用 ChatGPT 账号运行 Codex 代理，在没有 API Key 的情况下还需 <code>pen codex-login</code>。可以用 <code>pen --list-models --agent codex</code> 或 <code>pen --list-models --agent claude</code> 核对模型。</p>
+<h3>导出已有设计</h3><p>在 <code>design.pen</code> 所在目录运行。首条导出两倍 PNG，第二条导出 PDF。需要指定 PDF、JPEG、WebP 或 SVG 时，明确写出 <code>--export-type</code>。只改文件后缀仍可能得到 PNG。</p><pre><code>pen --in design.pen --export preview.png --export-scale 2
+pen --in design.pen --export review.pdf --export-type pdf</code></pre><p>默认使用第一页有内容的画布。要导出指定页面，用 <code>--export-node</code> 并填写目标 ID。检查退出码后打开成品，核对页面、边界、字体和资源是否齐全。</p>
+<h3>保留原稿，试改一份副本</h3><pre><code>pen --in design.pen --out review.pen --prompt &quot;仅把首页主按钮改为立即查看，保持现有组件与布局&quot;</code></pre><p>先用 <code>pen --list-models</code> 检查当前模型，再按需要指定 <code>--agent</code> 或 <code>--model</code>。<code>--repo</code> 指定本地工作目录，<code>--workspace</code> 选择云工作区。先核对输入和输出路径，再运行需要模型额度的任务。</p>
+<h3>交互模式与自动化</h3><pre><code>pen interactive -i design.pen -o draft.pen</code></pre><p>进入后先执行 <code>get_app_state()</code>。要保存当前结果用 <code>save()</code>，要退出用 <code>exit()</code>。已有输入文件时省略 <code>-o</code>，保存会写回输入文件。用 <code>pen interactive --help</code> 获取当前工具参数。</p><p>批量跑之前先试单个样本，确认产物能打开，再使用 <code>--tasks</code>。CI 可用组织的 <code>PEN_CLI_KEY</code>，它优先于本机已有会话。将各任务的输出文件名分开，失败时记录对应任务与退出码。</p><p class="src"><a href="https://docs.pencil.dev/for-developers/pen-cli" target="_blank" rel="noopener">pen.dev CLI 命令与参数</a> · 2026-12-15</p>
 </section>
 
 <div class="divider"></div>
 
 <div class="footer">
-  <p><strong>说明</strong>:本页面为非官方中文整理,基于 <a href="https://docs.pencil.dev/" target="_blank">docs.pencil.dev</a> 官方英文文档(更新至 2026-07-27)重新组织编写,2026-07-28 按官方品牌更名(Pencil → pen.dev)同步更新了 CLI 命令、环境变量、MCP 工具名等术语。文档持续更新,请以官方英文原版为准。</p>
+  <p>安装、认证、AI 集成和 CLI 已于 2026-12-15 对照 <a href="https://docs.pencil.dev/">pen.dev 官方文档</a> 更新。</p>
 </div>
 
 </div>
