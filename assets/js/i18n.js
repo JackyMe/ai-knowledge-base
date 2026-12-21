@@ -73,6 +73,8 @@
     buttons.forEach(btn => {
       const lang = btn.dataset.lang;
       const isActive = lang === currentLang;
+      const name = {zh:'中文',en:'EN · English',ja:'JA · 日本語',ko:'KO · 한국어'}[lang];
+      if(name)btn.setAttribute('aria-label',name);
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-pressed', String(isActive));
       // Remove hardcoded inline styles so CSS theme handles active state
@@ -99,6 +101,7 @@
       function syncChapter() {
         const target = document.getElementById(window.location.hash.slice(1));
         const chapter = target?.closest('section[id]');
+        link.search = window.location.search;
         link.hash = chapter?.id || '';
       }
       syncChapter();

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Connect Codex to DeepSeek, Kimi or OpenRouter · AI Knowledge Base</title>
+<meta name="description" content="Use a separate profile for each provider. Check the Responses endpoint, catalog and key source. Restart without that profile to check your original configuration.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Connect Codex to DeepSeek, Kimi or OpenRouter · AI Knowledge Base">
+<meta property="og:description" content="Use a separate profile for each provider. Check the Responses endpoint, catalog and key source. Restart without that profile to check your original configuration.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html","url":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html","name":"Connect Codex to DeepSeek, Kimi or OpenRouter · AI Knowledge Base","description":"Use a separate profile for each provider. Check the Responses endpoint, catalog and key source. Restart without that profile to check your original configuration.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"Connect Codex to DeepSeek, Kimi or OpenRouter","item":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html"}]},"mainEntity":{"@type":"Article","headline":"Connect Codex to DeepSeek, Kimi or OpenRouter","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html"},"isBasedOn":"https://jackyme.github.io/ai-knowledge-base/topics/codex-guide.en.html#third-party-models","citation":["https://api-docs.deepseek.com/quick_start/agent_integrations/codex/","https://www.kimi.com/code/docs/en/third-party-tools/codex.html","https://openrouter.ai/docs/api_reference/responses/overview"]}}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/css/learning-guides.css">
+<link rel="stylesheet" href="../assets/css/reference.css">
+<script src="../assets/js/theme-toggle.js" defer></script></head>
+<body class="learning-guide standalone ">
+<header class="topbar">
+<a class="logo" href="../index.en.html">AI Knowledge Base</a>
+<nav aria-label="Languages"><a hreflang="zh" lang="zh" href="codex-third-party-models.html">中</a><a hreflang="en" lang="en" href="codex-third-party-models.en.html" aria-current="page" >EN</a><a hreflang="ja" lang="ja" href="codex-third-party-models.ja.html">JA</a><a hreflang="ko" lang="ko" href="codex-third-party-models.ko.html">KO</a></nav>
+<button type="button" id="themeToggle" class="reader-theme" aria-label="Toggle dark mode">◐</button></header>
+<main><article>
+<a class="course-back" href="../topics/codex-guide.en.html#third-party-models">← Codex · Full guide</a>
+<h1>Connect Codex to DeepSeek, Kimi or OpenRouter</h1><p class="short-answer">Use a separate profile for each provider. Check the Responses endpoint, catalog and key source. Restart without that profile to check your original configuration.</p>
+<div class="ref-body"><p>Start with a dedicated profile and a practice directory. Check model access and billing with the provider. For DeepSeek, copy the full current model catalog from its manual setup instructions into <code>~/.codex/deepseek-models.json</code>. Save the following as <code>~/.codex/thirdparty-deepseek.config.toml</code>.</p><pre><code>model = &quot;deepseek-flash&quot;
+model_provider = &quot;deepseek&quot;
+model_catalog_json = &quot;~/.codex/deepseek-models.json&quot;
+
+[model_providers.deepseek]
+name = &quot;DeepSeek&quot;
+base_url = &quot;https://api.deepseek.com&quot;
+env_key = &quot;DEEPSEEK_API_KEY&quot;
+wire_api = &quot;responses&quot;</code></pre><p>Supply <code>DEEPSEEK_API_KEY</code> to the process through your approved local secret store. Start <code>codex --profile thirdparty-deepseek</code>. Check the selected provider and model, then ask it to read a tiny CSV and total two rows.</p><p>Kimi Code has its own catalog and regional endpoint. Use the model ID allowed on your plan. For OpenRouter, use the Responses base <code>https://openrouter.ai/api/v1</code>, a supported model ID and the provider’s own key variable in a separate profile.</p>
+<p><strong>Check your result.</strong> Verify a second turn, one tool call and the provider request log. Restart without the profile to return to your previous setup.</p><p class="src"><a href="https://api-docs.deepseek.com/quick_start/agent_integrations/codex/">DeepSeek setup</a> · <a href="https://www.kimi.com/code/docs/en/third-party-tools/codex.html">Kimi catalog</a> · <a href="https://openrouter.ai/docs/api_reference/responses/overview">OpenRouter Responses</a></p></div>
+<nav class="related"><h2>Related guides</h2><a href="codex-skydive.en.html">Skydive or Codex voice? Choose the right control</a><a href="codex-dots.en.html">When to use Your dot and how to stop follow-ups</a><a href="codex-account-switch.en.html">Switch Codex accounts and verify billing</a><a href="../topics/codex-guide.en.html#third-party-models">Full guide →</a></nav>
+</article></main>
+<script src="../assets/js/reading.js"></script>
+<script src="../assets/js/reference.js"></script></body></html>

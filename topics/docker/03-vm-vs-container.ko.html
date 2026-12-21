@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>03. 차원 축소 타격: VM vs 컨테이너 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>가상 머신과 컨테이너의 차이 · Docker 03</title>
+<meta name="description" content="운영체제, 커널과 자원 사용 방식을 비교하고 가상 머신과 컨테이너가 각각 무엇을 분리하는지 알아봅니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="가상 머신과 컨테이너의 차이 · Docker 03">
+<meta property="og:description" content="운영체제, 커널과 자원 사용 방식을 비교하고 가상 머신과 컨테이너가 각각 무엇을 분리하는지 알아봅니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html","name":"가상 머신과 컨테이너의 차이 · Docker 03","description":"운영체제, 커널과 자원 사용 방식을 비교하고 가상 머신과 컨테이너가 각각 무엇을 분리하는지 알아봅니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"03. 차원 축소 타격: VM vs 컨테이너","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html"}]},"mainEntity":{"@type":"Article","headline":"03. 차원 축소 타격: VM vs 컨테이너","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -205,13 +226,6 @@ pre code { background: transparent; color: inherit; padding: 0; font-size: inher
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid 차트 컨테이너 */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* 하단 이전/다음 페이지 내비게이션 */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -265,12 +279,9 @@ pre code { background: transparent; color: inherit; padding: 0; font-size: inher
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -395,33 +406,14 @@ pre code { background: transparent; color: inherit; padding: 0; font-size: inher
     </div>
   </div>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart TB
-    subgraph 가상 머신 아키텍처 (VM)
-        direction BT
-        V1[App A] --&gt; V2[Guest OS (예: CentOS)]
-        V3[App B] --&gt; V4[Guest OS (예: Ubuntu)]
-        V2 --&gt; V5(Hypervisor 하드웨어 가상화 계층)
-        V4 --&gt; V5
-        V5 --&gt; V6[Host OS 호스트 시스템]
-        V6 --&gt; V7[(물리 서버 하드웨어 Server)]
-    end
-    
-    subgraph 컨테이너 아키텍처 (Docker)
-        direction BT
-        D1[App A + Libs] --&gt; D3(Docker Engine)
-        D2[App B + Libs] --&gt; D3
-        D3 --&gt; D4[Host OS / 단일 커널 공유]
-        D4 --&gt; D5[(물리 서버 하드웨어 Server)]
-    end
-    
-    style V5 fill:#fef08a,stroke:#ca8a04
-    style V2 fill:#e0f2fe,stroke:#0284c7
-    style V4 fill:#e0f2fe,stroke:#0284c7
-    style D3 fill:#bbf7d0,stroke:#16a34a
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-03">
+  <figcaption id="docker-diagram-03">한 컴퓨터에서 앱 두 개 실행하기</figcaption>
+  <ul role="list">
+    <li><div><strong>가상 머신</strong><span>앱 A와 B는 각각 자체 커널이 있는 게스트 OS에서 실행됩니다. 하이퍼바이저가 하드웨어 자원을 분배합니다.</span></div></li>
+    <li><div><strong>Linux 컨테이너</strong><span>A와 B의 파일과 의존성은 별도입니다. Docker 호스트의 Linux 커널은 함께 씁니다.</span></div></li>
+  </ul>
+  <p>VM 안에서도 컨테이너를 실행할 수 있습니다. Mac용 Docker Desktop은 Linux 컨테이너에 Linux VM을 사용합니다. <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <h3>수치로 증명하는 현실적인 성능 비교</h3>
 
@@ -435,8 +427,8 @@ flowchart TB
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">시작 속도</td>
-      <td style="padding:10px; color:#ef4444;">수 분 (OS 부팅 및 시스템 초기화 과정 필요)</td>
-      <td style="padding:10px; color:#10b981;">초~밀리초 단위 (일반 프로세스 실행 속도)</td>
+      <td style="padding:10px;">수 분 (OS 부팅 및 시스템 초기화 과정 필요)</td>
+      <td style="padding:10px;">초~밀리초 단위 (일반 프로세스 실행 속도)</td>
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">디스크 용량</td>
@@ -451,12 +443,12 @@ flowchart TB
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">단일 서버 밀집도</td>
       <td style="padding:10px;">수십 개 한계 (메모리 오버헤드 제한)</td>
-      <td style="padding:10px; color:#10b981;">수백 ~ 수천 개 (메모리 여유에 따라 확장)</td>
+      <td style="padding:10px;">수백 ~ 수천 개 (메모리 여유에 따라 확장)</td>
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">격리 수준</td>
-      <td style="padding:10px; color:#10b981;">매우 높음 (하드웨어 수준의 완전 격리)</td>
-      <td style="padding:10px; color:#ef4444;">보통 (프로세스 수준 격리, 커널 공유)</td>
+      <td style="padding:10px;">매우 높음 (하드웨어 수준의 완전 격리)</td>
+      <td style="padding:10px;">보통 (프로세스 수준 격리, 커널 공유)</td>
     </tr>
   </tbody></table>
 

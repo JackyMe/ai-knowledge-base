@@ -15,7 +15,11 @@ function checkViewport() {
     const rect = element.getBoundingClientRect();
     return rect.right > innerWidth + 2 || rect.left < -2;
   });
-  return { overflow, topOverflow };
+  const visible = typeof order !== 'undefined' && order.length ?
+    order.filter(id=>document.getElementById(id)?.getClientRects().length) : [];
+  const wrongChapter = typeof order !== 'undefined' && order.length > 0 &&
+    (visible.length !== 1 || visible[0] !== curPage);
+  return { overflow, topOverflow, wrongChapter, visible:wrongChapter ? visible : undefined };
 }
 
 async function main() {
@@ -30,6 +34,7 @@ async function main() {
     page.on('pageerror', error => errors.push({url:page.url(), error:String(error)}));
     const files = [
       ...fs.readdirSync('.').filter(file => /^(index|404)(\.(en|ja|ko))?\.html$/.test(file)),
+      ...fs.readdirSync('read').filter(file=>file.endsWith('.html')).map(file=>'read/'+file),
       ...fs.readdirSync('topics', {recursive:true})
         .filter(file => file.endsWith('.html') && !file.includes('_backup'))
         .map(file => 'topics/' + file)
@@ -53,7 +58,7 @@ async function main() {
         for (const id of ids.length ? ids : [null]) {
           if (id) await page.evaluate(id => showPage(id, null, 'none'), id);
           const state = await page.evaluate(checkViewport);
-          if (state.overflow || state.topOverflow) failures.push({file,width,id,...state});
+          if (state.overflow || state.topOverflow || state.wrongChapter) failures.push({file,width,id,...state});
           if (id) chapters++;
         }
         layouts++;

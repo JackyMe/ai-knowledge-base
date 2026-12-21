@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>15. 수동 환경 설정과 작별하기 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Dockerfile로 빌드 절차 기록 · Docker 15</title>
+<meta name="description" content="컨테이너를 수동으로 저장하는 방법과 Dockerfile에 이미지 빌드 절차를 기록하는 방법을 비교합니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dockerfile로 빌드 절차 기록 · Docker 15">
+<meta property="og:description" content="컨테이너를 수동으로 저장하는 방법과 Dockerfile에 이미지 빌드 절차를 기록하는 방법을 비교합니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html","name":"Dockerfile로 빌드 절차 기록 · Docker 15","description":"컨테이너를 수동으로 저장하는 방법과 Dockerfile에 이미지 빌드 절차를 기록하는 방법을 비교합니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"15. 수동 환경 설정과 작별하기","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html"}]},"mainEntity":{"@type":"Article","headline":"15. 수동 환경 설정과 작별하기","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid 차트 컨테이너 */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* 하단 이전/다음 페이지 내비게이션 */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -457,27 +468,21 @@ python app.py
 <span class="bash-comment"># 마지막 . : 현재 디렉터리를 빌드 컨텍스트로 전달</span>
 <span class="bash-cmd">docker build</span> <span class="bash-arg">-t</span> my-python-app:v1 <span class="bash-arg">.</span></code></pre>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">flowchart LR
-    A[Dockerfile
-선언적 레시피] --&gt;|입력| B(docker build)
-    C[소스 코드 및 정적 자산
-(빌드 컨텍스트 .)] --&gt;|전송| B
-    B --&gt;|명령어별 불변 레이어 적층| D[(Docker Image
-불변의 실행 이미지)]
-    D --&gt;|docker run 인스턴스화| E[실행 중인 Container]
-    
-    style B fill:#f97316,color:#fff
-    style D fill:#0284c7,color:#fff
-    style E fill:#16a34a,color:#fff
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-15">
+  <figcaption id="docker-diagram-15">정의에서 실행까지</figcaption>
+  <ol role="list">
+    <li><div><strong>입력</strong><span>Dockerfile은 빌드 절차를 정의하고 빌드 컨텍스트는 파일을 제공합니다.</span></div></li>
+    <li><div><strong>docker build</strong><span>입력으로 이미지를 만듭니다.</span></div></li>
+    <li><div><strong>docker run</strong><span>이미지로 컨테이너를 생성하고 프로세스를 시작합니다.</span></div></li>
+  </ol>
+  <p>이미지를 다시 빌드해도 기존 컨테이너는 그대로입니다. 새 이미지로 해당 컨테이너를 다시 만들어야 반영됩니다. <a href="https://docs.docker.com/build/concepts/dockerfile/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <div class="trouble-box">
     <div class="trouble-title">🚑 트러블슈팅 구조대</div>
     <div class="trouble-item">
       <div class="q">Q: 빌드할 때 COPY 명령에서 "no such file or directory" 에러가 발생합니다. 절대 경로를 적었는데 왜 못 찾나요?</div>
-      <div class="a">A: 빌드 명령어 마지막에 붙는 <code>.</code>은 <strong>빌드 컨텍스트(Build Context)</strong>를 의미합니다. Docker Client는 이 디렉터리 하위의 파일들만 묶어서 백엔드 Docker 데몬에 전달합니다. 따라서 <code>COPY /Users/apple/Desktop/file.txt /app</code>처럼 컨텍스트 디렉터리 바깥에 있는 절대 경로는 보안 및 격리 원칙상 절대 참조할 수 없습니다. 복사할 파일은 반드시 Dockerfile이 위치한 프로젝트 폴더 내부에 있어야 합니다.</div>
+      <div class="a">A: 빌드 명령어 마지막에 붙는 <code>.</code>은 <strong>빌드 컨텍스트(Build Context)</strong>를 의미합니다. Docker Client는 이 디렉터리 하위의 파일들만 묶어서 백엔드 Docker 데몬에 전달합니다. 따라서 <code>COPY /Users/example/Desktop/file.txt /app</code>처럼 컨텍스트 디렉터리 바깥에 있는 절대 경로는 보안 및 격리 원칙상 절대 참조할 수 없습니다. 복사할 파일은 반드시 Dockerfile이 위치한 프로젝트 폴더 내부에 있어야 합니다.</div>
     </div>
   </div>
 

@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>21. 究極の軽量化：マルチステージビルド - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>マルチステージビルド · Docker 21</title>
+<meta name="description" content="Go と Java の例でビルド段階と実行段階を比較し、最終イメージに必要な成果物を選びます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="マルチステージビルド · Docker 21">
+<meta property="og:description" content="Go と Java の例でビルド段階と実行段階を比較し、最終イメージに必要な成果物を選びます。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html","name":"マルチステージビルド · Docker 21","description":"Go と Java の例でビルド段階と実行段階を比較し、最終イメージに必要な成果物を選びます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"第21レッスン：究極の軽量化：マルチステージビルド","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html"}]},"mainEntity":{"@type":"Article","headline":"第21レッスン：究極の軽量化：マルチステージビルド","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャートボックス */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページネーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -408,22 +419,15 @@ myapp       latest      a1b2c3d4e5f6   About a minute ago   <span class="bash-ar
 <h2>マルチステージビルド：必要な成果物だけを持ち運ぶ</h2>
 <p>マルチステージビルド（Multi-stage Build）とは、「作業現場」と「完成品」を明確に切り分ける技術です。第1ステージ（ビルド現場）でコードをコンパイルし、第2ステージ（本番実行環境）にはコンパイルされたバイナリのみをコピーし、ビルドツール群はすべてその場に廃棄します。</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart LR
-    subgraph S1 ["ステージ 1: ビルド環境 Builder"]
-        A["ベースイメージ golang:1.20"] --&gt; B["ソースコードをコピー"]
-        B --&gt; C["go build を実行"]
-        C -.-&gt; D{"バイナリファイルの生成"}
-    end
-    
-    subgraph S2 ["ステージ 2: 本番実行環境 Production"]
-        E["極小イメージ alpine"] --&gt; F["ステージ 1 からバイナリのみコピー"]
-        D ==&gt; F
-        F --&gt; G["最終イメージ: わずか 20MB"]
-    end
-</code></pre>
-</div>
+<figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-21">
+  <figcaption id="docker-diagram-21">次のステージに何を渡すか</figcaption>
+  <ol role="list">
+    <li><div><strong>1 · ビルド</strong><span>Go のイメージでソースを /app/myapp にコンパイルする。</span></div></li>
+    <li><div><strong>COPY --from=builder</strong><span>コンパイル済みのバイナリを選んでコピーする。</span></div></li>
+    <li><div><strong>2 · 実行</strong><span>Alpine イメージに実行時に必要なファイルを用意し、バイナリを実行する。</span></div></li>
+  </ol>
+  <p>サイズを比べたら、最終イメージを実行して依存関係に不足がないか確かめます。 <a href="https://docs.docker.com/build/building/multi-stage/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>実践例：Go プロジェクトの究極スリム化</h2>
 <p>マルチステージビルドを使って小明の <code>Dockerfile</code> を書き直してみましょう：</p>

@@ -1,9 +1,10 @@
 /* Browser checks for the rebuilt courses. Requires local server + Playwright. */
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
-const {chromium}=require('playwright');
+const {chromium,firefox,webkit}=require('playwright');
+const engine=process.env.LAYOUT_BROWSER||'chromium';
 (async()=>{
  const root=path.join(__dirname,'..');
- const browser=await chromium.launch({headless:true,...(process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{})});
+ const browser=await ({chromium,firefox,webkit})[engine].launch({headless:true,...(engine==='chromium' && process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{})});
  const ctx=await browser.newContext({reducedMotion:'reduce'}),page=await ctx.newPage();
  const errors=[],failures=[];let layouts=0,lessons=0;
  page.on('pageerror',e=>errors.push(String(e)));
@@ -103,7 +104,7 @@ const {chromium}=require('playwright');
  const fp=await future.newPage();
  await fp.goto(base+'/topics/codex-guide.html#whats-new');
  assert.match(await fp.locator('[data-reviewed]').innerText(),/距今 45 天/);
- const report={courses:2,lessons,layouts,failures,errors,checks:['task entrances and complete learning map','full-text search including collapsed content','search result deep links survive reload','empty search and reset','chapter navigation and back','chapter isolation','mobile and desktop overflow','deep links and historic aliases','browser back','progress persistence','mobile menu','dark mode','blocked storage','stale-content warning']};
+ const report={engine,courses:2,lessons,layouts,failures,errors,checks:['task entrances and complete learning map','full-text search including collapsed content','search result deep links survive reload','empty search and reset','chapter navigation and back','chapter isolation','mobile and desktop overflow','deep links and historic aliases','browser back','progress persistence','mobile menu','dark mode','blocked storage','stale-content warning']};
  if(process.env.GUIDE_REPORT)fs.writeFileSync(process.env.GUIDE_REPORT,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report,null,2));await browser.close();if(failures.length||errors.length)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exit(1)});

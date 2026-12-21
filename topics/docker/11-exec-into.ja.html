@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>11. 潜入：稼働中コンテナへのアクセス - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>docker exec で実行中のコンテナを調べる · Docker 11</title>
+<meta name="description" content="実行中のコンテナでシェルを開く方法と、確認用のコマンドを一つだけ実行する方法を試します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="docker exec で実行中のコンテナを調べる · Docker 11">
+<meta property="og:description" content="実行中のコンテナでシェルを開く方法と、確認用のコマンドを一つだけ実行する方法を試します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html","name":"docker exec で実行中のコンテナを調べる · Docker 11","description":"実行中のコンテナでシェルを開く方法と、確認用のコマンドを一つだけ実行する方法を試します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"11. 潜入：稼働中コンテナへのアクセス","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html"}]},"mainEntity":{"@type":"Article","headline":"11. 潜入：稼働中コンテナへのアクセス","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -415,19 +426,14 @@ pre:hover .copy-btn { opacity: 1; }
 <h2>二、潜入後に何ができるのか？</h2>
 <p><code>sh</code> や <code>bash</code> でコンテナ内に入ると、ターミナルのプロンプトが <code>/app #</code> や <code>root@xxxx:/#</code> のような表示に変わります。これはホストマシンから切り離された、コンテナ独自の隔離空間に足を踏み入れた証拠です：</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">graph TD
-    subgraph Host["ホストマシン"]
-        H_FS["ホスト側ファイルシステム<br>/Users, /var, /etc"]
-    end
-    
-    subgraph Container["コンテナ内部"]
-        C_FS["隔離されたコンテナファイルシステム<br>/app, /data, /etc"]
-    end
-    
-    H_FS -.-|完全に隔離| C_FS
-</code></pre>
-  </div>
+<figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-11">
+  <figcaption id="docker-diagram-11">どちらのファイルを見ている？</figcaption>
+  <ul role="list">
+    <li><div><strong>ホストの端末</strong><span>/Users や /var はホスト側のパス。</span></div></li>
+    <li><div><strong>docker exec</strong><span>起動したプロセスからは、コンテナ側の /app、/data、/etc などが見える。</span></div></li>
+  </ul>
+  <p>同じパスでも内容は異なり得ます。共有ファイルを編集する前に docker inspect でマウントを確認してください。 <a href="https://docs.docker.com/engine/storage/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <p>内部では、通常のリモート Linux サーバーと同様に標準的なコマンドを実行できます：</p>
 <pre><code><span class="bash-comment"># 実行中のユーザー権限を確認（root または専用の app ユーザー）</span>

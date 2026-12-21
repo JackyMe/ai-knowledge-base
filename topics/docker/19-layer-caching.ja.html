@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>19. 図解：レイヤーキャッシュの魔法 - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>イメージのレイヤーとビルドキャッシュ · Docker 19</title>
+<meta name="description" content="ファイルを更新するとどのレイヤーから再ビルドされるか調べ、キャッシュを活用できる命令の順番を考えます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="イメージのレイヤーとビルドキャッシュ · Docker 19">
+<meta property="og:description" content="ファイルを更新するとどのレイヤーから再ビルドされるか調べ、キャッシュを活用できる命令の順番を考えます。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html","name":"イメージのレイヤーとビルドキャッシュ · Docker 19","description":"ファイルを更新するとどのレイヤーから再ビルドされるか調べ、キャッシュを活用できる命令の順番を考えます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"第19レッスン：図解：レイヤーキャッシュの魔法 (最重要!)","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html"}]},"mainEntity":{"@type":"Article","headline":"第19レッスン：図解：レイヤーキャッシュの魔法 (最重要!)","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャートボックス */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページネーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -382,26 +393,24 @@ pre:hover .copy-btn { opacity: 1; }
 <main class="main-wrap">
   <div class="chapter-badge">🐳 フェーズ：イメージのカスタマイズ · 第 19 / 35 レッスン</div>
   <h1>第19レッスン：図解：レイヤーキャッシュの魔法 (最重要!)</h1>
-<p>ある人の <code>docker build</code> はわずか2秒で終わるのに、なぜ別の人のビルドには5分もかかるのでしょうか？その決定的な違いは、<strong>Dockerfile を適切に記述し、Docker の「レイヤーキャッシュ機構」を賢く活用できているかどうか</strong>にあります。</p>
+<p><code>server.js</code> の一行だけを変えて再ビルドします。どこから再実行するかは、各命令が使う入力で決まります。</p>
 <p>これは、Docker の中級者から上級者へステップアップする上で最も重要なレッスンの1つです。</p>
 
 <h2>1. イメージのレイヤー構造とは？</h2>
 <p>第18レッスンのビルドログで見たように、ビルド処理は各ステップ（Step 1/7 など）ごとに順を追って実行されます。Docker イメージは<strong>ミルクレープのように幾重にも積み重なったレイヤー構造</strong>をしています。Dockerfile 内の純粋なメタデータ設定命令を除き、<code>RUN</code>、<code>COPY</code>、<code>ADD</code> などの命令が実行されるたびに、新しい独立した「レイヤー」が生成されます。</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-graph TD
-    A["FROM node:24-alpine"] --&gt; B["WORKDIR /app"]
-    B --&gt; C["COPY package.json ."]
-    C --&gt; D["RUN npm install"]
-    D --&gt; E["COPY . ."]
-    E --&gt; F["CMD ['node', 'server.js']"]
-    style A fill:#bfdbfe,stroke:#2563eb
-    style C fill:#bbf7d0,stroke:#16a34a
-    style D fill:#fef08a,stroke:#ca8a04
-    style E fill:#bbf7d0,stroke:#16a34a
-</code></pre>
-</div>
+<figure class="docker-diagram docker-sequence" aria-labelledby="docker-diagram-19">
+  <figcaption id="docker-diagram-19">ビルドを依存順に読む</figcaption>
+  <ol role="list">
+    <li><span class="docker-index" aria-hidden="true">01</span><div><strong>FROM node:24-alpine</strong><span>ベースイメージを指定する。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">02</span><div><strong>WORKDIR /app</strong><span>作業ディレクトリを指定する。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">03</span><div><strong>COPY package.json .</strong><span>依存パッケージ一覧をコピーする。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">04</span><div><strong>RUN npm install</strong><span>依存パッケージをインストールする。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">05</span><div><strong>COPY . .</strong><span>アプリのコードをコピーする。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">06</span><div><strong>CMD [&quot;node&quot;, &quot;server.js&quot;]</strong><span>既定の起動コマンドを定義する。</span></div></li>
+  </ol>
+  <p>手順の概要です。package-lock.json を管理している場合は、依存パッケージを入れる前に package.json と一緒にコピーします。 <a href="https://docs.docker.com/build/cache/optimize/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>2. キャッシュ無効化の雪崩（カスケード）現象</h2>
 <p>Docker は非常にスマートで、ビルド時に各レイヤーをチェックします。「このレイヤーの命令と入力ファイルは以前と全く同じか？」と判定し、変更がなければ（例えば COPY 対象のファイル内容が変わっていなければ）、そのレイヤーを再実行せず、過去にビルドされた既存のキャッシュレイヤーをそのまま再利用します（ログに <code>CACHED</code> と表示されます）。</p>
@@ -419,7 +428,7 @@ COPY . .
 <span class="bash-comment"># その後に依存パッケージをインストール</span>
 RUN npm install
 CMD ["node", "server.js"]</pre>
-    <p><strong>深刻な影響：</strong><code>server.js</code> のメッセージを1文字修正しただけでも、<code>COPY . .</code> のレイヤーで変更が検知されキャッシュが無効化されます。その結果、<strong>直後の <code>RUN npm install</code> のキャッシュも巻き添えで無効になり</strong>、数十MBの node_modules をインターネットから毎回再ダウンロードするため、数分間の待ち時間が発生します！</p>
+    <p><code>server.js</code> を変更すると、最初のコピー工程のキャッシュが無効になり、依存関係が変わらなくてもインストールをやり直します。</p>
   </div>
 </div>
 
@@ -435,21 +444,18 @@ RUN npm install
 <span class="bash-comment"># ステップ3：残りのアプリケーションコードをコピー</span>
 COPY . .
 CMD ["node", "server.js"]</pre>
-    <p><strong>圧倒的な快適さ：</strong><code>server.js</code> を編集しても、<code>package.json</code> に変更はありません。そのため、ステップ1の COPY もステップ2の RUN npm install もすべてキャッシュがヒットします！ステップ3の <code>COPY . .</code> で初めてコードの差分がコピーされるため、わずかコンマ数秒で完了します。<strong>ビルド時間が5分から2秒へと劇的に短縮されます！</strong></p>
+    <p>ベースイメージと依存関係に変更がなければ、先頭のコピーとインストールでキャッシュを再利用できます。所要時間は環境によって異なります。</p>
   </div>
 </div>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart LR
-    subgraph Bad ["悪い書き方"]
-        A1["COPY . ."] --&gt; B1["コード変更を検知!<br>全コードを再転送"] --&gt; C1["RUN npm install<br>キャッシュ無効化!<br>依存関係の再インストール"]
-    end
-    subgraph Good ["優れた書き方"]
-        A2["COPY package.json ."] --&gt; B2["変更なし! キャッシュ利用"] --&gt; C2["RUN npm install<br>キャッシュ利用! 一瞬で完了"] --&gt; D2["COPY . .<br>コードのみ転送"]
-    end
-</code></pre>
-</div>
+<figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-19-2">
+  <figcaption id="docker-diagram-19-2">server.js だけを変更して再ビルド</figcaption>
+  <ul role="list">
+    <li><div><strong>全ファイルを先にコピー</strong><span>COPY . . の入力が変わり、続く RUN npm install を再実行する。</span></div></li>
+    <li><div><strong>依存関係を先にコピー</strong><span>COPY package.json . と RUN npm install はキャッシュを再利用できる。後の COPY . . が変更を取り込む。</span></div></li>
+  </ul>
+  <p>同じベースイメージと既存のキャッシュで比べます。インストール工程に CACHED が出るか確認してください。 <a href="https://docs.docker.com/build/cache/optimize/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>4. レイヤー数の最適化：RUN 命令のチェーンテクニック</h2>
 <p>前述の通り、RUN 命令を記述するごとに新しいレイヤーが作成され、イメージサイズが増加します。システムパッケージをインストールする際は、<code>&amp;&amp;</code> でコマンドを1行に連結し、末尾で必ずキャッシュファイルをクリーンアップ（例: apt キャッシュの削除）しましょう。次のレイヤーで <code>rm</code> を実行しても、過去のレイヤーに書き込まれたファイルサイズは削れないためです（Git のコミット履歴と同じ仕組みです）。</p>

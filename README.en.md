@@ -1,49 +1,45 @@
 # AI Knowledge Base
 
-A static reference website for AI workflows, coding tools, design, troubleshooting, and engineering fundamentals. Available in Chinese, English, Japanese, and Korean.
+[English edition](https://jackyme.github.io/ai-knowledge-base/index.en.html) · [中文](README.md)
 
-[Website](https://jackyme.github.io/ai-knowledge-base) · [中文](README.md)
+Explore 20 topics in Chinese, English, Japanese and Korean. The eight guided projects cover first prompts, reporting, evidence checks, coding, design, troubleshooting, deployment and evaluating AI work. Each language has six standalone reference pages. The site includes 35 Docker lessons per language.
 
-Eight categories contain 19 topics, with 317 chapter destinations in Chinese, 340 in English and Korean, and 344 in Japanese, including 35 Docker lessons. The homepage supports category filtering, expandable chapters, full-text search, keyboard shortcuts, and reading history. Articles share navigation, pagination, dark mode, and scrollable tables.
+## Try a project
 
-The December 15 update covers release notes, long-running tasks and cross-browser navigation. The Chinese courses contain 64 learning units. Localized reference tables retain their October 20, 2026 snapshot.
+- [Follow a reading list from setup to browser testing](https://jackyme.github.io/ai-knowledge-base/index.en.html?route=code#learning). Test two books with the same title and verify which one survives a filtered deletion.
+- [Clean 54 spreadsheet rows and produce three slides](https://jackyme.github.io/ai-knowledge-base/index.en.html?route=report#learning). Check the denominator and distinguish people from feedback mentions.
+- [Grade four runs of a shopping cart](https://jackyme.github.io/ai-knowledge-base/topics/field-guide.en.html#grade). The final count alone misses two mistakes.
+- [Choose between Skydive and Codex voice](https://jackyme.github.io/ai-knowledge-base/read/codex-skydive.en.html). Check eligibility, microphone permissions and stopping controls.
+- [Find the first failing step in a setup](https://jackyme.github.io/ai-knowledge-base/topics/env-auth-clinic.en.html). Compare the terminal, project and account before changing settings.
 
-## Run locally
+The browser saves progress and bookmarks locally. Chapter completion is manual. Product access and settings can vary by plan, region and client. The localized configuration reference preserves its October 20, 2026 snapshot.
 
-```sh
-npm run dev -- --listen 4173
-```
+## Preview
 
-No build step or frontend framework is required. The command uses `npx serve`, which may download the development server on first use.
+Run `python3 -m http.server 4173 --bind 127.0.0.1` from the repository root and open [the local English page](http://127.0.0.1:4173/index.en.html). The committed site works without a build step.
 
 ## Maintain content
 
-Home documents live in `index*.html`; topic and chapter registrations in `assets/js/topics*.js`; articles in `topics/`; Docker lessons in `topics/docker/`. Files in `topics/_backup/` are excluded from active indexes.
+Source material lives in `content/`, `topics/`, the homepages and `assets/js/topics*.js`. The reference builder also generates the static homepage directory and links to the full course. The discovery builder writes the metadata, including per-language URLs and source references. Review its GUIDES table alongside the articles.
 
-Keep all four language registries in sync when changing chapters. Preserve old anchors when merging sections. Rebuild and validate:
+Use Python 3.11+ and Node.js 20+ for a full rebuild and verification.
 
 ```sh
+python3 scripts/build-learning-guides.py
 python3 scripts/build-workshop.py
+python3 scripts/build-field-guide.py
+python3 scripts/build-reference.py
 python3 scripts/build-search-index.py
+python3 scripts/build-sitemap.py
+python3 scripts/build-discovery.py
 python3 scripts/check_content_structure.py
 python3 scripts/check_static_links.py
+python3 scripts/check_translation_parity.py
+python3 scripts/check_discovery.py
+node scripts/check_language_routes.cjs
+python3 scripts/check-learning-content.py
 python3 scripts/check_codex_reference.py
 git diff --check
 ```
 
-The structure check requires Node.js. The Codex audit uses Python 3.11+ and the standard library by default; `--json-schema` additionally requires `jsonschema`. Content combines official-source summaries with illustrative workflows. Examples are not universally runtime-tested. Verify current versions, pricing, and account permissions with the relevant official documentation and your environment.
-
-See the [review record](docs/content-review-2026-09-09.md) and [code license](LICENSE).
-
-
-## Chapter navigation and release verification (2026-10-21)
-
-Home chapter lists mirror guide groups. Reading pages include chapter position, a chapter map and browser history. See the [audit](docs/navigation-release-audit-2026-10-21.md).
-
-```sh
-# With a local server on port 4173 and Playwright available
-node scripts/check_navigation.cjs
-node scripts/check_site_layout.cjs
-# After committing: package public files from HEAD
-python3 scripts/package_site.py /tmp/ai-knowledge-base.zip
-```
+With Playwright and the preview running, use `node scripts/check-reader.cjs` for the guided projects, search, saved work, offline directory and interaction checks. Set `LAYOUT_BROWSER` to `chromium`, `firefox` or `webkit` for cross-engine testing. See the [full test list](README.md) and [license](LICENSE).

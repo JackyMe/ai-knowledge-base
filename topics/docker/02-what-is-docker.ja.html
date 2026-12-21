@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>02. 「引っ越し」で理解する Docker - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>コンテナがまとめて運ぶもの · Docker 02</title>
+<meta name="description" content="輸送用コンテナを例に、アプリケーションと依存関係をまとめて別の環境に移す仕組みを学びます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="コンテナがまとめて運ぶもの · Docker 02">
+<meta property="og:description" content="輸送用コンテナを例に、アプリケーションと依存関係をまとめて別の環境に移す仕組みを学びます。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html","name":"コンテナがまとめて運ぶもの · Docker 02","description":"輸送用コンテナを例に、アプリケーションと依存関係をまとめて別の環境に移す仕組みを学びます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"02. 「引っ越し」で理解する Docker","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html"}]},"mainEntity":{"@type":"Article","headline":"02. 「引っ越し」で理解する Docker","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -456,42 +467,14 @@ pre:hover .copy-btn { opacity: 1; }
   </ol>
   <p>Dockerがパッケージ化「しない」唯一の要素は、OSの最深部である<strong>カーネル（Kernel）</strong>です。コンテナはホストマシンのカーネルを直接共有して実行されます。このアーキテクチャの詳細は、次のレッスン「仮想マシン vs コンテナ」で詳しく解説します。</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart TD
-    subgraph Trad["従来のデプロイ"]
-        T1(物理 / クラウドサーバー)
-        T2(ホストOS)
-        T3[システムライブラリ &amp; 環境変数]
-        T4[アプリ A - Python 3.6]
-        T5[アプリ B - Python 3.10 競合!]
-        T1 --- T2 --- T3
-        T3 --- T4
-        T3 --- T5
-    end
-    
-    subgraph Dock["Docker デプロイ"]
-        D1(物理 / クラウドサーバー)
-        D2(ホストOS)
-        D3[Docker Engine]
-        
-        subgraph ContA["コンテナ A"]
-            CA[アプリ A] --- CL[Python 3.6 環境]
-        end
-        subgraph ContB["コンテナ B"]
-            CB[アプリ B] --- C2[Python 3.10 環境]
-        end
-        
-        D1 --- D2 --- D3
-        D3 --- ContA
-        D3 --- ContB
-    end
-    
-    style T5 fill:#fee2e2,stroke:#ef4444
-    style ContA fill:#f0fdf4,stroke:#22c55e
-    style ContB fill:#f0fdf4,stroke:#22c55e
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-02">
+  <figcaption id="docker-diagram-02">Python のバージョンをどこで分けるか</figcaption>
+  <ul role="list">
+    <li><div><strong>共通の実行環境</strong><span>同じホストの Python を A と B が共用する。A は 3.6、B は 3.10 が必要で、片方の更新がもう片方に影響しうる。</span></div></li>
+    <li><div><strong>イメージを分ける</strong><span>A のイメージに 3.6、B のイメージに 3.10 を入れる。各コンテナが必要な実行環境とライブラリを使う。</span></div></li>
+  </ul>
+  <p>数字は依存関係の例です。新規開発では保守中の版を選んでください。Linux コンテナは Docker Engine が動く環境のカーネルを共有します。 <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
   <h3>プロの知恵：Docker を使うべきではないケース</h3>
 

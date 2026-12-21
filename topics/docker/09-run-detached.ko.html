@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>09. 백그라운드에서 Nginx 웹사이트 실행하기 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Nginx 백그라운드 실행 · Docker 09</title>
+<meta name="description" content="컨테이너 이름과 포트를 지정하고 백그라운드에서 Nginx를 실행한 뒤 브라우저로 페이지를 엽니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nginx 백그라운드 실행 · Docker 09">
+<meta property="og:description" content="컨테이너 이름과 포트를 지정하고 백그라운드에서 Nginx를 실행한 뒤 브라우저로 페이지를 엽니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html","name":"Nginx 백그라운드 실행 · Docker 09","description":"컨테이너 이름과 포트를 지정하고 백그라운드에서 Nginx를 실행한 뒤 브라우저로 페이지를 엽니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"09. 백그라운드에서 Nginx 웹사이트 실행하기","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html"}]},"mainEntity":{"@type":"Article","headline":"09. 백그라운드에서 Nginx 웹사이트 실행하기","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid 차트 컨테이너 */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* 하단 이전/다음 페이지 내비게이션 */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -409,17 +420,15 @@ pre:hover .copy-btn { opacity: 1; }
   <strong><code>-p [호스트 머신 포트]:[컨테이너 내부 포트]</code></strong> (콜론 좌측이 외부 호스트, 우측이 내부 컨테이너).</p>
   <p>컨테이너는 독립된 가상 네트워크 네임스페이스를 가지므로 내부 Nginx가 80번 포트를 리스닝하고 있더라도 외부 호스트(Mac/Windows)는 이를 기본적으로 알지 못합니다. <code>-p 8080:80</code>은 호스트의 8080 포트로 들어오는 모든 네트워크 패킷을 컨테이너 내부의 80 포트로 전달하는 가상 터널(네트워크 포워딩)을 뚫어주는 역할을 합니다.</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">graph LR
-    User[사용자 웹 브라우저] --&gt;|http://localhost:8080 접속| Host[호스트 OS Mac/Windows/Linux]
-    subgraph Docker 네트워크 엔진
-        Host --&gt;|8080 포트 인입 -&gt; 80 포트로 포워딩| PortMapping((포트 맵핑))
-        PortMapping --&gt;|컨테이너 80번 포트 수신| Container[Nginx 웹 컨테이너]
-    end
-    style User fill:#f9f,stroke:#333,stroke-width:2px
-    style Container fill:#bbf,stroke:#333,stroke-width:2px
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-09">
+  <figcaption id="docker-diagram-09">-p 8080:80의 요청 경로</figcaption>
+  <ol role="list">
+    <li><div><strong>브라우저</strong><span>호스트에서 http://localhost:8080을 엽니다.</span></div></li>
+    <li><div><strong>호스트 · 8080</strong><span>Docker가 게시된 8080 포트의 요청을 전달합니다.</span></div></li>
+    <li><div><strong>Nginx · 80</strong><span>컨테이너 안의 Nginx가 80 포트에서 받습니다.</span></div></li>
+  </ol>
+  <p>로컬에서만 실습하려면 127.0.0.1:8080:80을 지정하세요. 호스트 주소를 생략하면 일반적으로 모든 호스트 인터페이스에 게시됩니다. <a href="https://docs.docker.com/engine/network/port-publishing/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <h3>3. <code>--name my-web</code> : 컨테이너에 고유한 이름 부여</h3>
   <p>이름을 지정하지 않으면 무작위 문자열이 붙지만, <code>--name my-web</code>을 지정하면 이후 <code>docker stop my-web</code>, <code>docker restart my-web</code>처럼 직관적으로 제어할 수 있습니다.</p>

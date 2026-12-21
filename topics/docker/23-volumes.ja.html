@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>23. 究極のデータ保護：ボリューム（Volumes） - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>名前付きボリュームと匿名ボリューム · Docker 23</title>
+<meta name="description" content="ボリュームの作成と確認を行い、MySQL を例にコンテナを置き換えてもデータを残す方法を試します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="名前付きボリュームと匿名ボリューム · Docker 23">
+<meta property="og:description" content="ボリュームの作成と確認を行い、MySQL を例にコンテナを置き換えてもデータを残す方法を試します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html","name":"名前付きボリュームと匿名ボリューム · Docker 23","description":"ボリュームの作成と確認を行い、MySQL を例にコンテナを置き換えてもデータを残す方法を試します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"第23レッスン：究極のデータ保護：ボリューム（Volumes）","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html"}]},"mainEntity":{"@type":"Article","headline":"第23レッスン：究極のデータ保護：ボリューム（Volumes）","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャートボックス */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページネーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -389,27 +400,14 @@ pre:hover .copy-btn { opacity: 1; }
 
 <h2>図解：Volume の仕組み</h2>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart LR
-    subgraph Host ["ホストマシン Host"]
-        A["Docker 管理領域<br>/var/lib/docker/volumes/"]:::vol
-    end
-    
-    subgraph C1 ["コンテナ 1"]
-        B["マウント先 /var/lib/mysql"]
-    end
-    
-    subgraph C2 ["コンテナ 2"]
-        C["マウント先 /data"]
-    end
-    
-    A &lt;==&gt;|双方向同期| B
-    A &lt;==&gt;|複数コンテナで共有可能| C
-    
-    classDef vol fill:#dcfce3,stroke:#22c55e,stroke-width:2px;
-</code></pre>
-</div>
+<figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-23">
+  <figcaption id="docker-diagram-23">一つのボリュームを二か所にマウント</figcaption>
+  <ul role="list">
+    <li><div><strong>コンテナ A</strong><span>Docker 管理のボリュームを /var/lib/mysql にマウントする。</span></div></li>
+    <li><div><strong>コンテナ B</strong><span>同じボリュームを /data にマウントできる。読み取り専用にもできる。</span></div></li>
+  </ul>
+  <p>二つのパスは同じデータを指します。同じデータファイルに二つの DB を書き込ませないでください。整合性のあるバックアップには DB に合った手順を使います。 <a href="https://docs.docker.com/engine/storage/volumes/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>日常の管理操作：CRUD コマンド</h2>
 <p>まず、独立した「金庫（Volume）」の基本的な管理コマンドを確認しましょう。</p>

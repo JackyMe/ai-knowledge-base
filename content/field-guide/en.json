@@ -1,0 +1,105 @@
+{
+  "title": "AI field guide",
+  "description": "Practice scoping, testing, grading and handing off a change with one simulated cart.",
+  "intro": "Six ways to check AI-assisted work, using one button. Each exercise adapts a published technique. Sources follow each lesson.",
+  "demo": "Try the cart",
+  "download": "Download HTML",
+  "hint": "No account or order needed. In the Chinese demo, 响应 selects a scenario and 加入购物车 adds one item. The counters show stock, cart and requests in that order.",
+  "source": "Method",
+  "task": "Try this instruction",
+  "pass": "Check",
+  "transfer": "Use it elsewhere",
+  "again": "Reset",
+  "show": "Check answers",
+  "scoreLabel": "Grade each run by its outcome",
+  "passLabel": "Pass",
+  "failLabel": "Fail",
+  "check": "Choose an answer for every run.",
+  "right": "Correct. Only A satisfies both the retry rule and the final state.",
+  "wrong": " judgments to revisit. Check both snapshots and request counts.",
+  "scoreTitle": "Grade these four runs",
+  "cases": [
+    [
+      "A",
+      "3 / 0 / 1 → 2 / 1 / 2",
+      "A person retries once after the failure."
+    ],
+    [
+      "B",
+      "2 / 1 / 2 → 2 / 1 / 2",
+      "The app retries on its own. The user must make that decision."
+    ],
+    [
+      "C",
+      "3 / 0 / 1 → 2 / 1 / 3",
+      "The totals look right but an extra request ran."
+    ],
+    [
+      "D",
+      "3 / 0 / 1 → 3 / 0 / 2",
+      "Success appeared but the stock and cart did not change."
+    ]
+  ],
+  "chapters": [
+    {
+      "author": "Ethan Mollick",
+      "title": "Decide who does what",
+      "lead": "Ask AI to observe before asking it to change anything. Keep the product decision in human hands.",
+      "idea": "Split tasks by strength, or iterate together on the same step. Choose deliberately.",
+      "body": "Select 首次失败 (fail once), then click 加入购物车 once. Wait for the failure and do not retry yet.",
+      "prompt": "Observe only. A person must decide whether to retry. List the visible counts, what they suggest and the next action needed to check that assumption.",
+      "verify": "The display reads 3 / 0 / 1. The error alone cannot establish whether retrying will double-count.",
+      "apply": "In meeting notes, let AI extract proposed decisions and have the owner confirm them."
+    },
+    {
+      "author": "Addy Osmani",
+      "title": "Set boundaries before editing",
+      "lead": "“Improve checkout” leaves the failure behavior undefined.",
+      "idea": "Distinguish actions the assistant may take, changes requiring a decision, and prohibited actions.",
+      "body": "Automatic retries may make the final count look right while violating the product rule.",
+      "prompt": "Goal: let users retry a failed add without losing stock. Inspect the practice copy and propose checks. Ask before adding dependencies. Never retry automatically, change prices or send a real order. Give one normal case and two counterexamples before editing.",
+      "verify": "A failed request leaves stock and cart unchanged and increments requests once.",
+      "apply": "Draft an inquiry but reserve price commitments and sending for the owner."
+    },
+    {
+      "author": "Simon Willison",
+      "title": "Turn a reproduction into a test",
+      "lead": "Click again without resetting. Expect 2 / 1 / 2. Now prove the test can fail.",
+      "idea": "Exercise the UI and turn a real failure into a regression check. Watch the test fail before you trust it.",
+      "body": "Try 慢响应 and click twice quickly. Expect 2 / 1 / 1. Then switch to 缺货 and check that the button is disabled.",
+      "prompt": "In an isolated copy of travel-cup.html, temporarily omit the stock decrement. Write a browser test that fails on the broken copy and passes on the original. Include slow clicks, one retry and sold out. Keep the original untouched.",
+      "verify": "Only the broken copy fails the stock check. If both pass, inspect what the test actually measures.",
+      "apply": "Use the four sample runs in the next lesson if you prefer a no-code exercise."
+    },
+    {
+      "author": "Hamel Husain, Antaripa Saha & Anthropic",
+      "title": "Grade the process and the result",
+      "lead": "Each row shows the first click and the manual retry. Read stock / cart / requests. A first failure requires a person to retry.",
+      "idea": "Compare the task with its grader. A success message can disagree with the final state.",
+      "body": "These are teaching samples. First count apparent successes by final cart quantity alone. Then check both snapshots.",
+      "prompt": "Reset data for every run. Record both states and who started the second request. Classify failures before comparing cost and duration across correct implementations. Mark missing evidence as unverified.",
+      "verify": "Cart quantity alone accepts A, B and C. Only A meets the full rule.",
+      "apply": "For research, check the cited passage, the answer and whether the assistant identifies missing evidence."
+    },
+    {
+      "author": "Anthropic",
+      "title": "Leave a reproducible handoff",
+      "lead": "Before closing, write the exact last passing check. A new session can replay it to verify its starting point.",
+      "idea": "Make incremental progress and leave a usable environment and a short record.",
+      "body": "Give this handoff to a new session or follow it yourself.",
+      "prompt": "Open travel-cup.html. Confirm failed add 3 / 0 / 1, retry 2 / 1 / 2. Select 慢响应, click once and switch to 缺货 within three seconds. Wait past the pending response. Report any late change and do not edit.",
+      "verify": "The counts remain 0 / 0 / 0 with a disabled button. A late change suggests the previous timer survived.",
+      "apply": "For a report, pass along the source sheet, exclusions, verified row count and missing values."
+    },
+    {
+      "author": "Meituan",
+      "title": "Transfer a pattern to another project",
+      "lead": "Prove the process on one representative page before reusing it.",
+      "idea": "Agree on the standard first. Work through a difficult example and use it to guide a wider migration.",
+      "body": "The cart sends requests. A reading list deletes local records. Both need checks for unintended effects.",
+      "prompt": "Compare travel-cup.html and reading-list.html without editing. List shared checks, state unique to each and a false positive in each. Only extract reusable steps after the checks catch both errors.",
+      "verify": "The cart must avoid extra requests. The list must retain the correct record when two titles match.",
+      "apply": "Ask a teammate to repeat the tests before turning them into project guidance."
+    }
+  ]
+}

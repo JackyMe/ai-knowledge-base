@@ -1,0 +1,87 @@
+/* Localized teaching diagrams are native lists, readable with CSS or scripts off. */
+.main-wrap .docker-diagram {
+  --diagram-surface:var(--bg-side);
+  --diagram-paper:var(--bg);
+  --diagram-ink:var(--text);
+  --diagram-muted:var(--text-2);
+  --diagram-accent:var(--accent);
+  --diagram-line:var(--border-2, var(--border));
+  margin:24px 0; padding:clamp(14px,2vw,24px); border:1px solid var(--diagram-line);
+  background:var(--diagram-surface); color:var(--diagram-ink);
+  border-radius:14px; font-size:15px; line-height:1.65; overflow-wrap:anywhere;
+  container:docker-diagram / inline-size;
+}
+.docker-diagram figcaption {
+  margin:0 0 16px; font-size:17px; line-height:1.5; font-weight:650; color:var(--diagram-ink);
+}
+.docker-diagram :is(ul,ol) {
+  display:grid; list-style:none; grid-template-columns:1fr; gap:14px; margin:0; padding:0;
+}
+.docker-diagram li {
+  position:relative; min-width:0; display:flex; align-items:flex-start;
+  margin:0; padding:13px 16px; gap:12px; border-radius:10px;
+  background:var(--diagram-paper); border:1px solid var(--diagram-line); color:var(--diagram-ink);
+}
+.docker-diagram li div { min-width:0; }
+.docker-diagram li strong, .docker-diagram li span { display:block; }
+.docker-diagram li strong { font-size:15px; color:var(--diagram-ink); }
+.docker-diagram li div span { margin-top:4px; color:var(--diagram-muted); }
+.docker-diagram p {
+  margin:16px 0 0; font-size:14px; color:var(--diagram-muted); line-height:1.7;
+}
+.docker-diagram p a { display:inline-block; font-size:13px; color:var(--diagram-accent); text-underline-offset:3px; text-decoration:underline; }
+.docker-diagram .docker-index { font:600 14px/1.65 var(--mono); color:var(--diagram-accent); }
+.docker-diagram.docker-sequence ol { gap:8px; }
+.docker-diagram.docker-sequence li { border:0; padding:10px 14px; }
+.docker-diagram.docker-transition ul { gap:0; border-block:1px solid var(--diagram-line); }
+.docker-diagram.docker-transition li { border:0; border-radius:0; padding:11px 12px; }
+.docker-diagram.docker-transition li+li { border-top:1px solid var(--diagram-line); }
+.docker-diagram.docker-transition li strong { font:600 14px/1.65 var(--mono); color:var(--diagram-accent); }
+.docker-diagram.docker-transition li div { flex:1; }
+.docker-diagram.docker-stack ol { gap:6px; }
+.docker-diagram.docker-stack li:first-child { background:var(--accent-soft); border-color:var(--diagram-accent); }
+.docker-diagram.docker-stack li:first-child strong { color:var(--diagram-accent); }
+.docker-diagram.docker-weights li { display:block; }
+.docker-diagram.docker-weights li::after {
+  content:""; display:block; height:9px; border-radius:7px; margin:12px 0 2px;
+  background:linear-gradient(to right,var(--diagram-accent) var(--proportion),var(--diagram-line) var(--proportion));
+}
+.docker-diagram.docker-weights li:first-child { --proportion:66.67%; }
+.docker-diagram.docker-weights li:last-child { --proportion:33.33%; }
+.docker-diagram:is(.docker-flow,.docker-mount) :is(ol,ul) { gap:26px; }
+.docker-diagram:is(.docker-flow,.docker-mount) li+li::before {
+  position:absolute; top:-22px; left:50%; width:7px; height:14px;
+  background:var(--diagram-accent); content:"";
+  clip-path:polygon(36% 0,64% 0,64% 63%,100% 63%,50% 100%,0 63%,36% 63%);
+}
+.docker-diagram.docker-mount li+li::before {
+  clip-path:polygon(50% 0,100% 35%,64% 35%,64% 65%,100% 65%,50% 100%,0 65%,36% 65%,36% 35%,0 35%);
+}
+.docker-diagram.docker-branches li:first-child { border-color:var(--diagram-accent); background:var(--accent-soft); }
+.docker-diagram.docker-branches li+li { margin-left:18px; }
+.docker-diagram.docker-branches li+li::before {
+  content:""; position:absolute; top:-16px; left:-13px; height:calc(50% + 16px); width:12px;
+  border:solid var(--diagram-line); border-width:0 0 2px 2px; border-radius:0 0 0 6px;
+}
+.docker-diagram.docker-branches li:nth-child(2)::before { height:calc(100% + 17px); border-bottom:0; border-radius:0; }
+.docker-diagram.docker-branches li:nth-child(2)::after {
+  content:""; position:absolute; top:50%; width:12px; left:-13px; border-top:2px solid var(--diagram-line);
+}
+@container docker-diagram (min-width: 460px) {
+  .docker-diagram.docker-transition li div { display:grid; grid-template-columns: minmax(165px, 33%) 1fr; gap:14px; }
+  .docker-diagram.docker-transition li div span { margin-top:0; }
+  .docker-diagram.docker-compare ul { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .docker-diagram.docker-compare li:first-child:nth-last-child(3) { grid-column:1/-1; }
+  .docker-diagram.docker-mount ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .docker-diagram.docker-mount li+li::before { top:calc(50% - 7px); left:-18px; transform:rotate(-90deg); }
+  .docker-diagram.docker-weights li div { display:flex; justify-content:space-between; align-items:center; }
+  .docker-diagram.docker-weights li div span { margin-top:0; font-variant-numeric:tabular-nums; }
+}
+@container docker-diagram (min-width: 645px) {
+  .docker-diagram.docker-flow ol { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .docker-diagram.docker-flow li+li::before { top:calc(50% - 7px); left:-18px; transform:rotate(-90deg); }
+  .docker-diagram.docker-compare li:first-child:nth-last-child(3) { grid-column:auto; }
+}
+@media print {
+  .docker-diagram { break-inside:avoid; }
+}

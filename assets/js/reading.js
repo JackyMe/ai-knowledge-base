@@ -38,11 +38,13 @@
     }
   }
 
-  document.querySelectorAll('pre').forEach(block => {
-    if (!block.hasAttribute('tabindex')) block.tabIndex = 0;
+  document.querySelectorAll('pre,.prompt-box:has(> code)').forEach(block => {
+    const promptBox=block.classList.contains('prompt-box');
+    if (promptBox && (block.querySelectorAll(':scope > code').length!==1 || !block.querySelector(':scope > .pt'))) return;
+    if (!promptBox && !block.hasAttribute('tabindex')) block.tabIndex = 0;
     // Docker lessons already inserted a per-page button before this script ran.
     block.querySelector(':scope > .copy-btn')?.remove();
-    const code = block.querySelector('code');
+    const code = block.querySelector(':scope > code:only-child') || (promptBox?block.querySelector(':scope > code'):null);
     const source = (code || block).textContent;
     if (!source.trim()) return;
     const button = document.createElement('button');
@@ -61,7 +63,8 @@
         button.classList.remove('ok');
       }, ok ? 1600 : 4500);
     });
-    block.append(button);
+    if(promptBox)block.querySelector(':scope > .pt').append(button);
+    else block.append(button);
   });
   document.querySelectorAll('table').forEach(table => {
     let scroller = table.parentElement;
@@ -76,7 +79,7 @@
     scroller.setAttribute('aria-label', copy[2]);
     // Preserve true tables for matrices and multi-level headers. The older
     // localized guides have their own card layout and semantics.
-    if (document.querySelector('link[href*="guide-reading.css"]') ||
+    if (table.classList.contains('project-totals') || document.querySelector('link[href*="guide-reading.css"]') ||
         table.querySelector('table,[colspan],[rowspan],tfoot')) return;
     const [header, ...rows] = Array.from(table.rows);
     if (!header || !rows.length || header.cells.length < 2 || header.cells.length > 4) return;
@@ -112,7 +115,7 @@
   const topicTitle = document.title.split('·')[0].trim();
   current.textContent = location.pathname.includes('/docker/') ? title || topicTitle : topicTitle;
   locationBar.append(home,sep,current);
-  if(main){const wrap=main.querySelector('.wrap');if(wrap){locationBar.classList.add('reader-location-outside');main.prepend(locationBar);}else main.prepend(locationBar);}
+  if(main&&!document.body.classList.contains('standalone')){const wrap=main.querySelector('.wrap');if(wrap){locationBar.classList.add('reader-location-outside');main.prepend(locationBar);}else main.prepend(locationBar);}
   const body=document.body;
   const sidebar=document.getElementById('sidebar')||document.querySelector('.sidebar');
   const menu=document.querySelector('#menuBtn,.menu-toggle');

@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>10. コンテナのライフサイクル制御 - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>コンテナの状態と操作コマンド · Docker 10</title>
+<meta name="description" content="作成、起動、停止、再起動、削除のコマンドを比較し、実行するたびにコンテナの状態を確認します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="コンテナの状態と操作コマンド · Docker 10">
+<meta property="og:description" content="作成、起動、停止、再起動、削除のコマンドを比較し、実行するたびにコンテナの状態を確認します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ja.html","name":"コンテナの状態と操作コマンド · Docker 10","description":"作成、起動、停止、再起動、削除のコマンドを比較し、実行するたびにコンテナの状態を確認します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"10. コンテナのライフサイクル制御","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ja.html"}]},"mainEntity":{"@type":"Article","headline":"10. コンテナのライフサイクル制御","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/10-lifecycle-cmds.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -388,25 +399,20 @@ pre:hover .copy-btn { opacity: 1; }
   <h2>一、コンテナのライフサイクル（状態遷移マシン）</h2>
   <p>コマンドを実行する前に、以下の状態遷移図を頭に入れておきましょう。これが Docker の根幹をなす状態管理モデルです：</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">stateDiagram-v2
-    [*] --&gt; Created: docker create (作成完了)
-    Created --&gt; Running: docker start (実行中)
-    [*] --&gt; Running: docker run (作成＋起動)
-    
-    Running --&gt; Paused: docker pause (一時停止 / 凍結)
-    Paused --&gt; Running: docker unpause (再開 / 解凍)
-    
-    Running --&gt; Stopped: docker stop (正常終了 / 優雅な停止)
-    Running --&gt; Stopped: docker kill (強制終了 / 電源断)
-    
-    Stopped --&gt; Running: docker start (再起動)
-    Running --&gt; Running: docker restart (リスタート)
-    
-    Stopped --&gt; [*]: docker rm (破棄 / 削除)
-    Running --&gt; [*]: docker rm -f (強制破棄)
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-transition" aria-labelledby="docker-diagram-10">
+  <figcaption id="docker-diagram-10">目的の状態からコマンドを選ぶ</figcaption>
+  <ul role="list">
+    <li><div><strong>docker create</strong><span>新規 → 作成済み</span></div></li>
+    <li><div><strong>docker run</strong><span>新規 → 実行中</span></div></li>
+    <li><div><strong>docker start</strong><span>作成済み・停止済み → 実行中</span></div></li>
+    <li><div><strong>docker pause</strong><span>実行中 → 一時停止</span></div></li>
+    <li><div><strong>docker unpause</strong><span>一時停止 → 実行中</span></div></li>
+    <li><div><strong>docker stop</strong><span>実行中 → 停止済み</span></div></li>
+    <li><div><strong>docker restart</strong><span>停止して再び起動</span></div></li>
+    <li><div><strong>docker rm</strong><span>停止済み → 削除済み</span></div></li>
+  </ul>
+  <p>docker kill は既定で SIGKILL を送り、docker rm -f は実行中でも強制削除します。書き込みを中断するため、まず対象を確かめ、データを保存してください。 <a href="https://docs.docker.com/reference/cli/docker/container/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
   <h2>二、生殺与奪の権を握る6大コマンド</h2>
   <p><code>my-web</code> という名前の Nginx コンテナを例に、具体的な操作を見ていきましょう。</p>

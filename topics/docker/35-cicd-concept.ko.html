@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>35. 에필로그: CI/CD 자동화 파이프라인 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>CI/CD로 컨테이너 배포 · Docker 35</title>
+<meta name="description" content="이미지 빌드와 자동 테스트, 배포 과정을 따라가며 단계별로 확인할 항목을 정리합니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CI/CD로 컨테이너 배포 · Docker 35">
+<meta property="og:description" content="이미지 빌드와 자동 테스트, 배포 과정을 따라가며 단계별로 확인할 항목을 정리합니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ko.html","name":"CI/CD로 컨테이너 배포 · Docker 35","description":"이미지 빌드와 자동 테스트, 배포 과정을 따라가며 단계별로 확인할 항목을 정리합니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"제35레슨: 에필로그: CI/CD 자동화 파이프라인과 그 너머의 세상","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ko.html"}]},"mainEntity":{"@type":"Article","headline":"제35레슨: 에필로그: CI/CD 자동화 파이프라인과 그 너머의 세상","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/35-cicd-concept.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -276,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -383,28 +401,17 @@ pre:hover .copy-btn { opacity: 1; }
   <h2>1. CI/CD 자동화 파이프라인 전체 흐름도</h2>
   <p>현대적인 소프트웨어가 코딩부터 실서버 배포까지 어떻게 자동으로 "흘러가는지" 한눈에 조망해 봅니다:</p>
 
-  <div class="mermaid-box">
-<pre class="mermaid">sequenceDiagram
-    participant Dev as 개발자
-    participant Git as GitHub / GitLab
-    participant CI as CI Runner<br>(빌드 서버)
-    participant Reg as Docker Registry<br>(이미지 저장소)
-    participant Prod as 운영 서버
-
-    Dev-&gt;&gt;Git: 1. git push 코딩 완료 후 커밋 푸시
-    Git--&gt;&gt;CI: 2. Webhook 트리거 발생
-    activate CI
-    CI-&gt;&gt;CI: 3. 자동 단위/통합 테스트 실행
-    CI-&gt;&gt;CI: 4. docker build 이미지 빌드
-    CI-&gt;&gt;Reg: 5. docker push 이미지 레지스트리 업로드
-    deactivate CI
-    CI--&gt;&gt;Prod: 6. 운영 서버에 원격 배포 통보
-    activate Prod
-    Prod-&gt;&gt;Reg: 7. docker pull 최신 빌드 이미지 다운로드
-    Prod-&gt;&gt;Prod: 8. docker compose up 무중단 재기동
-    deactivate Prod
-</pre>
-  </div>
+  <figure class="docker-diagram docker-sequence" aria-labelledby="docker-diagram-35">
+  <figcaption id="docker-diagram-35">커밋부터 배포 검증까지</figcaption>
+  <ol role="list">
+    <li><span class="docker-index" aria-hidden="true">01</span><div><strong>Git</strong><span>푸시하면 설정된 워크플로가 시작됩니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">02</span><div><strong>CI</strong><span>러너가 해당 커밋을 체크아웃한 뒤 테스트하고 이미지를 빌드합니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">03</span><div><strong>Registry</strong><span>검증한 이미지를 등록하고 다이제스트와 소스 버전을 기록합니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">04</span><div><strong>CD</strong><span>승인된 버전의 이미지를 배포 대상에 내려받고 Compose 설정을 적용합니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">05</span><div><strong>검증</strong><span>버전, 준비 상태, 사용자 동작 한 가지를 확인하고 이전 버전도 복구용으로 보관합니다.</span></div></li>
+  </ol>
+  <p>docker compose up -d는 변경된 컨테이너를 중지하고 다시 만들 수 있습니다. 무중단 배포에는 별도의 전환 전략이 필요합니다. <a href="https://docs.docker.com/reference/cli/docker/compose/up/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <h2>2. CI (지속적 통합): 기계가 대신하는 무결성 검증</h2>
   <p>CI (Continuous Integration)의 핵심은 <strong>코드가 커밋될 때마다 클라우드 빌드 머신이 자동으로 테스트와 빌드를 수행하여 버그를 즉각 잡아내는 것</strong>입니다.</p>
@@ -447,7 +454,7 @@ jobs:
     </div>
   </div>
 
-  <h2>3. CD (지속적 배포): 무중단 자동 업데이트</h2>
+  <h2>3. CD · 선택한 버전 배포와 검증</h2>
   <p>CD (Continuous Deployment)는 빌드된 이미지를 운영 서버에 자동으로 반영하는 단계입니다.</p>
   <p>검증된 버전이나 이미지 다이제스트를 배포하고 롤백 대상을 기록하세요. 설정과 마이그레이션을 확인한 뒤 업데이트하고 상태를 검증하세요. docker.sock을 통한 전체 자동 교체를 기본으로 삼지 마세요.</p>
 

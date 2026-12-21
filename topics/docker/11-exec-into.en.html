@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>11. Breaking In: Stepping Inside the Container - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Inspect a running container with docker exec · Docker 11</title>
+<meta name="description" content="Open a shell in a running container or run a single diagnostic command to check the configuration.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Inspect a running container with docker exec · Docker 11">
+<meta property="og:description" content="Open a shell in a running container or run a single diagnostic command to check the configuration.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html","name":"Inspect a running container with docker exec · Docker 11","description":"Open a shell in a running container or run a single diagnostic command to check the configuration.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"11. Breaking In: Stepping Inside the Container","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html"}]},"mainEntity":{"@type":"Article","headline":"11. Breaking In: Stepping Inside the Container","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/11-exec-into.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid chart container */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page navigation */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -415,19 +426,14 @@ pre:hover .copy-btn { opacity: 1; }
 <h2>2. What Can You Do Once Inside?</h2>
 <p>Once you successfully enter the container via <code>sh</code> or <code>bash</code>, you will notice your terminal prompt changes (e.g., to <code>/app #</code>). This confirms you have crossed over into the container's isolated world, completely decoupled from the host system:</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">graph TD
-    subgraph Host["Host Machine"]
-        H_FS["Host Filesystem<br>/Users, /var, /etc"]
-    end
-    
-    subgraph Container["Container Internal"]
-        C_FS["Isolated Container Filesystem<br>/app, /data, /etc"]
-    end
-    
-    H_FS -.-|Fully Isolated| C_FS
-</code></pre>
-</div>
+<figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-11">
+  <figcaption id="docker-diagram-11">Which filesystem are you inspecting?</figcaption>
+  <ul role="list">
+    <li><div><strong>Host terminal</strong><span>Paths such as /Users or /var refer to files on the host.</span></div></li>
+    <li><div><strong>docker exec</strong><span>The process sees the container’s files, for example /app, /data and its own /etc.</span></div></li>
+  </ul>
+  <p>The same path can hold different data. Check container mounts with docker inspect before editing a shared file. <a href="https://docs.docker.com/engine/storage/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
 <p>Inside, you can run standard Linux inspection commands just like on a remote server:</p>
 <pre><code><span class="bash-comment"># Check current user identity (often root, but may be a non-root app user)</span>

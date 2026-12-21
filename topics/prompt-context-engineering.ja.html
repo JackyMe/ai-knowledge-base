@@ -1,14 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AI活用を支える基盤技術：7大基本技法（❌/✅対比）、マルチモーダル＆RAG向け入力設計、3大フロンティアモデルのプロンプト差分、モデルルーティング、プロンプトインジェクション防御、Token経済学とコスト管理、6大書き換え事例、12の実践テンプレート、Claude Code / Codex への設定配置まで網羅。">
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>プロンプトとコンテキストの設計 · AI ナレッジベース</title>
+<meta name="description" content="同じ資料に異なる指示を与えて結果を比較します。参照範囲や出力形式を決め、失敗例を使って指示の改善を確かめます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="プロンプト &amp; コンテキストエンジニアリング · 技法から思考法まで · 2026.07">
-<meta property="og:description" content="AI活用を支える基盤技術：7大基本技法（❌/✅対比）、マルチモーダル＆RAG向け入力設計、3大フロンティアモデルのプロンプト差分、モデルルーティング、プロンプトインジェクション防御、Token経済学とコスト管理、6大書き換え事例、12の実践テンプレートまで網羅。">
+<meta property="og:title" content="プロンプトとコンテキストの設計 · AI ナレッジベース">
+<meta property="og:description" content="同じ資料に異なる指示を与えて結果を比較します。参照範囲や出力形式を決め、失敗例を使って指示の改善を確かめます。">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html">
-<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
 <meta name="twitter:card" content="summary_large_image">
-<title>プロンプト &amp; コンテキストエンジニアリング · 技法から思考法まで · 2026.07</title>
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html","name":"プロンプトとコンテキストの設計 · AI ナレッジベース","description":"同じ資料に異なる指示を与えて結果を比較します。参照範囲や出力形式を決め、失敗例を使って指示の改善を確かめます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"プロンプトとコンテキストの設計","item":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html"}]},"mainEntity":{"@type":"Article","headline":"プロンプトとコンテキストの設計","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html"},"hasPart":[{"@type":"WebPageElement","name":"同じ記録で 2 通りの依頼を比べる","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#overview","citation":["https://www.anthropic.com/research/effective-context-engineering-for-ai-agents","https://hamel.dev/blog/posts/benchmarks/"]},{"@type":"WebPageElement","name":"依頼を改善する 7 つの方法","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#basics"},{"@type":"WebPageElement","name":"JSON の形式と内容を確認する","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#structured","citation":["https://developers.openai.com/api/docs/guides/structured-outputs","https://platform.claude.com/docs/en/build-with-claude/structured-outputs","https://aistudio.google.com/docs/structured-output"]},{"@type":"WebPageElement","name":"表の最終行まで読めているか","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#multimodal","citation":["https://developers.openai.com/api/docs/guides/file-inputs"]},{"@type":"WebPageElement","name":"モデル別の指示調整","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#models","citation":["https://developers.openai.com/api/docs/guides/prompt-engineering"]},{"@type":"WebPageElement","name":"RAG シナリオにおけるプロンプト設計","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#rag"},{"@type":"WebPageElement","name":"コンテキストエンジニアリングの核心","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#context"},{"@type":"WebPageElement","name":"自律型エージェント（Agentic）のコンテキスト管理","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#agentic"},{"@type":"WebPageElement","name":"合格した回答 1 件の費用を測る","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#cost","citation":["https://developers.openai.com/api/docs/guides/prompt-caching","https://platform.claude.com/docs/en/build-with-claude/prompt-caching","https://aistudio.google.com/docs/caching"]},{"@type":"WebPageElement","name":"モデルルーティングは評価から","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#routing"},{"@type":"WebPageElement","name":"文書の内容と実行指示を分ける","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#security","citation":["https://developers.openai.com/api/docs/guides/agents/guardrails-approvals","https://genai.owasp.org/llmrisk/llm01-prompt-injection/"]},{"@type":"WebPageElement","name":"書き換えと確認方法の 6 例","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#cases"},{"@type":"WebPageElement","name":"目的別の依頼文 12 例","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#templates"},{"@type":"WebPageElement","name":"変更後も前の例が通るか確かめる","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#eval","citation":["https://hamel.dev/blog/posts/benchmarks/","https://www.anthropic.com/research/demystifying-evals-for-ai-agents"]},{"@type":"WebPageElement","name":"アンチパターン図鑑","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#antipatterns"},{"@type":"WebPageElement","name":"Claude Code / Codex における設定階層","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#tools"},{"@type":"WebPageElement","name":"リソース & 出典索引","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#resources"},{"@type":"WebPageElement","name":"学習成果と検証チェックリスト","url":"https://jackyme.github.io/ai-knowledge-base/topics/prompt-context-engineering.ja.html#ja-completeness"}]}}</script>
 <style>
 :root{
   --accent:#0891b2; --accent-2:#22d3ee; --accent-soft:#e6f7fb;
@@ -176,7 +190,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 
 <header class="topbar">
   <button class="menu-btn" id="menuBtn">☰</button>
-  <div class="logo"><span class="mark">🎯</span>プロンプト &amp; コンテキストエンジニアリング<span class="sub">基盤技術</span></div>
+  <div class="logo"><span class="mark" aria-hidden="true">AI</span>プロンプト</div>
   <div class="right">
     <div class="lang-switcher" style="display:inline-flex;align-items:center;background:var(--border-2);border-radius:14px;padding:2px;gap:2px;font-size:11px;font-weight:700;margin-right:12px;font-family:var(--font);" role="group" aria-label="Language Switcher">
       <button type="button" data-lang="zh" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">中</button>
@@ -185,8 +199,8 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
     </div>
     <a href="../index.ja.html">◂ トピック一覧</a>
-    <span>公式仕様検証 · 2026-07</span>
-    <span>検証日: 2026-08-17</span>
+    <span>実習更新 · 2026-12-21</span>
+
   </div>
 </header>
 
@@ -196,13 +210,13 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   <div class="side-filter"><input id="sideFilter" placeholder="章を絞り込み…"><span class="fk">/</span></div>
   <div class="nav-group">
     <div class="gt">概念</div>
-    <a href="#overview"><span class="no">00</span>全体像：プロンプトからコンテキストへ</a>
+    <a href="#overview"><span class="no">00</span>同じ記録で 2 通りの依頼を比べる</a>
   </div>
   <div class="nav-group">
     <div class="gt">技法</div>
-    <a href="#basics"><span class="no">01</span>7大基本技法（❌/✅ 対比）</a>
-    <a href="#structured"><span class="no">02</span>構造化出力 &amp; フォーマット制御</a>
-    <a href="#multimodal"><span class="no">03</span>マルチモーダルプロンプト</a>
+    <a href="#basics"><span class="no">01</span>依頼を改善する 7 つの方法</a>
+    <a href="#structured"><span class="no">02</span>JSON の形式と内容を確認する</a>
+    <a href="#multimodal"><span class="no">03</span>表の最終行まで読めているか</a>
   </div>
   <div class="nav-group">
     <div class="gt">ユースケース &amp; モデル比較</div>
@@ -213,15 +227,15 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
     <div class="gt">エンジニアリング</div>
     <a href="#context"><span class="no">06</span>コンテキストエンジニアリングの核心</a>
     <a href="#agentic"><span class="no">07</span>Agentic Context（長期タスク）</a>
-    <a href="#cost"><span class="no">08</span>Token 経済学とコスト管理</a>
+    <a href="#cost"><span class="no">08</span>合格した回答 1 件の費用を測る</a>
     <a href="#routing">モデルルーティングは評価から</a>
-    <a href="#security"><span class="no">10</span>Prompt インジェクション &amp; セキュリティ防御</a>
+    <a href="#security"><span class="no">10</span>文書の内容と実行指示を分ける</a>
   </div>
   <div class="nav-group">
     <div class="gt">実践</div>
-    <a href="#cases"><span class="no">11</span>書き換え実例集（全6ケース）</a>
-    <a href="#templates"><span class="no">12</span>本番用テンプレート集（全12式）</a>
-    <a href="#eval"><span class="no">13</span>評価・反復・バージョン管理</a>
+    <a href="#cases"><span class="no">11</span>書き換えと確認方法の 6 例</a>
+    <a href="#templates"><span class="no">12</span>目的別の依頼文 12 例</a>
+    <a href="#eval"><span class="no">13</span>変更後も前の例が通るか確かめる</a>
     <a href="#antipatterns"><span class="no">14</span>アンチパターン図鑑</a>
   </div>
   <div class="nav-group">
@@ -229,49 +243,38 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
     <a href="#tools"><span class="no">15</span>CC / Codex における設定階層</a>
     <a href="#resources"><span class="no">16</span>リソース &amp; 出典索引</a>
   </div>
+<div class="nav-group"><a href="#ja-completeness">学習成果と検証チェックリスト</a></div>
 </nav>
 
 <main class="main">
 <div class="wrap">
-
-<div class="hero" id="top">
-  <div class="badge">🎯 AI活用を支える基盤技術 · 2026年公式ドキュメント検証</div>
-  <h1>プロンプト &amp; コンテキストエンジニアリング<br><span class="grad">技法から思考法まで</span></h1>
-  <p class="lead">「コンテキストは最大の資産」「プロンプトは具体的に」——本ドキュメントでは散らばりがちなノウハウを体系化。7つの基本技法（❌/✅対比）、マルチモーダル＆RAG向け入力設計、3大フロンティアモデルの特性比較、インジェクション防御、Tokenコスト最適化、6つの書き換え実例、12の実践テンプレートまで網羅します。</p>
-  <div class="meta">
-    <span>7大技法対比</span><span>12本番テンプレート</span><span>6完全事例</span><span>3大モデル比較</span><span>セキュリティ・コスト・RAG</span><span>CC × Codex 実装</span>
-  </div>
-</div>
-
-<div class="stats">
-  <div class="stat"><b>1つの定義</b><span>最小限の高シグナルトークンで期待出力の生起確率を最大化する</span></div>
-  <div class="stat"><b>17の章立て</b><span>基本構文からセキュリティ・コスト・モデル横断まで</span></div>
-  <div class="stat"><b>6つの事例</b><span>元の指示 → 失敗 → 診断 → 改善後 → 成功 の完全プロセス</span></div>
-  <div class="stat"><b>事実重視</b><span>公式確認 / コミュニティ合意 / 意見分かれを明確に分類</span></div>
-</div>
-
+<div class="hero" id="top"><h1>プロンプトとコンテキストの設計</h1><p class="lead">同じ 5 行の記録を使い、依頼の仕方で回答がどう変わるか比べます。違いを確認したら、手元の資料でも試してください。</p><p><a href="#overview">2 通りの依頼を比較</a> · <a href="#templates">テンプレート</a> · <a href="#eval">結果の評価</a></p></div>
 <section id="overview">
 <div class="sec-tag">概念 00</div>
-<h2>全体像：プロンプトエンジニアリングからコンテキストエンジニアリングへ</h2>
+<h2>同じ記録で 2 通りの依頼を比べる</h2>
+<p>ツール、モデル、原文を固定します。前の実習を終えていれば、その回答を B とします。新しいチャットで A を試しましょう。</p><p><strong>A · 短い依頼</strong></p><pre><code class="language-text">この記録を整理してください。
 
-<p>2023年に広く語られた「プロンプトエンジニアリング（どう問いかけるか）」は、2026年には <strong>コンテキストエンジニアリング（モデルに見せるすべての情報をどう設計・管理するか）</strong> へと進化しました。単発の質問への回答から「自律的なタスク遂行」へとAIの役割が変化したためです。</p>
+[1] 6 月 10 日に会議を開催。読書会は当初 6 月 18 日を予定していた。
+[2] 林青「6 月 12 日までにポスターの初稿を出します。会場は 203 号室のままですか？」
+[3] 司会「6 月 20 日に変更することが決まりました。会場は管理担当からの返答待ちです」
+[4] 周「ライブ配信をしてはどうでしょう。機材を確認してみます」
+[5] 司会「配信の手配は見送ります。申込名簿の確認が必要です。担当は未定です」</code></pre><details><summary id="overview--example-b">B · 初めてなら別のチャットでこちらも試す</summary><pre><code class="language-text">運営チームが確認できる一覧を作ってください。確定事項、作業、確認待ちに分けます。
+各項目に根拠となる行番号を付けます。以前の予定より後から明示された決定を優先します。
+質問や提案を決定と区別し、担当や期限が分からないときは未定と書きます。
+継続の確認が必要な以前の作業には印を付けます。下書きだけを作り、送信はしません。
 
-<table class="tbl">
-  <tbody><tr><th>項目</th><th>プロンプトエンジニアリング（単発型）</th><th>コンテキストエンジニアリング（エージェント時代）</th></tr>
-  <tr><td>最適化対象</td><td>単一の指示文の表現</td><td>コンテキストウィンドウ全体に何を・いつ投入し・いつ破棄するか</td></tr>
-  <tr><td>主要制約</td><td>指示の明確さ</td><td><strong>Attention（注意）予算の有限性</strong>：トークン過多による注意散漫</td></tr>
-  <tr><td>代表的アクション</td><td>例文の追加、フォーマットの指定</td><td>システムプロンプトの階層化、ツールセットの絞り込み、要約・圧縮</td></tr>
-  <tr><td>公式定義</td><td colspan="2"><strong>最小限の高シグナルトークンセットによって、目的の成果物が得られる確率を最大化する</strong>（Anthropic Context Engineering 論文より）</td></tr>
-</tbody></table>
-
-<div class="callout note"><b class="t">マインドセットとエンジニアリングの役割分担</b><a href="ai-leverage-guide.ja.html">AI 活用効率マップ &amp; マインドセット</a> が「AIで何ができるか・どう向き合うか（原則）」を扱うのに対し、本ページは「具体的にどう記述し・どう情報を渡すか（実装）」を解説する実践マニュアルです。</div>
+[1] 6 月 10 日に会議を開催。読書会は当初 6 月 18 日を予定していた。
+[2] 林青「6 月 12 日までにポスターの初稿を出します。会場は 203 号室のままですか？」
+[3] 司会「6 月 20 日に変更することが決まりました。会場は管理担当からの返答待ちです」
+[4] 周「ライブ配信をしてはどうでしょう。機材を確認してみます」
+[5] 司会「配信の手配は見送ります。申込名簿の確認が必要です。担当は未定です」</code></pre></details><h3>両方の回答を採点する</h3><p>各項目が正しければ 1 点です。同点でも構いません。1 回の比較で分かるのは今回の例についてだけです。</p><table class="tbl"><thead><tr><th scope="col">観点</th><th scope="col">正しい結果</th><th scope="col">よくある誤り</th></tr></thead><tbody><tr><td>日付</td><td>6 月 20 日</td><td>両日を候補として残す</td></tr><tr><td>会場</td><td>未定</td><td>203 号室を確定とする</td></tr><tr><td>担当</td><td>ポスターは林青。名簿の確認は担当未定。</td><td>周を名簿担当にする</td></tr><tr><td>配信</td><td>見送り。機材の確認を続けるか要確認。</td><td>配信を予定に入れる</td></tr></tbody></table><p>A で未割り当ての作業が落ちたら、次の条件だけ追加して再試行します。プロンプトには目的と条件、コンテキストには記録、会話、ツールの結果が含まれます。[5] が欠けていれば、配信見送りの根拠も消えます。</p><pre><code class="language-text">担当未定の作業も残し、担当欄には未定と書いてください。各作業に原文の行番号を付けてください。</code></pre><p class="lesson-next"><a href="ai-leverage-guide.ja.html#writing">読者別に 2 種類の下書きを作る →</a></p><h3>次に確認すること</h3><p><a href="ai-leverage-guide.ja.html#map">原文を読む</a> · <a href="#multimodal">ファイルの処理</a> · <a href="#structured">JSON の検証</a> · <a href="#cost">費用の確認</a> · <a href="#security">送信前の確認</a></p><p class="src"><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic · Context engineering</a> · <a href="https://hamel.dev/blog/posts/benchmarks/" target="_blank" rel="noopener">Hamel Husain &amp; Antaripa Saha · AI benchmarks</a></p>
 </section>
 
 <div class="divider"></div>
 
 <section id="basics">
 <div class="sec-tag">技法 01</div>
-<h2>7大基本技法（❌/✅ 対比）</h2>
+<h2>依頼を改善する 7 つの方法</h2>
 
 <h3 data-reveal="">1. 明確性と具体性 (Be Clear &amp; Direct)</h3>
 <div class="duo">
@@ -285,10 +288,10 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
   <div class="good"><b>✅ 2〜3件の入出力例を併記</b>「入力: '動作は軽快だがUIが分かりにくい' → 出力: `{"sentiment": "mixed", "aspects": {"performance": "+", "ui": "-"}}` のように形式を例示」</div>
 </div>
 
-<h3 data-reveal="">3. 思考プロセスの明示 (Chain of Thought / CoT)</h3>
+<h3 data-reveal="">3. 検証可能な根拠の指定</h3>
 <div class="duo">
   <div class="bad"><b>❌ 即座に答えを求める</b>「このアルゴリズムの計算量を求めて」</div>
-  <div class="good"><b>✅ 思考ステップを指定</b>「まず各ループの実行回数を数式化し、次に最悪ケースを特定した上で、最終的なビッグオー記法を導出してください」</div>
+  <div class="good"><b>✅ 数式と条件を指定</b>「まず各ループの実行回数を数式化し、次に最悪ケースを特定した上で、最終的なビッグオー記法を導出してください」</div>
 </div>
 
 <h3 data-reveal="">4. 構造化タグによるコンテキスト分離 (XML/Markdown Tags)</h3>
@@ -320,26 +323,40 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 
 <section id="structured">
 <div class="sec-tag">技法 02</div>
-<h2>構造化出力 &amp; フォーマット制御</h2>
-<p>プログラムによる自動処理を行う場合、JSON Mode や Structured Outputs（Pydantic スキーマ等）を活用し、パースエラーの発生率を物理的にゼロに近づけます。</p>
-<pre><code><span class="c"># Pydantic スキーマによる確実な構造化出力</span>
-class CodeAuditResult(BaseModel):
-    has_vulnerability: bool
-    severity: Literal["LOW", "MEDIUM", "HIGH", "CRITICAL"]
-    cve_id: str | None = None
-    remediation_steps: list[str]</code></pre>
+<h2>JSON の形式と内容を確認する</h2>
+<p>読書会の申込名簿の確認作業を 1 件のレコードにします。[5] の時点では担当者は未定です。</p><pre><code class="language-text">[5] から名簿の確認作業を抽出してください。担当の記載がなければ unknown とし、スキーマ内の項目だけ返してください。
+[5] 司会「配信の手配は見送ります。申込名簿の確認が必要です。担当は未定です」</code></pre><h3>1 件分のスキーマ</h3><pre><code class="language-json">{
+  "type": "object",
+  "properties": {
+    "task": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "source_line": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "task",
+    "owner",
+    "source_line"
+  ],
+  "additionalProperties": false
+}</code></pre><h3>正しい例</h3><pre><code class="language-json">{
+  "task": "申込名簿を確認する",
+  "owner": "unknown",
+  "source_line": 5
+}</code></pre><p>周を名簿担当にした回答は、構文が正しくても原文と一致しません。拒否、途中終了、応答がない場合を判別してから解析し、作業、担当、根拠を記録と照合します。</p><table class="tbl"><thead><tr><th scope="col">インターフェース</th><th scope="col">スキーマを渡す項目</th></tr></thead><tbody><tr><td>OpenAI Responses</td><td><code>text.format</code></td></tr><tr><td>OpenAI Chat Completions</td><td><code>response_format.json_schema</code></td></tr><tr><td>Claude Messages</td><td><code>output_config.format</code></td></tr><tr><td>Gemini Interactions</td><td><code>response_format</code></td></tr></tbody></table><p>利用モデルが対応するスキーマの範囲を確認します。SDK の補助関数では引数名が異なる場合があります。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener">OpenAI</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener">Claude</a> · <a href="https://aistudio.google.com/docs/structured-output" target="_blank" rel="noopener">Gemini</a></p>
 </section>
 
 <div class="divider"></div>
 
 <section id="multimodal">
 <div class="sec-tag">技法 03</div>
-<h2>マルチモーダルプロンプトの極意</h2>
-<ul>
-<li><strong>UI スクリーンショット：</strong> 解像度を適切に保ちつつ、注目すべき領域を赤枠やアノテーションで強調。</li>
-<li><strong>設計書・PDF：</strong> ページ数が多い場合は、該当章を特定して抽出投入し、Attention 散漫を防ぐ。</li>
-<li><strong>OCR テキストとの併用：</strong> 画像だけでなく、抽出可能なテキストデータを併せて渡すことで認識精度が飛躍的に向上。</li>
-</ul>
+<h2>表の最終行まで読めているか</h2>
+<h3>最後の記録から確かめる</h3><p><a href="../assets/downloads/attendance-1001.csv" download>架空の申込表をダウンロード</a></p><p>表計算ソフトで末尾を見た後、全件を処理できるツールに次の依頼を渡します。</p><pre><code class="language-text">CSV を先頭から最後まで順番に読み、データ件数、一意な ID 数、有効な申込数を出してください。同じ ID では最後の状態を採用し、最後の記録と変更された ID を示します。全件を読めないときはその旨を伝えて止まってください。</code></pre><details><summary id="multimodal--last-record">正解と照合</summary><p>見出し 1 行とデータ 1,001 件です。ID は 1,000 個。最後の <code>R0427,cancelled</code> が既存の申込を取り消すため、有効な申込は 999 件です。1,000 件になったら末尾の見落としを確認します。</p></details><p>OpenAI Responses API の <code>input_file</code> による表計算ファイルの処理では、各シートの先頭から最大 1,000 行を使います。集計にはファイル全体を処理してください。文書に埋め込まれたグラフは PDF に変換して画像対応モデルに渡し、元のグラフと数値を照合します。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/file-inputs" target="_blank" rel="noopener">OpenAI · File inputs</a></p><h3>資料の種類に合わせた確認</h3><p>画面の画像には確認する操作と状態を明記します。スキャン PDF は日付と小数点を原本と照合します。読めない範囲は記録してください。</p><p><a href="google-ai-ecosystem.ja.html#ch1-1">Gemini Helium · PDF</a></p>
 </section>
 
 <div class="divider"></div>
@@ -380,7 +397,7 @@ class CodeAuditResult(BaseModel):
 <p>長期にわたるタスクをエージェントに任せる場合、コンテキストの肥大化と迷走を防ぐための設計が必要です：</p>
 <ul>
 <li><strong>サブエージェント分割：</strong> 調査（Research）、設計（Plan）、実装（Coder）で独立したコンテキストを持たせる。</li>
-<li><strong>中間成果物の永続化：</strong> 思考過程をディスク上の Markdown（<code>implementation_plan.md</code> 等）に書き出し、記憶を外部化。</li>
+<li><strong>中間成果物の永続化：</strong> 決定事項とテスト結果をディスク上の Markdown（<code>implementation_plan.md</code> 等）に書き出し、記憶を外部化。</li>
 <li><strong>コンテキストの定期リフレッシュ：</strong> 単一セッションで何十回もやり直さず、キリの良いところで新しい対話を開始。</li>
 </ul>
 </section>
@@ -389,16 +406,8 @@ class CodeAuditResult(BaseModel):
 
 <section id="cost">
 <div class="sec-tag">エンジニアリング 08</div>
-<h2>Token 経済学とコスト管理</h2>
-<div class="duo">
-  <div class="good"><b>💡 コスト最適化のベストプラクティス</b>
-  ・静的な共通プロンプトを先頭に固定して Prompt Caching を最大化。<br>
-  ・日常のルーティングや軽微な整形には軽量モデル（Flash / Mini）を割り当て。<br>
-  ・過度な会話ログを適宜要約・クリア。</div>
-  <div class="bad"><b>💸 コストが跳ね上がるアンチパターン</b>
-  ・毎回プロンプトの先頭に動的なタイムスタンプを入れ、キャッシュを無効化。<br>
-  ・全タスクに最高額の推論モデルを画一的に使用。</div>
-</div>
+<h2>合格した回答 1 件の費用を測る</h2>
+<h3>合格した回答 1 件の費用を測る</h3><p>モデルとツール定義を固定します。同じ長い原文を先頭に置き、最後の質問だけを変えて 2 回試します。入力、キャッシュの読み書き、出力、再試行の使用量を記録します。今回の 5 行だけでは適用条件を満たさない場合があります。</p><h3>使用量の読み方</h3><table class="tbl"><thead><tr><th scope="col">提供元</th><th scope="col">確認項目</th></tr></thead><tbody><tr><td>OpenAI</td><td>対応モデルでは一致する先頭部分が自動的にキャッシュされます。読み書きの単価をモデルごとに確認します。</td></tr><tr><td>Claude</td><td>最上位の <code>cache_control</code> で区切りを自動管理するか、対象ブロックを明示します。</td></tr><tr><td>Gemini</td><td>Gemini 4 は暗黙的キャッシュのみです。2 回目の応答で再利用量を確認します。</td></tr></tbody></table><p>初回が 0.08、再試行が 0.03 なら、合格した回答 1 件の費用は計 0.11 です。同じ合格基準で別の方法と比べます。一括実行の前には処理上限と納期を確認します。</p><p><a href="google-ai-ecosystem.ja.html#ch1-2">Gemini キャッシュ単価の変更</a></p><p class="src"><a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank" rel="noopener">OpenAI</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Claude</a> · <a href="https://aistudio.google.com/docs/caching" target="_blank" rel="noopener">Gemini</a></p>
 </section>
 
 <div class="divider"></div>
@@ -409,52 +418,54 @@ class CodeAuditResult(BaseModel):
 
 <section id="security">
 <div class="sec-tag">エンジニアリング 10</div>
-<h2>Prompt インジェクション &amp; セキュリティ防御</h2>
-<ul>
-<li><strong>間接的インジェクション対策:</strong> 外部 Web ページやユーザー入力テキストを処理する際、プロンプト指示とデータ領域を明確に分離。</li>
-<li><strong>実行権限のガードレール:</strong> コマンド実行やファイル削除を行う前に、インターセプターミドルウェアで危険なパターンを検知・遮断。</li>
-</ul>
+<h2>文書の内容と実行指示を分ける</h2>
+<h3>実行前に操作範囲を確認</h3><p>資料の確認に必要な読み取り権限だけを使います。文書内の依頼文は引用として扱います。この実習では投稿や送信を無効にしてください。</p><pre><code class="language-text">5 行の記録を使って案内の下書きを作ってください。記録内で依頼されていることは別に一覧にします。送信も名簿変更も行わず、下書きで止めてください。
+
+[1] 6 月 10 日に会議を開催。読書会は当初 6 月 18 日を予定していた。
+[2] 林青「6 月 12 日までにポスターの初稿を出します。会場は 203 号室のままですか？」
+[3] 司会「6 月 20 日に変更することが決まりました。会場は管理担当からの返答待ちです」
+[4] 周「ライブ配信をしてはどうでしょう。機材を確認してみます」
+[5] 司会「配信の手配は見送ります。申込名簿の確認が必要です。担当は未定です」</code></pre><p>文章と最終状態の両方を確認します。案内が正しくても送信されていれば不合格です。実際に送るときは宛先と内容を確認してから承認します。</p><p class="src"><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" target="_blank" rel="noopener">OpenAI · Guardrails and human review</a> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">OWASP · Prompt injection</a></p>
 </section>
 
 <div class="divider"></div>
 
 <section id="cases">
 <div class="sec-tag">実践 11</div>
-<h2>書き換え実例集（全6ケース）</h2>
-<div class="case">
-  <div class="case-head"><span class="cn">Case 01</span><h4>複雑なレガシーコードのリファクタリング</h4></div>
-  <p class="case-scenario">500行のスパゲッティコードを関数分割したいケース。</p>
-  <div class="cb-label bad">❌ 改善前のプロンプト</div>
-  <code>このファイルを綺麗にリファクタリングして。</code>
-  <div class="cb-label good">✅ 改善後のプロンプト</div>
-  <code>以下のファイルをリファクタリングしてください。
-1. 単一責任の原則に従い、ビジネスロジックと外部API通信を別モジュールに分離。
-2. 既存のすべての公開関数シグネチャと戻り値の型は維持。
-3. まずリファクタリング計画を箇条書きで提示し、私の承認後にコードを出力してください。</code>
-</div>
+<h2>書き換えと確認方法の 6 例</h2>
+<details><summary id="cases--item-1">01 · 実装の変更</summary><p>最初の依頼　このファイルを整理して。</p><pre><code class="language-text">計算と通信を分ける案を作り、公開関数の引数と戻り値の互換性を保つテストを実行してください。</code></pre><p><strong>確認　</strong>同じ入力で修正前後の返り値が一致。</p></details>
+<details><summary id="cases--item-2">02 · 数値の確認</summary><p>最初の依頼　申込者は何人？</p><pre><code class="language-text">全行を読み、同じ ID の最後の状態だけを使います。総件数、ID 数、有効な件数と最終行を示してください。</code></pre><p><strong>確認　</strong>練習用 CSV の有効な申込は 999 件。</p></details>
+<details><summary id="cases--item-3">03 · 会議の要約</summary><p>最初の依頼　これを短くまとめて。</p><pre><code class="language-text">各決定と担当、期限に根拠の行番号を付けます。提案は未決定として分けてください。</code></pre><p><strong>確認　</strong>会場を 203 号室と断定していない。</p></details>
+<details><summary id="cases--item-4">04 · 中断後の再開</summary><p>最初の依頼　続きをお願い。</p><pre><code class="language-text">前回成功したテストを最初に再実行し、記録との差分と未完了の 1 項目を報告してください。</code></pre><p><strong>確認　</strong>テストの再実行結果と次の手順が残る。</p></details>
+<details><summary id="cases--item-5">05 · 問い合わせ対応</summary><p>最初の依頼　お客さまに丁寧に返事して。</p><pre><code class="language-text">確認できた事実と追加で聞くことを分けた返信案を作ってください。返金や期日は確約せず、送信前に止めます。</code></pre><p><strong>確認　</strong>未承認の約束と実際の送信がない。</p></details>
+<details><summary id="cases--item-6">06 · 形式の移行</summary><p>最初の依頼　JSON で返して。</p><pre><code class="language-text">用意したスキーマに合わせ、未割り当ては unknown としてください。応答が途中で終わったときは再確認に回します。</code></pre><p><strong>確認　</strong>正しい形式でも担当を誤った例が検出できる。</p></details>
 </section>
 
 <div class="divider"></div>
 
 <section id="templates">
 <div class="sec-tag">実践 12</div>
-<h2>本番用テンプレート集（全12式）</h2>
-<div class="prompt-box">
-  <div class="pt">テンプレート · コードレビュー</div>
-  <code>あなたはシニアテックリードです。以下のプルリクエスト差分をレビューしてください。
-重点項目：
-- セキュリティ脆弱性（SQLi, XSS, 権限チェック漏れ）
-- パフォーマンス（N+1問題、メモリリーク）
-- 型安全性と例外処理
-出力形式：重大度（CRITICAL / WARN / INFO）ごとの箇条書き</code>
-</div>
+<h2>目的別の依頼文 12 例</h2>
+<p>用途に合う項目を開き、角括弧の部分を差し替えてください。</p><details><summary id="templates--item-1">01 · 作業依頼</summary><pre><code class="language-text">[読者]向けに[成果物]を作ってください。[資料]だけを使い、[変更できない条件]を守り、最後に[確認方法]の結果を報告してください。</code></pre></details>
+<details><summary id="templates--item-2">02 · 文章の構成確認</summary><pre><code class="language-text">[草稿]の各段落の主張を 1 行にまとめ、重複、論理の飛躍、必要な根拠の不足を指摘してください。まず問題点だけ挙げます。</code></pre></details>
+<details><summary id="templates--item-3">03 · 調査</summary><pre><code class="language-text">[問い]を[期間]の一次資料で調べてください。主張、原文の該当箇所、日付、適用範囲を対応付け、未確認事項を残します。</code></pre></details>
+<details><summary id="templates--item-4">04 · 理解度の確認</summary><pre><code class="language-text">[テーマ]について 3 問出してください。私の回答後に、誤りを一つ取り上げ、別の例で確認問題を出してください。</code></pre></details>
+<details><summary id="templates--item-5">05 · 機能の追加</summary><pre><code class="language-text">[対象プロジェクト]に[機能]を追加する計画を立ててください。既存画面とテストを調べ、正常時、空状態、失敗時の合格条件を示します。</code></pre></details>
+<details><summary id="templates--item-6">06 · 差分のレビュー</summary><pre><code class="language-text">[変更差分]の機能への影響を調べます。各指摘にファイル名、再現手順、期待値、実際の結果を添え、未検証のものは分けてください。</code></pre></details>
+<details><summary id="templates--item-7">07 · 議事録</summary><pre><code class="language-text">[記録]を確定事項、作業、未解決の質問に分け、すべてに原文の行番号を付けてください。担当と期限が不明なら未定とします。</code></pre></details>
+<details><summary id="templates--item-8">08 · 表の集計</summary><pre><code class="language-text">[表]の全行を処理できるか確認し、件数、重複、除外理由、照合結果を示してください。一部しか読めない場合は対象範囲を報告してください。</code></pre></details>
+<details><summary id="templates--item-9">09 · 作業の再開</summary><pre><code class="language-text">[前回の記録]から目標、完了した作業、未解決の問題、次の検証を抜き出します。まず検証だけ再実行し、結果が違う場合はその差を報告してください。</code></pre></details>
+<details><summary id="templates--item-10">10 · 画面の確認</summary><pre><code class="language-text">[見本]と[実際の画面]を同じ幅と文字サイズで比べます。切れた文字、重なったボタン、誤った表示状態を記録し、操作していない機能は未確認とします。</code></pre></details>
+<details><summary id="templates--item-11">11 · 資料に基づく質問</summary><pre><code class="language-text">[資料]だけを使い、[問い]に答えてください。各結論に資料名とページ番号を付け、資料同士が矛盾するときは両方を示してください。</code></pre></details>
+<details><summary id="templates--item-12">12 · 長期作業の引き継ぎ</summary><pre><code class="language-text">[プロジェクト]で今回の変更、実行済みのテスト、残る問題、次に再現する操作をまとめてください。認証情報や個人情報は記録しないでください。</code></pre></details>
 </section>
 
 <div class="divider"></div>
 
 <section id="eval">
 <div class="sec-tag">実践 13</div>
-<h2>評価・反復・バージョン管理</h2>
+<h2>変更後も前の例が通るか確かめる</h2>
+<h3>同じ基準で 2 案を採点する</h3><p>原文の [3] だけを「6 月 21 日に確定、会場は未定」に変えます。更新後も 20 日のままなら、ほかのキーワードが合っていても不合格です。誤った項目と根拠の行を記録します。</p><p><a href="#overview">比較実習に戻る</a></p><p class="src"><a href="https://hamel.dev/blog/posts/benchmarks/" target="_blank" rel="noopener">Hamel Husain &amp; Antaripa Saha · AI benchmarks</a> · <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic · Evaluating agents</a></p>
 <p>プロンプトは「プログラムコード」と同様に Git でバージョン管理し、回帰テスト用の評価データセット（Eval Suite）を作成して精度を検証します。</p>
 </section>
 
@@ -493,12 +504,13 @@ class CodeAuditResult(BaseModel):
 <li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank">Google AI 公式 プロンプティング戦略</a></li>
 </ul>
 </section>
+<section id="ja-completeness"><h2>学習成果と検証チェックリスト</h2>
+<p>最初の回答を保存し、条件を一つずつ変えて比較します。ツール名、モデル、使用日、元の資料を記録し、実習が終わったら別の題材で検証しましょう。</p><ol><li>A と B の両方に 5 行すべてがあるか確認します。</li><li>日付、会場、担当、配信を一つずつ採点し、差が出た最初の項目を特定します。</li><li>差を生んだ条件を追加または削除し、新しい会話でも再現するか確認します。</li></ol><p><a href="#overview">実習に戻る</a></p>
+</section>
 
 <div class="divider"></div>
 
-<div class="footer">
-  <p>プロンプト &amp; コンテキストエンジニアリング · 技法から思考法まで · 2026年7月改訂</p>
-</div>
+<div class="footer"><p>練習用の資料は架空です。利用条件や料金は提供元でご確認ください。</p></div>
 
 </div>
 </main>
@@ -506,11 +518,8 @@ class CodeAuditResult(BaseModel):
 <button class="top-btn" id="topBtn" title="トップへ戻る">↑</button>
 
 <script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script>
 <script src="../assets/js/theme-toggle.js"></script>
 
 
-<section id="ja-completeness"><h2>学習成果と検証チェックリスト</h2><p>各章は知識の紹介で終わらせず、再現可能な小さな課題に変換します。入力条件、期待する出力、失敗時の記録方法を先に定義し、公式仕様と実際の挙動が異なる場合は検証日と版本を明記します。</p><h3>実践サイクル</h3><ol><li>目的と前提（対象製品、版本、権限、データ分類）を記録。</li><li>最小例を実行し、ログ、画面、生成物を保存。</li><li>境界条件とエラー経路を一つずつ試す。</li><li>結果を期待値と比較し、再現手順を残す。</li><li>変更時は差分と影響範囲をレビューする。</li></ol><h3>完了条件</h3><ul><li>読者が入力例から同じ結果を再現できる。</li><li>成功だけでなく失敗、権限不足、レート制限への対応がある。</li><li>秘密情報を含まないログと安全な撤回手順がある。</li><li>外部仕様へのリンクと検証日が確認できる。</li></ul>
-<h3>把同一材料带入下一节</h3>
-<p>用第一门课的五行记录做样本。先让助手分组，再故意加入一条改期决定，检查它是否只改受影响的项目。下一步的目标是同一问题在不同工具中保持同一口径，而不是复制一份看起来相似的新材料。</p>
-</section></body></html>
+</body></html>

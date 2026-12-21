@@ -20,7 +20,7 @@ const LEARN = [
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "体系的チュートリアル", color: "#f59e0b", featured: true,
     title: "AI 開発ガイド (stormzhang)",
-    desc: "初期設定、ログイン、最初の実装を順に学べる中国語のチュートリアル。",
+    desc: "インストールから最初の開発までを扱う中国語の入門。",
     links: [
       { label: "GitHub リポジトリ", href: "https://github.com/stormzhang/ai-coding-guide" }
     ]
@@ -28,31 +28,31 @@ const LEARN = [
   {
     href: "https://code.claude.com/docs", icon: "📖", tag: "公式 · 第一情報源", color: "#d9634a",
     title: "Claude Code 公式ドキュメント",
-    desc: "すべての仕様の第一情報源。「Best practices」ページは精読の価値あり。/release-notes で毎週の新機能を確認可能。",
+    desc: "現行のコマンド、認証、設定を確認できます。",
     links: [ { label: "ベストプラクティス →", href: "https://code.claude.com/docs/en/best-practices" } ]
   },
   {
     href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "公式 · 第一情報源", color: "#0d9373",
     title: "Codex 公式ドキュメント",
-    desc: "CLI / IDE / Cloud の全形態を網羅した権威あるリファレンス。Config と Authentication の章は頻繁に参照されます。",
+    desc: "CLI、IDE、設定、ログインを利用環境別に調べます。",
     links: [ { label: "ベストプラクティス →", href: "https://learn.chatgpt.com/guides/best-practices" } ]
   },
   {
     href: "https://codexguide.io/paths", icon: "🚀", tag: "実践 · 学習パス", color: "#10b981",
     title: "CodexGuide 実践ガイド",
-    desc: "4つの目標志向学習パス、選定プリズム、長時間タスクの4段階規律、メモリ完了ループ、ブラウザE2E検証、実践ケーススタディ。",
+    desc: "プロジェクトの進め方と検証方法を比べられます。",
     links: [ { label: "学習パス →", href: "https://codexguide.io/paths" } ]
   },
   {
     href: "https://blakecrosley.com/guides/claude-code", icon: "🧭", tag: "英語 · 実践ガイド", color: "#6366f1",
     title: "Blake Crosley ガイド",
-    desc: "Claude Code と Codex の徹底解説ガイド：Hooks / MCP / Skills を最も分かりやすく解説した単一ページで、そのまま使える実例付き。",
+    desc: "プロジェクトの規約と MCP、拡張機能の使い分けを解説。",
     links: [ { label: "Codex ガイド →", href: "https://blakecrosley.com/guides/codex" } ]
   },
   {
     href: "https://github.com/hesreallyhim/awesome-claude-code", icon: "⭐", tag: "リソースハブ", color: "#64748b",
     title: "awesome-claude-code",
-    desc: "コミュニティで最も充実した厳選リスト：スキル、フック、サブエージェント、ワークフロー、ツール群を網羅。"
+    desc: "有志のツールを探せます。導入前に権限と更新状況を確認しましょう。"
   }
 ];
 
@@ -63,211 +63,296 @@ const LEARN = [
 const PATHS = [
   {
     "id": "start",
-    "title": "初めての AI",
-    "desc": "メモから確認可能な作業一覧を作る。",
+    "title": "AI 入門",
+    "desc": "会議のメモ 5 件から読書会の案内を作ります。",
     "steps": [
       {
         "href": "topics/ai-leverage-guide.ja.html#map",
-        "label": "メモをまとめる",
-        "note": "決定事項と保留事項を分ける"
+        "label": "記録の整理",
+        "note": "日程変更を確認"
       },
       {
         "href": "topics/prompt-context-engineering.ja.html#overview",
-        "label": "依頼を書き直す",
-        "note": "読み手、範囲と形式を指定"
+        "label": "指示の改善",
+        "note": "二つの回答を比較"
       },
       {
-        "href": "topics/workshop.ja.html#sources",
-        "label": "矛盾を確かめる",
-        "note": "定員の根拠を比べる"
+        "href": "topics/ai-leverage-guide.ja.html#writing",
+        "label": "案内作成",
+        "note": "参加者向けに編集"
       },
       {
-        "href": "topics/workshop.ja.html#email",
-        "label": "メールにする",
-        "note": "事実と約束を区別"
+        "href": "topics/ai-leverage-guide.ja.html#principles",
+        "label": "誤りの修正",
+        "note": "203 号室の根拠を確認"
+      },
+      {
+        "href": "topics/ai-leverage-guide.ja.html#cases",
+        "label": "案内の更新",
+        "note": "305 号室と残席を確認"
       }
     ]
   },
   {
     "id": "report",
-    "title": "分析と報告",
-    "desc": "重複のある CSV から3枚の報告資料へ。",
+    "title": "集計と報告",
+    "desc": "54 件の登録を整理し、検証できる 3 枚の報告資料にします。",
     "steps": [
       {
         "href": "topics/workshop.ja.html#clean",
-        "label": "重複を整理",
-        "note": "7 行から 4 件になる理由"
+        "label": "表の整理",
+        "note": "54 件から 50 件へ"
       },
       {
         "href": "topics/workshop.ja.html#metrics",
-        "label": "参加率を検算",
+        "label": "参加率",
         "note": "56% と 65% を比較"
       },
       {
+        "href": "topics/workshop.ja.html#feedback",
+        "label": "意見の分類",
+        "note": "4 件に 5 回の言及"
+      },
+      {
         "href": "topics/workshop.ja.html#charts",
-        "label": "図表を選ぶ",
+        "label": "グラフ",
         "note": "人数と割合を区別"
       },
       {
         "href": "topics/workshop.ja.html#slides",
-        "label": "3枚のスライド",
-        "note": "各主張に根拠を添える"
+        "label": "スライド",
+        "note": "結論と根拠と行動"
       },
       {
         "href": "topics/workshop.ja.html#review",
         "label": "最終確認",
-        "note": "数値と範囲を検証"
+        "note": "3 項目を調べて保存"
       }
     ]
   },
   {
     "id": "research",
-    "title": "調査と学習",
-    "desc": "資料から判断し、別の問題で理解を試す。",
+    "title": "資料の確認",
+    "desc": "3 つの記録を照合し、出典付きの作業ボードを作ります。",
     "steps": [
       {
+        "href": "topics/google-ai-ecosystem.ja.html#intro",
+        "label": "記録を読む",
+        "note": "草案・変更・提案"
+      },
+      {
         "href": "topics/google-ai-ecosystem.ja.html#ch2-2",
-        "label": "資料の準備",
-        "note": "出所と版を記録"
+        "label": "資料を整理",
+        "note": "日付と状態を残す"
       },
       {
         "href": "topics/google-ai-ecosystem.ja.html#ch2-1",
-        "label": "引用を検証",
-        "note": "原文で確認"
+        "label": "引用を確認",
+        "note": "変更の根拠を探す"
       },
       {
-        "href": "topics/workshop.ja.html#decision",
-        "label": "3 案を比較",
-        "note": "必須条件を優先"
-      },
-      {
-        "href": "topics/workshop.ja.html#study",
-        "label": "思い出す練習",
-        "note": "新しい例で説明"
+        "href": "topics/google-ai-ecosystem.ja.html#ch5-1",
+        "label": "ボードを試す",
+        "note": "決議で 1 件だけ更新"
       }
     ]
   },
   {
     "id": "code",
     "title": "ウェブ制作",
-    "desc": "読書リストを作り、修正と検証まで進める。",
+    "desc": "更新しても残り、同名の本を区別できる読書リストを作ります。",
     "steps": [
       {
         "href": "topics/codex-guide.ja.html#setup",
-        "label": "環境を準備",
-        "note": "アカウントと場所を確認"
+        "label": "準備",
+        "note": "作業場所の確認"
       },
       {
         "href": "topics/codex-guide.ja.html#first-task",
-        "label": "読書リストを作る",
-        "note": "追加、削除、再読込"
+        "label": "初版を作る",
+        "note": "本を保存"
       },
       {
         "href": "topics/codex-guide.ja.html#feature-workflow",
-        "label": "絞り込みを追加",
-        "note": "既存のデータを残す"
+        "label": "絞り込み",
+        "note": "未読のみ表示"
       },
       {
         "href": "topics/codex-guide.ja.html#bug-workflow",
-        "label": "不具合を直す",
-        "note": "同じ入力で再検証"
+        "label": "不具合の再現",
+        "note": "ID を追う"
       },
       {
-        "href": "topics/ai-browser-computer-use.ja.html#overview",
-        "label": "ブラウザで検証",
-        "note": "このサイトで操作を練習"
+        "href": "topics/codex-guide.ja.html#tool-stack",
+        "label": "検証",
+        "note": "削除・再読込・画面幅"
       }
     ]
   },
   {
     "id": "design",
-    "title": "デザインと画像",
-    "desc": "要件から画面の検証まで。",
+    "title": "デザイン",
+    "desc": "旅行用カップの商品ページを作り、実際の操作を検証します。",
     "steps": [
       {
         "href": "topics/ai-ui-design-collab.ja.html#cases",
-        "label": "画面状態を整理",
-        "note": "不足している操作を確認"
+        "label": "操作",
+        "note": "カートに入れる"
       },
       {
-        "href": "topics/gpt-image-guide.ja.html#prompt-framework",
-        "label": "画像要件を整理",
-        "note": "構図と文字を指定"
+        "href": "topics/gpt-image-guide.ja.html#scenarios",
+        "label": "商品画像",
+        "note": "文字を分ける"
       },
       {
         "href": "topics/pencil-docs-zh.ja.html#components",
-        "label": "部品を再利用",
-        "note": "親とインスタンスを確認"
+        "label": "ボタン",
+        "note": "インスタンスを確認"
       },
       {
-        "href": "topics/codex-guide.ja.html#design-workflow",
-        "label": "Figma から実装",
-        "note": "ノードを指定"
+        "href": "topics/ai-ui-design-collab.ja.html#ios-web",
+        "label": "実装",
+        "note": "イベントを追う"
       },
       {
         "href": "topics/ai-ui-design-collab.ja.html#verify",
-        "label": "表示を検証",
-        "note": "サイズと状態を比較"
+        "label": "検証",
+        "note": "連打・再試行・在庫切れ"
       }
     ]
   },
   {
     "id": "fix",
     "title": "トラブル解決",
-    "desc": "問題の原因を調べ、同じ操作で確認。",
+    "desc": "最初の違いを見つけ、元に戻せる修正を試します。",
     "steps": [
       {
         "href": "topics/env-auth-clinic.ja.html#overview",
-        "label": "症状から探す",
-        "note": "導入と認証を区別"
+        "label": "現象",
+        "note": "最初のエラーを記録"
       },
       {
         "href": "topics/env-auth-clinic.ja.html#diagnose",
-        "label": "環境を確認",
-        "note": "使用中のクライアントを探す"
+        "label": "環境",
+        "note": "パスとバージョン"
       },
       {
         "href": "topics/env-auth-clinic.ja.html#cases",
-        "label": "事例で確認",
-        "note": "証拠を読む"
+        "label": "仮説",
+        "note": "反例を探す"
       },
       {
         "href": "topics/env-auth-clinic.ja.html#reset",
-        "label": "復旧と再検証",
-        "note": "1 つずつ変更"
+        "label": "復元",
+        "note": "一つだけ戻して再試験"
       }
     ]
   },
   {
     "id": "ship",
-    "title": "公開と運用",
-    "desc": "既存プロジェクトの改修から公開後の確認まで。",
+    "title": "公開と復元",
+    "desc": "イベント案内を手元で公開し、旧版に戻します。",
     "steps": [
       {
-        "href": "topics/claude-code-guide.ja.html#existing-code-lab",
-        "label": "既存のコードを修正",
-        "note": "変更前後を検証"
+        "href": "topics/ops-basics.ja.html#intro",
+        "label": "原稿",
+        "note": "時刻を 15:30 に変更"
       },
       {
         "href": "topics/ai-browser-computer-use.ja.html#production-sops",
-        "label": "回帰テスト",
-        "note": "操作を再現"
+        "label": "確認",
+        "note": "版と入場案内"
       },
       {
         "href": "topics/ops-basics.ja.html#stage4",
-        "label": "公開の手順",
-        "note": "復旧方法を確認"
+        "label": "公開",
+        "note": "旧版へ戻す"
       },
       {
-        "href": "topics/codex-guide.ja.html#dots",
-        "label": "継続的な確認",
-        "note": "範囲と終了条件を決める"
+        "href": "topics/ops-basics.ja.html#stage5",
+        "label": "調査",
+        "note": "原稿と表示の違い"
+      }
+    ]
+  },
+  {
+    "id": "practice",
+    "title": "実践ノート",
+    "desc": "模擬カートで AI の成果を検証する六つの方法を試します。",
+    "steps": [
+      {
+        "href": "topics/field-guide.ja.html#roles",
+        "label": "分担",
+        "note": "人が決めること"
+      },
+      {
+        "href": "topics/field-guide.ja.html#spec",
+        "label": "仕様",
+        "note": "境界を決める"
+      },
+      {
+        "href": "topics/field-guide.ja.html#reproduce",
+        "label": "再現",
+        "note": "誤った例と比較"
+      },
+      {
+        "href": "topics/field-guide.ja.html#grade",
+        "label": "採点",
+        "note": "誤判定を探す"
+      },
+      {
+        "href": "topics/field-guide.ja.html#handoff",
+        "label": "引き継ぎ",
+        "note": "再試験する"
+      },
+      {
+        "href": "topics/field-guide.ja.html#reuse",
+        "label": "応用",
+        "note": "読書リストに移す"
       }
     ]
   }
 ];
 
 const TOPICS = [
+  /* field-guide:start */
+  {
+    "href": "topics/field-guide.ja.html",
+    "title": "AI 活用の実践ノート",
+    "desc": "模擬カートで指示、失敗の再現、採点、引き継ぎまで練習します。",
+    "tag": "AI の基礎と活用",
+    "keywords": "Addy Osmani Simon Willison Hamel Husain Antaripa Saha Meituan Ethan Mollick TDD",
+    "sections": [
+      {
+        "id": "roles",
+        "label": "人と AI の役割を決める"
+      },
+      {
+        "id": "spec",
+        "label": "変更範囲を先に決める",
+        "quick": true
+      },
+      {
+        "id": "reproduce",
+        "label": "再現した失敗をテストに残す"
+      },
+      {
+        "id": "grade",
+        "label": "途中と最後の結果を採点する",
+        "quick": true
+      },
+      {
+        "id": "handoff",
+        "label": "別の会話に引き継ぐ",
+        "quick": true
+      },
+      {
+        "id": "reuse",
+        "label": "一つの見本から展開する"
+      }
+    ]
+  },
+  /* field-guide:end */
   /* workshop:start */
   {
     "href": "topics/workshop.ja.html",
@@ -336,13 +421,12 @@ const TOPICS = [
   {
     href: "topics/ai-browser-computer-use.ja.html", icon: "🌐", tag: "自動化とエージェント", color: "#2563eb",
     title: "AI コンピュータ・ブラウザ操作ガイド",
-    desc: "DOM、視覚操作、認証、コンテキスト、検証とサンドボックスを含むブラウザ自動化の実践ガイド。",
+    desc: "検索、画面の移動、ボタン操作を通じてブラウザーの問題を再現し、同じ結果を繰り返し確認できるテストにまとめます。",
     keywords: "ブラウザ 自動化 computer use playwright cdp stagehand browser-use agentql crawl4ai mcp 認証 cookie 2fa dom sandbox 検証",
-    meta: ["18 章", "DOM と視覚の比較", "認証と検証", "2026-09-11"],
     sections: [
   {
     "id": "overview",
-    "label": "全体像：AI ブラウザ操作の範囲"
+    "label": "Skydive で練習用ページを操作する"
   },
   {
     "id": "architecture-duel",
@@ -402,7 +486,7 @@ const TOPICS = [
   },
   {
     "id": "production-sops",
-    "label": "実践コードベースの構成"
+    "label": "ブラウザで公開前に検証する"
   },
   {
     "id": "safety-sandboxing",
@@ -417,9 +501,8 @@ const TOPICS = [
   {
     href: "topics/pencil-docs-zh.ja.html", icon: "📘", tag: "デザインと制作", color: "#5b5bf6",
     title: "Pencil ドキュメント",
-    desc: "docs.pencil.dev 全16ページを完全網羅。公式動画・図解、各セクションの原文リンク付き。",
+    desc: "pen.dev の導入と MCP 接続を確認します。.pen ファイル、変数、コンポーネント、書き出し、エラーの対処法を調べられます。",
     keywords: "pencil デザイン pen ファイル コンポーネント 変数 ショートカット インストール アクティベーション インポート エクスポート cli キャンバス",
-    meta: ["16ページ網羅", "公式動画収録", "2026-08 検証済み"],
     sections: [
   {
     "id": "installation",
@@ -428,11 +511,11 @@ const TOPICS = [
   },
   {
     "id": "authentication",
-    "label": "認証とアクティベート"
+    "label": "pen.dev と AI 提供元のアカウント確認"
   },
   {
     "id": "ai-integration",
-    "label": "AI 統合 (MCP)"
+    "label": "Claude Code や Codex を MCP で接続"
   },
   {
     "id": "pen-files",
@@ -453,7 +536,7 @@ const TOPICS = [
   },
   {
     "id": "components",
-    "label": "コンポーネント (Components)"
+    "label": "2 つのボタンで部品を共有する"
   },
   {
     "id": "slots",
@@ -492,7 +575,7 @@ const TOPICS = [
   },
   {
     "id": "pencil-cli",
-    "label": "pen.dev CLI & MCP ツール体系"
+    "label": "pen.dev CLI で PNG と PDF を書き出す"
   },
   {
     "id": "ja-completeness",
@@ -503,9 +586,8 @@ const TOPICS = [
   {
     href: "topics/pencil-claude-code-best-practices.ja.html", icon: "⚡", tag: "デザインと制作", color: "#0ea5e9",
     title: "Pencil × Claude Code 実践",
-    desc: "9つ以上の情報源を統合: 4つのコアワークフロー、プロンプトテンプレート、デザインシステムエンジニアリング、CI/CD連携、落とし穴と実例（検証スクリーンショット16枚付き）。",
+    desc: ".pen キャンバスの選択範囲を Claude Code に伝え、コンポーネントと変数を再利用しながら実装をデザインと照合します。",
     keywords: "pencil claude ワークフロー プロンプト prompt デザインシステム 落とし穴 実例 ベストプラクティス",
-    meta: ["9+ 情報源統合", "16枚の検証図", "2026-08 検証済み"],
     sections: [
   {
     "id": "intro",
@@ -561,23 +643,22 @@ const TOPICS = [
   {
     href: "topics/ai-ui-design-collab.ja.html", icon: "🎨", tag: "デザインと制作", color: "#7c3aed",
     title: "AI と UI デザイン",
-    desc: "pen.dev / Figma / Stitch / Galileo / v0 ＋ Claude Code / Codex ＋ Android Jetpack Compose Material 3: ツールマップ、MCP 3系統、Android 5ステップ完全パイプライン、デザインTokenエンジニアリング、Paparazzi / Roborazzi 視覚回帰テスト、双方向同期、アンチパターン、プロンプト集。",
+    desc: "デザイン変数を既存のコンポーネントに対応付け、カートに追加するときの遅延や失敗、狭い画面での表示を確認します。",
     keywords: "figma pencil.dev stitch galileo v0 claude code codex mcp デザイン token variables compose material3 テーマ android 視覚回帰 paparazzi roborazzi スクリーンショット 協調 デザインシステム",
-    meta: ["3つの連携口", "5ステップ Android パイプライン", "Paparazzi/Roborazzi 回帰テスト", "2026-08 検証済み"],
     sections: [
   {
     "id": "intro",
-    "label": "全景：なぜ2026年にこの取り組みが「必須」となったのか",
+    "label": "画像だけでは分からない操作を確認する",
     "group": "導入"
   },
   {
     "id": "map",
-    "label": "デザインツールマップ：5つの役割と適切な選定",
+    "label": "手元の資料からツールを選ぶ",
     "group": "ツールマップ"
   },
   {
     "id": "consume",
-    "label": "AI エージェントがデザインを「見る」仕組み：3つの経路"
+    "label": "MCP で選択範囲と変数を確認する"
   },
   {
     "id": "pipeline",
@@ -594,30 +675,30 @@ const TOPICS = [
   },
   {
     "id": "verify",
-    "label": "実機・仮想スクリーンショット回帰テスト：AI UI 修正の安全弁",
+    "label": "カートの 5 つの状態を検証する",
     "group": "品質とリグレッション"
   },
   {
     "id": "sync",
-    "label": "双方向同期：デザインシステムを真に「生きたもの」にする"
+    "label": "デザインの変更をコードまで追う"
   },
   {
     "id": "cases",
-    "label": "例：商品詳細ページの実装",
+    "label": "タンブラーをカートに入れてみる",
     "group": "実践事例"
   },
   {
     "id": "antipatterns",
-    "label": "アンチパターンとトラブル回避チェックリスト"
+    "label": "画面でよく起こる 10 の失敗と対処法"
   },
   {
     "id": "prompts",
-    "label": "プロンプトテンプレート集（コピーしてそのまま利用可能）",
+    "label": "デザインを引き継ぐ 6 つの依頼文",
     "group": "付録"
   },
   {
     "id": "ios-web",
-    "label": "クロスプラットフォーム展開：iOS × Web（Android のパイプラインを移植）"
+    "label": "ウェブ、iOS、Android でボタンの動きを追う"
   },
   {
     "id": "resources",
@@ -628,9 +709,9 @@ const TOPICS = [
   {
     href: "topics/claude-code-guide.ja.html", icon: "⛏️", tag: "コーディングツールとモデル", color: "#d9634a",
     title: "Claude Code 利用ガイド",
-    desc: "導入、設定、実習、レビューとチーム運用を手順に沿って学びます。",
+    desc: "読書リストの作成と既存コードの修正を通じて、Claude Code の設定、認証、プロジェクトの指示、モデル切り替え、テストを学びます。",
     keywords: "claude code settings.json authentication permissions model skills hooks MCP",
-    meta: ["2026-12-15", "settings.json", "日本語要点版"],
+    meta: ["2026-12-21", "settings.json", "日本語要点版"],
     sections: [
   {
     "id": "learning-paths",
@@ -751,7 +832,7 @@ const TOPICS = [
   },
   {
     "id": "feature-workflow",
-    "label": "新機能の仕様と受け入れ条件"
+    "label": "読書リストに未読フィルターを追加する"
   },
   {
     "id": "existing-code-lab",
@@ -819,9 +900,9 @@ const TOPICS = [
   {
     href: "topics/codex-guide.ja.html", icon: "🟢", tag: "コーディングツールとモデル", color: "#0d9373",
     title: "Codex 利用ガイド",
-    desc: "基本操作から、Persistent、Your dot、モデルの切り替え、設定と検証まで。",
+    desc: "読書リストを作りながら、Codex の設定、アカウント切り替え、モデル接続を確認します。Skydive、音声対話、Persistent、Your dot の使い分けも解説します。",
     keywords: "codex config.toml model_provider requires_openai_auth base_url env_key responses profile permissions MCP",
-    meta: ["2026-12-15", "config.toml", "日本語要点版"],
+    meta: ["2026-12-21", "config.toml", "日本語要点版"],
     sections: [
   {
     "id": "learning-paths",
@@ -840,6 +921,7 @@ const TOPICS = [
     "id": "first-task",
     "label": "最初の実習・読書リストを作る"
   },
+  {"id": "skydive", "label": "Skydive と Codex の音声操作", "quick": true, "quickLabel": "Skydive"},
   {
     "id": "whats-new",
     "label": "今回の重要な更新"
@@ -973,7 +1055,7 @@ const TOPICS = [
   },
   {
     "id": "feature-workflow",
-    "label": "新機能の仕様と受け入れ条件"
+    "label": "読書リストに未読フィルターを追加する"
   },
   {
     "id": "design-workflow",
@@ -1012,13 +1094,12 @@ const TOPICS = [
   {
     href: "topics/gpt-image-guide.ja.html", icon: "🎨", tag: "デザインと制作", color: "#7c3aed",
     title: "GPT 画像生成ガイド",
-    desc: "GPT 会員向け画像生成完全ガイド: DALL-E から GPT-4o ネイティブ画像、Image 2.5 への進化、6要素プロンプトフレームワーク、15+ 場面別テンプレート、スタイル語彙集、画像編集ループ、文字レンダリング攻略、競合比較とエンタープライズコンプライアンス実務。",
+    desc: "ポスターや商品画像のプロンプトを作り、文字の配置、構図、スタイルの統一を確認して、部分ごとに修正します。",
     keywords: "画像生成 image generation dall-e gpt-4o プロンプト prompt スタイル style 文字レンダリング 画像編集 透明背景 png ジブリ ピクセルアート ロゴ ui ec インフォグラフィック 著作権 安全性 midjourney stable diffusion キャラクター一貫性 seed custom gpt image 2.0 2.5",
-    meta: ["4世代の進化", "6要素フレームワーク", "15+ シーン別テンプレート", "100+ 情報源統合", "2026-09-09 確認済"],
     sections: [
   {
     "id": "evolution",
-    "label": "画像モデルとインターフェース",
+    "label": "GPT-Image-2.6 の Flare と Sunburst を比べる",
     "group": "基礎と進化"
   },
   {
@@ -1027,7 +1108,7 @@ const TOPICS = [
   },
   {
     "id": "prompt-framework",
-    "label": "6要素プロンプトフレームワーク",
+    "label": "被写体と構図を伝える",
     "group": "プロンプト工学"
   },
   {
@@ -1043,11 +1124,11 @@ const TOPICS = [
   },
   {
     "id": "text-rendering",
-    "label": "文字描画・タイポグラフィ攻略"
+    "label": "文字と価格を正確に表示する"
   },
   {
     "id": "image-editing",
-    "label": "画像編集と反復プロセス",
+    "label": "背景だけを変えてみる",
     "group": "画像編集"
   },
   {
@@ -1056,7 +1137,7 @@ const TOPICS = [
   },
   {
     "id": "scenarios",
-    "label": "15+ 実戦シナリオ別プロンプト集",
+    "label": "商品画像の実習と 16 の依頼文",
     "quick": true,
     "quickLabel": "シーン別テンプレート",
     "group": "実践シナリオ"
@@ -1082,81 +1163,80 @@ const TOPICS = [
   },
   {
     href: "topics/env-auth-clinic.ja.html", icon: "🚑", tag: "トラブル解決", color: "#e11d48",
-    title: "環境・ログインの問題解決",
-    desc: "ログインエラー、環境設定の衝突、端末移行時の問題を1ページで解決: 30秒初期問診、5層診断メソッド ＋ ワンクリック健全性チェック、2大ツール別5カテゴリ応急対応表、3つの実用シーン（共有PC・新PC・CI/ヘッドレス）、3段階の完全リセット手順。",
+    title: "環境とログインのトラブル解決",
+    desc: "Claude Code と Codex の認証エラーや請求先の違い、設定の競合を切り分けます。変更を一つだけ戻し、元の操作で復旧を確認します。",
     keywords: "ログインエラー 環境変数 端末切り替え 複数アカウント 共有サブスクリプション 無効なAPIキー 401 403 429 529 レート制限 クォータ 認証 認証情報 リセット 修復 トラブルシューティング 診断 keychain プロキシ ssh コンテナ ci token vs code windows node バージョン 事例 クレジット残高 wsl econnreset timeout",
-    meta: ["30秒初期問診", "5層診断メソッド", "3段階リセット手順", "2026-08 検証済み"],
+    meta: ["確認日 2026-12-21", "Claude Code 2.1.353", "Codex CLI 0.179.0"],
     sections: [
   {
     "id": "overview",
-    "label": "症状別早見表 ＋ トラブルマップ",
-    "group": "方法論"
+    "label": "最初に失敗した操作から探す",
+    "group": "最初に確認すること"
   },
   {
     "id": "diagnose",
-    "label": "5層診断法 ＋ ワンクリック診断スクリプト"
+    "label": "実行環境とコマンドの場所を調べる"
   },
   {
     "id": "claude-cred",
-    "label": "Claude Code · 認証メカニズムと優先順位",
+    "label": "Claude Code が API 課金のままになる",
     "group": "Claude Code"
   },
   {
     "id": "claude-config",
-    "label": "Claude Code · settings.json 完全解説：最小構成から全設定ディクショナリまで"
+    "label": "Claude Code の設定が反映されない"
   },
   {
     "id": "claude-er",
-    "label": "Claude Code · 症状別応急処置表"
+    "label": "Claude Code のエラーとツールの不具合"
   },
   {
     "id": "codex-cred",
-    "label": "Codex · 認証メカニズムと保存形式",
+    "label": "Codex のアカウントと接続先が違う",
     "group": "Codex"
   },
   {
     "id": "codex-config",
-    "label": "Codex · config.toml 完全解説：最小構成から全設定ディクショナリまで"
+    "label": "Codex が設定やプロファイルを読み込まない"
   },
   {
     "id": "codex-er",
-    "label": "Codex · 症状別応急処置表"
+    "label": "Codex の通信エラーと承認の再要求"
   },
   {
     "id": "shared",
-    "label": "シナリオ A · 共用PC ／ 他人の設定を引き継いだPC",
-    "group": "シナリオ別実践"
+    "label": "共用端末で別のユーザー名が表示される",
+    "group": "端末とリモート接続"
   },
   {
     "id": "machines",
-    "label": "シナリオ B · PC移行 ／ マルチマシン同期"
+    "label": "新しいパソコンに移行する"
   },
   {
     "id": "headless",
-    "label": "シナリオ C · SSH ／ コンテナ ／ ヘッドレス機 ／ CI"
+    "label": "SSH・コンテナ・CI での認証"
   },
   {
     "id": "cases",
-    "label": "実戦ケーススタディ：症状から根本原因への徹底追跡",
-    "group": "実戦ケーススタディ"
+    "label": "原因の見分け方を学ぶ 4 つの事例",
+    "group": "実例で切り分ける"
   },
   {
     "id": "reset",
-    "label": "復元できる調査とリセット",
-    "group": "万能復旧手順"
+    "label": "一つだけ元に戻して再確認する",
+    "group": "復旧と早見表"
   },
   {
     "id": "map",
-    "label": "2大ツール概念対照表 ＋ リソースインデックス"
+    "label": "コマンドと設定ファイルの早見表"
   }
 ]
   },
   {
     href: "topics/android-crash-anr.ja.html", icon: "⚡", tag: "トラブル解決", color: "#65a30d",
     title: "Android Crash・ANR の調査",
-    desc: "基礎から実践まで網羅: クラッシュ図鑑、ANR 徹底解剖、Native クラッシュ分析、完全ツールチェーン、Play Console / Firebase コンソール活用、難解バグの追跡技術、オリジナル crash-triage スキルを用いた AI 分診ワークフロー。",
+    desc: "Android の例外ログやスレッドの状態から、クラッシュと ANR の原因を絞り込みます。ネイティブコードの調査と再現テストも扱います。",
     keywords: "android anr crash クラッシュ 安定性 firebase play console native スタックトレース ログ トリアージ",
-    meta: ["12章構成の体系的解説", "20+ クラッシュ図鑑", "オリジナル AI スキル", "2026-08 検証済み"],
     sections: [
   {
     "id": "overview",
@@ -1215,39 +1295,38 @@ const TOPICS = [
   {
     href: "topics/ai-leverage-guide.ja.html", icon: "🧭", tag: "AI の基礎と活用", color: "#7c3aed",
     title: "AI 入門と活用法",
-    desc: "網羅的リサーチに基づく実践知見: 能力境界マップ、8大シナリオのROIマトリクス、5つの実践パラダイム（コーディング・ライティング・リサーチ・データ自動化・生活）、3大ツール選定基準、7つのコア思考法、再現可能な事例集、非エンジニア向け学習ロードマップ。",
+    desc: "会議メモを作業リストと案内文にまとめます。決定と提案を区別し、事実や不足情報を確認して読み手に合わせて書き直します。",
     keywords: "aiでできること 業務効率化 活用シナリオ ドキュメント作成 週報 リサーチ 学習 データ分析 自動化 生活改善 思考法 プロンプト 落とし穴 初心者 ai学習 ツール選定 ツール比較 gemini chatgpt claude codex deep research vibe coding",
-    meta: ["8大ユースケース", "7つのコア思考法", "7つの実例研究", "2026-08 検証済み"],
     sections: [
   {
     "id": "map",
-    "label": "パノラママップ：AIが得意なこと・不得意なこと",
+    "label": "5 行の記録を確認リストにする",
     "group": "認識"
   },
   {
     "id": "matrix",
-    "label": "シナリオ × 効果マトリクス：どこで最も効率が上がるのか"
+    "label": "最初に試す作業を選ぶ"
   },
   {
     "id": "coding",
-    "label": "プログラミングシーンの最適パラダイム（Claude Code / Codex）",
+    "label": "小さなコード変更を計画して検証する",
     "group": "シナリオ別パラダイム"
   },
   {
     "id": "writing",
-    "label": "執筆とドキュメント作成シーンのパラダイム"
+    "label": "参加者と運営向けに書き分ける"
   },
   {
     "id": "research",
-    "label": "調査と学習シーンのパラダイム"
+    "label": "出典と理解度を確かめる"
   },
   {
     "id": "data-auto",
-    "label": "データと自動化シーンのパラダイム"
+    "label": "自動化の前に集計を確かめる"
   },
   {
     "id": "life",
-    "label": "生活とセルフマネジメントシーンのパラダイム"
+    "label": "条件に合わせて日常の予定を立てる"
   },
   {
     "id": "tools",
@@ -1256,48 +1335,47 @@ const TOPICS = [
   },
   {
     "id": "principles",
-    "label": "7つの共通メンタルモデル（シナリオ横断）",
+    "label": "根拠のない 2 つの約束を直す",
     "group": "メンタルモデル"
   },
   {
     "id": "cases",
-    "label": "現場の実例集：各シナリオの再現可能テンプレート"
+    "label": "残席は何人分あるか"
   },
   {
     "id": "learning-path",
-    "label": "一般ユーザー向け学習パス：ゼロから習熟へのステップ",
+    "label": "うまくいった手順を再利用する",
     "group": "学習・実践"
   },
   {
     "id": "resources",
-    "label": "リソースインデックス（信頼度順）"
+    "label": "公式資料、研究、実践例"
   }
 ]
   },
   {
     href: "topics/prompt-context-engineering.ja.html", icon: "🎯", tag: "AI の基礎と活用", color: "#0891b2",
     title: "プロンプトとコンテキスト設計",
-    desc: "基礎から実践までの必須教養: 7つの基本技法（❌/✅ 対比付き）、マルチモーダル & RAG 最適化、3大モデルのプロンプト特性差、最新の動的モデルルーティング、プロンプトインジェクションとセキュリティ防衛、Token 経済学とキャッシュによるコスト最適化、6つの書き換え実例、12種類のテンプレート集、評価とバージョン管理、アンチパターン、CC/Codex での実装設計。",
+    desc: "同じ資料に異なる指示を与えて結果を比較します。参照範囲や出力形式を決め、失敗例を使って指示の改善を確かめます。",
     keywords: "プロンプト コンテキストエンジニアリング few-shot cot 思考の連鎖 xml ロール プリフィル json 構造化出力 システムプロンプト claude.md agents.md 圧縮 サブエージェント テンプレート ハルシネーション 評価 アンチパターン アテンション マルチモーダル 視覚 rag 出典引用 gpt gemini モデル差異 token 経済学 キャッシュ コスト最適化 インジェクション セキュリティ owasp 実例 a/bテスト モデルルーティング litellm routellm cascade",
-    meta: ["7つの技法対比", "12種類の厳選テンプレート", "6つの完全実例", "モデルルーティングSOTA", "2026-08 検証済み"],
     sections: [
   {
     "id": "overview",
-    "label": "全体像：プロンプトエンジニアリングからコンテキストエンジニアリングへ",
+    "label": "同じ記録で 2 通りの依頼を比べる",
     "group": "概念"
   },
   {
     "id": "basics",
-    "label": "7大基本技法（❌/✅ 対比）",
+    "label": "依頼を改善する 7 つの方法",
     "group": "技法"
   },
   {
     "id": "structured",
-    "label": "構造化出力 & フォーマット制御"
+    "label": "JSON の形式と内容を確認する"
   },
   {
     "id": "multimodal",
-    "label": "マルチモーダルプロンプトの極意"
+    "label": "表の最終行まで読めているか"
   },
   {
     "id": "models",
@@ -1319,7 +1397,7 @@ const TOPICS = [
   },
   {
     "id": "cost",
-    "label": "Token 経済学とコスト管理"
+    "label": "合格した回答 1 件の費用を測る"
   },
   {
     "id": "routing",
@@ -1327,20 +1405,20 @@ const TOPICS = [
   },
   {
     "id": "security",
-    "label": "Prompt インジェクション & セキュリティ防御"
+    "label": "文書の内容と実行指示を分ける"
   },
   {
     "id": "cases",
-    "label": "書き換え実例集（全6ケース）",
+    "label": "書き換えと確認方法の 6 例",
     "group": "実践"
   },
   {
     "id": "templates",
-    "label": "本番用テンプレート集（全12式）"
+    "label": "目的別の依頼文 12 例"
   },
   {
     "id": "eval",
-    "label": "評価・反復・バージョン管理"
+    "label": "変更後も前の例が通るか確かめる"
   },
   {
     "id": "antipatterns",
@@ -1364,44 +1442,43 @@ const TOPICS = [
   {
     href: "topics/ai-capability-expansion.ja.html", icon: "🧗", tag: "AI の基礎と活用", color: "#ea580c",
     title: "AI 活用の応用実践",
-    desc: "特定スタックの移行にとどまらず、AIを活用して自身の技術境界を拡張する普遍的メソドロジー: ギャップ診断 → AI高速インプット → 足場(Scaffold)構築 → 検証ループ → 定着と資産化。異分野マッピング技術と2つのエンドツーエンド実例（フルスタック・クロスプラットフォーム／技術系ソロプレナー）を収録。",
+    desc: "小さな開発課題を使って、得意な分野の考え方を別の分野に応用します。どこまで応用できるかを検証し、次の練習を決めます。",
     keywords: "フルスタック 転換 技術拡張 境界 モバイル android ios web バックエンド サーバ インディ開発 ソロプレナー 個人開発 学習法 メソドロジー 異分野マッピング",
-    meta: ["5ステップ拡張エンジン", "2つの完全実例", "異分野マッピング", "2026-08 検証済み"],
     sections: [
   {
     "id": "mindset",
-    "label": "認識フレームワーク",
+    "label": "自力で確認できる課題を選ぶ",
     "group": "認識と方法論"
   },
   {
     "id": "engine",
-    "label": "汎用方法論：5ステップ拡張エンジン"
+    "label": "見本から一人で作るまでの五段階"
   },
   {
     "id": "mapping",
-    "label": "クロスドメイン・マッピング技法"
+    "label": "似ている技術の違いを探す"
   },
   {
     "id": "case-studies",
-    "label": "エンドツーエンド深層実践事例",
+    "label": "Web 画面とバックエンドの実例",
     "group": "実践事例"
   },
   {
     "id": "indie",
-    "label": "技術系「一人企業」／個人開発",
+    "label": "個人開発の範囲を絞る",
     "group": "深化と定着"
   },
   {
     "id": "learning-system",
-    "label": "AI支援学習システム"
+    "label": "時間を置いて自力で解く"
   },
   {
     "id": "pitfalls",
-    "label": "落とし穴と心構え"
+    "label": "理解したつもりを見抜く"
   },
   {
     "id": "resources",
-    "label": "リソース集",
+    "label": "資料と練習の選び方",
     "group": "リソース"
   }
 ]
@@ -1409,9 +1486,8 @@ const TOPICS = [
   {
     href: "topics/toolchain-changelog.ja.html", icon: "📅", tag: "更新履歴", color: "#b45309",
     title: "AI ツール更新履歴",
-    desc: "Claude Code と Codex のバージョン更新情報。開発習慣に影響する重要変更のみを厳選: 破壊的変更（Breaking Changes）の独立インデックス（更新後の不具合時はまずここを確認）、挙動変更・新機能の分類整理、月別アーカイブ、公式一次情報源とローカル確認コマンドを掲載。",
+    desc: "公式の更新履歴から、作業に影響する変更を探します。対象バージョンや移行日を調べ、更新後の動作と切り戻し手順を確認します。",
     keywords: "更新 変更 バージョン チェンジログ リリースノート アップグレード 破壊的変更 新機能 廃止 移行 opus 5 sonnet 5 gpt-5.6 サブタスク fork 権限モード 手動 最新",
-    meta: ["破壊的変更インデックス", "月別アーカイブ", "3段階分類", "2026-08 検証済み"],
     sections: [
   {
     "id": "how-to-read",
@@ -1436,13 +1512,12 @@ const TOPICS = [
   {
     href: "topics/ops-basics.ja.html", icon: "🛠️", tag: "開発の基礎", color: "#a16207",
     title: "サーバー・ネットワーク・デプロイ",
-    desc: "Vercel / Netlify / Cloudflare Pages 等のホスティングから一歩踏み出し、DevOpsの壁を越えるための実践書: 5段階ロードマップ ＋ Linux/ネットワーク/デプロイ 3モジュール24レッスン（ネットワーク編は13レッスンの完全詳解版: VPN/ポート/Localhost/NAT/HTTP3/IPv6）、5つの30秒トラブル対応表を収録。中小規模プロジェクトのサーバを自前で運用できるようになります。",
+    desc: "ローカルページのプレビューと公開を試します。ポート、パス、表示中の版を確認し、更新が反映されない原因と切り戻し方を学びます。",
     keywords: "サーバ 運用 デプロイ ネットワーク linux vps ssh systemd nginx リバースプロキシ https tls ssl certbot let's encrypt dns ファイアウォール ufw セキュリティグループ github actions ci cd プロセス管理 ポート パッケージマネージャ apt dnf apk 権限 sudo chmod chown docker コンテナ 秘密鍵 env 環境変数 トラブルシューティング 502 504 ssh接続不能 ディスク枯渇 oom ssl期限切れ 落とし穴 個人開発 フルスタック 基礎 101",
-    meta: ["5段階ロードマップ", "3モジュール24レッスン", "13レッスンのネットワーク詳解", "5つのトラブル対応表", "2026-08 検証済み"],
     sections: [
   {
     "id": "intro",
-    "label": "なぜ学ぶ必要があるのか",
+    "label": "手元の告知ページを編集する",
     "group": "はじめに"
   },
   {
@@ -1464,11 +1539,11 @@ const TOPICS = [
   },
   {
     "id": "stage4",
-    "label": "R4 · デプロイパイプライン"
+    "label": "公開と切り戻しを練習する"
   },
   {
     "id": "stage5",
-    "label": "R5 · 障害調査とトラブルシューティング"
+    "label": "古い時刻が表示される理由を調べる"
   },
   {
     "id": "m1-1",
@@ -1573,7 +1648,7 @@ const TOPICS = [
   },
   {
     "id": "appA",
-    "label": "5大障害 30秒クイック処方箋",
+    "label": "障害別の確認手順",
     "quick": true,
     "quickLabel": "30秒トラブルシューティング",
     "group": "付録"
@@ -1595,17 +1670,16 @@ const TOPICS = [
   {
     href: "topics/google-ai-ecosystem.ja.html", icon: "🌐", tag: "開発ツールとモデル", color: "#1a73e8",
     title: "Google AI エコシステム",
-    desc: "最新の総合実践ガイド: Google Antigravity（CLI/2.0/IDE/SDK/Customizations/Sandbox）の深層解剖 ＋ NotebookLM を用いたナレッジリサーチ ＋ AI Studio 200万Token超長文コンテキスト ＋ 5ステップ連携スーパーパイプラインのベストプラクティス。",
+    desc: "Gemini Notebook で会議資料を照合し、決定の根拠を確認します。タスクの絞り込みや Gemini API の使い方も試せます。",
     keywords: "google antigravity agy notebooklm ai studio gemini canvas sketch agents agentic cli ide sdk スラッシュコマンド サブエージェント planning mode サンドボックス python sdk source grounding 2m コンテキスト ポッドキャスト パイプライン",
-    meta: ["4つの形態", "全26章構成", "Antigravity 深層解剖", "5ステップパイプライン", "2026-08 検証済み"],
     sections: [
   {
     "id": "intro",
-    "label": "用途でツールを選ぶ"
+    "label": "3 件の資料から決定事項をまとめる"
   },
   {
     "id": "ch1-1",
-    "label": "API とモデル選択"
+    "label": "Gemini Helium の呼び出しと移行確認"
   },
   {
     "id": "ch1-2",
@@ -1619,11 +1693,11 @@ const TOPICS = [
   },
   {
     "id": "ch2-1",
-    "label": "NotebookLM：引用と検証"
+    "label": "Gemini Notebook（旧 NotebookLM）の引用を検証"
   },
   {
     "id": "ch2-2",
-    "label": "検索しやすい資料の準備"
+    "label": "草案、決定、提案を分ける"
   },
   {
     "id": "ch2-3",
@@ -1631,7 +1705,7 @@ const TOPICS = [
   },
   {
     "id": "ch3-1",
-    "label": "Canvas と画像の試作"
+    "label": "Canvas で絞り込めるボードを作る"
   },
   {
     "id": "ch4-1",
@@ -1643,16 +1717,15 @@ const TOPICS = [
   },
   {
     "id": "ch5-1",
-    "label": "資料から動くコードへ"
+    "label": "追加決定でボードの変化を試す"
   }
 ]
   },
   {
     href: "topics/antigravity-usage.ja.html", icon: "🛸", tag: "開発ツールとモデル", color: "#8b5cf6",
     title: "Antigravity ガイド",
-    desc: "Google Agentic プログラミング基盤ハンドブック: CLI サブコマンド、Agentic IDE の操作、.agents によるカスタマイズ、サブエージェント協調、MCP ツール拡張、サンドボックス防御の実践。",
+    desc: "デスクトップ、CLI、IDE の使い分けから、ログイン、権限の確認、実行結果の検証、エラーへの対処までを学びます。",
     keywords: "antigravity agy ide cli sdk google gemini サブエージェント mcp カスタムスキル ルール プラグイン サンドボックス バイパス reactive wakeup",
-    meta: ["4つの形態", "10のコア章", "サブエージェント分離", "2026-08 検証済み"],
     sections: [
   {
     "id": "sec1",
@@ -1695,9 +1768,8 @@ const TOPICS = [
   {
     href: "topics/grok-ecosystem-guide.ja.html", icon: "𝕏", tag: "開発ツールとモデル", color: "#d97706",
     title: "Grok・xAI ガイド",
-    desc: "最もハードコアな実践ガイド: メンフィス Colossus 20万GPU超巨大スパコン ＋ Grok 3/4 推論マトリクス ＋ Grok Build クラウドサンドボックスIDE ＋ Python/TS SDK 構造化出力 ＋ Real-Time X Grounding ＋ 実用グレードのプロンプトテンプレート10選。",
+    desc: "X の元の投稿に戻って情報を検証します。用途に合わせてチャット、Grok Bot、Grok Build、API を選び、結果を確かめます。",
     keywords: "xai grok grok3 grok4 grokbuild build colossus x リアルタイム検索 grounding think deepsearch 推論 function calling プロンプトキャッシュ エージェントスウォーム メンフィス",
-    meta: ["メンフィス 20万GPUスパコン", "Grok Build クラウドサンドボックス", "Real-Time X 連携", "10大プロンプトテンプレート", "2026-08 検証済み"],
     sections: [
   {
     "id": "intro",
@@ -1770,9 +1842,8 @@ const TOPICS = [
   {
     href: "topics/docker/01-intro.ja.html", icon: "🐳", tag: "開発の基礎", color: "#0284c7",
     title: "Docker 入門からデプロイまで",
-    desc: "概念の理解から、主要コンポーネント、Dockerfileの魔法、データ永続化、Composeによるマイクロサービス構築まで。35レッスンの図解解説で、トラブルを解消しながら手を動かして習得。",
+    desc: "35 のレッスンでイメージ、コンテナ、データの保存、ネットワーク、Compose を練習します。",
     keywords: "docker コンテナ イメージ レジストリ dockerfile compose デプロイ マイクロサービス 環境構築 入門 ゼロ基礎 ボリューム wsl2 ネットワーク cgroups ヘルスチェック マルチステージ",
-    meta: ["全35レッスン完全解説", "Mermaid 図解収録", "落とし穴救急室", "2026-08 検証済み"],
     sections: [
   {
     "id": "",

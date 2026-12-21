@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>09. バックグラウンドで動かす Nginx - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Nginx をバックグラウンドで起動 · Docker 09</title>
+<meta name="description" content="コンテナ名と公開ポートを設定して Nginx を起動し、ブラウザーからアクセスできるか確かめます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nginx をバックグラウンドで起動 · Docker 09">
+<meta property="og:description" content="コンテナ名と公開ポートを設定して Nginx を起動し、ブラウザーからアクセスできるか確かめます。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html","name":"Nginx をバックグラウンドで起動 · Docker 09","description":"コンテナ名と公開ポートを設定して Nginx を起動し、ブラウザーからアクセスできるか確かめます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"09. バックグラウンドで動かす Nginx","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html"}]},"mainEntity":{"@type":"Article","headline":"09. バックグラウンドで動かす Nginx","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -409,17 +420,15 @@ pre:hover .copy-btn { opacity: 1; }
   <p>これは初学者が最もつまずきやすいポイントです。黄金則を覚えてください：<strong><code>-p ホスト側ポート:コンテナ側ポート</code></strong>（コロンの左が外側のホストOS、右が内側のコンテナです）。</p>
   <p>なぜマッピングが必要なのでしょうか？ コンテナは完全に隔離されたブラックボックスだからです。内部の Nginx は確かに 80 番ポートで待機していますが、外側のホストマシン（Mac/Windows/Linux）から直接そこへ到達する経路がありません。ドアも窓も閉め切った防音室の中で誰かが叫んでいるような状態です。<code>-p 8080:80</code> を指定することで、コンテナの壁に穴を開け、ホストマシンの 8080 番ポート宛ての通信をコンテナ内の 80 番ポートへ転送するパイプを通すことができます。</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">graph LR
-    User[ユーザーのブラウザ] --&gt;|http://localhost:8080 にアクセス| Host[ホストマシン]
-    subgraph Docker
-        Host --&gt;|ポート 8080 を 80 に転送| PortMapping((ポートマッピング / NAT))
-        PortMapping --&gt;|ポート 80| Container[Nginx コンテナ]
-    end
-    style User fill:#f9f,stroke:#333,stroke-width:2px
-    style Container fill:#bbf,stroke:#333,stroke-width:2px
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-09">
+  <figcaption id="docker-diagram-09">-p 8080:80 で通信を追う</figcaption>
+  <ol role="list">
+    <li><div><strong>ブラウザー</strong><span>ホストで http://localhost:8080 を開く。</span></div></li>
+    <li><div><strong>ホスト · 8080</strong><span>公開した 8080 番ポートから Docker が転送する。</span></div></li>
+    <li><div><strong>Nginx · 80</strong><span>コンテナ内の Nginx が 80 番ポートで受け取る。</span></div></li>
+  </ol>
+  <p>ローカルの練習だけなら 127.0.0.1:8080:80 を指定します。ホスト IP を省くと通常は全インターフェースに公開されます。 <a href="https://docs.docker.com/engine/network/port-publishing/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
   <h3>3. <code>--name my-web</code>：分かりやすい名前をつける</h3>
   <p>前回のレッスンで見たように、名前を指定しないと <code>clever_turing</code> のようなランダムな名前が付いてしまいます。<code>--name my-web</code> と名付けておけば、後で停止するときも <code>docker stop my-web</code> と打つだけで済み、長いコンテナIDを調べる手間が省けます。</p>

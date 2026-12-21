@@ -30,6 +30,11 @@
   li+li { border-top:1px solid var(--line); }
   li label { flex:1; overflow-wrap:anywhere; min-width:0; }
   li input:checked+span { color:var(--muted); text-decoration:line-through; }
+  [hidden] { display:none!important; }
+  .switch { display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:15px; }
+  .switch button { font-size:14px; min-height:40px; padding:7px 12px; }
+  .switch [aria-pressed=true] { background:var(--accent); color:var(--paper); border-color:var(--accent); }
+  #variant { display:inline-block; color:var(--accent); padding:8px 0; margin-top:12px; text-underline-offset:3px; }
   #warning { border-left:3px solid #bd752c; padding-left:12px; }
   #empty { border:1px dashed var(--line); text-align:center; padding:32px 14px; border-radius:12px; }
   .language-switcher { display:flex; justify-content:flex-end; gap:6px; margin-bottom:18px; }
@@ -53,20 +58,43 @@
     <output id="counts" aria-live="polite"></output>
     <label><input id="unread" type="checkbox"><span id="filter-label"></span></label>
   </div>
+  <div class="switch" role="group" hidden>
+    <button type="button" data-mode="all"></button><button type="button" data-mode="unread"></button><button type="button" data-mode="read"></button>
+  </div>
   <ul id="list" aria-label=""></ul>
   <p id="empty"></p>
+  <a id="variant"></a>
 </main>
 <script>
   const language = new URLSearchParams(location.search).get('lang');
   const lang = ['zh', 'en', 'ja', 'ko'].includes(language) ? language : 'zh';
+  const advanced = new URLSearchParams(location.search).get('view')==='filters';
+  const captions = {
+    zh: ['全部','未读','已读','显示','切到三按钮进阶版','回到基础版','当前筛选没有匹配的书。','查看全部','按阅读状态筛选'],
+    en: ['All','Unread','Read','Visible','Try the three-filter version','Back to the basic list','No books match this filter.','Show all','Filter by reading status'],
+    ja: ['すべて','未読','既読','表示','3 ボタンの練習へ','基本版に戻る','該当する本はありません。','すべて表示','読書ステータス'],
+    ko: ['전체','읽지 않음','읽음','표시','세 버튼 실습으로','기본 버전으로','해당하는 책이 없습니다.','전체 보기','읽음 상태로 필터링']
+  }[lang];
+  let view = 'all';
+  const modes = document.querySelector('.switch');
+  modes.hidden = !advanced;
+  modes.setAttribute('aria-label',captions[8]);
+  document.querySelector('.controls label').hidden=advanced;
+  const variant=document.querySelector('#variant');
+  variant.textContent=captions[advanced?5:4];
+  variant.href='?lang='+lang+(advanced?'':'&view=filters');
+  modes.querySelectorAll('button').forEach((button,i)=>{
+    button.textContent=captions[i];
+    button.addEventListener('click',()=>{view=button.dataset.mode;render();});
+  });
   const copy = {
     zh: { heading:'阅读清单', intro:'试着添加《月亮》和《海边》，勾选第一本，再切换到未读列表。记录保存在当前浏览器。', placeholder:'输入书名', add:'添加', filter:'只看未读', list:'书目', warningRead:'无法读取原有清单。本次只能临时使用，原记录不会被覆盖。', warningSave:'保存失败，刷新后本次更改可能丢失。', emptyAll:'清单是空的，添加第一本书吧。', emptyUnread:'没有未读书目。取消筛选即可查看全部。', count:(all,read)=>'共 '+all+' 本 · 已读 '+read+' 本', remove:'删除 '},
-    en: { heading:'Reading list', intro:'Add “Moon” and “Seaside”, mark the first one as read, then switch to unread. Your list stays in this browser.', placeholder:'Book title', add:'Add', filter:'Unread only', list:'Reading list', warningRead:'The existing list could not be read. This session is temporary and will not overwrite it.', warningSave:'Saving failed. This change may be lost after refresh.', emptyAll:'Your list is empty. Add the first book.', emptyUnread:'There are no unread books. Turn off the filter to see all.', count:(all,read)=>all+' books · '+read+' read', remove:'Remove '},
+    en: { heading:'Reading list', intro:'Add “Moon” and “Seaside”, mark the first one as read, then switch to unread. Your list stays in this browser.', placeholder:'Book title', add:'Add', filter:'Unread only', list:'Reading list', warningRead:'The existing list could not be read. This session is temporary and will not overwrite it.', warningSave:'Saving failed. This change may be lost after refresh.', emptyAll:'Your list is empty. Add the first book.', emptyUnread:'There are no unread books. Turn off the filter to see all.', count:(all,read)=>all+(all===1?' book':' books')+' · '+read+' read', remove:'Remove '},
     ja: { heading:'読書リスト', intro:'「月」と「海辺」を追加し、最初の本を既読にして未読だけを表示します。リストはこのブラウザーに保存されます。', placeholder:'本のタイトル', add:'追加', filter:'未読のみ', list:'読書リスト', warningRead:'既存のリストを読み込めませんでした。今回の変更は一時的で、元の記録を上書きしません。', warningSave:'保存できませんでした。再読み込みで今回の変更が失われる可能性があります。', emptyAll:'リストは空です。最初の本を追加してください。', emptyUnread:'未読の本はありません。フィルターを解除すると全件を表示できます。', count:(all,read)=>all+'冊 · 既読 '+read+'冊', remove:'削除 '},
     ko: { heading:'독서 목록', intro:'“달”과 “바닷가”를 추가하고 첫 번째 책을 읽음으로 표시한 뒤 미읽음만 보세요. 목록은 이 브라우저에 저장됩니다.', placeholder:'책 제목', add:'추가', filter:'읽지 않음만', list:'독서 목록', warningRead:'기존 목록을 읽을 수 없습니다. 이번 세션은 임시로만 사용하며 기존 기록을 덮어쓰지 않습니다.', warningSave:'저장하지 못했습니다. 새로고침하면 이번 변경이 사라질 수 있습니다.', emptyAll:'목록이 비어 있습니다. 첫 책을 추가하세요.', emptyUnread:'읽지 않은 책이 없습니다. 필터를 해제하면 전체를 볼 수 있습니다.', count:(all,read)=>'전체 '+all+'권 · 읽음 '+read+'권', remove:'삭제 '}
   }[lang];
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
-  document.title = copy.heading + ' · Reading practice';
+  document.title = copy.heading;
   document.querySelector('#heading').textContent=copy.heading;
   document.querySelector('#intro').textContent=copy.intro;
   document.querySelector('#book').placeholder=copy.placeholder;
@@ -74,7 +102,10 @@
   document.querySelector('#add').textContent=copy.add;
   document.querySelector('#filter-label').textContent=copy.filter;
   document.querySelector('#list').setAttribute('aria-label',copy.list);
-  document.querySelectorAll('[data-lang]').forEach(link=>{if(link.dataset.lang===lang)link.setAttribute('aria-current','page')});
+  document.querySelectorAll('[data-lang]').forEach(link=>{
+    if(link.dataset.lang===lang)link.setAttribute('aria-current','page');
+    if(advanced)link.href+='&view=filters';
+  });
   const storageKey = 'ai-workshop.reading-list.v1';
   const title = document.querySelector('#book');
   const filter = document.querySelector('#unread');
@@ -96,12 +127,12 @@
       book && typeof book.title === 'string' && typeof book.read === 'boolean' &&
       typeof book.id === 'string' && book.id
     ) || new Set(saved.map(book => book.id)).size !== saved.length) {
-      throw new Error('无法验证已有清单');
+      throw new Error(copy.warningRead);
     }
     books = saved;
   } catch {
     canSave = false;
-    warn('无法读取原有清单。本次只能临时使用，原记录不会被覆盖。');
+    warn(copy.warningRead);
   }
 
   function save() {
@@ -117,12 +148,24 @@
   }
 
   function render() {
-    const visible = books.filter(book => !filter.checked || !book.read);
+    const current = advanced ? view : (filter.checked ? 'unread' : 'all');
+    const visible = books.filter(book => current === 'all' || book.read === (current === 'read'));
+    modes.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed',String(button.dataset.mode===current));
+    });
     list.replaceChildren();
     document.querySelector('#counts').textContent =
-      copy.count(books.length, books.filter(book => book.read).length);
+      copy.count(books.length, books.filter(book => book.read).length) +
+      (advanced ? ' · '+captions[3]+' '+visible.length : '');
     empty.hidden = visible.length !== 0;
-    empty.textContent = books.length ? copy.emptyUnread : copy.emptyAll;
+    empty.textContent = books.length ? (advanced ? captions[6] : copy.emptyUnread) : copy.emptyAll;
+    if (advanced && !visible.length && books.length) {
+      const all = document.createElement('button');
+      all.type='button';
+      all.textContent=captions[7];
+      all.onclick=()=>{view='all';render();modes.querySelector('[data-mode=all]').focus();};
+      empty.append(' ',all);
+    }
 
     for (const book of visible) {
       const item = document.createElement('li');
@@ -133,13 +176,13 @@
       const name = document.createElement('span');
       name.textContent = book.title;
       const remove = document.createElement('button');
-      remove.textContent = '删除';
+      remove.textContent = copy.remove.trim();
       remove.setAttribute('aria-label', copy.remove + book.title);
       check.addEventListener('change', () => {
         book.read = check.checked;
         const place = visible.indexOf(book);
         save();
-        (list.children[place]?.querySelector('input') || filter).focus();
+        (list.children[place]?.querySelector('input') || (advanced?modes.querySelector('[aria-pressed=true]'):filter)).focus();
       });
       remove.addEventListener('click', () => {
         const place = visible.indexOf(book);
@@ -147,7 +190,7 @@
         books = books.filter(entry => entry.id !== book.id);
         save();
         const next = list.children[place] || list.lastElementChild;
-        (next?.querySelector('button') || title).focus();
+        (next?.querySelector('button') || empty.querySelector('button') || title).focus();
       });
       label.append(check, name);
       item.append(label, remove);
@@ -169,6 +212,7 @@
     title.value = '';
     title.focus();
   });
+  filter.checked=false;
   filter.addEventListener('change', render);
   render();
 </script>

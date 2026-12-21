@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>09. Running an Nginx Website in the Background - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Run Nginx in the background · Docker 09</title>
+<meta name="description" content="Use detached mode and a published port to serve an Nginx page. Verify it in a browser.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Run Nginx in the background · Docker 09">
+<meta property="og:description" content="Use detached mode and a published port to serve an Nginx page. Verify it in a browser.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html","name":"Run Nginx in the background · Docker 09","description":"Use detached mode and a published port to serve an Nginx page. Verify it in a browser.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"09. Running an Nginx Website in the Background","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html"}]},"mainEntity":{"@type":"Article","headline":"09. Running an Nginx Website in the Background","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/09-run-detached.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid chart container */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page navigation */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -408,17 +419,15 @@ pre:hover .copy-btn { opacity: 1; }
 <p>This is the most common stumbling block for beginners. Remember the golden rule: <strong><code>-p Host_Port:Container_Port</code></strong> (the left side of the colon is the outside host, and the right side is the inside container).</p>
 <p>Why is mapping necessary? Because a container is an isolated black box. While Nginx inside is indeed listening on port 80, your host machine (Mac/Windows/Linux) has no direct route to it. It's like someone yelling inside a soundproof room with all doors and windows sealed shut. <code>-p 8080:80</code> punches a hole through the container wall, piping host port 8080 directly into container port 80.</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">graph LR
-    User[User Browser] --&gt;|Access http://localhost:8080| Host[Host Machine]
-    subgraph Docker
-        Host --&gt;|Port 8080 mapped to 80| PortMapping((Gateway / NAT))
-        PortMapping --&gt;|Port 80| Container[Nginx Container]
-    end
-    style User fill:#f9f,stroke:#333,stroke-width:2px
-    style Container fill:#bbf,stroke:#333,stroke-width:2px
-</code></pre>
-</div>
+<figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-09">
+  <figcaption id="docker-diagram-09">Trace the request through -p 8080:80</figcaption>
+  <ol role="list">
+    <li><div><strong>Browser</strong><span>Open http://localhost:8080 on the host.</span></div></li>
+    <li><div><strong>Host · 8080</strong><span>Docker forwards traffic from published port 8080.</span></div></li>
+    <li><div><strong>Nginx · 80</strong><span>Nginx listens on port 80 inside the container.</span></div></li>
+  </ol>
+  <p>For a local-only exercise, publish 127.0.0.1:8080:80. Without a host address Docker normally publishes on all host interfaces. <a href="https://docs.docker.com/engine/network/port-publishing/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
 <h3>3. <code>--name my-web</code>: Giving It an Identifiable Name</h3>
 <p>In the previous lesson, we saw Docker assigns random names like <code>clever_turing</code>. To keep things organized, use <code>--name</code> to name it <code>my-web</code>. When you want to stop it later, simply run <code>docker stop my-web</code> without having to look up or memorize that long container ID.</p>

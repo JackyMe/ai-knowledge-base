@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>13. Resource Shackles: Preventing OOM Crashes - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>CPU and memory limits · Docker 13</title>
+<meta name="description" content="Set CPU and memory limits on a container and compare the configuration with observed resource usage.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CPU and memory limits · Docker 13">
+<meta property="og:description" content="Set CPU and memory limits on a container and compare the configuration with observed resource usage.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html","name":"CPU and memory limits · Docker 13","description":"Set CPU and memory limits on a container and compare the configuration with observed resource usage.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"13. Resource Shackles: Preventing OOM Crashes","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html"}]},"mainEntity":{"@type":"Article","headline":"13. Resource Shackles: Preventing OOM Crashes","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid chart container */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page navigation */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -437,13 +448,14 @@ Checking <code>docker ps -a</code> will reveal that the container exited with th
 <p>This is a dynamic, proportional sharing mechanism. By default, every container receives 1024 shares. If you assign Container A a weight of 2048 and leave Container B at 1024: when the host CPU is idle, both use what they need; but during 100% CPU contention, Container A will receive twice as much CPU processing time as Container B!</p>
 <pre><code><span class="bash-cmd">docker run</span> -d --name priority-app <span class="bash-arg">--cpu-shares</span> 2048 my-image</code></pre>
 
-<div class="mermaid-box">
-<div class="mermaid">
-pie title CPU Allocation Under 100% Contention (--cpu-shares)
-    "App A (Weight 2048)" : 66.6
-    "App B (Weight 1024)" : 33.3
-</div>
-</div>
+<figure class="docker-diagram docker-weights" aria-labelledby="docker-diagram-13">
+  <figcaption id="docker-diagram-13">CPU time when two busy containers compete</figcaption>
+  <ul role="list">
+    <li><div><strong>A · 2048</strong><span>2048 / 3072 ≈ 66.7%</span></div></li>
+    <li><div><strong>B · 1024</strong><span>1024 / 3072 ≈ 33.3%</span></div></li>
+  </ul>
+  <p>With only these two workloads competing under equal conditions, --cpu-shares gives a relative weight of 2 to 1. Idle CPU is available to either container. <a href="https://docs.docker.com/engine/containers/resource_constraints/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
 <h2>4. Verifying Resource Boundaries Live</h2>
 <p>Once limits are configured, how do we verify them? Use the <code>docker stats</code> command. You will notice that the LIMIT column no longer shows total host memory, but your specified threshold!</p>

@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>22. Ephemeral Containers &amp; Lost Data - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Container removal and data loss · Docker 22</title>
+<meta name="description" content="Inspect the writable layer, compare stopping and removing a container, and choose how to retain application data.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Container removal and data loss · Docker 22">
+<meta property="og:description" content="Inspect the writable layer, compare stopping and removing a container, and choose how to retain application data.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html","name":"Container removal and data loss · Docker 22","description":"Inspect the writable layer, compare stopping and removing a container, and choose how to retain application data.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"Lesson 22: Ephemeral Containers & Lost Data","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html"}]},"mainEntity":{"@type":"Article","headline":"Lesson 22: Ephemeral Containers & Lost Data","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid diagram */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page nav */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -391,23 +402,18 @@ pre:hover .copy-btn { opacity: 1; }
 <h2>Understanding the "Writable Layer"</h2>
 <p>As covered in Lesson 19, Docker images consist of stacked <strong>Read-only</strong> layers. When you run a container, Docker injects a thin <strong>Writable Layer (Container Layer)</strong> on top of these immutable image layers.</p>
 
-<div class="mermaid-box">
-<pre class="mermaid">flowchart TD
-    subgraph Storage Structure at Container Runtime
-    A[Container Writable Layer <br>Data dies with container]:::writable
-    B[Image Layer 3: COPY . /app <br>Read-only]:::readonly
-    C[Image Layer 2: RUN apt-get install <br>Read-only]:::readonly
-    D[Image Layer 1: FROM ubuntu <br>Read-only]:::readonly
-    
-    A --&gt; B --&gt; C --&gt; D
-    end
-    
-    classDef writable fill:#fee2e2,stroke:#ef4444,stroke-width:2px;
-    classDef readonly fill:#f1f5f9,stroke:#94a3b8;
-</pre>
-</div>
+<figure class="docker-diagram docker-stack" aria-labelledby="docker-diagram-22">
+  <figcaption id="docker-diagram-22">Container filesystem, from top to base</figcaption>
+  <ol role="list">
+    <li><div><strong>Writable layer</strong><span>Changes outside mounts belong to this container.</span></div></li>
+    <li><div><strong>COPY . /app</strong><span>Application files in the image, read-only.</span></div></li>
+    <li><div><strong>RUN apt-get install …</strong><span>Installed packages in the image, read-only.</span></div></li>
+    <li><div><strong>FROM ubuntu</strong><span>Read-only base image layers.</span></div></li>
+  </ol>
+  <p>A stop and a start retain this container’s writable layer. Removing the container removes that layer. <a href="https://docs.docker.com/engine/storage/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
-<p>Any new data generated inside the container (downloaded files, database records, application log outputs) lives exclusively in this top writable layer. The critical takeaway: <strong>The moment a container is deleted via <code>docker rm</code>, this writable layer is instantly obliterated.</strong></p>
+<p>Check the path before deleting a container. A write to a named volume or bind mount goes to that storage. Files left only in the writable layer disappear with the container.</p>
 
 <h2>Hands-on Experiment: Witnessing Disappearing Data</h2>
 <p>Seeing is believing. Let's demonstrate how container data disappears into thin air.</p>

@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>04. 図解：コア3要素のアーキテクチャ - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>クライアント、デーモン、レジストリ · Docker 04</title>
+<meta name="description" content="イメージの取得とコンテナの起動を例に、Docker CLI からデーモン、レジストリまでの処理を追います。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="クライアント、デーモン、レジストリ · Docker 04">
+<meta property="og:description" content="イメージの取得とコンテナの起動を例に、Docker CLI からデーモン、レジストリまでの処理を追います。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html","name":"クライアント、デーモン、レジストリ · Docker 04","description":"イメージの取得とコンテナの起動を例に、Docker CLI からデーモン、レジストリまでの処理を追います。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"04. 図解：コア3要素のアーキテクチャ","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html"}]},"mainEntity":{"@type":"Article","headline":"04. 図解：コア3要素のアーキテクチャ","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -389,46 +400,16 @@ pre:hover .copy-btn { opacity: 1; }
 
   <p>MySQL や Redis と同様に、Docker も「クライアント」と「サーバー（デーモン）」に分離されています。普段ターミナルで実行しているコマンドは、バックグラウンドで動くエンジンに指示を出す「リモコン」に過ぎません。</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart LR
-    subgraph Client["1. クライアント (Docker CLI)"]
-        C["Docker CLI コマンドライン"]
-        C -- "REST API リクエストを送信
-(例: docker run)" --&gt; D
-    end
-    
-    subgraph Host["2. Docker ホスト"]
-        D(("Docker デーモン
-(dockerd)"))
-        
-        subgraph Containers["コンテナ実行エリア"]
-            Cont1["稼働中 Nginx コンテナ"]
-            Cont2["稼働中 MySQL コンテナ"]
-        end
-        
-        subgraph LocalImages["ローカルイメージ保管庫"]
-            Img1["Nginx イメージファイル"]
-            Img2["MySQL イメージファイル"]
-        end
-        
-        D --&gt; Cont1
-        D --&gt; Cont2
-        D -. "ロード / 実行" .-&gt; Img1
-        D -. "ロード / 実行" .-&gt; Img2
-    end
-    
-    subgraph Reg["3. リモートレジストリ"]
-        R[("Docker Hub パブリックレジストリ")]
-        D -- "ローカルにない場合取得
-(docker pull)" --&gt; R
-    end
-    
-    style C fill:#f8fafc,stroke:#cbd5e1
-    style D fill:#e0f2fe,stroke:#0284c7,stroke-width:2px
-    style R fill:#fff7ed,stroke:#f97316
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-sequence" aria-labelledby="docker-diagram-04">
+  <figcaption id="docker-diagram-04">Nginx の実行要求を追う</figcaption>
+  <ol role="list">
+    <li><span class="docker-index" aria-hidden="true">01</span><div><strong>Docker CLI</strong><span>クライアントから Docker API 経由でデーモンへ実行を依頼する。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">02</span><div><strong>dockerd</strong><span>デーモンがローカルのイメージ一覧で対象の Nginx を探す。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">03</span><div><strong>必要に応じてレジストリへ</strong><span>標準の取得設定では、手元になければ Docker Hub などのレジストリから取得する。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">04</span><div><strong>コンテナ</strong><span>デーモンがイメージからコンテナを作成し、メインプロセスを起動する。</span></div></li>
+  </ol>
+  <p>クライアントとデーモンが別のマシンにある場合、イメージとコンテナはデーモン側にあります。 <a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
   <h3>3大コアコンポーネントの分かりやすい解説</h3>
 

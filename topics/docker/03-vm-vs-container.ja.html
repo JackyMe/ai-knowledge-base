@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>03. 次元の違い：仮想マシン vs コンテナ - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>仮想マシンとコンテナの違い · Docker 03</title>
+<meta name="description" content="OS、カーネル、必要なリソースを比べ、仮想マシンとコンテナがそれぞれ何を分離するか確認します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="仮想マシンとコンテナの違い · Docker 03">
+<meta property="og:description" content="OS、カーネル、必要なリソースを比べ、仮想マシンとコンテナがそれぞれ何を分離するか確認します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html","name":"仮想マシンとコンテナの違い · Docker 03","description":"OS、カーネル、必要なリソースを比べ、仮想マシンとコンテナがそれぞれ何を分離するか確認します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"03. 次元の違い：仮想マシン vs コンテナ","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html"}]},"mainEntity":{"@type":"Article","headline":"03. 次元の違い：仮想マシン vs コンテナ","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -413,33 +424,14 @@ pre:hover .copy-btn { opacity: 1; }
     </div>
   </div>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart TB
-    subgraph VMArch["仮想マシン アーキテクチャ (VM)"]
-        direction BT
-        V1[アプリ A] --&gt; V2[Guest OS 例: CentOS]
-        V3[アプリ B] --&gt; V4[Guest OS 例: Ubuntu]
-        V2 --&gt; V5(Hypervisor層)
-        V4 --&gt; V5
-        V5 --&gt; V6[ホストOS]
-        V6 --&gt; V7[(物理サーバー / ハードウェア)]
-    end
-    
-    subgraph DockerArch["コンテナ アーキテクチャ (Docker)"]
-        direction BT
-        D1[アプリ A + ライブラリ] --&gt; D3(Docker Engine)
-        D2[アプリ B + ライブラリ] --&gt; D3
-        D3 --&gt; D4[ホストOS / 共有カーネル]
-        D4 --&gt; D5[(物理サーバー / ハードウェア)]
-    end
-    
-    style V5 fill:#fef08a,stroke:#ca8a04
-    style V2 fill:#e0f2fe,stroke:#0284c7
-    style V4 fill:#e0f2fe,stroke:#0284c7
-    style D3 fill:#bbf7d0,stroke:#16a34a
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-03">
+  <figcaption id="docker-diagram-03">一台で二つのアプリを動かす</figcaption>
+  <ul role="list">
+    <li><div><strong>仮想マシン</strong><span>アプリ A と B はそれぞれ独自のカーネルを持つゲスト OS で動く。ハイパーバイザーが各 OS にハードウェア資源を割り当てる。</span></div></li>
+    <li><div><strong>Linux コンテナ</strong><span>A と B のファイルと依存関係は別々。Docker ホストの Linux カーネルは共通。</span></div></li>
+  </ul>
+  <p>仮想マシンの中でもコンテナは動きます。Mac の Docker Desktop は Linux コンテナ用に Linux VM を使います。 <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
   <h3>数値で見る性能対比（数字が語る決定的な差）</h3>
 
@@ -453,8 +445,8 @@ flowchart TB
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">起動速度</td>
-      <td style="padding:10px; color:#ef4444;">数分単位（OS全体のブート処理とハードウェア検査）</td>
-      <td style="padding:10px; color:#10b981;">ミリ秒〜秒単位（ネイティブプロセスの起動と同等）</td>
+      <td style="padding:10px;">数分単位（OS全体のブート処理とハードウェア検査）</td>
+      <td style="padding:10px;">ミリ秒〜秒単位（ネイティブプロセスの起動と同等）</td>
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">ディスク占有量</td>
@@ -469,12 +461,12 @@ flowchart TB
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">集約密度 / 収容力</td>
       <td style="padding:10px;">1台のホストあたり数十台（メモリ消費がボトルネック）</td>
-      <td style="padding:10px; color:#10b981;">1台のホストあたり数百〜数千台（空きメモリに応じて高集約）</td>
+      <td style="padding:10px;">1台のホストあたり数百〜数千台（空きメモリに応じて高集約）</td>
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">隔離レベル</td>
-      <td style="padding:10px; color:#10b981;">非常に強固（ハードウェアレベルの境界分離）</td>
-      <td style="padding:10px; color:#ef4444;">中程度（プロセス空間の論理分離、カーネル共有）</td>
+      <td style="padding:10px;">非常に強固（ハードウェアレベルの境界分離）</td>
+      <td style="padding:10px;">中程度（プロセス空間の論理分離、カーネル共有）</td>
     </tr>
   </tbody></table>
 

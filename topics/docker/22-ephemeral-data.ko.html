@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>22. 단명하는 컨테이너와 사라지는 데이터 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>컨테이너 삭제와 데이터 보존 · Docker 22</title>
+<meta name="description" content="쓰기 가능한 레이어를 살펴보고 컨테이너 중지와 삭제가 데이터에 미치는 영향을 비교합니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="컨테이너 삭제와 데이터 보존 · Docker 22">
+<meta property="og:description" content="쓰기 가능한 레이어를 살펴보고 컨테이너 중지와 삭제가 데이터에 미치는 영향을 비교합니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html","name":"컨테이너 삭제와 데이터 보존 · Docker 22","description":"쓰기 가능한 레이어를 살펴보고 컨테이너 중지와 삭제가 데이터에 미치는 영향을 비교합니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"제22레슨: 단명하는 컨테이너와 사라지는 데이터","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html"}]},"mainEntity":{"@type":"Article","headline":"제22레슨: 단명하는 컨테이너와 사라지는 데이터","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/22-ephemeral-data.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -276,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -383,23 +401,18 @@ pre:hover .copy-btn { opacity: 1; }
   <h2>"읽기/쓰기 레이어(Writable Layer)"의 이해</h2>
   <p>제19레슨에서 배웠듯이 Docker 이미지는 여러 겹의 레이어로 구성되며, 이 이미지 레이어들은 모두 <strong>읽기 전용(Read-only)</strong>입니다. 컨테이너를 실행하면 Docker는 이 읽기 전용 레이어들 맨 위에 몰래 얇은 <strong>읽기/쓰기 레이어(Writable Layer, 컨테이너 레이어)</strong> 하나를 추가합니다.</p>
 
-  <div class="mermaid-box">
-<pre class="mermaid">flowchart TD
-    subgraph S1 ["컨테이너 런타임 저장 구조"]
-    A["컨테이너 읽기/쓰기 레이어 (Writable Layer)<br>⚠️ 컨테이너 삭제 시 함께 영구 소멸!"]:::writable
-    B["이미지 레이어 3: COPY . /app (읽기 전용)"]:::readonly
-    C["이미지 레이어 2: RUN apt-get install (읽기 전용)"]:::readonly
-    D["이미지 레이어 1: FROM ubuntu (읽기 전용)"]:::readonly
-    
-    A --&gt; B --&gt; C --&gt; D
-    end
-    
-    classDef writable fill:#fee2e2,stroke:#ef4444,stroke-width:2px;
-    classDef readonly fill:#f1f5f9,stroke:#94a3b8;
-</pre>
-  </div>
+  <figure class="docker-diagram docker-stack" aria-labelledby="docker-diagram-22">
+  <figcaption id="docker-diagram-22">위에서부터 본 컨테이너 파일 시스템</figcaption>
+  <ol role="list">
+    <li><div><strong>쓰기 가능 레이어</strong><span>마운트 외부의 변경 내용은 이 컨테이너에 속합니다.</span></div></li>
+    <li><div><strong>COPY . /app</strong><span>이미지의 앱 파일로 읽기 전용입니다.</span></div></li>
+    <li><div><strong>RUN apt-get install …</strong><span>설치한 패키지로 읽기 전용입니다.</span></div></li>
+    <li><div><strong>FROM ubuntu</strong><span>읽기 전용 기반 이미지 레이어입니다.</span></div></li>
+  </ol>
+  <p>중지 후 다시 시작해도 쓰기 레이어는 유지됩니다. 컨테이너를 삭제하면 해당 레이어도 사라집니다. <a href="https://docs.docker.com/engine/storage/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
-  <p>컨테이너 내부에서 생성되는 모든 새로운 데이터(다운로드한 파일, DB에 기록된 데이터, 로그 파일 등)는 전부 최상단의 "읽기/쓰기 레이어"에 저장됩니다. 그리고 가장 치명적인 규칙은: <strong>컨테이너가 삭제(docker rm)되는 즉시, 이 읽기/쓰기 레이어도 뿌리째 통째로 파괴된다는 점입니다.</strong></p>
+  <p>컨테이너를 삭제하기 전에 저장 경로를 확인하세요. 이름 있는 볼륨이나 바인드 마운트에 쓴 데이터는 해당 저장소에 남습니다. 쓰기 레이어에만 있는 파일은 컨테이너와 함께 사라집니다.</p>
 
   <h2>직접 확인하는 실험: 사라진 비밀 일기장</h2>
   <p>백문이 불여일견입니다. 데이터가 어떻게 사라지는지 직접 실험해 보겠습니다.</p>

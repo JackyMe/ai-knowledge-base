@@ -1,17 +1,150 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="DOM, 비전, 인증, 컨텍스트, 검증과 보안을 포함한 AI 컴퓨터·브라우저 자동화 실전 가이드.">
-<meta property="og:type" content="article"><meta property="og:title" content="AI 컴퓨터·브라우저 자동화 가이드"><meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html">
-<title>AI 컴퓨터·브라우저 자동화 가이드 · Codex × Claude</title>
-<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/reading.css"><script src="../assets/js/i18n.js"></script>
-<style>.wrap{max-width:980px;margin:auto;padding:0 36px 90px}.hero{padding:42px 0 28px;border-bottom:1px solid var(--border)}.hero h1{font-size:36px;line-height:1.35}.hero .lead{max-width:760px;color:var(--text-2)}section{margin-top:44px}h2{font-size:25px;border-bottom:1px solid var(--border);padding-bottom:12px}h3{font-size:18px;margin-top:26px}.src{font-size:13px;color:var(--text-3)}.note{padding:14px 18px;background:var(--note-bg);border-left:3px solid var(--accent);border-radius:8px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid var(--border);padding:9px;text-align:left;vertical-align:top}th{background:var(--bg-side)}@media(max-width:640px){.wrap{padding:0 20px 60px}.hero h1{font-size:28px}}
-</style></head><body>
-<header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="logo"><span class="mark">🌐</span>AI 브라우저 자동화 가이드</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn">JA</button><button type="button" data-lang="ko" class="lang-btn active">KO</button></div><a href="../index.ko.html">◂ 주제 센터</a></div></header>
-<aside class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="섹션 검색" aria-label="섹션 검색"></div><div class="nav-group"><a href="#overview">01 전체 개요</a><a href="#architecture-duel">02 DOM과 비전</a><a href="#best-companions">03 도구 체인</a><a href="#stagehand-deep">04 Stagehand</a><a href="#browser-use-deep">05 browser-use</a><a href="#agentql-crawl4ai">06 AgentQL / Crawl4AI</a><a href="#codex-tutorial">07 Codex</a><a href="#claude-mcp-tutorial">08 Claude Code</a><a href="#tips-and-hacks">09 엔지니어링 팁</a><a href="#auth-persistence">10 인증 상태</a><a href="#context-distillation">11 DOM 요약</a><a href="#anti-bot-shadowdom">12 Shadow DOM</a><a href="#execution-modes">13 실행 방식</a><a href="#use-case-matrix">14 사용 사례</a><a href="#strategic-playbooks">15 고급 방법</a><a href="#production-sops">16 실전 코드</a><a href="#safety-sandboxing">17 샌드박스</a><a href="#faq-resources">18 FAQ와 자료</a></div></aside>
-<main class="main"><div class="wrap"><div class="hero"><div class="badge">2026-09-11 · 한국어판</div><h1>AI 컴퓨터·브라우저 자동화 가이드</h1><p class="lead">DOM/프로토콜 방식과 비전 방식을 구분하고, 인증·컨텍스트·검증·권한을 포함한 재현 가능한 자동화를 설계합니다.</p></div>
-<section id="overview"><h2>01 전체 개요</h2><p>브라우저 자동화의 목표는 클릭 수를 줄이는 것이 아니라, 같은 입력에 같은 판단과 검증을 반복할 수 있는 실행 체계를 만드는 것입니다. 모델은 페이지를 읽고 다음 동작 후보를 제안할 수 있지만, 실제 실행기는 허용된 도메인과 도구만 호출해야 합니다.</p><h3>작업 시작 전 정의</h3><ul><li>대상은 공개 페이지인가, 허가된 테스트 계정이 필요한가</li><li>읽기만 하는가, 데이터 작성·전송·삭제가 포함되는가</li><li>성공 조건, 중지 조건, 롤백 방법과 보관할 증거는 무엇인가</li></ul><p>각 실행에는 작업 ID, 시작 URL, 입력 요약, 도구 버전, 종료 상태를 남깁니다. 이 기록이 있어야 실패가 모델 판단인지 페이지 변경인지 분리할 수 있습니다.</p></section>
-<section id="architecture-duel"><h2>02 DOM/프로토콜 흐름과 비전 흐름</h2><table><tr><th>방식</th><th>장점</th><th>주의점</th></tr><tr><td>DOM / Playwright / CDP</td><td>선택자와 검증을 코드로 재현하기 쉽다</td><td>동적 DOM, Shadow DOM, 권한을 확인한다</td></tr><tr><td>비전 조작</td><td>DOM이 없는 데스크톱 화면도 다룰 수 있다</td><td>좌표, 해상도, 포커스와 오클릭을 검증한다</td></tr></table><p class="note">혼합 방식에서는 모델이 후보 동작을 제시하고 실행기가 대상, 스키마, 권한과 상태를 검사합니다.</p></section>
-<section id="best-companions"><h2>03 도구 체인 선택</h2><p>Playwright는 선택자·네트워크·스크린샷을 코드로 제어하는 결정적 계층입니다. Stagehand는 자연어로 후보 동작을 생성하는 보조 계층이고, browser-use 같은 에이전트는 여러 단계를 계획합니다. AgentQL은 의미 기반 요소 질의, Crawl4AI는 수집·정제, MCP는 외부 도구 연결을 담당합니다.</p><p>처음에는 Playwright로 한 단계짜리 재현 사례를 만들고 필요한 경우에만 모델 계층을 추가합니다. 동일한 URL과 테스트 데이터로 성공률, 실행 시간, 재시도 횟수, 검증 누락을 비교해 선택합니다.</p><table><tr><th>질문</th><th>권장 시작점</th><th>통과 기준</th></tr><tr><td>요소와 URL이 안정적인가?</td><td>Playwright</td><td>선택자와 assertion이 반복 통과</td></tr><tr><td>페이지 구조가 자주 변하는가?</td><td>모델 보조 + 결정적 검증</td><td>변경 후 실패가 명확히 기록됨</td></tr><tr><td>다단계 탐색이 필요한가?</td><td>에이전트 + 허용 목록</td><td>최대 단계·수동 승인 준수</td></tr></table></section>
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>AI 브라우저와 데스크톱 조작 · AI 지식 베이스</title>
+<meta name="description" content="검색과 페이지 이동, 버튼 동작을 직접 시험합니다. 브라우저 문제를 재현하고 같은 결과를 다시 확인할 수 있는 테스트를 만드세요.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 브라우저와 데스크톱 조작 · AI 지식 베이스">
+<meta property="og:description" content="검색과 페이지 이동, 버튼 동작을 직접 시험합니다. 브라우저 문제를 재현하고 같은 결과를 다시 확인할 수 있는 테스트를 만드세요.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html","name":"AI 브라우저와 데스크톱 조작 · AI 지식 베이스","description":"검색과 페이지 이동, 버튼 동작을 직접 시험합니다. 브라우저 문제를 재현하고 같은 결과를 다시 확인할 수 있는 테스트를 만드세요.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"AI로 브라우저와 데스크톱 검증하기","item":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html"}]},"mainEntity":{"@type":"Article","headline":"AI로 브라우저와 데스크톱 검증하기","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html"},"hasPart":[{"@type":"WebPageElement","name":"Skydive로 예제 페이지 조작하기","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#overview"},{"@type":"WebPageElement","name":"02 DOM/프로토콜 흐름과 비전 흐름","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#architecture-duel"},{"@type":"WebPageElement","name":"03 도구 체인 선택","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#best-companions"},{"@type":"WebPageElement","name":"04 Stagehand: 코드와 모델 보조","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#stagehand-deep"},{"@type":"WebPageElement","name":"05 browser-use: 자율 에이전트","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#browser-use-deep"},{"@type":"WebPageElement","name":"06 AgentQL과 Crawl4AI","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#agentql-crawl4ai"},{"@type":"WebPageElement","name":"07 Codex로 브라우저 검증 실행","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#codex-tutorial"},{"@type":"WebPageElement","name":"08 Claude Code와 Playwright MCP","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#claude-mcp-tutorial"},{"@type":"WebPageElement","name":"09 자주 쓰는 엔지니어링 패턴","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#tips-and-hacks"},{"@type":"WebPageElement","name":"10 Cookie / 2FA 상태","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#auth-persistence"},{"@type":"WebPageElement","name":"11 DOM 요약과 컨텍스트","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#context-distillation"},{"@type":"WebPageElement","name":"12 Shadow DOM과 사이트 보호","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#anti-bot-shadowdom"},{"@type":"WebPageElement","name":"13 네 가지 실행 방식","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#execution-modes"},{"@type":"WebPageElement","name":"14 사용 사례 매트릭스","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#use-case-matrix"},{"@type":"WebPageElement","name":"15 고급 플레이북","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#strategic-playbooks"},{"@type":"WebPageElement","name":"브라우저에서 배포 전 점검하기","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#production-sops","citation":["https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/"]},{"@type":"WebPageElement","name":"17 Docker / Xvfb 샌드박스","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#safety-sandboxing"},{"@type":"WebPageElement","name":"18 FAQ와 자료","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html#faq-resources","citation":["https://playwright.dev/docs/intro","https://docs.anthropic.com/en/docs/build-with-claude/computer-use","https://learn.chatgpt.com/docs/cli"]}]}}</script>
+<script src="../assets/js/i18n.js"></script>
+<style>
+:root{
+  --accent:#2563eb; --accent-2:#06b6d4; --accent-soft:#eff6ff;
+  --ink:#0b132b; --bg:#ffffff; --bg-side:#f8fafc; --bg-code:#0f172a;
+  --text:#1e293b; --text-2:#475569; --text-3:#94a3b8;
+  --border:#e2e8f0; --border-2:#cbd5e1;
+  --tip-bg:#f0fdf4; --warn-bg:#fffbeb; --note-bg:#f0f9ff;
+  --radius:12px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.78;font-size:15.5px}
+::selection{background:var(--accent);color:#fff}
+
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;z-index:100;display:flex;align-items:center;gap:14px;
+  padding:0 24px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16.5px}
+.logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+.logo .sub{font-size:12px;font-weight:500;color:var(--text-3);padding:2px 8px;border:1px solid var(--border-2);border-radius:99px}
+.topbar .right{margin-left:auto;font-size:13px;color:var(--text-3);display:flex;gap:14px;align-items:center}
+.topbar .right a{color:var(--accent);text-decoration:none;font-weight:500}
+.menu-btn{display:none;border:1px solid var(--border-2);background:#fff;border-radius:8px;width:36px;height:36px;
+  font-size:16px;cursor:pointer;color:var(--text-2)}
+
+.sidebar{position:fixed;top:60px;left:0;bottom:0;width:280px;overflow-y:auto;background:var(--bg-side);
+  border-right:1px solid var(--border);padding:22px 14px 60px;z-index:90}
+.top-btn{position:fixed;bottom:20px;right:20px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);width:40px;height:40px;cursor:pointer;visibility:hidden}.top-btn.show{visibility:visible}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:99px}
+.nav-group{margin-bottom:18px}
+.nav-group>.gt{font-size:11.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.12em;padding:6px 12px}
+.nav-group a{display:flex;align-items:center;gap:8px;padding:6.5px 12px;border-radius:8px;color:var(--text-2);
+  text-decoration:none;font-size:13.6px;transition:.15s}
+.nav-group a .no{font-family:var(--mono);font-size:11px;color:var(--text-3);min-width:20px}
+.nav-group a:hover{background:#f1f5f9;color:var(--text)}
+.nav-group a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav-group a.active .no{color:var(--accent)}
+
+.main{margin-left:280px;padding:60px 0 0}
+.wrap{max-width:940px;margin:0 auto;padding:0 44px 120px}
+
+.hero{margin:40px 0 0;border-radius:20px;background:
+  radial-gradient(1000px 400px at 80% -20%,rgba(37,99,235,.25),transparent 60%),
+  radial-gradient(800px 400px at 10% 120%,rgba(6,182,212,.25),transparent 60%),
+  #0b132b;color:#fff;padding:46px 44px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.hero .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);font-size:12px;color:var(--accent-2);
+  font-family:var(--mono);font-weight:600;margin-bottom:18px}
+.hero h1{font-size:32px;line-height:1.25;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.hero h1 .grad{background:linear-gradient(135deg,#60a5fa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:15px;line-height:1.75;color:#94a3b8;max-width:780px;margin-bottom:24px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:#cbd5e1}
+.hero .meta span{background:rgba(255,255,255,.08);padding:3px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.1)}
+
+section{margin-top:24px;scroll-margin-top:80px}
+h2{font-size:23px;font-weight:750;letter-spacing:-.015em;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+h3{font-size:17.5px;font-weight:700;margin:32px 0 12px;color:var(--text)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px}
+p{margin-bottom:14px}
+ul,ol{margin:0 0 16px 22px}
+li{margin-bottom:7px}
+
+.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--border);border-radius:var(--radius)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}
+.tbl th{background:var(--bg-side);padding:10px 14px;font-weight:700;color:var(--text);border-bottom:1px solid var(--border)}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text-2)}
+.tbl tr:last-child td{border-bottom:none}
+
+.callout{border-radius:var(--radius);padding:16px 20px;margin:20px 0;border-left:4px solid;font-size:14.5px;line-height:1.7}
+.callout.tip{background:var(--tip-bg);border-color:#10b981}
+.callout.warn{background:var(--warn-bg);border-color:#f59e0b}
+.callout.note{background:var(--note-bg);border-color:#0284c7}
+.callout .t{display:block;font-weight:700;margin-bottom:4px}
+
+.code-block{background:var(--bg-code);border-radius:var(--radius);margin:18px 0;overflow:hidden;border:1px solid #1e293b}
+.code-header{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:8px 16px;color:#94a3b8;font-size:12px;font-family:var(--mono)}
+.copy-btn{border:none;background:rgba(255,255,255,.1);color:#cbd5e1;padding:3px 8px;border-radius:4px;cursor:pointer;font-size:11px;transition:.15s}
+.copy-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+pre{background:var(--bg-code);border-radius:10px;position:relative;padding:24px 16px;overflow-x:auto;font-family:var(--mono);font-size:13.2px;line-height:1.65;color:#e2e8f0;margin:16px 0}
+code{font-family:var(--mono);font-size:.92em;background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:4px}
+pre code{background:none;color:inherit;padding:0}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:20px 0}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card-title{font-weight:750;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card-desc{font-size:13.5px;color:var(--text-2);line-height:1.65}
+
+.divider{height:1px;background:var(--border);margin:48px 0}
+.tag-badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;font-family:var(--mono);display:inline-block;margin-right:6px}
+.tag-badge.tag-tip{background:#dcfce7;color:#15803d}
+.tag-badge.tag-warn{background:#fef3c7;color:#b45309}
+.tag-badge.tag-official{background:#e0f2fe;color:#0369a1}
+
+@media(max-width:960px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-btn{display:flex;align-items:center;justify-content:center}
+  .wrap{padding:0 20px 80px}
+  .hero{padding:30px 24px}
+  .duo,.trio{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+</head><body>
+<header class="topbar"><button type="button" class="menu-btn" id="menuBtn">☰</button><div class="logo"><span class="mark" aria-hidden="true">AI</span>브라우저 검증</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn">JA</button><button type="button" data-lang="ko" class="lang-btn active">KO</button></div><a href="../index.ko.html">◂ 주제 센터</a></div></header>
+<aside class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" aria-label="챕터 검색" placeholder="섹션 검색"></div><div class="nav-group"><a href="#overview"><span class="no">01</span>Skydive로 예제 페이지 조작하기</a><a href="#architecture-duel"><span class="no">02</span>DOM과 비전</a><a href="#best-companions"><span class="no">03</span>도구 체인</a><a href="#stagehand-deep"><span class="no">04</span>Stagehand</a><a href="#browser-use-deep"><span class="no">05</span>browser-use</a><a href="#agentql-crawl4ai"><span class="no">06</span>AgentQL / Crawl4AI</a><a href="#codex-tutorial"><span class="no">07</span>Codex</a><a href="#claude-mcp-tutorial"><span class="no">08</span>Claude Code</a><a href="#tips-and-hacks"><span class="no">09</span>엔지니어링 팁</a><a href="#auth-persistence"><span class="no">10</span>인증 상태</a><a href="#context-distillation"><span class="no">11</span>DOM 요약</a><a href="#anti-bot-shadowdom"><span class="no">12</span>Shadow DOM</a><a href="#execution-modes"><span class="no">13</span>실행 방식</a><a href="#use-case-matrix"><span class="no">14</span>사용 사례</a><a href="#strategic-playbooks"><span class="no">15</span>고급 방법</a><a href="#production-sops"><span class="no">16</span>브라우저에서 배포 전 점검하기</a><a href="#safety-sandboxing"><span class="no">17</span>샌드박스</a><a href="#faq-resources"><span class="no">18</span>FAQ와 자료</a></div></aside>
+<main class="main"><div class="wrap">
+<div class="hero"><h1>AI로 브라우저와 데스크톱 검증하기</h1><p class="lead">눈으로 확인할 수 있는 결과 하나를 정하고 화면 폭이나 버전을 바꿔 같은 절차를 반복해 보세요.</p><p><a href="#production-sops">공지 검증</a> · <a href="codex-guide.ko.html#skydive">Skydive 사용</a> · <a href="#overview--search">검색 검증</a></p></div>
+<section id="overview"><h2>Skydive로 예제 페이지 조작하기</h2>
+<p>예제 입장 안내는 중국어이며, 직접 열어 확인할 수도 있습니다.</p><p><a href="../assets/downloads/release-lab-v2.html" target="_blank" rel="noopener">v2 비교</a></p><p>지원되는 ChatGPT 데스크톱 앱에서 프로필 옆 Skydive를 엽니다. 다른 창을 미리 닫으세요. 음성 세션은 화면을 보고 말하는 도중에도 동작할 수 있습니다. 연습용 예제만 사용하세요.</p><pre><code class="language-text">이 화면 안에서 입장 안내만 한 번 열어 주세요. 입구와 층을 알려 주고 멈추세요. 다른 앱을 열거나 파일을 바꾸지 마세요.</code></pre><p>정답은 동문과 2층입니다. 중지하려면 Stop을 선택하거나 1초 안에 Esc를 두 번 누르세요. Windows에서는 Skydive 입력란 밖에서 누르세요.</p><p><a href="codex-guide.ko.html#skydive">이용 조건, 조작법과 대안 확인</a> · <a href="https://learn.chatgpt.com/docs/features/skydive" target="_blank" rel="noopener">Skydive 공식 가이드</a></p>
+<h3 id="overview--search">검색을 직접 확인하기</h3><p><a href="../index.ko.html">한국어 홈</a></p><p>한국어 홈에서 Docker를 검색하세요. 첫 번째 강의를 열고 새로고침한 다음 뒤로 가세요. 검색어가 유지돼야 합니다. 검색어를 지우면 주제 목록이 다시 보여야 합니다.</p>
+<p>브라우저 자동화의 목표는 클릭 수를 줄이는 것이 아니라, 같은 입력에 같은 판단과 검증을 반복할 수 있는 실행 체계를 만드는 것입니다. 모델은 페이지를 읽고 다음 동작 후보를 제안할 수 있지만, 실제 실행기는 허용된 도메인과 도구만 호출해야 합니다.</p><h3>작업 시작 전 정의</h3><ul><li>대상은 공개 페이지인가, 허가된 테스트 계정이 필요한가</li><li>읽기만 하는가, 데이터 작성·전송·삭제가 포함되는가</li><li>성공 조건, 중지 조건, 롤백 방법과 보관할 증거는 무엇인가</li></ul><p>각 실행에는 작업 ID, 시작 URL, 입력 요약, 도구 버전, 종료 상태를 남깁니다. 이 기록이 있어야 실패가 모델 판단인지 페이지 변경인지 분리할 수 있습니다.</p>
+</section>
+<section id="architecture-duel"><h2>02 DOM/프로토콜 흐름과 비전 흐름</h2><table class="tbl"><tr><th>방식</th><th>장점</th><th>주의점</th></tr><tr><td>DOM / Playwright / CDP</td><td>선택자와 검증을 코드로 재현하기 쉽다</td><td>동적 DOM, Shadow DOM, 권한을 확인한다</td></tr><tr><td>비전 조작</td><td>DOM이 없는 데스크톱 화면도 다룰 수 있다</td><td>좌표, 해상도, 포커스와 오클릭을 검증한다</td></tr></table><p class="note">혼합 방식에서는 모델이 후보 동작을 제시하고 실행기가 대상, 스키마, 권한과 상태를 검사합니다.</p></section>
+<section id="best-companions"><h2>03 도구 체인 선택</h2><p>Playwright는 선택자·네트워크·스크린샷을 코드로 제어하는 결정적 계층입니다. Stagehand는 자연어로 후보 동작을 생성하는 보조 계층이고, browser-use 같은 에이전트는 여러 단계를 계획합니다. AgentQL은 의미 기반 요소 질의, Crawl4AI는 수집·정제, MCP는 외부 도구 연결을 담당합니다.</p><p>처음에는 Playwright로 한 단계짜리 재현 사례를 만들고 필요한 경우에만 모델 계층을 추가합니다. 동일한 URL과 테스트 데이터로 성공률, 실행 시간, 재시도 횟수, 검증 누락을 비교해 선택합니다.</p><table class="tbl"><tr><th>질문</th><th>권장 시작점</th><th>통과 기준</th></tr><tr><td>요소와 URL이 안정적인가?</td><td>Playwright</td><td>선택자와 assertion이 반복 통과</td></tr><tr><td>페이지 구조가 자주 변하는가?</td><td>모델 보조 + 결정적 검증</td><td>변경 후 실패가 명확히 기록됨</td></tr><tr><td>다단계 탐색이 필요한가?</td><td>에이전트 + 허용 목록</td><td>최대 단계·수동 승인 준수</td></tr></table></section>
 <section id="stagehand-deep"><h2>04 Stagehand: 코드와 모델 보조</h2><p>자연어 동작은 후보 생성에 사용하고 중요한 단계에는 URL, 제목과 요소 상태를 검증하는 assertion을 둡니다. 타임아웃·재시도에는 상한을 둡니다.</p><pre><code>await page.locator('[data-testid="checkout"]').click();
 await expect(page).toHaveURL(/confirmation/);</code></pre></section>
 <section id="browser-use-deep"><h2>05 browser-use: 자율 에이전트</h2><p>자율 에이전트는 목표를 여러 브라우저 동작으로 분해하므로, 목표 문장만 전달하면 위험한 추론이 실행될 수 있습니다. 허용 도메인, 최대 단계, 읽기·쓰기 범위, 시간 제한, 사람에게 넘길 조건을 작업 설정에 명시합니다.</p><h3>승인 경계</h3><ul><li>결제, 삭제, 게시, 외부 메시지 전송은 미리보기 후 사람 승인</li><li>로그인·개인정보 화면은 테스트 계정과 최소 권한으로 제한</li><li>목표와 현재 페이지가 불일치하면 즉시 중지하고 URL·스크린샷을 저장</li></ul><p>에이전트가 성공을 보고해도 서버 응답, 화면의 상태 문구, 생성된 레코드 등 독립적인 증거를 확인해야 합니다.</p></section>
@@ -23,9 +156,12 @@ await expect(page).toHaveURL(/confirmation/);</code></pre></section>
 <section id="context-distillation"><h2>11 DOM 요약과 컨텍스트</h2><p>전체 HTML 대신 대상 요소, 보이는 텍스트와 접근성 정보만 추출합니다. 압축 전후에 중요한 링크, 라벨과 상태가 남는지 샘플로 비교합니다.</p></section>
 <section id="anti-bot-shadowdom"><h2>12 Shadow DOM과 사이트 보호</h2><p>Shadow DOM 경계와 Cloudflare 같은 보호는 공식 API, 테스트 환경과 사이트 약관 범위에서 처리합니다. 보호 우회를 자동화의 전제로 삼지 않습니다.</p></section>
 <section id="execution-modes"><h2>13 네 가지 실행 방식</h2><p>대화형 실행은 탐색과 원인 분석에 적합하고, 스크립트는 반복 작업의 재현성을 높입니다. CI는 커밋마다 같은 테스트를 실행하며, 원격 워커는 격리와 확장성을 제공하지만 네트워크·비밀 관리가 복잡해집니다.</p><p>대화형으로 재현한 뒤 입력과 기대 결과를 고정하고 스크립트로 옮깁니다. CI에 넣을 때는 브라우저 버전, 타임존, 화면 크기를 고정하고 실패 시 trace·로그·스크린샷을 산출물로 보관합니다.</p></section>
-<section id="use-case-matrix"><h2>14 사용 사례 매트릭스</h2><table><tr><th>사례</th><th>시작점</th><th>필수 증거</th></tr><tr><td>E2E 검증</td><td>Playwright와 테스트 계정</td><td>assertion, 로그, 스크린샷</td></tr><tr><td>자료 수집</td><td>API 또는 Crawl4AI</td><td>URL, 시간, 약관, 정리 결과</td></tr><tr><td>업무 입력</td><td>승인 단계 실행</td><td>입력 미리보기와 사람 확인</td></tr></table></section>
+<section id="use-case-matrix"><h2>14 사용 사례 매트릭스</h2><table class="tbl"><tr><th>사례</th><th>시작점</th><th>필수 증거</th></tr><tr><td>E2E 검증</td><td>Playwright와 테스트 계정</td><td>assertion, 로그, 스크린샷</td></tr><tr><td>자료 수집</td><td>API 또는 Crawl4AI</td><td>URL, 시간, 약관, 정리 결과</td></tr><tr><td>업무 입력</td><td>승인 단계 실행</td><td>입력 미리보기와 사람 확인</td></tr></table></section>
 <section id="strategic-playbooks"><h2>15 고급 플레이북</h2><p>모델에는 계획과 후보 선택을 맡기고 결정적 코드로 실행하며 독립된 검증기로 결과를 확인합니다. 페이지를 먼저 읽고 상태를 구조화한 뒤 한 번에 하나의 상태 변화만 적용하는 방식이 디버깅에 유리합니다.</p><p>자율성을 높일수록 허용 목록, 중지 조건, 감사 로그, 수동 인계 경로를 먼저 설계합니다. 실패가 반복되면 재시도 횟수를 늘리기보다 최소 재현 사례를 저장하고 페이지·계정·네트워크 변화를 분리합니다.</p></section>
-<section id="production-sops"><h2>16 실전 코드베이스 구성</h2><p>환경 변수 예시, 테스트 Profile, 페이지 객체, 재시도 정책, 스크린샷 보관, CI 산출물과 실패 연락처를 포함합니다. 비밀 정보는 커밋하지 않습니다.</p></section>
+<section id="production-sops"><h2>브라우저에서 배포 전 점검하기</h2>
+<p>편집한 <code>docs/index.html</code>이나 v2 예제를 여세요. 이전 버전은 검사가 제대로 실패하는지 확인하는 대조군입니다. 로그인이나 서버는 필요 없습니다.</p><p><a href="../assets/downloads/release-lab.zip" download>실습 ZIP 다운로드</a> · <a href="../assets/downloads/release-lab-v1.html" target="_blank" rel="noopener">v1 열기</a> · <a href="../assets/downloads/release-lab-v2.html" target="_blank" rel="noopener">v2 비교</a></p><ol><li>제목 <b>v2</b>, 12월 20일 <b>15:30</b>, 기존 장소인 <span lang="zh">社区二楼阅览室</span>(2층 열람실)을 확인하세요.</li><li>‘<span lang="zh">查看入场指引</span>’(입장 안내)을 클릭해 열고 닫으세요. Tab과 Enter로도 시도하고, <span lang="zh">东门</span>(동문)과 <span lang="zh">电梯</span>(엘리베이터)를 찾으세요.</li><li>좁은 화면에서 시간과 안내를 끝까지 읽을 수 있는지 보세요. 새로고침 후에도 두 변경 사항이 그대로인지 확인합니다.</li></ol><p>v1에서 같은 검사를 하면 버전과 시간이 모두 틀려야 합니다. 둘 다 통과했다면 페이지가 열리는지만 확인한 셈입니다.</p><p class="lesson-next"><a href="ops-basics.ko.html#stage4">배포와 롤백 연습하기 →</a></p><p class="src"><a href="https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/" target="_blank" rel="noopener">Simon Willison · Agentic manual testing</a></p><h3>다음에 확인할 내용</h3>
+<p>환경 변수 예시, 테스트 Profile, 페이지 객체, 재시도 정책, 스크린샷 보관, CI 산출물과 실패 연락처를 포함합니다. 비밀 정보는 커밋하지 않습니다.</p>
+</section>
 <section id="safety-sandboxing"><h2>17 Docker / Xvfb 샌드박스</h2><p>격리 컨테이너에서도 네트워크를 제한하고 root를 피하며 비밀을 주입하지 않고 CPU·메모리와 최대 단계를 설정합니다. <code>--no-sandbox</code>는 안전 기능이 아니므로 환경 요구사항을 확인합니다.</p></section>
-<section id="faq-resources"><h2>18 FAQ와 자료</h2><h3>실패 시 남길 정보</h3><p>모델 ID, 도구 버전, URL, 동작, 상태, 오류, 스크린샷과 비식별 입력을 남깁니다. 원인을 추측하기 전에 최소 사례로 재현합니다.</p><p class="src"><a href="https://playwright.dev/docs" target="_blank">Playwright 공식</a> · <a href="https://docs.anthropic.com/en/docs/build-with-claude/computer-use" target="_blank">Anthropic Computer Use</a> · <a href="https://developers.openai.com/codex" target="_blank">OpenAI Codex</a> · 2026-09-11</p></section>
-</div></main><script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/theme-toggle.js"></script></body></html>
+<section id="faq-resources"><h2>18 FAQ와 자료</h2><h3>실패 시 남길 정보</h3><p>모델 ID, 도구 버전, URL, 동작, 상태, 오류, 스크린샷과 비식별 입력을 남깁니다. 원인을 추측하기 전에 최소 사례로 재현합니다.</p><p class="src"><a href="https://playwright.dev/docs/intro" target="_blank">Playwright 공식</a> · <a href="https://docs.anthropic.com/en/docs/build-with-claude/computer-use" target="_blank">Anthropic Computer Use</a> · <a href="https://learn.chatgpt.com/docs/cli" target="_blank">OpenAI Codex</a> · 2026-09-11</p></section>
+</div></main><script src="../assets/js/reading.js"></script><script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/theme-toggle.js"></script></body></html>

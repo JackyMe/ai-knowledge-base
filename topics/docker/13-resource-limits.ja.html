@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>13. リソース制限：OOMクラッシュの防止 - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>CPU とメモリの制限 · Docker 13</title>
+<meta name="description" content="コンテナで使える CPU とメモリに上限を設定し、設定値と実際の使用量を比較します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CPU とメモリの制限 · Docker 13">
+<meta property="og:description" content="コンテナで使える CPU とメモリに上限を設定し、設定値と実際の使用量を比較します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html","name":"CPU とメモリの制限 · Docker 13","description":"コンテナで使える CPU とメモリに上限を設定し、設定値と実際の使用量を比較します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"13. リソース制限：OOMクラッシュの防止","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html"}]},"mainEntity":{"@type":"Article","headline":"13. リソース制限：OOMクラッシュの防止","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -437,12 +448,14 @@ pre:hover .copy-btn { opacity: 1; }
 <p>動的な比例配分の仕組みです。デフォルトでは全コンテナに 1024 のシェアが与えられます。コンテナ A に 2048、コンテナ B に 1024 を割り当てた場合、ホストの CPU が空いているときは両者とも自由に使えますが、CPU 使用率が 100% で競合した際には、コンテナ A がコンテナ B の 2 倍の処理時間を優先的に獲得します！</p>
 <pre><code><span class="bash-cmd">docker run</span> -d --name priority-app <span class="bash-arg">--cpu-shares</span> 2048 my-image</code></pre>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">pie title CPU 100% 競合時のリソース配分比率 (--cpu-shares)
-    "アプリ A (ウェイト 2048)" : 66.6
-    "アプリ B (ウェイト 1024)" : 33.3
-</code></pre>
-</div>
+<figure class="docker-diagram docker-weights" aria-labelledby="docker-diagram-13">
+  <figcaption id="docker-diagram-13">二つのコンテナが CPU を取り合うとき</figcaption>
+  <ul role="list">
+    <li><div><strong>A · 2048</strong><span>2048 / 3072 ≈ 66.7%</span></div></li>
+    <li><div><strong>B · 1024</strong><span>1024 / 3072 ≈ 33.3%</span></div></li>
+  </ul>
+  <p>条件が同じでこの二つだけが競合する例です。--cpu-shares の重みは 2 対 1 です。空き CPU があればどちらも追加で利用できます。 <a href="https://docs.docker.com/engine/containers/resource_constraints/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>四、稼働中のリソース消費をリアルタイム確認する</h2>
 <p>制限を設定したら、<code>docker stats</code> コマンドで確認してみましょう。LIMIT 列にホスト全体のメモリではなく、指定した上限値（512MiB など）が正しく反映されていることがわかります：</p>

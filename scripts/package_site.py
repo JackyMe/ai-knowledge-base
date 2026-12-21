@@ -15,7 +15,7 @@ def is_public(name):
     parts = PurePosixPath(name).parts
     if not parts or any(part.startswith('.') or part == '_backup' for part in parts):
         return False
-    return (parts[0] in {'assets', 'topics'} or name in PUBLIC_ROOT or
+    return (parts[0] in {'assets', 'topics', 'read'} or name in PUBLIC_ROOT or
             (len(parts) == 1 and (name.startswith('index') or name.startswith('404')) and name.endswith('.html')))
 
 def main():

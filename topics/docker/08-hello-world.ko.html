@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>08. 첫 번째 명령어 뒤에 숨겨진 비밀 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>hello-world 실행 · Docker 08</title>
+<meta name="description" content="이미지를 받고 컨테이너를 만든 뒤 메시지를 출력하고 종료하는 과정과 실행 후 목록을 확인합니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="hello-world 실행 · Docker 08">
+<meta property="og:description" content="이미지를 받고 컨테이너를 만든 뒤 메시지를 출력하고 종료하는 과정과 실행 후 목록을 확인합니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html","name":"hello-world 실행 · Docker 08","description":"이미지를 받고 컨테이너를 만든 뒤 메시지를 출력하고 종료하는 과정과 실행 후 목록을 확인합니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"08. 첫 번째 명령어 뒤에 숨겨진 비밀","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html"}]},"mainEntity":{"@type":"Article","headline":"08. 첫 번째 명령어 뒤에 숨겨진 비밀","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid 차트 컨테이너 */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* 하단 이전/다음 페이지 내비게이션 */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -407,21 +418,17 @@ To generate this message, Docker took the following steps:
   <h2>2. 10초 남짓한 시간 동안 일어난 일 (시퀀스 다이어그램)</h2>
   <p>공식 안내 메시지에서도 설명하듯, 이 짧은 시간 동안 백그라운드에서는 다음과 같은 일련의 단계가 순차적으로 실행되었습니다.</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">sequenceDiagram
-    participant U as 사용자 (Client CLI)
-    participant D as Docker Daemon (엔진)
-    participant R as Registry (원격 저장소)
-    
-    U-&gt;&gt;D: 1. docker run hello-world 명령 전달
-    D--&gt;&gt;D: 2. 로컬에 hello-world 이미지가 있는가? (없음 확인)
-    D-&gt;&gt;R: 3. 원격 Registry에서 이미지 다운로드(Pull) 요청
-    R--&gt;&gt;D: 4. hello-world 이미지 레이어 데이터 반환
-    D--&gt;&gt;D: 5. 이미지 인스턴스화: 컨테이너 생성 및 프로세스 실행
-    D-&gt;&gt;U: 6. 컨테이너 내부 실행 결과(Hello 텍스트)를 터미널로 스트리밍
-    D--&gt;&gt;D: 7. 메인 실행 파일 종료 -&gt; 컨테이너 자동 종료(Exited)
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-sequence" aria-labelledby="docker-diagram-08">
+  <figcaption id="docker-diagram-08">docker run에서 인사말이 나올 때까지</figcaption>
+  <ol role="list">
+    <li><span class="docker-index" aria-hidden="true">01</span><div><strong>docker run hello-world</strong><span>CLI가 데몬에 hello-world 실행을 요청합니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">02</span><div><strong>로컬 조회</strong><span>이미지가 있으면 기본 정책에서는 다음 다운로드를 건너뜁니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">03</span><div><strong>Docker Hub</strong><span>로컬에 없으면 데몬이 이미지 레이어를 내려받아 보관합니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">04</span><div><strong>Hello from Docker!</strong><span>컨테이너를 만들고 프로그램을 시작합니다. 출력은 터미널에 표시됩니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">05</span><div><strong>Exited (0)</strong><span>메시지 출력 후 프로그램이 정상 종료됩니다. 삭제하기 전까지 중지된 컨테이너가 남습니다.</span></div></li>
+  </ol>
+  <p>docker ps -a로 중지된 컨테이너를 확인하세요. 한 번 실행하는 프로그램은 종료되는 것이 정상입니다. <a href="https://docs.docker.com/reference/cli/docker/container/run/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <p><strong>세부 단계 분석:</strong></p>
   <ol>

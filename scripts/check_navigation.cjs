@@ -1,9 +1,10 @@
 /* Browser regression checks. NODE_PATH may point to an existing Playwright installation. */
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {chromium,firefox,webkit}=require('playwright');
+const engine=process.env.LAYOUT_BROWSER||'chromium';
 const base=process.env.SITE_BASE_URL||'http://127.0.0.1:4173';
 (async()=>{
- const browser=await chromium.launch({headless:true,...(process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{})});
+ const browser=await ({chromium,firefox,webkit})[engine].launch({headless:true,...(engine==='chromium' && process.env.CHROME_EXECUTABLE?{executablePath:process.env.CHROME_EXECUTABLE}:{})});
  const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',error=>errors.push(String(error)));
  for(const suffix of ['', '.en','.ja','.ko']){
@@ -60,8 +61,8 @@ const base=process.env.SITE_BASE_URL||'http://127.0.0.1:4173';
  assert.match(page.url(),/#config-examples$/);
  await page.setViewportSize({width:390,height:844});await page.locator('.chapter-navigation summary').click();await page.locator('.chapter-map a[href="#account-switch"]').click();
  assert(await page.locator('#account-switch').isVisible());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
- await page.screenshot({path:'/tmp/ai-doc-navigation-mobile.png'});
- await page.setViewportSize({width:1440,height:960});await page.locator('.chapter-navigation summary').click();await page.screenshot({path:'/tmp/ai-doc-navigation-desktop.png'});
+ await page.screenshot({path:'/tmp/ai-doc-navigation-'+engine+'-mobile.png'});
+ await page.setViewportSize({width:1440,height:960});await page.locator('.chapter-navigation summary').click();await page.screenshot({path:'/tmp/ai-doc-navigation-'+engine+'-desktop.png'});
  assert.deepEqual(errors,[]);await browser.close();
  console.log('PASS: four-language chapter history, chapter maps, search restoration, empty filters, palette focus, mobile navigation and code keyboard boundaries');
 })().catch(error=>{console.error(error);process.exit(1)});

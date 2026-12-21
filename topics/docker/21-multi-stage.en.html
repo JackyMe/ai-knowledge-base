@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>21. Ultimate Slimming: Multi-Stage Builds - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Multi-stage builds · Docker 21</title>
+<meta name="description" content="Compare the build and runtime stages of a Dockerfile. Use Go and Java examples to decide which artifacts to copy.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Multi-stage builds · Docker 21">
+<meta property="og:description" content="Compare the build and runtime stages of a Dockerfile. Use Go and Java examples to decide which artifacts to copy.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html","name":"Multi-stage builds · Docker 21","description":"Compare the build and runtime stages of a Dockerfile. Use Go and Java examples to decide which artifacts to copy.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"Lesson 21: Ultimate Slimming: Multi-Stage Builds","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html"}]},"mainEntity":{"@type":"Article","headline":"Lesson 21: Ultimate Slimming: Multi-Stage Builds","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid diagram */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page nav */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -409,21 +420,15 @@ myapp       latest      a1b2c3d4e5f6   About a minute ago   <span class="bash-ar
 <h2>Multi-Stage Builds: Take Only What You Need</h2>
 <p>Multi-stage builds allow us to compile code in a temporary construction stage (the builder), and then in the final production stage, copy only the compiled binary artifacts over, leaving all build tools behind.</p>
 
-<div class="mermaid-box">
-<pre class="mermaid">flowchart LR
-    subgraph Stage 1: Construction Site (Builder)
-        A[Base image golang:1.20] --&gt; B(Copy source code)
-        B --&gt; C(Run go build)
-        C -.-&gt; D{Generate binary}
-    end
-    
-    subgraph Stage 2: Finished Production
-        E[Tiny base image alpine] --&gt; F(Copy binary from Stage 1)
-        D ==&gt; F
-        F --&gt; G[Final Image: Only 20MB]
-    end
-</pre>
-</div>
+<figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-21">
+  <figcaption id="docker-diagram-21">What crosses the stage boundary?</figcaption>
+  <ol role="list">
+    <li><div><strong>1 · Builder</strong><span>The Go image supplies tools. Compile the source into /app/myapp.</span></div></li>
+    <li><div><strong>COPY --from=builder</strong><span>Select the compiled binary.</span></div></li>
+    <li><div><strong>2 · Runtime</strong><span>Run the binary with the required runtime files in the Alpine image.</span></div></li>
+  </ol>
+  <p>Compare image sizes, then actually run the final image to check its runtime dependencies. <a href="https://docs.docker.com/build/building/multi-stage/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
 <h2>Hands-on Case Study: Extreme Slimming for Go</h2>
 <p>Let's rewrite Xiao Ming's <code>Dockerfile</code> using multi-stage builds:</p>

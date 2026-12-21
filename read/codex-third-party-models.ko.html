@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Codex에서 DeepSeek, Kimi, OpenRouter 전환하기 · AI 지식 베이스</title>
+<meta name="description" content="공급자마다 profile을 분리하고 Responses 주소와 모델 목록, 키 출처를 확인합니다. 프로필 없이 시작해 원래 설정을 확인하세요.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Codex에서 DeepSeek, Kimi, OpenRouter 전환하기 · AI 지식 베이스">
+<meta property="og:description" content="공급자마다 profile을 분리하고 Responses 주소와 모델 목록, 키 출처를 확인합니다. 프로필 없이 시작해 원래 설정을 확인하세요.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html","name":"Codex에서 DeepSeek, Kimi, OpenRouter 전환하기 · AI 지식 베이스","description":"공급자마다 profile을 분리하고 Responses 주소와 모델 목록, 키 출처를 확인합니다. 프로필 없이 시작해 원래 설정을 확인하세요.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"Codex에서 DeepSeek, Kimi, OpenRouter 전환하기","item":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html"}]},"mainEntity":{"@type":"Article","headline":"Codex에서 DeepSeek, Kimi, OpenRouter 전환하기","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.ko.html"},"isBasedOn":"https://jackyme.github.io/ai-knowledge-base/topics/codex-guide.ko.html#third-party-models","citation":["https://api-docs.deepseek.com/quick_start/agent_integrations/codex/","https://www.kimi.com/code/docs/en/third-party-tools/codex.html","https://openrouter.ai/docs/api_reference/responses/overview"]}}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/css/learning-guides.css">
+<link rel="stylesheet" href="../assets/css/reference.css">
+<script src="../assets/js/theme-toggle.js" defer></script></head>
+<body class="learning-guide standalone ">
+<header class="topbar">
+<a class="logo" href="../index.ko.html">AI 지식 베이스</a>
+<nav aria-label="Languages"><a hreflang="zh" lang="zh" href="codex-third-party-models.html">中</a><a hreflang="en" lang="en" href="codex-third-party-models.en.html">EN</a><a hreflang="ja" lang="ja" href="codex-third-party-models.ja.html">JA</a><a hreflang="ko" lang="ko" href="codex-third-party-models.ko.html" aria-current="page" >KO</a></nav>
+<button type="button" id="themeToggle" class="reader-theme" aria-label="테마 변경">◐</button></header>
+<main><article>
+<a class="course-back" href="../topics/codex-guide.ko.html#third-party-models">← Codex · 전체 강의</a>
+<h1>Codex에서 DeepSeek, Kimi, OpenRouter 전환하기</h1><p class="short-answer">공급자마다 profile을 분리하고 Responses 주소와 모델 목록, 키 출처를 확인합니다. 프로필 없이 시작해 원래 설정을 확인하세요.</p>
+<div class="ref-body"><p>먼저 공급자의 모델 목록에서 지원하는 ID와 Responses API 주소를 확인하세요. DeepSeek의 Codex 안내에서 모델 목록 JSON을 받아 <code>~/.codex/deepseek-models.json</code>으로 저장하고 <code>~/.codex/thirdparty-deepseek.config.toml</code>에 아래 내용을 적습니다.</p><pre><code class="language-toml">model = &quot;deepseek-flash&quot;
+model_provider = &quot;deepseek&quot;
+model_reasoning_effort = &quot;high&quot;
+web_search = &quot;disabled&quot;
+model_catalog_json = &quot;~/.codex/deepseek-models.json&quot;
+
+[model_providers.deepseek]
+name = &quot;DeepSeek&quot;
+base_url = &quot;https://api.deepseek.com&quot;
+env_key = &quot;DEEPSEEK_API_KEY&quot;
+wire_api = &quot;responses&quot;</code></pre><p>현재 터미널에 <code>DEEPSEEK_API_KEY</code>를 안전하게 설정하고 <code>codex --profile thirdparty-deepseek</code>로 시작하세요. 호출에는 별도 요금이 발생할 수 있습니다. 종료 후 평소 명령으로 시작하면 기존 설정을 사용합니다.</p><p>Kimi Code는 해당 지역의 <code>/coding/v1</code> 주소와 계정에서 허용된 모델 목록을 함께 지정합니다. OpenRouter를 쓸 때는 <code>https://openrouter.ai/api/v1</code>과 모델의 전체 ID를 사용하고 후속 요청과 도구 호출도 시험하세요.</p><p><strong>확인할 점</strong>　연습 폴더의 파일 하나를 읽어 달라고 요청한 뒤 내용과 공급자의 사용 기록을 함께 대조하세요. 응답에 표시된 모델 이름만으로는 경로를 확인하기 어렵습니다.</p><p class="src"><a href="https://api-docs.deepseek.com/quick_start/agent_integrations/codex/">DeepSeek</a> · <a href="https://www.kimi.com/code/docs/en/third-party-tools/codex.html">Kimi Code</a> · <a href="https://openrouter.ai/docs/api_reference/responses/overview">OpenRouter</a></p></div>
+<nav class="related"><h2>관련 글</h2><a href="codex-skydive.ko.html">Skydive와 Codex 음성 대화, 어디서 시작할까?</a><a href="codex-dots.ko.html">Your dot에 업데이트 확인을 맡기고 중지하기</a><a href="codex-account-switch.ko.html">Codex 계정 전환과 청구 경로 확인</a><a href="../topics/codex-guide.ko.html#third-party-models">전체 강의 →</a></nav>
+</article></main>
+<script src="../assets/js/reading.js"></script>
+<script src="../assets/js/reference.js"></script></body></html>

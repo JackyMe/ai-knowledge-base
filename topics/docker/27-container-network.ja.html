@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>27. コンテナ間通信：IP直打ちからの脱却 - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>コンテナ名とサービスの検出 · Docker 27</title>
+<meta name="description" content="ユーザー定義ネットワークでコンテナを接続し、固定 IP アドレスに依存せず名前で通信する方法を試します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="コンテナ名とサービスの検出 · Docker 27">
+<meta property="og:description" content="ユーザー定義ネットワークでコンテナを接続し、固定 IP アドレスに依存せず名前で通信する方法を試します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ja.html","name":"コンテナ名とサービスの検出 · Docker 27","description":"ユーザー定義ネットワークでコンテナを接続し、固定 IP アドレスに依存せず名前で通信する方法を試します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"第27レッスン：コンテナ間通信：IP直打ちからの脱却、名前で呼ぶ世界へ","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ja.html"}]},"mainEntity":{"@type":"Article","headline":"第27レッスン：コンテナ間通信：IP直打ちからの脱却、名前で呼ぶ世界へ","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/27-container-network.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャートボックス */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページネーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -409,18 +420,15 @@ pre:hover .copy-btn { opacity: 1; }
 
 <p>ユーザー定義ネットワーク内では、Docker エンジン内蔵の DNS サーバー（<code>127.0.0.11</code>）が自動的に機能します。同一ネットワークに所属するコンテナ同士であれば、<strong>コンテナ名をホスト名（ドメイン名）として指定するだけ</strong>で、自動的に最新の IP アドレスへと名前解決（サービスディスカバリ）が行われます！</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-sequenceDiagram
-    participant Web as Web (app-server)
-    participant DNS as Docker DNS (127.0.0.11)
-    participant DB as DB (mysql-server)
-    
-    Web-&gt;&gt;DNS: "mysql-server" の IP アドレスは？
-    DNS--&gt;&gt;Web: 応答: 172.18.0.3
-    Web-&gt;&gt;DB: 正しい IP を使って DB 接続を確立
-</code></pre>
-</div>
+<figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-27">
+  <figcaption id="docker-diagram-27">ecommerce-net でサービス名を解決</figcaption>
+  <ol role="list">
+    <li><div><strong>my-database</strong><span>アプリが名前を使ってコンテナのアドレスを問い合わせる。</span></div></li>
+    <li><div><strong>127.0.0.11</strong><span>Docker 内蔵 DNS がこのネットワーク上の現在の IP アドレスを返す。</span></div></li>
+    <li><div><strong>172.18.0.2</strong><span>応答例。クライアントはこの IP を使って DB のポートへの接続を試みる。</span></div></li>
+  </ol>
+  <p>設定には名前を残します。ping が示すのは疎通です。DB が処理可能かどうかは別途確認します。 <a href="https://docs.docker.com/engine/network/#dns-services" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>3. 実践演習：コンテナ間通信のハンズオン</h2>
 

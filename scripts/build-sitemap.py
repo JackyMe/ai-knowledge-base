@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 root = Path(__file__).resolve().parent.parent
 base = 'https://jackyme.github.io/ai-knowledge-base'
 homepages = sorted(root.glob('index.*.html'))
-topics = sorted((root / 'topics').rglob('*.html'))
+topics = sorted((root / 'topics').rglob('*.html')) + sorted((root / 'read').glob('*.html'))
 active_topics = (
     path for path in topics
     if not any(part.startswith(('.', '_')) for part in path.relative_to(root).parts)

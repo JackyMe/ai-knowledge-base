@@ -214,11 +214,17 @@ def chapter(item, group, ui, number, project):
     if key == 'clean':
         download = f'<a class="download-data" href="../assets/downloads/workshop-attendance.csv" download>{ui["csv"]}</a>'
     task = item['task'] + '\n\n' + item['input']
+    # The working calculator belongs beside its inputs, ahead of the optional AI prompt.
+    exercise = project.get(key, "")
+    if key == 'metrics':
+        note = exercise.index('<p class="project-note">')
+        exercise = exercise[:note].replace('</table>', '</table>' + calculator(ui).replace(
+            '</form>', exercise[note:] + '</form>'), 1)
     return f'''<section id="{key}">
       <div class="sec-tag">{group} · {number:02}</div>
       <h2>{escape(item['title'])}</h2>
       <p class="workshop-lead">{escape(item['lead'])}</p>
-      {project.get(key,"")}
+      {exercise}
       <div class="sample-block{css}">
         <h3>{ui['drill'] if key == 'clean' else ui['example']}</h3><p>{ui['copy']}</p>
         {prompt(task)}{download}
@@ -228,7 +234,6 @@ def chapter(item, group, ui, number, project):
         <h3>{ui['why']}</h3><p>{escape(item['why'])}</p>
         <h3>{ui['fix']}</h3>{prompt(item['repair'])}
       </details>
-{calculator(ui) if key == 'metrics' else ''}
       <fieldset class="quiz" data-correct="{item['correct']}">
         <legend>{escape(item['question'])}</legend>{answers}
         <p role="status"></p><p class="explanation" hidden>{escape(item['feedback'])}</p>
@@ -286,7 +291,7 @@ def build(lang, ui, lessons, data):
   {''.join(sections)}
 </div></main>
 <button type="button" id="topBtn" class="top-btn" aria-label="{ui['up']}">↑</button>
-<script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script>
+<script src="../assets/js/reading.js"></script><script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script>
 <script src="../assets/js/theme-toggle.js"></script><script src="../assets/js/workshop.js"></script></body></html>
 '''
     page = '\n'.join(line.rstrip() for line in page.splitlines()) + '\n'

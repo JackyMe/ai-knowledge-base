@@ -3,14 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="聚合 9+ 来源:四种核心工作流、提示词模板、设计系统工程化、CI/CD 玩法、避坑与真实案例(附实测截图)。">
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>pen.dev 与 Claude Code 设计实战 · AI 知识库</title>
+<meta name="description" content="把 .pen 画布中的选区交给 Claude Code，核对组件、变量和设计约束，再对照预览检查实现。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="pen.dev × Claude Code 组件设计与实现">
-<meta property="og:description" content="聚合 9+ 来源:四种核心工作流、提示词模板、设计系统工程化、CI/CD 玩法、避坑与真实案例(附实测截图)。">
+<meta property="og:title" content="pen.dev 与 Claude Code 设计实战 · AI 知识库">
+<meta property="og:description" content="把 .pen 画布中的选区交给 Claude Code，核对组件、变量和设计约束，再对照预览检查实现。">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html">
-<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="AI 知识库">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-zh.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 知识库">
 <meta name="twitter:card" content="summary_large_image">
-<title>pen.dev × Claude Code 组件设计与实现</title>
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html","name":"pen.dev 与 Claude Code 设计实战 · AI 知识库","description":"把 .pen 画布中的选区交给 Claude Code，核对组件、变量和设计约束，再对照预览检查实现。","inLanguage":"zh","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 知识库","item":"https://jackyme.github.io/ai-knowledge-base/index.html"},{"@type":"ListItem","position":2,"name":"pen.dev × Claude Code 从画布到项目的完整练习","item":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html"}]},"mainEntity":{"@type":"Article","headline":"pen.dev × Claude Code 从画布到项目的完整练习","inLanguage":"zh","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html"},"hasPart":[{"@type":"WebPageElement","name":"先拿到可以验收的三个结果","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#intro"},{"@type":"WebPageElement","name":"环境搭建标准流程","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#setup","citation":["https://docs.pencil.dev/getting-started/installation","https://dev.classmethod.jp/en/articles/claude-code-pencil-mcp-web-design/","https://docs.pencil.dev/troubleshooting"]},{"@type":"WebPageElement","name":"四步实战：商品卡片从画布到运行页面","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#workflows","citation":["https://docs.pencil.dev/for-developers/the-pen-format","https://git-scm.com/docs/git-diff","https://docs.pencil.dev/design-and-code/design-to-code","https://dev.classmethod.jp/en/articles/claude-code-pencil-mcp-web-design/"]},{"@type":"WebPageElement","name":"实战提示词范例集","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#prompts","citation":["https://dev.classmethod.jp/en/articles/claude-code-pencil-mcp-web-design/","https://docs.pencil.dev/design-and-code/design-to-code","https://docs.pencil.dev/getting-started/ai-integration"]},{"@type":"WebPageElement","name":"从第二处复用开始建组件库","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#design-system","citation":["https://jeradbitner.com/2026/04/designing-with-pencil-and-claude-code/","https://docs.pencil.dev/design-systems/design-libraries","https://docs.pencil.dev/design-systems/variables","https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle"]},{"@type":"WebPageElement","name":"高效提示词模式","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#prompt-patterns","citation":["https://docs.pencil.dev/getting-started/ai-integration","https://atalupadhyay.wordpress.com/2026/02/25/pencil-dev-claude-code-workflow-from-design-to-production-code-in-minutes/","https://dev.to/galian/claude-code-workflow-best-practices-that-ship-code-na"]},{"@type":"WebPageElement","name":"高级玩法","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#advanced","citation":["https://docs.pencil.dev/for-developers/pen-cli","https://docs.pencil.dev/core-concepts/code-on-canvas","https://atalupadhyay.wordpress.com/2026/02/25/pencil-dev-claude-code-workflow-from-design-to-production-code-in-minutes/"]},{"@type":"WebPageElement","name":"从实际症状找到出错的那一层","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#pitfalls","citation":["https://docs.pencil.dev/core-concepts/pen-files","https://docs.pencil.dev/getting-started/ai-integration"]},{"@type":"WebPageElement","name":"项目复盘：筛选效率和组件复用","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#cases","citation":["https://jeradbitner.com/2026/04/designing-with-pencil-and-claude-code/"]},{"@type":"WebPageElement","name":"资源与来源索引","url":"https://jackyme.github.io/ai-knowledge-base/topics/pencil-claude-code-best-practices.html#resources"}]}}</script>
 <style>
 :root{
   --accent:#0ea5e9; --accent-2:#6366f1; --accent-soft:#e8f6fe;
@@ -360,7 +374,7 @@ git diff --cached -- design.pen</code></pre>
 <div class="prompt-box"><div class="pt">模板</div><code>设计一个〔页面类型/目标用户〕
 〔功能与内容清单:模块 1、模块 2、模块 3……〕
 〔配色与气质:色系 + 形容词〕</code></div>
-<p>DevelopersIO 用该模式实测五种页面全部一次可用,例如:</p>
+<p><a href="https://dev.classmethod.jp/en/articles/claude-code-pencil-mcp-web-design/">DevelopersIO</a> 展示了五种网页原型。下面用两个新场景练习拆解要求。生成后还要检查内容、交互和窄屏表现。</p>
 <div class="prompt-box"><div class="pt">范例 · 面包店点单页</div><code>为社区面包店设计一个在线点单页
 今日现烤面包照片轮播、分类菜单、自提时间选择、购物车功能
 奶油色与棕色的温暖设计</code></div>
@@ -497,10 +511,10 @@ Add inputs for the bar color, gap between bars, and an array of values.</code></
 
 <h3 data-reveal>与 Claude Code 生态组合</h3>
 <ul>
-  <li><strong>Skills(技能)</strong>:把重复流程固化成技能,如社区的 <code>/create-design-system</code>(五阶段设计系统)和 <a href="https://mcpmarket.com/tools/skills/pencil-to-code" target="_blank">pencil-to-code</a>(.pen → React 组件的规范化转换)。</li>
+  <li><strong>Skills</strong> · 重复检查时，将“选区、变量、状态和截图”写成固定清单。转换代码时按 <a href="https://docs.pencil.dev/design-and-code/design-to-code">设计与代码指南</a>对照已有组件。</li>
   <li><strong>Plan Mode</strong>:大功能先规划后动手;规划阶段只读不写,方向错了一句话就能掉头。</li>
   <li><strong>设计令牌文件</strong>:让 Claude Code 维护一份 <code>design-tokens.ts</code> / <code>design-tokens.css</code>,作为设计与代码共同的单一事实源,项目演进时每次分发后分别核对两端的结果。</li>
-  <li><strong>版本控制兜底</strong>:代理式修改多文件时偶尔会弄坏东西——频繁 commit 给自己留检查点;.pen 的撤销/重做有限,Git 就是你的后悔药。</li>
+  <li><strong>版本控制兜底</strong>:开始前先保存一份可恢复的设计稿。改好一个组件就核对差异，确认没有改到其他实例。</li>
 </ul>
 <p class="src">来源:<a href="https://docs.pencil.dev/for-developers/pen-cli" target="_blank">官方 pen.dev CLI</a> · <a href="https://docs.pencil.dev/core-concepts/code-on-canvas" target="_blank">官方 Code on Canvas</a> · <a href="https://atalupadhyay.wordpress.com/2026/02/25/pencil-dev-claude-code-workflow-from-design-to-production-code-in-minutes/" target="_blank">Pencil.dev + Claude Code Workflow</a></p>
 <details><summary id="advanced--extra-1">进阶 · 导出的图清晰，但怎么成了另一个页面？</summary>
@@ -534,7 +548,7 @@ pen --in review.pen --export handoff.pdf --export-node page42 --export-type pdf<
 
 <section id="cases">
 <div class="sec-tag">进阶 08</div>
-<h2>项目复盘：筛选效率和组件复用</h2>
+<h2>项目复盘：筛选效率和组件复用</h2><h3>按同一任务比较两个布局</h3><p>Jerad Bitner 在内部筛选工具的迭代中保留了左侧列表、右侧预览的布局。把它变成一次可重复的设计练习。准备 12 条虚构记录，其中只有两条同时满足“本周到期”和“资料完整”。分别用卡片版和分栏版筛选，记录选对几条、回退次数、漏掉的字段和耗时。手机窄屏再做一次。</p><p>两版都选对后才比速度。若窄屏里分栏把截止日期挤没了，试试列表加详情页，返回时保留筛选和滚动位置。</p><p class="src"><a href="https://jeradbitner.com/2026/04/designing-with-pencil-and-claude-code/">Jerad Bitner · Designing with Pencil and Claude Code</a></p>
 <p>以下两份案例来自 Jerad Bitner 的公开记录。选型时重点看用户要完成哪一步，以及后一版解决了什么问题。</p>
 <h3 data-reveal>案例一:OpptyNet — 从卡片、表格到分栏</h3>
 <p>Lullabot 内部的政府招标(RFP)筛选工具,全程用 pen.dev + Claude Code 对话式设计:</p>
@@ -617,14 +631,11 @@ pen --in review.pen --export handoff.pdf --export-node page42 --export-type pdf<
   <tr><td>安装实测 + 五页面自然语言设计</td><td><a href="https://dev.classmethod.jp/en/articles/claude-code-pencil-mcp-web-design/" target="_blank">DevelopersIO: Claude Code × Pencil MCP 网页设计实测</a>(2026-03)</td></tr>
   <tr><td>五阶段设计系统 Skill</td><td><a href="https://gist.github.com/TobyScr/cc30eba6541a1e7174076dd2667b96a7" target="_blank">TobyScr: /create-design-system</a>(2026-02)</td></tr>
   <tr><td>企业内部工具实战(两项目)</td><td><a href="https://jeradbitner.com/2026/04/designing-with-pencil-and-claude-code/" target="_blank">Jerad Bitner: Designing with Pencil and Claude Code</a>(2026-04)</td></tr>
-  <tr><td>工具综述</td><td><a href="https://www.geeky-gadgets.com/pencil-dev-claude-code/" target="_blank">Geeky Gadgets: Turn Claude Code Into a Design Tool</a> · <a href="https://www.geeky-gadgets.com/pencil-dev-claude-code-canvas/" target="_blank">Pencil.dev Design Tool: Claude Code Canvas</a></td></tr>
   <tr><td>Vibe Design 入门</td><td><a href="https://daily.dev/posts/pencil-01-vibe-design-with-pencil-and-claude-code-znlvofrea" target="_blank">daily.dev: Vibe Design with Pencil and Claude Code</a></td></tr>
-  <tr><td>.pen → React 转换 Skill</td><td><a href="https://mcpmarket.com/tools/skills/pencil-to-code" target="_blank">MCP Market: pencil-to-code</a></td></tr>
   <tr><td>完整评测</td><td><a href="https://invernessdesignstudio.com/pencil-dev-review-the-complete-guide-to-ai-vibe-coding-for-2026" target="_blank">Inverness Design Studio: Pencil.dev Review 2026</a> · <a href="https://bkamp.ai/en/recipes/1f8fecbc-c897-430e-b64b-ff6d70cd361b" target="_blank">bkamp: Pencil.dev Complete Guide</a></td></tr>
   <tr><td>协作能力边界批评(案例三来源)</td><td><a href="https://tao-hpu.medium.com/design-files-dont-belong-in-git-pencil-dev-says-we-re-all-wrong-f81dae4b49a0" target="_blank">Tao An: Design Files Don't Belong in Git. Pencil.dev Says We're All Wrong.</a> · <a href="https://medium.com/design-bootcamp/exploring-pencil-dev-walkthrough-and-impressions-90c4587231c6" target="_blank">Xinran Ma: Exploring Pencil.dev — Walkthrough and Impressions</a>(2026-04-19)</td></tr>
-  <tr><td>中文社区讨论</td><td><a href="https://www.zhihu.com/question/1998357194861725413" target="_blank">知乎:Claude Code 加持 Pencil 的行业影响</a> · <a href="https://agent.csdn.net/6a32449810ee7a33f27eaad9.html" target="_blank">CSDN:pencil on claude</a></td></tr>
   <tr><td>Claude Code 通用最佳实践</td><td><a href="https://dev.to/galian/claude-code-workflow-best-practices-that-ship-code-na" target="_blank">DEV: Claude Code Workflow Best Practices</a> · <a href="https://medium.com/design-bootcamp/a-designers-guide-to-organizing-ai-skills-and-tools-in-claude-code-f87477c35b82" target="_blank">Medium: A Designer's Guide to Claude Code</a></td></tr>
-  <tr><td>本知识库相关主题</td><td><a href="claude-code-guide.html">Claude Code 使用指南 · 干货版</a> · <a href="codex-guide.html">Codex 使用指南</a> · <a href="pencil-docs-zh.html">pen.dev 官方文档中文版</a> · <a href="ai-leverage-guide.html">AI 提效全景与心法</a> · <a href="env-auth-clinic.html">环境与登录急救手册</a></td></tr>
+  <tr><td>本知识库相关主题</td><td><a href="claude-code-guide.html">Claude Code 使用指南</a> · <a href="codex-guide.html">Codex 使用指南</a> · <a href="pencil-docs-zh.html">pen.dev 官方文档中文版</a> · <a href="ai-leverage-guide.html">AI 入门与应用与心法</a> · <a href="env-auth-clinic.html">环境与登录急救手册</a></td></tr>
 </table>
 
 
@@ -640,7 +651,7 @@ pen --in review.pen --export handoff.pdf --export-node page42 --export-type pdf<
 <button class="top-btn" id="topBtn" title="回到顶部">↑</button>
 
 <script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script>
 <script src="../assets/js/motion.js"></script>
 <script src="../assets/js/theme-toggle.js"></script>
 </body>

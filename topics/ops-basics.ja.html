@@ -1,14 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="個人開発者のためのインフラ・運用基盤：5段階ロードマップ ＋ サーバー×ネットワーク×デプロイ 3大モジュール ＋ 5大障害30秒処方箋。SaaS依存から脱却し、ゼロからのセルフホスティングまでを完全マスター。">
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>サーバー・ネットワーク・デプロイの基礎 · AI ナレッジベース</title>
+<meta name="description" content="ローカルページのプレビューと公開を試します。ポート、パス、表示中の版を確認し、更新が反映されない原因と切り戻し方を学びます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="個人開発者のためのインフラ・運用基盤 · サーバー × ネットワーク × デプロイ · 2026.08">
-<meta property="og:description" content="5段階ロードマップ ＋ 3モジュール24セクション（ネットワーク詳細13セクション）＋ 5大障害30秒処方箋。SaaS依存から自前運用まで完全網羅。">
+<meta property="og:title" content="サーバー・ネットワーク・デプロイの基礎 · AI ナレッジベース">
+<meta property="og:description" content="ローカルページのプレビューと公開を試します。ポート、パス、表示中の版を確認し、更新が反映されない原因と切り戻し方を学びます。">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html">
-<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
 <meta name="twitter:card" content="summary_large_image">
-<title>個人開発者のためのインフラ・運用基盤 · サーバー × ネットワーク × デプロイ · 2026.08</title>
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html","name":"サーバー・ネットワーク・デプロイの基礎 · AI ナレッジベース","description":"ローカルページのプレビューと公開を試します。ポート、パス、表示中の版を確認し、更新が反映されない原因と切り戻し方を学びます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"サーバー、ネットワーク、デプロイ","item":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html"}]},"mainEntity":{"@type":"Article","headline":"サーバー、ネットワーク、デプロイ","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html"},"hasPart":[{"@type":"WebPageElement","name":"手元の告知ページを編集する","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#intro"},{"@type":"WebPageElement","name":"5段階ロードマップ","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#roadmap"},{"@type":"WebPageElement","name":"R1 · 現状の棚卸し","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#stage1"},{"@type":"WebPageElement","name":"R2 · Linuxの基礎","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#stage2"},{"@type":"WebPageElement","name":"R3 · ネットワーク基幹","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#stage3"},{"@type":"WebPageElement","name":"公開と切り戻しを練習する","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#stage4"},{"@type":"WebPageElement","name":"古い時刻が表示される理由を調べる","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#stage5"},{"@type":"WebPageElement","name":"1.1 サーバーとは何か","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m1-1"},{"@type":"WebPageElement","name":"1.2 3つの抽象概念：ファイルシステム、プロセス、ポート","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m1-2"},{"@type":"WebPageElement","name":"1.3 SSH は単なるログインではない","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m1-3","citation":["https://man.openbsd.org/ssh#VERIFYING_HOST_KEYS","https://ubuntu.com/server/docs/how-to/security/openssh-server/"]},{"@type":"WebPageElement","name":"1.4 パッケージマネージャー速引","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m1-4","citation":["https://ubuntu.com/server/docs/how-to/software/package-management/"]},{"@type":"WebPageElement","name":"1.5 権限とユーザー管理","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m1-5"},{"@type":"WebPageElement","name":"2.1 HTTP → TCP → IP 階層構造","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-1"},{"@type":"WebPageElement","name":"2.2 DNS（ドメインネームシステム）","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-2"},{"@type":"WebPageElement","name":"2.3 HTTPS / TLS 暗号化と証明書管理","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-3","citation":["https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security","https://letsencrypt.org/docs/rate-limits/","https://eff-certbot.readthedocs.io/en/stable/using.html#automated-renewals"]},{"@type":"WebPageElement","name":"2.4 リバースプロキシ（Reverse Proxy）の役割","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-4"},{"@type":"WebPageElement","name":"2.5 ファイアウォールとアクセス制御","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-5"},{"@type":"WebPageElement","name":"2.6 アタックサーフェス（攻撃面）の最小化","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-6"},{"@type":"WebPageElement","name":"2.7 ポート設計とポート衝突の解消","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-7"},{"@type":"WebPageElement","name":"2.8 127.0.0.1 vs 0.0.0.0 バインドの違い","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-8","citation":["https://docs.python.org/3/library/http.server.html","https://man7.org/linux/man-pages/man7/ip.7.html"]},{"@type":"WebPageElement","name":"2.9 VPN とプロキシの使い分け","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-9"},{"@type":"WebPageElement","name":"2.10 パブリック IP、NAT、トンネリング技術","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-10","citation":["https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/"]},{"@type":"WebPageElement","name":"2.11 ネットワーク調査・デバッグ必須コマンド","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-11"},{"@type":"WebPageElement","name":"2.12 HTTP/2 と HTTP/3 (QUIC)","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-12","citation":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Connection_management_in_HTTP_1.x"]},{"@type":"WebPageElement","name":"2.13 IPv6 の現状とベストプラクティス","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m2-13"},{"@type":"WebPageElement","name":"3.1 本番デプロイ 7ステップ パイプライン","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m3-1"},{"@type":"WebPageElement","name":"3.2 systemd によるプロセスのデーモン化と自動再起動","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m3-2"},{"@type":"WebPageElement","name":"3.3 Nginx リバースプロキシ本番テンプレート","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m3-3"},{"@type":"WebPageElement","name":"3.4 Docker 最小セット","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m3-4"},{"@type":"WebPageElement","name":"3.5 GitHub Actions による自動デプロイ","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m3-5"},{"@type":"WebPageElement","name":"3.6 シークレットと環境変数（.env）の安全管理","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#m3-6"},{"@type":"WebPageElement","name":"障害別の確認手順","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#appA"},{"@type":"WebPageElement","name":"おすすめリファレンス & 公式情報","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#appB"},{"@type":"WebPageElement","name":"重要用語集 (Glossary)","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#appC"},{"@type":"WebPageElement","name":"学習成果と検証チェックリスト","url":"https://jackyme.github.io/ai-knowledge-base/topics/ops-basics.ja.html#ja-completeness"}]}}</script>
 <style>
 :root{
   --accent:#0891b2;        /* Cyan */
@@ -161,7 +175,7 @@ pre .c{color:#7c8d92}
 
 <header class="topbar">
   <button class="menu-btn" id="menuBtn">☰</button>
-  <div class="logo"><span class="mark">OP</span>個人開発者のためのインフラ運用基盤<span class="sub">ゼロから自前運用へ</span></div>
+  <div class="logo"><span class="mark" aria-hidden="true">AI</span>デプロイ</div>
   <div class="right">
     <div class="lang-switcher" style="display:inline-flex;align-items:center;background:var(--border-2);border-radius:14px;padding:2px;gap:2px;font-size:11px;font-weight:700;margin-right:12px;font-family:var(--font);" role="group" aria-label="Language Switcher">
       <button type="button" data-lang="zh" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">中</button>
@@ -171,7 +185,7 @@ pre .c{color:#7c8d92}
     </div>
     <a href="../index.ja.html">◂ トピック一覧</a>
 
-      <span>検証日: 2026-08-17</span>
+      <span>実習更新 · 2026-12-21</span>
   </div>
 </header>
 
@@ -181,7 +195,7 @@ pre .c{color:#7c8d92}
   <div class="side-filter"><input id="sideFilter" placeholder="章を絞り込み…"><span class="fk">/</span></div>
   <div class="nav-group">
     <div class="gt">はじめに</div>
-    <a href="#intro"><span class="no">00</span>なぜ学ぶ必要があるのか</a>
+    <a href="#intro"><span class="no">00</span>手元の告知ページを編集する</a>
   </div>
   <div class="nav-group">
     <div class="gt">ロードマップ</div>
@@ -189,8 +203,8 @@ pre .c{color:#7c8d92}
     <a href="#stage1"><span class="no">R1</span>現状の棚卸し</a>
     <a href="#stage2"><span class="no">R2</span>Linuxの基礎</a>
     <a href="#stage3"><span class="no">R3</span>ネットワーク基幹</a>
-    <a href="#stage4"><span class="no">R4</span>デプロイパイプライン</a>
-    <a href="#stage5"><span class="no">R5</span>障害調査</a>
+    <a href="#stage4"><span class="no">R4</span>公開と切り戻しを練習する</a>
+    <a href="#stage5"><span class="no">R5</span>古い時刻が表示される理由を調べる</a>
   </div>
   <div class="nav-group">
     <div class="gt">モジュール 1 · Linux</div>
@@ -233,51 +247,20 @@ pre .c{color:#7c8d92}
   </div>
   <div class="nav-group">
     <div class="gt">付録</div>
-    <a href="#appA"><span class="no">A</span>5大障害 30秒処方箋</a>
+    <a href="#appA"><span class="no">A</span>障害別の確認手順</a>
     <a href="#appB"><span class="no">B</span>おすすめリファレンス</a>
     <a href="#appC"><span class="no">C</span>重要用語集</a>
   </div>
+<div class="nav-group"><a href="#ja-completeness">学習成果と検証チェックリスト</a></div>
 </nav>
 
 <main class="main">
 <div class="wrap">
-
-<div class="hero" id="top">
-  <div class="badge">🛠️ ゼロから学ぶセルフホスティング · 5段階ロードマップ ＋ 3モジュール24セクション · 2026年8月検証</div>
-  <h1>個人開発者のためのインフラ運用基盤<br><span class="grad">サーバー × ネットワーク × デプロイ</span></h1>
-  <p class="lead">Vercel や Netlify でのワンクリックデプロイに慣れ親しんだ開発者のための「ステップアップガイド」。VPS の契約から Git Push 自動デプロイまで、現場で本当に役立つ 30% のインフラ知識を凝縮。OSI 7階層の暗記や Kubernetes の複雑さに惑わされず、個人開発で遭遇する落とし穴を確実に突破します。</p>
-  <div class="meta">
-    <span>全24セクション</span><span>5段階ロードマップ</span><span>30以上の公式一次情報</span><span>事実に基づく明確な解説</span>
-  </div>
-</div>
-
-<div class="stats">
-  <div class="stat"><b>5段階</b><span>ゼロから中規模アプリの単独運用まで</span></div>
-  <div class="stat"><b>3大モジュール</b><span>Linux × ネットワーク × デプロイの柱</span></div>
-  <div class="stat"><b>5大障害</b><span>現場で即役立つ30秒自己復旧処方箋</span></div>
-  <div class="stat"><b>必須30%</b><span>個人開発者が直面する落とし穴の80%をカバー</span></div>
-</div>
-
+<div class="hero" id="top"><h1>サーバー、ネットワーク、デプロイ</h1><p class="lead">イベントの告知を修正し、公開と復元を手元で練習します。ホスティングの契約は不要です。</p><p><a href="#intro">確認と編集</a> · <a href="#stage4">公開の練習</a> · <a href="#stage5">表示の切り分け</a></p></div>
 <section id="intro">
 <div class="sec-tag">はじめに 00</div>
-<h2>なぜ学ぶ必要があるのか</h2>
-<p>こんな経験はありませんか？ Vercel にデプロイした個人開発アプリが突然 DDoS を受けて高額請求に怯えたり、Cloudflare Pages の帯域制限やリージョン制限に悩まされたり、深夜に Supabase の接続数上限に達して立ち往生したり……。</p>
-<p>SaaS プラットフォームは極めて便利ですが、<strong>プラットフォームの制約や料金の壁に直面した瞬間</strong>、その恩恵は足かせに変わります。そこから一歩踏み出そうとしたとき、SSH、systemd、リバースプロキシ、DNS レコード、TLS ハンドシェイクといったインフラ用語の山に圧倒されてしまう開発者は少なくありません。</p>
-<div class="callout note"><b class="t">このドキュメントが提供するものと提供しないもの</b><strong>提供するもの：</strong> 5段階ロードマップ ＋ サーバー・ネットワーク・デプロイの <strong>必要最小限のコア知識</strong> ＋ 5大障害の30秒処方箋。読了後に中規模プロジェクトのサーバーを自力で管理・運用できるようになります。<br><strong>提供しないもの：</strong> Kubernetes クラスタの大規模運用、GPU 分散推論クラスタ、99.999% の極限チューニングなどは対象外です。</div>
-<h3 data-reveal="">対象読者</h3>
-<ul>
-<li>Next.js / Node / Python / Go 等でフルスタックアプリを構築した経験があり、普段は Vercel / Netlify / Cloudflare / Supabase / Railway に頼っている方。</li>
-<li>ドメインを購入したことはあるが、DNS 解決や TLS 証明書の背後で何が起きているか正確に把握していない方。</li>
-<li>本番障害が起きたときに自力でログを追えず、他人に助けを求めるしかなかった経験がある方。</li>
-<li>SRE や専門インフラエンジニアを目指すわけではないが、自前でサーバーを安定運用できるスキルを身につけたい方。</li>
-</ul>
-<h3 data-reveal="">根拠の3段階分類</h3>
-<table class="tbl">
-<tbody><tr><th>表記</th><th>意味</th><th>具体例</th></tr>
-<tr><td><span class="pill a">✅ 公式仕様</span></td><td>公式ドキュメントで厳密に確認済み</td><td>「systemd は Linux のシステムおよびサービスマネージャである」— <a href="https://systemd.io/" target="_blank">systemd.io</a></td></tr>
-<tr><td><span class="pill c">⚡ 実践検証</span></td><td>コミュニティで強固なコンセンサスがあり動作確認済み</td><td>「certbot --nginx のコマンド3行でHTTPS化」など</td></tr>
-<tr><td><span class="pill b">⚠️ 要確認</span></td><td>意見が分かれるものや時期依存の情報</td><td>各国のドメイン申請・ICP登録などの規制情報</td></tr>
-</tbody></table>
+<h2>手元の告知ページを編集する</h2>
+<p>架空の 12 月 20 日の見学会を 14:00 から 15:30 に変更します。会場と入場案内はそのまま残します。スマートフォンでは 2 つの見本を比較できます。PC では ZIP を展開して、実際にファイルを変更してみましょう。</p><p><a href="../assets/downloads/release-lab.zip" download>練習用 ZIP をダウンロード</a> · <a href="../assets/downloads/release-lab-v1.html" target="_blank" rel="noopener">v1 を開く</a> · <a href="../assets/downloads/release-lab-v2.html" target="_blank" rel="noopener">v2 と比較</a></p><h3>原稿を残して作業する</h3><ol><li><code>release-lab/docs/index.html</code> を開き、見出しの <b>v1</b> と <b>14:00</b> を確認します。見本は中国語です。「<span lang="zh">查看入场指引</span>」（入場案内）を押すと、東門、エレベーター、2 階の閲覧室という案内が表示されます。</li><li>テキストエディタで <code>h1</code> 内の版を <b>v2</b> に、時刻を <b>15:30</b> に変えます。<code>docs/</code> の作業用ファイルだけ保存し、ブラウザで再読み込みします。</li><li><code>backup/v1.html</code> と <code>reference/v2.html</code> は変更しません。公開先の代わりに使う <code>preview/index.html</code> はまだ v1 です。</li></ol><details><summary id="intro--request">AI に依頼する場合</summary><pre><code class="language-text">練習用の release-lab 内で docs/index.html だけを編集してください。見出しを v1 から v2 に、14:00 を 15:30 に変更します。日付、会場、案内、スタイルは保持します。変更した 2 行を報告し、公開や他ファイルの置換はしないでください。</code></pre></details><p class="lesson-next"><a href="ai-browser-computer-use.ja.html#production-sops">ブラウザで結果を検証する →</a></p>
 </section>
 
 <div class="divider"></div>
@@ -291,7 +274,7 @@ pre .c{color:#7c8d92}
 <tr><td><strong>R1 現状の棚卸し</strong></td><td>自身の現在地と依存度を把握</td><td>「自作プロジェクトデプロイ一覧表」</td><td>各アプリのSaaS利用状況・コスト・制限を可視化</td><td>1時間</td></tr>
 <tr><td><strong>R2 Linuxの基礎</strong></td><td>VPS に SSH 接続し top で負荷を確認</td><td>Nginx を導入した稼働中の VPS</td><td><code>systemctl status nginx</code> が active 表示</td><td>半日</td></tr>
 <tr><td><strong>R3 ネットワーク基幹</strong></td><td>ドメイン → DNS → SSL → リバースプロキシが動作</td><td>独自ドメイン + HTTPS 環境</td><td>ブラウザで安全な鍵マークを確認</td><td>半日</td></tr>
-<tr><td><strong>R4 デプロイパイプライン</strong></td><td>git push による自動デプロイ</td><td>Node アプリ + GitHub Actions</td><td>コード変更 push から30秒で本番反映</td><td>1日</td></tr>
+<tr><td><strong>R4 デプロイパイプライン</strong></td><td>git push による自動デプロイ</td><td>Node アプリ + GitHub Actions</td><td>対象 URL の版をリリース記録と照合</td><td>1日</td></tr>
 <tr><td><strong>R5 障害調査</strong></td><td>5大障害からの自力復旧</td><td>付録Aの障害パターン再現テスト</td><td>故意に発生させた障害を自力で修復</td><td>1日</td></tr>
 </tbody></table>
 <p>合計の学習目安は <strong>3〜4週末</strong> です。途中で詰まった場合は、付録Aの処方箋を参照するか各モジュールの解説に戻ってください。</p>
@@ -311,7 +294,7 @@ pre .c{color:#7c8d92}
 <li><strong>現在のボトルネック</strong>: レスポンス遅延 / タイムアウト / 予期せぬ従量課金 / リージョン制限など</li>
 <li><strong>自前運用の価値</strong>: 静的フロントエンド中心なら SaaS 維持が有利。長時間バックグラウンド処理、WebSocket 常時接続、独自ランタイムが必要なら自前運用の費用対効果が高い。</li>
 </ol>
-<div class="callout tip"><b class="t">判断の目安</b>プロジェクトの80%が <strong>静的サイト ＋ 外部SaaS DB</strong> であれば、無理に移行する必要はありません。<strong>常時起動タスク、大量の画像処理、ローカルLLM連携、リージョン制限の回避</strong> が必要なサービスから自前運用を導入するのが賢明です。</div>
+<div class="callout tip">必要な実行環境、負荷、リージョン、保守の手間、費用から選びます。この実習は静的なプレビューで完了できます。</div>
 </section>
 
 <div class="divider"></div>
@@ -319,12 +302,12 @@ pre .c{color:#7c8d92}
 <section id="stage2">
 <div class="sec-tag">ロードマップ R2</div>
 <h2>R2 · Linuxの基礎</h2>
-<p>1コア 1GB メモリ程度の安価な VPS（月額 $3〜$5 程度）を契約し、Ubuntu 24.04 LTS をセットアップします。SSH 鍵認証でログインし、Nginx を起動してブラウザから接続確認を行います。</p>
+<p>既存の練習環境があればそれを使います。サーバーを新たに利用する場合は現行の料金とサポート対象の Linux イメージを確認します。告知の実習だけなら有料サービスは不要です。</p>
 <h3 data-reveal="">実践ステップ</h3>
 <ol class="steps">
 <li><strong>VPS の選定</strong>: DigitalOcean, Vultr, AWS, Linode, さくらのVPS などからユーザーに近いリージョンを選択。OS は最も情報量の多い <strong>Ubuntu 24.04 LTS</strong> を推奨。</li>
 <li><strong>ローカルで SSH 鍵を生成</strong>: <code>ssh-keygen -t ed25519 -C "your@email"</code> を実行し、<code>~/.ssh/id_ed25519.pub</code> の内容を VPS 管理画面の SSH 鍵登録欄に貼り付け。</li>
-<li><strong>VPS への接続</strong>: ターミナルから <code>ssh root@YOUR_VPS_IP</code> で接続。初回接続時のフィンガープリント確認には "yes" と入力。</li>
+<li>提供元が指定したユーザーで接続します。初回は SSH ホスト鍵の指紋を管理者や提供元の管理画面から得た値と照合します。一致した場合だけ承認し、不明または不一致の場合は中止します。 <a href="https://man.openbsd.org/ssh#VERIFYING_HOST_KEYS" target="_blank" rel="noopener">OpenSSH</a></li>
 <li><strong>Nginx のインストール</strong>: <code>apt update &amp;&amp; apt install -y nginx</code> を実行後、<code>systemctl status nginx</code> で <code>active (running)</code> を確認。</li>
 <li><strong>ブラウザ確認</strong>: <code>http://YOUR_VPS_IP</code> にアクセスし、Nginx の Welcome 画面が表示されれば R2 は完了です。</li>
 </ol>
@@ -335,14 +318,14 @@ pre .c{color:#7c8d92}
 <section id="stage3">
 <div class="sec-tag">ロードマップ R3</div>
 <h2>R3 · ネットワーク基幹</h2>
-<p>IP アドレス直接アクセスから、独自ドメイン ＋ HTTPS（SSL証明書）による安全な接続へと昇格させます。DNS、Certbot、Nginx のリバースプロキシ連携を一気に形にします。</p>
+<p>自分が管理するドメインとテスト用サーバーを使います。例示用のホスト名は証明書の申請前に自分のものに置き換えます。</p><p>IP アドレス直接アクセスから、独自ドメイン ＋ HTTPS（SSL証明書）による安全な接続へと昇格させます。DNS、Certbot、Nginx のリバースプロキシ連携を一気に形にします。</p>
 <h3 data-reveal="">実践ステップ</h3>
 <ol class="steps">
 <li><strong>ドメインの取得</strong>: Cloudflare Registrar、Namecheap、お名前.com 等でドメインを取得。</li>
-<li><strong>DNS レコードの設定</strong>: 管理画面で A レコードを作成し、ドメインを VPS のパブリック IP に紐付け。<code>dig yourdomain.dev</code> で反映を確認。</li>
-<li><strong>SSL 証明書の発行</strong>: <code>apt install -y certbot python3-certbot-nginx</code> を実行後、<code>certbot --nginx -d yourdomain.dev</code> で無料の Let's Encrypt 証明書を自動取得・設定。</li>
+<li><strong>DNS レコードの設定</strong>: 管理画面で A レコードを作成し、ドメインを VPS のパブリック IP に紐付け。<code>dig your-domain.example</code> で反映を確認。</li>
+<li><strong>SSL 証明書の発行</strong>: <code>apt install -y certbot python3-certbot-nginx</code> を実行後、<code>certbot --nginx -d your-domain.example</code> で無料の Let's Encrypt 証明書を自動取得・設定。</li>
 <li><strong>リバースプロキシの設定</strong>: Nginx 経由でポート 443（HTTPS）の通信をローカルの Node/Python アプリ（例: ポート 3000）へ転送。</li>
-<li><strong>ブラウザ接続</strong>: <code>https://yourdomain.dev</code> で鍵マーク付きで自作アプリが表示されれば R3 完了です。</li>
+<li><strong>ブラウザ接続</strong>: <code>https://your-domain.example</code> で証明書のホスト名とアプリの表示を確認できれば R3 完了です。</li>
 </ol>
 </section>
 
@@ -350,22 +333,21 @@ pre .c{color:#7c8d92}
 
 <section id="stage4">
 <div class="sec-tag">ロードマップ R4</div>
-<h2>R4 · デプロイパイプライン</h2>
-<p>手動でのファイル転送や SSH 直接ログインでの更新から卒業し、<code>git push</code> をトリガーとする自動デプロイ環境を構築します。</p>
-<h3 data-reveal="">実践ステップ</h3>
-<ol class="steps">
-<li><strong>systemd サービス定義</strong>: <code>/etc/systemd/system/myapp.service</code> を作成し、SSH 切断後もアプリがバックグラウンドで永続稼働しクラッシュ時に自動再起動するよう設定。</li>
-<li><strong>GitHub Actions ワークフローの作成</strong>: <code>.github/workflows/deploy.yml</code> を設定し、<code>main</code> ブランチへの push を契機に VPS へ自動 SSH 接続・コード取得・再起動を実行。</li>
-<li><strong>シークレットの安全な管理</strong>: SSH 秘密鍵を GitHub の Repository Secrets に登録。環境変数はサーバー上の <code>.env</code> ファイルに集約。</li>
-<li><strong>本番テスト</strong>: README などを1行変更して push し、GitHub Actions がグリーンになり30秒で本番に反映されることを確認。</li>
-</ol>
+<h2>公開と切り戻しを練習する</h2>
+<p>作業用ファイルは v2、15:30 です。ここから始める場合は、新規に展開した練習フォルダで見本 v2 の内容を <code>docs/index.html</code> にコピーしてください。</p><p><a href="../assets/downloads/release-lab.zip" download>練習用 ZIP をダウンロード</a> · <a href="../assets/downloads/release-lab-v1.html" target="_blank" rel="noopener">v1 を開く</a> · <a href="../assets/downloads/release-lab-v2.html" target="_blank" rel="noopener">v2 と比較</a></p><ol><li><code>preview/index.html</code> を開き、まだ v1、14:00 であることを確認します。</li><li><code>docs/index.html</code> の内容を練習用の <code>preview/index.html</code> だけにコピーします。先ほどのタブを再読み込みし、v2、15:30、東門を確認します。</li><li>切り戻すために <code>backup/v1.html</code> の内容を <code>preview/index.html</code> に戻します。v1、14:00 と入場案内を確認します。<code>docs/index.html</code> は v2 のままにします。</li></ol><p>アドレスが <code>file:</code> で始まる場合は、ローカルでの差し替えと復旧までを確認した状態です。本番では公開 URL と関連ファイルも別途検証します。</p><p class="lesson-next"><a href="#stage5">古い版が表示される理由を調べる →</a></p><details><summary id="stage4--pipeline">自分のプロジェクトで自動化する場合</summary><p>版を付けた成果物をビルド、テストし、検証環境にデプロイします。公開先の URL で版と動作を確認しましょう。直前の版を保管し、元に戻せることも確かめます。</p><p><a href="#m3-5">GitHub Actions</a></p></details>
 </section>
 
 <div class="divider"></div>
 
 <section id="stage5">
 <div class="sec-tag">ロードマップ R5</div>
-<h2>R5 · 障害調査とトラブルシューティング</h2>
+<h2>古い時刻が表示される理由を調べる</h2>
+<p>開いているパスと編集したパスを見比べます。直前の切り戻しで、意図的に版を変えています。</p><p><a href="../assets/downloads/release-lab.zip" download>練習用 ZIP をダウンロード</a> · <a href="../assets/downloads/release-lab-v1.html" target="_blank" rel="noopener">v1 を開く</a> · <a href="../assets/downloads/release-lab-v2.html" target="_blank" rel="noopener">v2 と比較</a></p><table class="tbl"><thead><tr><th scope="col">表示</th><th scope="col">次の操作</th></tr></thead><tbody><tr><td>docs は v2、preview は v1</td><td>切り戻し直後なら正常です。次に公開する版を決めます。</td></tr><tr><td>v2 なのに 14:00</td><td>版だけが変わっています。作業用ファイルの時刻を修正して再検証します。</td></tr><tr><td>15:30 だが案内がない</td><td>元の details 部分を復元し、クリックとキーボードで開閉を試します。</td></tr></tbody></table><p>検証済みの v2 を再び <code>preview/index.html</code> にコピーし、実際の表示を次の記録に書き込みます。</p><pre><code class="language-text">ローカルのパス · preview/index.html
+期待値 · v2、12 月 20 日 15:30、2 階の閲覧室
+表示された版と時刻 · ___
+入場案内を開閉できたか · ___
+復元元 · backup/v1.html、v1、14:00
+未確認 · 公開 URL</code></pre><h3>サーバーで同様の問題が起きた場合</h3>
 <p>模擬事例で調べます。公開後にトップページは 200、スクリプトは 404 になりました。実際のリクエスト先と公開先のフォルダを照合し、テスト用のページで修正後、読み込みと操作を確認します。</p><p><a href="#appA">HTTP · SSH · TLS</a></p>
 </section>
 
@@ -429,20 +411,11 @@ lsof -i :3000          <span class="c"># ポート 3000 を使用しているプ
 <section id="m1-3">
 <div class="sec-tag">モジュール 1 · Linux</div>
 <h2>1.3 SSH は単なるログインではない</h2>
-<p>SSH（Secure Shell）は暗号化された安全な通信路を提供するプロトコルです。端末操作だけでなく、ポートフォワーディング、ファイル転送（SFTP/rsync）、Git 連携の基盤として機能します。</p>
-<h3 data-reveal="">パスワード認証の廃止と公開鍵認証の徹底</h3>
-<p>パスワード認証はブルートフォース攻撃（総当たり攻撃）のリスクに常に晒されます。公開鍵暗号（Ed25519）を用いた鍵認証に切り替えることで、秘密鍵を持たない外部からの不正アクセスを物理的に遮断できます。</p>
-<pre><code><span class="c"># /etc/ssh/sshd_config の推奨セキュリティ設定</span>
-PasswordAuthentication no
-PermitRootLogin prohibit-password
-PubkeyAuthentication yes</code></pre>
-<h3 data-reveal=""><code>~/.ssh/config</code> による接続設定の簡素化</h3>
-<p>ローカル PC の <code>~/.ssh/config</code> に設定を記述しておくことで、<code>ssh myserver</code> の一撃で接続できるようになります：</p>
-<pre><code>Host myserver
-    HostName 203.0.113.195
-    User ubuntu
+<p>管理権限のあるサーバーで試します。ホスト鍵を承認する前に提供元の管理画面と照合します。専用のアカウントを使い、秘密鍵は手元で管理します。練習目的で既存の鍵を上書きしないでください。</p><p>以下は手元の SSH 設定の例です。説明用アドレス、ユーザー、鍵のパスを許可された値に置き換えてください。</p><pre><code class="language-text">Host practice
+    HostName 192.0.2.10
+    User appuser
     IdentityFile ~/.ssh/id_ed25519
-    Port 22</code></pre>
+    Port 22</code></pre><p>ログイン設定を変更する前に、現在の接続を維持し、復旧手段を確認します。Ubuntu なら <code>sudo sshd -t</code> で設定を検証します。別の接続が成功したことを確認してから元の接続を閉じます。</p><p class="src"><a href="https://man.openbsd.org/ssh#VERIFYING_HOST_KEYS" target="_blank" rel="noopener">OpenSSH</a> · <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/" target="_blank" rel="noopener">Ubuntu · OpenSSH</a></p>
 </section>
 
 <div class="divider"></div>
@@ -450,11 +423,8 @@ PubkeyAuthentication yes</code></pre>
 <section id="m1-4">
 <div class="sec-tag">モジュール 1 · Linux</div>
 <h2>1.4 パッケージマネージャー速引</h2>
-<p>Linux ではソフトウェアのインストールや更新をパッケージマネージャー（Ubuntu/Debian では <code>apt</code>）を通じて一元管理します。</p>
-<pre><code>apt update             <span class="c"># パッケージリストの最新化</span>
-apt upgrade -y         <span class="c"># インストール済みパッケージの一括更新</span>
-apt install -y nginx   <span class="c"># ソフトウェアの新規インストール</span>
-apt remove --purge -y nginx <span class="c"># 設定ファイルを含めた完全削除</span></code></pre>
+<p>最初にパッケージの情報を調べます。次のシミュレーションはインストールや削除を行いません。依存関係とディスクの使用量を確認してから練習環境に反映します。</p><pre><code class="language-shell">apt show nginx
+apt-get -s install nginx</code></pre><p class="src"><a href="https://ubuntu.com/server/docs/how-to/software/package-management/" target="_blank" rel="noopener">Ubuntu · APT</a></p>
 </section>
 
 <div class="divider"></div>
@@ -462,11 +432,9 @@ apt remove --purge -y nginx <span class="c"># 設定ファイルを含めた完�
 <section id="m1-5">
 <div class="sec-tag">モジュール 1 · Linux</div>
 <h2>1.5 権限とユーザー管理</h2>
-<p>最高権限を持つ <code>root</code> での常時作業は、誤操作によるシステム破壊リスクを伴います。日常作業用の一般ユーザーを作成し、必要なときのみ <code>sudo</code> で昇格する運用が鉄則です。</p>
-<pre><code>adduser deployer                 <span class="c"># 新規ユーザー作成</span>
-usermod -aG sudo deployer        <span class="c"># sudo 権限を付与</span>
-chmod 600 ~/.ssh/authorized_keys <span class="c"># 鍵ファイルの権限を所有者のみに制限</span>
-chown -R deployer:deployer /var/www <span class="c"># ディレクトリ所有者を変更</span></code></pre>
+<p>練習用ディレクトリだけを使い、変更前に現在の所有者と権限を調べます。変更は必要なファイルだけに限定し、サービス用のアカウントにはアプリに必要な権限だけを付与します。</p><pre><code class="language-shell">id
+ls -ld .
+ls -l</code></pre>
 </section>
 
 <div class="divider"></div>
@@ -504,8 +472,8 @@ chown -R deployer:deployer /var/www <span class="c"># ディレクトリ所有�
 <section id="m2-3">
 <div class="sec-tag">モジュール 2a · 概念基礎</div>
 <h2>2.3 HTTPS / TLS 暗号化と証明書管理</h2>
-<p>HTTPS は HTTP 通信を TLS（Transport Layer Security）で暗号化し、盗聴や改ざん、なりすましを防ぐ仕組みです。現代のWeb標準において、HTTPS化は必須要件です。</p>
-<div class="callout tip"><b class="t">Let's Encrypt と Certbot</b>非営利の認証局 Let's Encrypt により、無料で正規の SSL/TLS 証明書を取得できます。Certbot を利用すれば、証明書の発行から Nginx 設定の自動書き換え、90日ごとの自動更新 Cron まで全自動で完結します。</div>
+<p>TLS は通信を保護し、証明書を正しく検証することで接続先のホスト名を確認します。証明書が有効でも、そのサイトの信頼性すべてが保証されるわけではありません。接続先と警告を確認します。</p><h3>Certbot</h3><p>実際の有効期限を確認します。Certbot にはタイマーや定期実行が設定済みの場合があります。実行予定を確認し、更新をテストしてください。強制発行を繰り返すと回数制限にかかることがあります。</p><pre><code class="language-shell">certbot certificates
+certbot renew --dry-run</code></pre><p>管理権限のある環境で、導入方法に応じた権限を使います。テスト実行時のエラーを修正し、更新後には対象のホスト名で実際に配信された証明書を確認します。</p><p class="src"><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security" target="_blank" rel="noopener">MDN · TLS</a> · <a href="https://letsencrypt.org/docs/rate-limits/" target="_blank" rel="noopener">Let’s Encrypt</a> · <a href="https://eff-certbot.readthedocs.io/en/stable/using.html#automated-renewals" target="_blank" rel="noopener">Certbot</a></p>
 </section>
 
 <div class="divider"></div>
@@ -566,11 +534,7 @@ PostgreSQL:         5432 (ローカル限定)</code></pre>
 <section id="m2-8">
 <div class="sec-tag">モジュール 2b · 運用実務</div>
 <h2>2.8 <code>127.0.0.1</code> vs <code>0.0.0.0</code> バインドの違い</h2>
-<p>アプリケーション起動時のバインドアドレスの選択は、セキュリティ上極めて重要です：</p>
-<ul>
-<li><code>127.0.0.1</code> (localhost): サーバー内部の同一マシンからのみアクセス可能。外部からの直接通信は完全に遮断される。</li>
-<li><code>0.0.0.0</code>: サーバーが持つすべてのネットワークインターフェース（パブリックIP含む）からの接続を受け付ける。</li>
-</ul>
+<p>127.0.0.1 は同一端末からの IPv4 接続を受け付けるループバックアドレスです。0.0.0.0 にバインドすると端末のすべての IPv4 インターフェースが対象になります。到達できる範囲はファイアウォールや経路にもよります。プロキシやトンネルから公開される場合もあるため、共有前にアクセス方針を確認します。</p><h3>手元で HTTP の動作を試す</h3><p>ターミナルで、展開した release-lab ディレクトリに移動します。Python 3.8 以降で preview だけを一時的に配信します。</p><pre><code class="language-shell">python3 -m http.server 8094 --bind 127.0.0.1 --directory preview</code></pre><p>同じコンピューターで <code>http://127.0.0.1:8094/</code> を開き、版と時刻を preview 内のファイルと照合します。終了は Ctrl+C です。ローカル実習専用のサーバーです。</p><p class="src"><a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python · http.server</a> · <a href="https://man7.org/linux/man-pages/man7/ip.7.html" target="_blank" rel="noopener">Linux · IP</a></p>
 </section>
 
 <div class="divider"></div>
@@ -586,7 +550,7 @@ PostgreSQL:         5432 (ローカル限定)</code></pre>
 <section id="m2-10">
 <div class="sec-tag">モジュール 2b · 運用実務</div>
 <h2>2.10 パブリック IP、NAT、トンネリング技術</h2>
-<p>固定パブリック IP を持たない自宅サーバーやオフィス内マシンを公開する場合、<strong>Cloudflare Tunnel（cloudflared）</strong> や <strong>frp</strong> を利用することで、ポート開放不要で安全に外部へサービスを公開できます。</p>
+<p>トンネルを使う場合は、利用者の認証とアクセス方針を設定します。許可したアカウントで利用でき、対象外のテスト用アカウントが拒否されるか確認します。</p><p class="src"><a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/" target="_blank" rel="noopener">Cloudflare Access</a></p>
 </section>
 
 <div class="divider"></div>
@@ -594,11 +558,11 @@ PostgreSQL:         5432 (ローカル限定)</code></pre>
 <section id="m2-11">
 <div class="sec-tag">モジュール 2c · ツールと進化</div>
 <h2>2.11 ネットワーク調査・デバッグ必須コマンド</h2>
-<pre><code>curl -Iv https://yourdomain.dev     <span class="c"># HTTP ヘッダーと TLS 証明書の詳細確認</span>
-dig yourdomain.dev +short           <span class="c"># DNS 解決結果の高速確認</span>
+<pre><code>curl -Iv https://your-domain.example     <span class="c"># HTTP ヘッダーと TLS 証明書の詳細確認</span>
+dig your-domain.example +short           <span class="c"># DNS 解決結果の高速確認</span>
 ss -tlnp                            <span class="c"># 開いているポートとプロセスを一覧表示</span>
-mtr yourdomain.dev                  <span class="c"># ネットワーク経路上のパケットロスと遅延を可視化</span>
-traceroute yourdomain.dev           <span class="c"># 通信経路（ホップ）の追跡</span></code></pre>
+mtr your-domain.example                  <span class="c"># ネットワーク経路上のパケットロスと遅延を可視化</span>
+traceroute your-domain.example           <span class="c"># 通信経路（ホップ）の追跡</span></code></pre>
 </section>
 
 <div class="divider"></div>
@@ -671,16 +635,16 @@ journalctl -u myapp -f         <span class="c"># アプリのリアルタイム�
 <pre><code><span class="c"># /etc/nginx/sites-available/yourdomain.conf</span>
 server {
     listen 80;
-    server_name yourdomain.dev;
+    server_name your-domain.example;
     return 301 https://$host$request_uri; <span class="c"># HTTPS へ強制リダイレクト</span>
 }
 
 server {
     listen 443 ssl http2;
-    server_name yourdomain.dev;
+    server_name your-domain.example;
 
-    ssl_certificate /etc/letsencrypt/live/yourdomain.dev/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/yourdomain.dev/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/your-domain.example/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/your-domain.example/privkey.pem;
 
     location / {
         proxy_pass http://127.0.0.1:3000;
@@ -774,9 +738,9 @@ jobs:
 
 <section id="appA">
 <div class="sec-tag">付録 A</div>
-<h2>5大障害 30秒クイック処方箋</h2>
+<h2>障害別の確認手順</h2>
 <table class="tbl">
-<tbody><tr><th>障害現象</th><th>考えられる根本原因</th><th>30秒対処手順</th></tr>
+<tbody><tr><th>障害現象</th><th>考えられる根本原因</th><th>最初の確認</th></tr>
 <tr>
   <td><strong>502 Bad Gateway</strong></td>
   <td>バックエンドアプリ（Node/Python）がクラッシュまたは未起動</td>
@@ -800,7 +764,7 @@ jobs:
 <tr>
   <td><strong>SSL 証明書失効警告</strong></td>
   <td>Certbot の自動更新 Cron 失敗</td>
-  <td><code>certbot renew --dry-run</code> でエラー原因を確認 → <code>certbot renew --force-renewal</code> で強制更新。</td>
+  <td><a href="https://eff-certbot.readthedocs.io/en/stable/using.html#automated-renewals" target="_blank" rel="noopener"><code>certbot renew --dry-run</code></a> · 有効期限を確認し、エラーを修正してから再度テストします。更新後は実際に配信された証明書の有効期限を確認します。</td>
 </tr>
 </tbody></table>
 </section>
@@ -834,18 +798,19 @@ jobs:
 <tr><td><strong>CIDR</strong></td><td>IP アドレスの範囲を表す記法（例: <code>192.168.1.0/24</code>）。</td></tr>
 </tbody></table>
 </section>
+<section id="ja-completeness"><h2>学習成果と検証チェックリスト</h2>
+<p>2 つのファイルを初めて見る人に渡し、次の 3 項目を資料なしで再現できるか確認します。</p><ol><li>作業用の docs と公開先の代わりになる preview の違いを指摘する。</li><li>v2、15:30、東門の案内を再読み込み後にも確認する。</li><li>v1 に戻した後、どのファイルが更新されたか説明する。</li></ol><p><a href="#stage5">手元の切り分けに戻る</a></p>
+</section>
 
-<div class="footer">
-  <p>個人開発者のためのインフラ運用基盤 · サーバー × ネットワーク × デプロイ · 2026年8月検証</p>
-</div>
+<div class="footer"><a href="#intro">確認と編集</a> · <a href="#stage5">表示の切り分け</a> · <a href="#appB">参考資料</a></div>
 
 </div>
 </main>
 
 <button class="top-btn" id="topBtn" title="トップへ戻る">▲</button>
 <script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script>
 <script src="../assets/js/theme-toggle.js"></script>
 
 
-<section id="ja-completeness"><h2>学習成果と検証チェックリスト</h2><p>各章は知識の紹介で終わらせず、再現可能な小さな課題に変換します。入力条件、期待する出力、失敗時の記録方法を先に定義し、公式仕様と実際の挙動が異なる場合は検証日と版本を明記します。</p><h3>実践サイクル</h3><ol><li>目的と前提（対象製品、版本、権限、データ分類）を記録。</li><li>最小例を実行し、ログ、画面、生成物を保存。</li><li>境界条件とエラー経路を一つずつ試す。</li><li>結果を期待値と比較し、再現手順を残す。</li><li>変更時は差分と影響範囲をレビューする。</li></ol><h3>完了条件</h3><ul><li>読者が入力例から同じ結果を再現できる。</li><li>成功だけでなく失敗、権限不足、レート制限への対応がある。</li><li>秘密情報を含まないログと安全な撤回手順がある。</li><li>外部仕様へのリンクと検証日が確認できる。</li></ul></section></body></html>
+</body></html>

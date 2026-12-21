@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>04. 그림으로 이해하는 3대 핵심 아키텍처 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>클라이언트, 데몬과 레지스트리 · Docker 04</title>
+<meta name="description" content="이미지를 내려받고 컨테이너를 실행하는 과정을 따라가며 Docker CLI, 데몬과 레지스트리의 역할을 구분합니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="클라이언트, 데몬과 레지스트리 · Docker 04">
+<meta property="og:description" content="이미지를 내려받고 컨테이너를 실행하는 과정을 따라가며 Docker CLI, 데몬과 레지스트리의 역할을 구분합니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html","name":"클라이언트, 데몬과 레지스트리 · Docker 04","description":"이미지를 내려받고 컨테이너를 실행하는 과정을 따라가며 Docker CLI, 데몬과 레지스트리의 역할을 구분합니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"04. 그림으로 이해하는 3대 핵심 아키텍처","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html"}]},"mainEntity":{"@type":"Article","headline":"04. 그림으로 이해하는 3대 핵심 아키텍처","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/04-core-components.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid 차트 컨테이너 */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* 하단 이전/다음 페이지 내비게이션 */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -389,46 +400,16 @@ pre:hover .copy-btn { opacity: 1; }
 
   <p>MySQL이나 Redis와 마찬가지로 Docker 역시 명령을 내리는 <strong>클라이언트(Client)</strong>와 실제 작업을 수행하는 <strong>데몬(Daemon / Server)</strong>으로 완전히 분리되어 있습니다. 우리가 터미널에서 입력하는 명령어는 단지 데몬에게 작업을 지시하는 '리모컨' 역할을 할 뿐입니다.</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart LR
-    subgraph 1. 클라이언트 (Client)
-        C[Docker CLI 명령줄 도구]
-        C -- "REST API 요청 전송
-(예: docker run)" --&gt; D
-    end
-    
-    subgraph 2. Docker 호스트 (Docker Host)
-        D((Docker Daemon
-dockerd 백그라운드 서비스))
-        
-        subgraph 컨테이너 영역 (Containers)
-            Cont1[실행 중인 Nginx 컨테이너]
-            Cont2[실행 중인 MySQL 컨테이너]
-        end
-        
-        subgraph 로컬 이미지 저장소 (Images)
-            Img1[Nginx 이미지 파일]
-            Img2[MySQL 이미지 파일]
-        end
-        
-        D --&gt; Cont1
-        D --&gt; Cont2
-        D -. "인스턴스화 / 로드" .-&gt; Img1
-        D -. "인스턴스화 / 로드" .-&gt; Img2
-    end
-    
-    subgraph 3. 원격 레지스트리 (Registry)
-        R[(Docker Hub 공식 저장소)]
-        D -- "로컬에 없으면 원격 다운로드
-(docker pull)" --&gt; R
-    end
-    
-    style C fill:#f8fafc,stroke:#cbd5e1
-    style D fill:#e0f2fe,stroke:#0284c7,stroke-width:2px
-    style R fill:#fff7ed,stroke:#f97316
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-sequence" aria-labelledby="docker-diagram-04">
+  <figcaption id="docker-diagram-04">Nginx 실행 요청 따라가기</figcaption>
+  <ol role="list">
+    <li><span class="docker-index" aria-hidden="true">01</span><div><strong>Docker CLI</strong><span>클라이언트가 Docker API를 통해 데몬에 실행을 요청합니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">02</span><div><strong>dockerd</strong><span>데몬이 로컬 저장소에서 요청한 Nginx 이미지를 찾습니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">03</span><div><strong>필요할 때 레지스트리 사용</strong><span>기본 가져오기 정책에서는 로컬에 없는 이미지를 Docker Hub 등의 레지스트리에서 받습니다.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">04</span><div><strong>컨테이너</strong><span>데몬이 이미지에서 컨테이너를 생성하고 주 프로세스를 시작합니다.</span></div></li>
+  </ol>
+  <p>클라이언트와 데몬이 다른 컴퓨터에 있다면 이미지와 컨테이너는 데몬 쪽에 있습니다. <a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <h3>3대 핵심 구성 요소 상세 분석</h3>
 

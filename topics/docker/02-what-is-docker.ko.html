@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>02. "이사" 비유로 완벽 이해하는 Docker - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>컨테이너가 앱을 포장하는 방법 · Docker 02</title>
+<meta name="description" content="운송용 컨테이너에 빗대어 애플리케이션과 의존성을 함께 묶고 다른 환경으로 옮기는 원리를 설명합니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="컨테이너가 앱을 포장하는 방법 · Docker 02">
+<meta property="og:description" content="운송용 컨테이너에 빗대어 애플리케이션과 의존성을 함께 묶고 다른 환경으로 옮기는 원리를 설명합니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html","name":"컨테이너가 앱을 포장하는 방법 · Docker 02","description":"운송용 컨테이너에 빗대어 애플리케이션과 의존성을 함께 묶고 다른 환경으로 옮기는 원리를 설명합니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"02. \"이사\" 비유로 완벽 이해하는 Docker","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html"}]},"mainEntity":{"@type":"Article","headline":"02. \"이사\" 비유로 완벽 이해하는 Docker","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/02-what-is-docker.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -205,13 +226,6 @@ pre code { background: transparent; color: inherit; padding: 0; font-size: inher
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid 차트 컨테이너 */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* 하단 이전/다음 페이지 내비게이션 */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -265,12 +279,9 @@ pre code { background: transparent; color: inherit; padding: 0; font-size: inher
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -439,42 +450,14 @@ pre code { background: transparent; color: inherit; padding: 0; font-size: inher
   </ol>
   <p>유일하게 패키징되지 않는 것은 운영체제의 가장 밑바닥에 위치한 <strong>커널(Kernel)</strong>입니다. 컨테이너는 호스트 머신의 커널을 공유하여 실행됩니다. 이 커널 공유 아키텍처에 대해서는 다음 장 가상 머신(VM)과의 비교에서 더욱 상세히 다루겠습니다.</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart TD
-    subgraph 전통적인 호스트 직접 배포 방식
-        T1(물리 서버 / 클라우드 인스턴스)
-        T2(호스트 OS)
-        T3[시스템 공유 라이브러리 &amp; 환경변수]
-        T4[앱 A - Python 3.6 환경 필요]
-        T5[앱 B - Python 3.10 환경 필요 충돌!]
-        T1 --- T2 --- T3
-        T3 --- T4
-        T3 --- T5
-    end
-    
-    subgraph Docker 컨테이너 기반 배포 방식
-        D1(물리 서버 / 클라우드 인스턴스)
-        D2(호스트 OS)
-        D3[Docker 엔진]
-        
-        subgraph 컨테이너 A
-            CA[앱 A] --- CL[격리된 Python 3.6 환경]
-        end
-        subgraph 컨테이너 B
-            CB[앱 B] --- C2[격리된 Python 3.10 환경]
-        end
-        
-        D1 --- D2 --- D3
-        D3 --- 컨테이너 A
-        D3 --- 컨테이너 B
-    end
-    
-    style T5 fill:#fee2e2,stroke:#ef4444
-    style 컨테이너 A fill:#f0fdf4,stroke:#22c55e
-    style 컨테이너 B fill:#f0fdf4,stroke:#22c55e
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-02">
+  <figcaption id="docker-diagram-02">Python 버전을 분리하는 위치</figcaption>
+  <ul role="list">
+    <li><div><strong>공유 런타임</strong><span>호스트에 설치한 Python을 A와 B가 공유합니다. A는 3.6, B는 3.10이 필요해 버전을 바꾸면 다른 앱이 영향을 받습니다.</span></div></li>
+    <li><div><strong>이미지 분리</strong><span>A의 이미지에 3.6, B의 이미지에 3.10을 넣으면 각 컨테이너에서 별도의 런타임과 라이브러리를 사용합니다.</span></div></li>
+  </ul>
+  <p>버전은 충돌을 설명하는 예시입니다. 새 프로젝트에는 유지 관리되는 버전을 선택하세요. Linux 컨테이너는 Docker Engine이 실행되는 환경의 커널을 공유합니다. <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <h3>실무 팁: Docker를 쓰지 않는 것이 더 나은 상황은?</h3>
 

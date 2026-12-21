@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>28. なぜDocker Composeが必要なのか？ - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>docker run から Compose へ · Docker 28</title>
+<meta name="description" content="複数コンテナの構成を Compose ファイルにまとめ、プロジェクトを起動・停止するコマンドを比較します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="docker run から Compose へ · Docker 28">
+<meta property="og:description" content="複数コンテナの構成を Compose ファイルにまとめ、プロジェクトを起動・停止するコマンドを比較します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ja.html","name":"docker run から Compose へ · Docker 28","description":"複数コンテナの構成を Compose ファイルにまとめ、プロジェクトを起動・停止するコマンドを比較します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"第28レッスン：なぜ Docker Compose が必要なのか？コマンド長文地獄からの脱出","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ja.html"}]},"mainEntity":{"@type":"Article","headline":"第28レッスン：なぜ Docker Compose が必要なのか？コマンド長文地獄からの脱出","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/28-why-compose.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャートボックス */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページネーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -412,21 +423,19 @@ pre:hover .copy-btn { opacity: 1; }
 
 <p>長大なシェルスクリプトを、極めて見通しの良い宣言型設定ファイル <code>docker-compose.yml</code> に集約します。</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart LR
-    File["docker-compose.yml<br>(宣言型設定ファイル)"] --&gt;|docker compose up| Engine{"Docker Engine"}
-    Engine --&gt; C1["Web コンテナ"]
-    Engine --&gt; C2["API コンテナ"]
-    Engine --&gt; C3["DB コンテナ"]
-    Engine --&gt; Net["専用ネットワーク"]
-    Engine --&gt; Vol["データボリューム"]
-</code></pre>
-</div>
+<figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-28">
+  <figcaption id="docker-diagram-28">Compose ファイルから起動まで</figcaption>
+  <ol role="list">
+    <li><div><strong>docker-compose.yml</strong><span>Web、API、Redis、DB とネットワーク、ボリュームを定義する。</span></div></li>
+    <li><div><strong>docker compose up -d</strong><span>Compose が設定を読み、Docker Engine にリソースの作成や更新を依頼する。</span></div></li>
+    <li><div><strong>docker compose ps</strong><span>各サービスの起動状況とヘルスチェック結果を確認する。</span></div></li>
+  </ol>
+  <p>DB は起動直後に初期化中のことがあります。準備完了を待つ場合はヘルスチェックと condition: service_healthy を組み合わせます。 <a href="https://docs.docker.com/compose/how-tos/startup-order/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <p>設定ファイルを配置したディレクトリで、以下のコマンドを1行実行するだけです：</p>
 <pre><span class="bash-cmd">docker compose up -d</span></pre>
-<p>これだけで、Docker Compose が依存関係と適切な順序を自動計算し、ネットワークの作成、ボリュームの割り当て、イメージの Pull/ビルド、全コンテナの起動を一撃で完結させます。</p>
+<p>Compose は定義された依存順で起動します。<code>docker compose config</code> で適用される設定を確認できます。展開した秘密情報が含まれる場合は出力を共有しないでください。</p>
 
 <h2>3. Docker Compose がもたらす3大価値</h2>
 

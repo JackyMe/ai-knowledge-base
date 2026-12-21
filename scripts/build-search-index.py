@@ -34,6 +34,7 @@ def lesson_parts(body):
 
 
 def strip_tags(raw: str) -> str:
+    raw = re.sub(r'<(style|script)\b[^>]*>.*?</\1>', ' ', raw, flags=re.S | re.I)
     text = TAG_RE.sub(" ", raw)
     text = html.unescape(text)
     return WS_RE.sub(" ", text).strip()

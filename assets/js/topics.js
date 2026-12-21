@@ -32,7 +32,7 @@ const LEARN = [
   {
     href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "官方 · 产品文档", color: "#0d9373",
     title: "Codex 官方文档",
-    desc: "CLI / IDE / Cloud 全形态权威参考;Config 与 Authentication 两章最常回查。",
+    desc: "按使用入口查命令、配置层级和认证方式。",
     links: [ { label: "Best Practices →", href: "https://learn.chatgpt.com/guides/best-practices" } ]
   },
   {
@@ -50,7 +50,7 @@ const LEARN = [
   {
     href: "https://github.com/hesreallyhim/awesome-claude-code", icon: "⭐", tag: "资源枢纽", color: "#64748b",
     title: "awesome-claude-code",
-    desc: "社区最全精选清单:技能、钩子、子代理、工作流与工具,顺藤摸瓜能找到一切。"
+    desc: "按用途筛选社区工作流。采用前先核对权限、来源与维护状态。"
   }
 ];
 
@@ -62,210 +62,295 @@ const PATHS = [
   {
     "id": "start",
     "title": "第一次用 AI",
-    "desc": "把零散记录变成能核对、能执行的清单。",
+    "desc": "写一份阅读分享会通知，分清提议、决定和待定事项。",
     "steps": [
       {
         "href": "topics/ai-leverage-guide.html#map",
-        "label": "整理一份记录",
-        "note": "找出已经决定的事和未定项"
+        "label": "整理会议记录",
+        "note": "从 5 句话找出改期决定"
       },
       {
         "href": "topics/prompt-context-engineering.html#overview",
-        "label": "改好一句需求",
-        "note": "补充读者、范围和格式"
+        "label": "改好提示词",
+        "note": "比较两轮回答"
       },
       {
-        "href": "topics/workshop.html#sources",
-        "label": "查证冲突",
-        "note": "比较 60 人与 42 人的出处"
+        "href": "topics/ai-leverage-guide.html#writing",
+        "label": "写给报名者",
+        "note": "删去内部讨论"
       },
       {
-        "href": "topics/workshop.html#email",
-        "label": "写好对外邮件",
-        "note": "保留事实，避免意外承诺"
+        "href": "topics/ai-leverage-guide.html#principles",
+        "label": "纠正错误",
+        "note": "核对未确认的 203 室"
+      },
+      {
+        "href": "topics/ai-leverage-guide.html#cases",
+        "label": "更新通知",
+        "note": "确认 305 室，复算余位"
       }
     ]
   },
   {
     "id": "report",
     "title": "数据与汇报",
-    "desc": "从一张含重复行的 CSV，到三页有证据的汇报。",
+    "desc": "把 54 条报名记录做成一份可核对的三页汇报。",
     "steps": [
       {
         "href": "topics/workshop.html#clean",
-        "label": "清洗报名表",
-        "note": "下载原表，核对 7 行变 4 条"
+        "label": "清洗原表",
+        "note": "从 54 条核到 50 条"
       },
       {
         "href": "topics/workshop.html#metrics",
         "label": "复算到场率",
-        "note": "改数字，比较 56% 和 65%"
+        "note": "比较 56% 和 65%"
+      },
+      {
+        "href": "topics/workshop.html#feedback",
+        "label": "解读反馈",
+        "note": "4 份反馈，5 次提及"
       },
       {
         "href": "topics/workshop.html#charts",
-        "label": "选图和单位",
-        "note": "分开人数和百分比"
+        "label": "画对图表",
+        "note": "区分人数和比例"
       },
       {
         "href": "topics/workshop.html#slides",
-        "label": "做三页 PPT",
-        "note": "一句判断配一项证据"
+        "label": "写三页汇报",
+        "note": "结论、证据、行动"
       },
       {
         "href": "topics/workshop.html#review",
-        "label": "交付前找错",
-        "note": "查数字、样本和承诺"
+        "label": "交付前复审",
+        "note": "核对三个判断并下载"
       }
     ]
   },
   {
     "id": "research",
-    "title": "调研与学习",
-    "desc": "练习核对材料、比较方案，最后用新问题检验理解。",
+    "title": "资料核查",
+    "desc": "用三份相互冲突的材料，做出能追溯来源的任务看板。",
     "steps": [
       {
+        "href": "topics/google-ai-ecosystem.html#intro",
+        "label": "读三份记录",
+        "note": "草案、变更和建议"
+      },
+      {
         "href": "topics/google-ai-ecosystem.html#ch2-2",
-        "label": "准备资料",
-        "note": "标明版本和来源"
+        "label": "整理来源",
+        "note": "保留日期和状态"
       },
       {
         "href": "topics/google-ai-ecosystem.html#ch2-1",
-        "label": "回到原文",
-        "note": "在笔记本里核对依据"
+        "label": "核对引用",
+        "note": "追溯改期证据"
       },
       {
-        "href": "topics/workshop.html#decision",
-        "label": "比较三个方案",
-        "note": "先筛硬条件，再看成本"
-      },
-      {
-        "href": "topics/workshop.html#study",
-        "label": "闭卷自测",
-        "note": "换一组数字，看能否解释"
+        "href": "topics/google-ai-ecosystem.html#ch5-1",
+        "label": "试用看板",
+        "note": "补一份决议，只更新一项"
       }
     ]
   },
   {
     "id": "code",
     "title": "做一个网页",
-    "desc": "从阅读清单到可复现的缺陷，走完开发与验收。",
+    "desc": "做一个刷新后还能用、同名书也不会删错的阅读清单。",
     "steps": [
       {
         "href": "topics/codex-guide.html#setup",
-        "label": "准备工作区",
-        "note": "确认安装、账号与目录"
+        "label": "准备目录",
+        "note": "确认工作位置"
       },
       {
         "href": "topics/codex-guide.html#first-task",
-        "label": "做阅读清单",
-        "note": "添加、删除、刷新"
+        "label": "做出第一版",
+        "note": "打开和保存书目"
       },
       {
         "href": "topics/codex-guide.html#feature-workflow",
-        "label": "增加筛选",
-        "note": "保留原有记录"
+        "label": "添加筛选",
+        "note": "只看没读过的书"
       },
       {
         "href": "topics/codex-guide.html#bug-workflow",
-        "label": "定位并修复",
-        "note": "用原始输入复测"
+        "label": "复现误删",
+        "note": "按记录 ID 找原因"
       },
       {
-        "href": "topics/ai-browser-computer-use.html#overview",
-        "label": "练习浏览器验收",
-        "note": "再用本站练一次真实交互"
+        "href": "topics/codex-guide.html#tool-stack",
+        "label": "浏览器验收",
+        "note": "删除、刷新、窄屏复测"
       }
     ]
   },
   {
     "id": "design",
     "title": "设计与创作",
-    "desc": "把设计要求交给 AI，再检查视觉与使用状态。",
+    "desc": "把旅行杯商品页从视觉稿做到可以反复验收的交互。",
     "steps": [
       {
         "href": "topics/ai-ui-design-collab.html#cases",
-        "label": "定义页面状态",
-        "note": "找出缺失的交互"
+        "label": "试用商品页",
+        "note": "模拟一次加购"
       },
       {
-        "href": "topics/gpt-image-guide.html#prompt-framework",
-        "label": "写图像需求",
-        "note": "说明构图、文字与约束"
+        "href": "topics/gpt-image-guide.html#scenarios",
+        "label": "准备商品图",
+        "note": "分离图片与文字"
       },
       {
         "href": "topics/pencil-docs-zh.html#components",
-        "label": "复用组件",
-        "note": "看懂实例与源组件"
+        "label": "复用按钮",
+        "note": "区分实例和组件"
       },
       {
-        "href": "topics/codex-guide.html#design-workflow",
-        "label": "从 Figma 落地",
-        "note": "按节点实现界面"
+        "href": "topics/ai-ui-design-collab.html#ios-web",
+        "label": "查看网页实现",
+        "note": "对照状态和事件"
       },
       {
         "href": "topics/ai-ui-design-collab.html#verify",
-        "label": "验证视觉效果",
-        "note": "比较目标尺寸与不同状态"
+        "label": "检查交互",
+        "note": "连点、重试和缺货"
       }
     ]
   },
   {
     "id": "fix",
     "title": "排错与恢复",
-    "desc": "从错误现象查到配置来源，再复测原来的任务。",
+    "desc": "在原来报错的地方找到第一处差异，再做可撤销的修复。",
     "steps": [
       {
         "href": "topics/env-auth-clinic.html#overview",
-        "label": "按症状选入口",
-        "note": "区分安装、登录与连接"
+        "label": "定位症状",
+        "note": "保留第一条错误"
       },
       {
         "href": "topics/env-auth-clinic.html#diagnose",
-        "label": "查环境与路径",
-        "note": "找到实际生效的客户端"
+        "label": "核对环境",
+        "note": "查路径和实际版本"
       },
       {
         "href": "topics/env-auth-clinic.html#cases",
-        "label": "读一份排查记录",
-        "note": "比较原因与表象"
+        "label": "排除误判",
+        "note": "找一个相反的证据"
       },
       {
         "href": "topics/env-auth-clinic.html#reset",
-        "label": "恢复与复测",
-        "note": "只改已确认的原因"
+        "label": "恢复并验证",
+        "note": "只还原最后一次改动"
       }
     ]
   },
   {
     "id": "ship",
-    "title": "从项目到上线",
-    "desc": "接手现有项目，练习改动、检查和上线后跟进。",
+    "title": "发布与回退",
+    "desc": "在本地发布一张活动公告，亲自验证版本切换和回退。",
     "steps": [
       {
-        "href": "topics/claude-code-guide.html#existing-code-lab",
-        "label": "修改旧项目",
-        "note": "下载练习，验证新旧行为"
+        "href": "topics/ops-basics.html#intro",
+        "label": "改一份公告",
+        "note": "v1 改为 v2，时间改为 15:30"
       },
       {
         "href": "topics/ai-browser-computer-use.html#production-sops",
-        "label": "编写回归检查",
-        "note": "重跑一个操作流程"
+        "label": "验收网页",
+        "note": "版本、时间、入场指引"
       },
       {
         "href": "topics/ops-basics.html#stage4",
-        "label": "了解部署",
-        "note": "核对环境与恢复方式"
+        "label": "模拟发布",
+        "note": "替换预览后恢复旧版"
       },
       {
-        "href": "topics/codex-guide.html#dots",
-        "label": "安排后续跟进",
-        "note": "限定周期、来源和停止条件"
+        "href": "topics/ops-basics.html#stage5",
+        "label": "定位版本差异",
+        "note": "区分工作稿与预览"
+      }
+    ]
+  },
+  {
+    "id": "practice",
+    "title": "一线实践",
+    "desc": "用购物车的失败重试，练习从提需求到判断 AI 是否做对。",
+    "steps": [
+      {
+        "href": "topics/field-guide.html#roles",
+        "label": "确定分工",
+        "note": "保留业务决策"
+      },
+      {
+        "href": "topics/field-guide.html#spec",
+        "label": "限定改动",
+        "note": "写下三类边界"
+      },
+      {
+        "href": "topics/field-guide.html#reproduce",
+        "label": "复现失败",
+        "note": "对照错误副本"
+      },
+      {
+        "href": "topics/field-guide.html#grade",
+        "label": "练习评分",
+        "note": "找出 3 个误判"
+      },
+      {
+        "href": "topics/field-guide.html#handoff",
+        "label": "交接任务",
+        "note": "留下可复测的起点"
+      },
+      {
+        "href": "topics/field-guide.html#reuse",
+        "label": "推广方法",
+        "note": "换到阅读清单"
       }
     ]
   }
 ];
 
 const TOPICS = [
+  /* field-guide:start */
+  {
+    "href": "topics/field-guide.html",
+    "title": "一线实践手册",
+    "desc": "用同一个模拟购物车练习划定范围、复现失败、比较模型和交接工作。每一步都能动手验收。",
+    "tag": "AI 入门与方法",
+    "keywords": "Addy Osmani Simon Willison Hamel Husain Antaripa Saha Meituan Ethan Mollick TDD",
+    "sections": [
+      {
+        "id": "roles",
+        "label": "先分工，再下指令"
+      },
+      {
+        "id": "spec",
+        "label": "把一句话改成可验收的需求",
+        "quick": true
+      },
+      {
+        "id": "reproduce",
+        "label": "亲手复现，再保存一条失败用例"
+      },
+      {
+        "id": "grade",
+        "label": "会打分，才能比较模型",
+        "quick": true
+      },
+      {
+        "id": "handoff",
+        "label": "把中断的位置交给下一个会话",
+        "quick": true
+      },
+      {
+        "id": "reuse",
+        "label": "从一个样板推广到多个项目"
+      }
+    ]
+  },
+  /* field-guide:end */
   /* workshop:start */
   {
     "href": "topics/workshop.html",
@@ -548,7 +633,7 @@ const TOPICS = [
     title: "Claude Code 使用指南",
     desc: "安装、换号、写项目规则，跟着示例修改旧项目并验证结果。",
     keywords: "Claude Code 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
-    meta: ["2026-12-15", "34 个学习单元", "官方 × 社区 × 实操"],
+    meta: ["2026-12-21", "34 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
     "id": "learning-paths",
@@ -578,7 +663,7 @@ const TOPICS = [
   },
   {
     "id": "community-practice",
-    "label": "社区实践：减少重复说明和返工"
+    "label": "一线实践：审计划、找反例，把返工挡在动手前"
   },
   {
     "id": "context",
@@ -687,11 +772,11 @@ const TOPICS = [
   },
   {
     "id": "claude-recovery",
-    "label": "Plan、继续会话与回退：别把聊天恢复当作文件恢复"
+    "label": "继续会话、撤销文件与检查点回退"
   },
   {
     "id": "commands",
-    "label": "命令速查：每行一条，按输入位置查找",
+    "label": "命令速查：终端、会话与语音听写",
     "group": "08 速查与更新"
   },
   {
@@ -779,7 +864,7 @@ const TOPICS = [
   },
   {
     "id": "production-sops",
-    "label": "完整练习：自动检查搜索与返回",
+    "label": "发布验收：检查版本、交互与搜索",
     "group": "完整练习与排错",
     "quick": true,
     "quickLabel": "完整脚本"
@@ -797,9 +882,9 @@ const TOPICS = [
   {
     href: "topics/codex-guide.html", icon: "🟢", tag: "编程工具与模型", color: "#0d9373",
     title: "Codex 使用指南",
-    desc: "从首次编程到长期跟进，学会配置、切换模型和使用 Your dot。",
+    desc: "从第一个网页到交付，掌握 Skydive、Your dot、切换模型与配置排错。",
     keywords: "Codex 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
-    meta: ["2026-12-15", "30 个学习单元", "官方 × 社区 × 实操"],
+    meta: ["2026-12-21", "31 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
     "id": "learning-paths",
@@ -819,13 +904,19 @@ const TOPICS = [
     "label": "第一份作品：做出阅读清单，刷新后还能用"
   },
   {
+    "id": "skydive",
+    "label": "Skydive 语音操控电脑与 Codex 实时对话",
+    "group": "02 把工具用好",
+    "quick": true,
+    "quickLabel": "Skydive 语音"
+  },
+  {
     "id": "official-practice",
-    "label": "官方方法实操：把一句需求变成可验收的任务",
-    "group": "02 把工具用好"
+    "label": "官方方法实操：把一句需求变成可验收的任务"
   },
   {
     "id": "community-practice",
-    "label": "社区实践：减少重复说明和返工"
+    "label": "开发者实战：写清边界、复现误删、自动验收"
   },
   {
     "id": "context",
@@ -894,12 +985,12 @@ const TOPICS = [
   },
   {
     "id": "design-workflow",
-    "label": "实战三：Figma → 代码 → 浏览器验收",
+    "label": "Figma 到代码：先核对节点，再做浏览器验收",
     "group": "06 工具组合实践"
   },
   {
     "id": "pencil-workflow",
-    "label": "实战四：pen.dev / Pencil，与代码共同迭代设计"
+    "label": "Pencil 与 pen.dev：让画布和项目组件一致"
   },
   {
     "id": "tool-stack",
@@ -1324,7 +1415,7 @@ const TOPICS = [
   {
     "id": "case-studies",
     "label": "实战：页面保存与数据库更新",
-    "group": "两份可运行项目",
+    "group": "四个动手练习",
     "quick": true,
     "quickLabel": "动手做项目"
   },

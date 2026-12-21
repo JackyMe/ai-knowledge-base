@@ -17,14 +17,19 @@ jobs:
         run: |
           python3 scripts/build-learning-guides.py
           python3 scripts/build-workshop.py
+          python3 scripts/build-field-guide.py
+          python3 scripts/build-reference.py
           python3 scripts/build-search-index.py
           python3 scripts/build-sitemap.py
+          python3 scripts/build-discovery.py
           git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard -- assets/ topics/ read/ index*.html sitemap.xml)"
       - name: 检查章节、站内链接和配置样例
         run: |
           python3 scripts/check_content_structure.py
           python3 scripts/check_static_links.py
           python3 scripts/check_translation_parity.py
+          python3 scripts/check_discovery.py
           node scripts/check_language_routes.cjs
           python3 scripts/check-learning-content.py
           python3 scripts/check_codex_reference.py

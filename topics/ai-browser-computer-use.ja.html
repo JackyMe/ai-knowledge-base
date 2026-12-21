@@ -1,16 +1,149 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="AI によるコンピュータとブラウザ操作を、DOM、視覚、認証、コンテキスト、検証、安全性の観点から学ぶ実践ガイド。">
-<meta property="og:type" content="article"><meta property="og:title" content="AI コンピュータ・ブラウザ操作ガイド"><meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html">
-<title>AI コンピュータ・ブラウザ操作ガイド · Codex × Claude</title>
-<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/reading.css"><script src="../assets/js/i18n.js"></script>
-<style>.wrap{max-width:980px;margin:auto;padding:0 36px 90px}.hero{padding:42px 0 28px;border-bottom:1px solid var(--border)}.hero h1{font-size:36px;line-height:1.35}.hero .lead{max-width:760px;color:var(--text-2)}section{margin-top:44px}h2{font-size:25px;border-bottom:1px solid var(--border);padding-bottom:12px}h3{font-size:18px;margin-top:26px}.src{font-size:13px;color:var(--text-3)}.note{padding:14px 18px;background:var(--note-bg);border-left:3px solid var(--accent);border-radius:8px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid var(--border);padding:9px;text-align:left;vertical-align:top}th{background:var(--bg-side)}@media(max-width:640px){.wrap{padding:0 20px 60px}.hero h1{font-size:28px}}
-</style></head><body>
-<header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="logo"><span class="mark">🌐</span>AI ブラウザ操作ガイド</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn active">JA</button><button type="button" data-lang="ko" class="lang-btn">KO</button></div><a href="../index.ja.html">◂ トピックセンター</a></div></header>
-<aside class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" placeholder="章を検索" aria-label="章を検索"></div><div class="nav-group"><a href="#overview">01 全体像</a><a href="#architecture-duel">02 DOM と視覚</a><a href="#best-companions">03 ツールチェーン</a><a href="#stagehand-deep">04 Stagehand</a><a href="#browser-use-deep">05 browser-use</a><a href="#agentql-crawl4ai">06 AgentQL / Crawl4AI</a><a href="#codex-tutorial">07 Codex</a><a href="#claude-mcp-tutorial">08 Claude Code</a><a href="#tips-and-hacks">09 工程のコツ</a><a href="#auth-persistence">10 認証状態</a><a href="#context-distillation">11 DOM の要約</a><a href="#anti-bot-shadowdom">12 Shadow DOM</a><a href="#execution-modes">13 実行形態</a><a href="#use-case-matrix">14 用途別マトリクス</a><a href="#strategic-playbooks">15 高度な方法</a><a href="#production-sops">16 実践コード</a><a href="#safety-sandboxing">17 サンドボックス</a><a href="#faq-resources">18 FAQ と資料</a></div></aside>
-<main class="main"><div class="wrap"><div class="hero"><div class="badge">2026-09-11 · 日本語版</div><h1>AI コンピュータ・ブラウザ操作ガイド</h1><p class="lead">DOM/プロトコル操作と視覚操作を使い分け、認証、コンテキスト、検証、権限を含む再現可能な自動化を設計します。</p></div>
-<section id="overview"><h2>01 全体像：AI ブラウザ操作の範囲</h2><p>AI に画面を見せてクリックさせるだけでは、信頼できる工程になりません。ページ状態、入力、出力、失敗時の証拠を記録し、許可された環境で人が確認できる閉ループを作ります。</p><h3>最初に決めること</h3><ul><li>公開ページか、テスト用の認証済みシステムか。</li><li>読み取りだけか、書き込みや送信を含むか。</li><li>成功条件、停止条件、ロールバック方法は何か。</li></ul></section>
-<section id="architecture-duel"><h2>02 DOM/プロトコル流と視覚流</h2><table><tr><th>方式</th><th>強み</th><th>注意点</th></tr><tr><td>DOM / Playwright / CDP</td><td>セレクター、ネットワーク、アサーションをコードで再現しやすい</td><td>動的 DOM、Shadow DOM、権限の扱いを確認する</td></tr><tr><td>視覚操作</td><td>DOM が使えないデスクトップや複雑な画面にも対応できる</td><td>座標、解像度、フォーカス、誤クリックを検証する</td></tr></table><p class="note">混合方式では、モデルに候補操作を出させ、実行側でスキーマ、対象、権限、状態を検査します。</p></section>
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>AI によるブラウザーとデスクトップの操作 · AI ナレッジベース</title>
+<meta name="description" content="検索、画面の移動、ボタン操作を通じてブラウザーの問題を再現し、同じ結果を繰り返し確認できるテストにまとめます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI によるブラウザーとデスクトップの操作 · AI ナレッジベース">
+<meta property="og:description" content="検索、画面の移動、ボタン操作を通じてブラウザーの問題を再現し、同じ結果を繰り返し確認できるテストにまとめます。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html","name":"AI によるブラウザーとデスクトップの操作 · AI ナレッジベース","description":"検索、画面の移動、ボタン操作を通じてブラウザーの問題を再現し、同じ結果を繰り返し確認できるテストにまとめます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"AI でブラウザとデスクトップを検証する","item":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html"}]},"mainEntity":{"@type":"Article","headline":"AI でブラウザとデスクトップを検証する","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html"},"hasPart":[{"@type":"WebPageElement","name":"Skydive で練習用ページを操作する","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#overview"},{"@type":"WebPageElement","name":"02 DOM/プロトコル流と視覚流","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#architecture-duel"},{"@type":"WebPageElement","name":"03 ツールチェーンの選び方","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#best-companions"},{"@type":"WebPageElement","name":"04 Stagehand：決定的コードとモデル補助","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#stagehand-deep"},{"@type":"WebPageElement","name":"05 browser-use：自律エージェント","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#browser-use-deep"},{"@type":"WebPageElement","name":"06 AgentQL と Crawl4AI","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#agentql-crawl4ai"},{"@type":"WebPageElement","name":"07 Codex：ブラウザ検証をタスクにする","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#codex-tutorial"},{"@type":"WebPageElement","name":"08 Claude Code と Playwright MCP","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#claude-mcp-tutorial"},{"@type":"WebPageElement","name":"09 高頻度の工程パターン","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#tips-and-hacks"},{"@type":"WebPageElement","name":"10 Cookie / 2FA 状態の扱い","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#auth-persistence"},{"@type":"WebPageElement","name":"11 DOM 要約とコンテキスト管理","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#context-distillation"},{"@type":"WebPageElement","name":"12 Shadow DOM とサイト保護","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#anti-bot-shadowdom"},{"@type":"WebPageElement","name":"13 四つの実行形態","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#execution-modes"},{"@type":"WebPageElement","name":"14 用途別マトリクス","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#use-case-matrix"},{"@type":"WebPageElement","name":"15 高度なプレイブック","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#strategic-playbooks"},{"@type":"WebPageElement","name":"ブラウザで公開前に検証する","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#production-sops","citation":["https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/"]},{"@type":"WebPageElement","name":"17 Docker / Xvfb サンドボックス","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#safety-sandboxing"},{"@type":"WebPageElement","name":"18 FAQ と資料","url":"https://jackyme.github.io/ai-knowledge-base/topics/ai-browser-computer-use.ja.html#faq-resources","citation":["https://playwright.dev/docs/intro","https://docs.anthropic.com/en/docs/build-with-claude/computer-use","https://learn.chatgpt.com/docs/cli"]}]}}</script>
+<script src="../assets/js/i18n.js"></script>
+<style>
+:root{
+  --accent:#2563eb; --accent-2:#06b6d4; --accent-soft:#eff6ff;
+  --ink:#0b132b; --bg:#ffffff; --bg-side:#f8fafc; --bg-code:#0f172a;
+  --text:#1e293b; --text-2:#475569; --text-3:#94a3b8;
+  --border:#e2e8f0; --border-2:#cbd5e1;
+  --tip-bg:#f0fdf4; --warn-bg:#fffbeb; --note-bg:#f0f9ff;
+  --radius:12px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.78;font-size:15.5px}
+::selection{background:var(--accent);color:#fff}
+
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;z-index:100;display:flex;align-items:center;gap:14px;
+  padding:0 24px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16.5px}
+.logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+.logo .sub{font-size:12px;font-weight:500;color:var(--text-3);padding:2px 8px;border:1px solid var(--border-2);border-radius:99px}
+.topbar .right{margin-left:auto;font-size:13px;color:var(--text-3);display:flex;gap:14px;align-items:center}
+.topbar .right a{color:var(--accent);text-decoration:none;font-weight:500}
+.menu-btn{display:none;border:1px solid var(--border-2);background:#fff;border-radius:8px;width:36px;height:36px;
+  font-size:16px;cursor:pointer;color:var(--text-2)}
+
+.sidebar{position:fixed;top:60px;left:0;bottom:0;width:280px;overflow-y:auto;background:var(--bg-side);
+  border-right:1px solid var(--border);padding:22px 14px 60px;z-index:90}
+.top-btn{position:fixed;bottom:20px;right:20px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);width:40px;height:40px;cursor:pointer;visibility:hidden}.top-btn.show{visibility:visible}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:99px}
+.nav-group{margin-bottom:18px}
+.nav-group>.gt{font-size:11.5px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.12em;padding:6px 12px}
+.nav-group a{display:flex;align-items:center;gap:8px;padding:6.5px 12px;border-radius:8px;color:var(--text-2);
+  text-decoration:none;font-size:13.6px;transition:.15s}
+.nav-group a .no{font-family:var(--mono);font-size:11px;color:var(--text-3);min-width:20px}
+.nav-group a:hover{background:#f1f5f9;color:var(--text)}
+.nav-group a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav-group a.active .no{color:var(--accent)}
+
+.main{margin-left:280px;padding:60px 0 0}
+.wrap{max-width:940px;margin:0 auto;padding:0 44px 120px}
+
+.hero{margin:40px 0 0;border-radius:20px;background:
+  radial-gradient(1000px 400px at 80% -20%,rgba(37,99,235,.25),transparent 60%),
+  radial-gradient(800px 400px at 10% 120%,rgba(6,182,212,.25),transparent 60%),
+  #0b132b;color:#fff;padding:46px 44px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.hero .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);font-size:12px;color:var(--accent-2);
+  font-family:var(--mono);font-weight:600;margin-bottom:18px}
+.hero h1{font-size:32px;line-height:1.25;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.hero h1 .grad{background:linear-gradient(135deg,#60a5fa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:15px;line-height:1.75;color:#94a3b8;max-width:780px;margin-bottom:24px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:#cbd5e1}
+.hero .meta span{background:rgba(255,255,255,.08);padding:3px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.1)}
+
+section{margin-top:24px;scroll-margin-top:80px}
+h2{font-size:23px;font-weight:750;letter-spacing:-.015em;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+h3{font-size:17.5px;font-weight:700;margin:32px 0 12px;color:var(--text)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px}
+p{margin-bottom:14px}
+ul,ol{margin:0 0 16px 22px}
+li{margin-bottom:7px}
+
+.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--border);border-radius:var(--radius)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}
+.tbl th{background:var(--bg-side);padding:10px 14px;font-weight:700;color:var(--text);border-bottom:1px solid var(--border)}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text-2)}
+.tbl tr:last-child td{border-bottom:none}
+
+.callout{border-radius:var(--radius);padding:16px 20px;margin:20px 0;border-left:4px solid;font-size:14.5px;line-height:1.7}
+.callout.tip{background:var(--tip-bg);border-color:#10b981}
+.callout.warn{background:var(--warn-bg);border-color:#f59e0b}
+.callout.note{background:var(--note-bg);border-color:#0284c7}
+.callout .t{display:block;font-weight:700;margin-bottom:4px}
+
+.code-block{background:var(--bg-code);border-radius:var(--radius);margin:18px 0;overflow:hidden;border:1px solid #1e293b}
+.code-header{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:8px 16px;color:#94a3b8;font-size:12px;font-family:var(--mono)}
+.copy-btn{border:none;background:rgba(255,255,255,.1);color:#cbd5e1;padding:3px 8px;border-radius:4px;cursor:pointer;font-size:11px;transition:.15s}
+.copy-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+pre{background:var(--bg-code);border-radius:10px;position:relative;padding:24px 16px;overflow-x:auto;font-family:var(--mono);font-size:13.2px;line-height:1.65;color:#e2e8f0;margin:16px 0}
+code{font-family:var(--mono);font-size:.92em;background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:4px}
+pre code{background:none;color:inherit;padding:0}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:20px 0}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card-title{font-weight:750;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card-desc{font-size:13.5px;color:var(--text-2);line-height:1.65}
+
+.divider{height:1px;background:var(--border);margin:48px 0}
+.tag-badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;font-family:var(--mono);display:inline-block;margin-right:6px}
+.tag-badge.tag-tip{background:#dcfce7;color:#15803d}
+.tag-badge.tag-warn{background:#fef3c7;color:#b45309}
+.tag-badge.tag-official{background:#e0f2fe;color:#0369a1}
+
+@media(max-width:960px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-btn{display:flex;align-items:center;justify-content:center}
+  .wrap{padding:0 20px 80px}
+  .hero{padding:30px 24px}
+  .duo,.trio{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+</head><body>
+<header class="topbar"><button type="button" class="menu-btn" id="menuBtn">☰</button><div class="logo"><span class="mark" aria-hidden="true">AI</span>ブラウザの検証</div><div class="right"><div class="lang-switcher" role="group" aria-label="Language Switcher"><button type="button" data-lang="zh" class="lang-btn">中</button><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="ja" class="lang-btn active">JA</button><button type="button" data-lang="ko" class="lang-btn">KO</button></div><a href="../index.ja.html">◂ トピックセンター</a></div></header>
+<aside class="sidebar" id="sidebar"><div class="side-filter"><input id="sideFilter" aria-label="章を検索" placeholder="章を検索"></div><div class="nav-group"><a href="#overview"><span class="no">01</span>Skydive で練習用ページを操作する</a><a href="#architecture-duel"><span class="no">02</span>DOM と視覚</a><a href="#best-companions"><span class="no">03</span>ツールチェーン</a><a href="#stagehand-deep"><span class="no">04</span>Stagehand</a><a href="#browser-use-deep"><span class="no">05</span>browser-use</a><a href="#agentql-crawl4ai"><span class="no">06</span>AgentQL / Crawl4AI</a><a href="#codex-tutorial"><span class="no">07</span>Codex</a><a href="#claude-mcp-tutorial"><span class="no">08</span>Claude Code</a><a href="#tips-and-hacks"><span class="no">09</span>工程のコツ</a><a href="#auth-persistence"><span class="no">10</span>認証状態</a><a href="#context-distillation"><span class="no">11</span>DOM の要約</a><a href="#anti-bot-shadowdom"><span class="no">12</span>Shadow DOM</a><a href="#execution-modes"><span class="no">13</span>実行形態</a><a href="#use-case-matrix"><span class="no">14</span>用途別マトリクス</a><a href="#strategic-playbooks"><span class="no">15</span>高度な方法</a><a href="#production-sops"><span class="no">16</span>ブラウザで公開前に検証する</a><a href="#safety-sandboxing"><span class="no">17</span>サンドボックス</a><a href="#faq-resources"><span class="no">18</span>FAQ と資料</a></div></aside>
+<main class="main"><div class="wrap">
+<div class="hero"><h1>AI でブラウザとデスクトップを検証する</h1><p class="lead">目で確認できる結果を一つ決め、別の画面幅や古い版でも同じ手順を試しましょう。</p><p><a href="#production-sops">告知を検証</a> · <a href="codex-guide.ja.html#skydive">Skydive を使う</a> · <a href="#overview--search">検索を確認</a></p></div>
+<section id="overview"><h2>Skydive で練習用ページを操作する</h2>
+<p>見本の入場案内は中国語です。手動で開いても確認できます。</p><p><a href="../assets/downloads/release-lab-v2.html" target="_blank" rel="noopener">v2 と比較</a></p><p>対応する ChatGPT デスクトップアプリで、自分のプロフィール横にある Skydive を開きます。無関係な画面は先に閉じます。音声セッションは画面を見ながら発話中にも動作できます。架空の見本だけで試してください。</p><pre><code class="language-text">このページ内だけで、入場案内を一度開いてください。入口と階を答えたら止めてください。ほかのアプリを開いたり、ファイルを変更したりしないでください。</code></pre><p>正解は東門と 2 階です。停止するには Stop を選択するか、1 秒以内に Esc を 2 回押します。Windows では Skydive の入力欄の外で押します。</p><p><a href="codex-guide.ja.html#skydive">利用条件、操作、代替手段を確認</a> · <a href="https://learn.chatgpt.com/docs/features/skydive" target="_blank" rel="noopener">Skydive 公式ガイド</a></p>
+<h3 id="overview--search">検索を手動で確認する</h3><p><a href="../index.ja.html">日本語のトップページ</a></p><p>日本語のトップページで Docker を検索します。最初の章を開き、再読み込みしてから戻ると、検索語が残っているはずです。検索語を消して、一覧に戻ることを確かめます。</p>
+<p>AI に画面を見せてクリックさせるだけでは、信頼できる工程になりません。ページ状態、入力、出力、失敗時の証拠を記録し、許可された環境で人が確認できる閉ループを作ります。</p><h3>最初に決めること</h3><ul><li>公開ページか、テスト用の認証済みシステムか。</li><li>読み取りだけか、書き込みや送信を含むか。</li><li>成功条件、停止条件、ロールバック方法は何か。</li></ul>
+</section>
+<section id="architecture-duel"><h2>02 DOM/プロトコル流と視覚流</h2><table class="tbl"><tr><th>方式</th><th>強み</th><th>注意点</th></tr><tr><td>DOM / Playwright / CDP</td><td>セレクター、ネットワーク、アサーションをコードで再現しやすい</td><td>動的 DOM、Shadow DOM、権限の扱いを確認する</td></tr><tr><td>視覚操作</td><td>DOM が使えないデスクトップや複雑な画面にも対応できる</td><td>座標、解像度、フォーカス、誤クリックを検証する</td></tr></table><p class="note">混合方式では、モデルに候補操作を出させ、実行側でスキーマ、対象、権限、状態を検査します。</p></section>
 <section id="best-companions"><h2>03 ツールチェーンの選び方</h2><p>Playwright は決定的なブラウザ制御、Stagehand はモデル補助、browser-use は自律タスク、AgentQL は意味検索、Crawl4AI は取得と整形、MCP はツール接続を担います。名前の多さではなく、必要な層だけを選びます。</p><h3>評価軸</h3><p>再現性、失敗時の証拠、認証方式、レート制限、コスト、ライセンス、保守状況を同じタスクで比較します。</p></section>
 <section id="stagehand-deep"><h2>04 Stagehand：決定的コードとモデル補助</h2><p>自然言語の操作は候補生成に使い、重要なクリック後には URL、見出し、要素状態などのアサーションを置きます。タイムアウトとリトライには上限を設け、失敗時のスクリーンショットと DOM 要約を保存します。</p><pre><code>const result = await page.locator('[data-testid="checkout"]').click();
 await expect(page).toHaveURL(/confirmation/);</code></pre></section>
@@ -23,9 +156,12 @@ await expect(page).toHaveURL(/confirmation/);</code></pre></section>
 <section id="context-distillation"><h2>11 DOM 要約とコンテキスト管理</h2><p>ページ全体の HTML を渡さず、対象要素、可視テキスト、アクセシビリティ情報、必要な属性だけを抽出します。圧縮前後で重要なリンク、ラベル、状態が残っているかをサンプルで比較します。</p></section>
 <section id="anti-bot-shadowdom"><h2>12 Shadow DOM とサイト保護</h2><p>Shadow DOM の境界や Cloudflare などの保護は、正規の API、テスト環境、サイト規約の範囲で扱います。保護を回避する手順を自動化の前提にせず、必要ならサイト所有者に許可と専用環境を依頼します。</p></section>
 <section id="execution-modes"><h2>13 四つの実行形態</h2><p>対話式、スクリプト式、CI 式、遠隔ワーカー式を、観測性、承認、費用、復旧性で比較します。最初は対話式で再現し、安定してから自動化します。</p></section>
-<section id="use-case-matrix"><h2>14 用途別マトリクス</h2><table><tr><th>用途</th><th>推奨開始点</th><th>必須の証拠</th></tr><tr><td>E2E 検証</td><td>Playwright と固定テストアカウント</td><td>アサーション、ログ、スクリーンショット</td></tr><tr><td>資料取得</td><td>API または Crawl4AI</td><td>URL、日時、利用規約、重複除去結果</td></tr><tr><td>業務入力</td><td>承認付きの段階実行</td><td>入力プレビューと人の確認</td></tr></table></section>
+<section id="use-case-matrix"><h2>14 用途別マトリクス</h2><table class="tbl"><tr><th>用途</th><th>推奨開始点</th><th>必須の証拠</th></tr><tr><td>E2E 検証</td><td>Playwright と固定テストアカウント</td><td>アサーション、ログ、スクリーンショット</td></tr><tr><td>資料取得</td><td>API または Crawl4AI</td><td>URL、日時、利用規約、重複除去結果</td></tr><tr><td>業務入力</td><td>承認付きの段階実行</td><td>入力プレビューと人の確認</td></tr></table></section>
 <section id="strategic-playbooks"><h2>15 高度なプレイブック</h2><p>モデルに計画を作らせ、決定的なコードで実行し、別の検証で結果を確認します。自律性を上げるほど、許可リスト、停止条件、監査ログ、手動引き継ぎを先に設計します。</p></section>
-<section id="production-sops"><h2>16 実践コードベースの構成</h2><p>本番用リポジトリには、環境変数の例、テスト用 Profile の作成手順、ページオブジェクト、リトライ方針、スクリーンショット保管、CI の成果物、失敗時の連絡先を含めます。秘密情報はコミットしません。</p></section>
+<section id="production-sops"><h2>ブラウザで公開前に検証する</h2>
+<p>編集した <code>docs/index.html</code> か、v2 の見本を開きます。古い版はテストが正しく失敗するかの確認に使います。ログインもサーバーも不要です。</p><p><a href="../assets/downloads/release-lab.zip" download>練習用 ZIP をダウンロード</a> · <a href="../assets/downloads/release-lab-v1.html" target="_blank" rel="noopener">v1 を開く</a> · <a href="../assets/downloads/release-lab-v2.html" target="_blank" rel="noopener">v2 と比較</a></p><ol><li>見出しが <b>v2</b>、日付が 12 月 20 日、時刻が <b>15:30</b> で、会場は「<span lang="zh">社区二楼阅览室</span>」（2 階の閲覧室）のままか確認します。</li><li>「<span lang="zh">查看入场指引</span>」（入場案内）をクリックして開閉します。次に Tab と Enter でも試し、「<span lang="zh">东门</span>」（東門）と「<span lang="zh">电梯</span>」（エレベーター）を探します。</li><li>狭い画面で時刻と案内が最後まで読めるか確認します。再読み込み後も 2 か所の変更が反映されているか確認します。</li></ol><p>v1 に同じ検査を行うと、版と時刻の項目が不合格になります。両方が合格するなら、ページを開くところまでしかテストできていません。</p><p class="lesson-next"><a href="ops-basics.ja.html#stage4">公開と復元を試す →</a></p><p class="src"><a href="https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/" target="_blank" rel="noopener">Simon Willison · Agentic manual testing</a></p><h3>次に確認すること</h3>
+<p>本番用リポジトリには、環境変数の例、テスト用 Profile の作成手順、ページオブジェクト、リトライ方針、スクリーンショット保管、CI の成果物、失敗時の連絡先を含めます。秘密情報はコミットしません。</p>
+</section>
 <section id="safety-sandboxing"><h2>17 Docker / Xvfb サンドボックス</h2><p>ブラウザを隔離コンテナで動かす場合も、ネットワークを必要なドメインに限定し、root を避け、秘密情報を注入せず、最大ステップと CPU/メモリ上限を設定します。<code>--no-sandbox</code> の追加は安全策ではなく、環境要件を確認した上で判断します。</p></section>
-<section id="faq-resources"><h2>18 FAQ と資料</h2><h3>失敗したら何を残すか</h3><p>モデル ID、ツール版本、URL、操作、状態、エラー、スクリーンショット、入力の脱敏版を残します。原因を推測する前に最小ケースで再現します。</p><h3>出荷前チェック</h3><ul><li>送信・削除・支払いに承認ゲートがある。</li><li>Cookie、トークン、個人情報を成果物から除去する。</li><li>タイムアウト、ステップ数、リソース、ネットワーク範囲に上限を設ける。</li><li>CI から成功・失敗の成果物を取得できる。</li></ul><p class="src"><a href="https://playwright.dev/docs" target="_blank">Playwright 公式</a> · <a href="https://docs.anthropic.com/en/docs/build-with-claude/computer-use" target="_blank">Anthropic Computer Use</a> · <a href="https://developers.openai.com/codex" target="_blank">OpenAI Codex</a> · 2026-09-11</p></section>
-</div></main><script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/theme-toggle.js"></script></body></html>
+<section id="faq-resources"><h2>18 FAQ と資料</h2><h3>失敗したら何を残すか</h3><p>モデル ID、ツールのバージョン、URL、操作、状態、エラー、スクリーンショット、個人情報を除いた入力例を残します。原因を推測する前に最小ケースで再現します。</p><h3>出荷前チェック</h3><ul><li>送信・削除・支払いに承認ゲートがある。</li><li>Cookie、トークン、個人情報を成果物から除去する。</li><li>タイムアウト、ステップ数、リソース、ネットワーク範囲に上限を設ける。</li><li>CI から成功・失敗の成果物を取得できる。</li></ul><p class="src"><a href="https://playwright.dev/docs/intro" target="_blank">Playwright 公式</a> · <a href="https://docs.anthropic.com/en/docs/build-with-claude/computer-use" target="_blank">Anthropic Computer Use</a> · <a href="https://learn.chatgpt.com/docs/cli" target="_blank">OpenAI Codex</a> · 2026-09-11</p></section>
+</div></main><script src="../assets/js/reading.js"></script><script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/theme-toggle.js"></script></body></html>

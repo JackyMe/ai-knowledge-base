@@ -19,6 +19,10 @@ class Outline(HTMLParser):
         self.sections = set()
         self.links = []
         self.in_header = False
+        self.sidebar_targets = []
+        self.sidebar_tag = ''
+        self.tables = []
+        self.table_errors = []
         self.header_errors = []
         self.feed(text)
         if self.in_header:
@@ -26,10 +30,26 @@ class Outline(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        # A visually plausible table can have one row per cell. Such tables
+        # cannot be associated with column labels in the mobile reader.
+        if tag == 'table':
+            self.tables.append({'rows': [], 'spans': False})
+        elif self.tables and tag == 'tr':
+            self.tables[-1]['rows'].append([self.getpos()[0], 0])
+        elif self.tables and tag in ('th', 'td'):
+            table = self.tables[-1]
+            if table['rows']:
+                table['rows'][-1][1] += 1
+            if any(attrs.get(span, '1') != '1' for span in ('colspan','rowspan')):
+                table['spans'] = True
         if tag == 'header':
             self.in_header = True
         elif self.in_header and (tag in {'main', 'section'} or 'sidebar' in attrs.get('class', '').split()):
             self.header_errors.append('reading content nested inside header')
+        if 'sidebar' in attrs.get('class','').split():
+            self.sidebar_tag = tag
+        if tag == 'a' and attrs.get('href','').startswith('#') and self.sidebar_tag:
+            self.sidebar_targets.append(attrs['href'][1:])
         if tag == 'a' and attrs.get('href'):
             self.links.append(attrs['href'])
         value = attrs.get('id')
@@ -41,6 +61,16 @@ class Outline(HTMLParser):
                 self.sections.add(value)
 
     def handle_endtag(self, tag):
+        if tag == self.sidebar_tag:
+            self.sidebar_tag = ''
+        if tag == 'table' and self.tables:
+            table = self.tables.pop()
+            if not table['spans'] and table['rows']:
+                width = table['rows'][0][1]
+                for line, size in table['rows'][1:]:
+                    if size != width:
+                        self.table_errors.append(f'line {line}: table expected {width} cells, found {size}')
+                        break
         if tag == 'header':
             self.in_header = False
 
@@ -86,19 +116,33 @@ for lang in ('zh', 'en', 'ja', 'ko'):
         registered = {s['id'] for s in topic['sections']}
         for section in doc.sections - registered:
             errors.append(f'{href}: unregistered chapter #{section}')
+        if doc.sections:
+            for anchor in doc.sections - set(doc.sidebar_targets):
+                errors.append(f'{href}: #{anchor} missing from reader sidebar')
+            if len(set(doc.sidebar_targets)) != len(doc.sidebar_targets):
+                errors.append(f'{href}: repeated sidebar destinations')
         for duplicate in doc.duplicates:
             errors.append(f'{href}: duplicate ID #{duplicate}')
+    route_map = {r['id']: [step['href'].replace(suffix+'.html','.html') for step in r['steps']] for r in registry['PATHS']}
+    if len(route_map) != len(registry['PATHS']):
+        errors.append(f'{lang}: duplicate path ID')
+    if lang == 'zh':
+        source_paths = route_map
+    elif route_map != source_paths:
+        errors.append(f'{lang}: project steps are out of sync with the Chinese edition')
     for route in registry['PATHS']:
+        if not route['steps'] or len(set(route_map[route['id']])) != len(route['steps']):
+            errors.append(f"{lang}: empty or repeated steps for {route['title']}")
         for step in route['steps']:
             check_link(step['href'], errors, route['title'], lang)
     print(f'{lang}: {len(registry["TOPICS"])} topics, {count} chapter destinations, {len(registry["PATHS"])} learning paths')
 # Check every local fragment in active HTML, including unregistered cross-topic links.
 for file in ROOT.rglob('*.html'):
-    if '_backup' in file.parts or 'node_modules' in file.parts:
+    if '_backup' in file.parts or 'node_modules' in file.parts or any(part.startswith('.') for part in file.relative_to(ROOT).parts):
         continue
     relative = str(file.relative_to(ROOT))
     doc = outline(relative)
-    for issue in set(doc.header_errors):
+    for issue in set(doc.header_errors + doc.table_errors):
         errors.append(f'{relative}: {issue}')
     for href in doc.links:
         url = urlsplit(href)

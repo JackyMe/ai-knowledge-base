@@ -10,7 +10,7 @@
   const attrs = href => external(href) ? ' target="_blank" rel="noopener"' : '';
   const store = {get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,value)}catch{}}};
   const topics = [...TOPICS];
-  const priority = ['workshop','ai-leverage-guide','prompt-context-engineering','claude-code-guide','codex-guide','env-auth-clinic','google-ai-ecosystem'];
+  const priority = ['codex-guide','claude-code-guide','ai-leverage-guide','workshop','field-guide','prompt-context-engineering','env-auth-clinic','google-ai-ecosystem'];
   const rank = t => {const i=priority.findIndex(p=>t.href.split('/').pop().startsWith(p+'.'));return i<0?priority.length:i;};
   topics.sort((a,b)=>rank(a)-rank(b));
   const icon = t => {
@@ -33,7 +33,7 @@
   }
   const grid=$('#grid');
   grid.innerHTML=topics.map(t=>`<article class="topic" data-tag="${esc(t.tag)}">
-    <div class="topic-head"><span class="topic-icon" aria-hidden="true">${icon(t)}</span><span class="topic-tag">${esc(t.tag)}</span><a href="${esc(t.href)}" aria-label="${esc(t.title)}">↗</a></div>
+    <div class="topic-head"><span class="topic-icon" aria-hidden="true">${icon(t)}</span><span class="topic-tag">${esc(t.tag)}</span><span aria-hidden="true" class="topic-arrow">↗</span></div>
     <h3><a href="${esc(t.href)}">${esc(t.title)}</a></h3><p>${esc(t.desc)}</p>${shortcuts(t)}
     <div class="topic-bottom"><details><summary>${t.sections.length} ${L.chapterUnit}</summary><div class="chapter-links">${t.sections.map((s,i)=>`${s.group?`<strong class="chapter-group">${esc(s.group)}</strong>`:''}<a href="${esc(s.href||t.href)}${s.id?"#"+esc(s.id):""}"><span class="chapter-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span>${esc(s.label)}</span></a>`).join('')}</div></details><a href="${esc(t.href)}">${L.read} →</a></div></article>`).join('');
   $('#topicCount').textContent=`${topics.length} ${L.topicUnit} / ${topics.reduce((n,t)=>n+t.sections.length,0)} ${L.chapterUnit}`;
@@ -69,50 +69,96 @@
   const routePlan = document.createElement('div');
   routePlan.className = 'route-plan';
   routePlan.id = 'selectedRoute';
-  routes.append(routeButtons, routePlan);
+  routes.replaceChildren(routeButtons, routePlan);
+  let currentRoute;
   function showRoute(id) {
     const route = PATHS.find(item => item.id === id) || PATHS[0];
+    currentRoute = route;
+    const done = study.done(route);
+    const next = route.steps.find(step=>!done.has(study.stepKey(step)));
     for (const button of routeButtons.children) {
-      button.setAttribute('aria-pressed',String(button.dataset.route === route.id));
+      const on = button.dataset.route === route.id;
+      button.setAttribute('aria-pressed',String(on));
+      const path = PATHS.find(r=>r.id===button.dataset.route);
+      button.classList.toggle('has-progress',study.done(path).size>0);
     }
-    const steps = route.steps.map((step, i) => {
-      const url = new URL(step.href, location.href);
-      url.searchParams.set('route', route.id);
-      return `<li><a href="${esc(url.href)}"><span class="step-number">${i+1}</span>
+    const steps = route.steps.map((step,i) => {
+      const finished = done.has(study.stepKey(step));
+      return `<li class="${finished?'complete':''}"><a href="${esc(study.routeHref(route,step,location.href))}">
+        <span class="step-number" aria-label="${finished?study.copy.doneLabel:i+1}">${finished?'✓':String(i+1).padStart(2,'0')}</span>
         <span><strong>${esc(step.label)}</strong><small>${esc(step.note)}</small></span>
-        <span aria-hidden="true">→</span></a></li>`;
+        <span class="step-arrow" aria-hidden="true">↗</span></a></li>`;
     });
-    routePlan.innerHTML = `<p>${esc(route.desc)}</p><ol>${steps.join('')}</ol>`;
+    const label=done.size?(next?study.copy.resume:study.copy.review):L.begin;
+    const target=next||route.steps[0];
+    routePlan.innerHTML = `<div class="route-intro"><div>
+      <p>${esc(route.desc)}</p><div class="progress-line">
+        <progress aria-label="${study.copy.doneLabel}" max="${steps.length}" value="${done.size}"></progress>
+        <span>${done.size} / ${steps.length} ${study.copy.doneLabel}</span>
+      </div></div><a class="route-start" href="${esc(study.routeHref(route,target,location.href))}">${label} <span aria-hidden="true">→</span></a></div>
+      <ol style="--steps:${steps.length}">${steps.join('')}</ol>`;
   }
   for (const route of PATHS) {
     const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = route.title;
-    button.dataset.route = route.id;
-    button.setAttribute('aria-controls', routePlan.id);
-    button.addEventListener('click', () => {
-      const url = new URL(location.href);
+    button.type='button';
+    button.textContent=route.title;
+    button.dataset.route=route.id;
+    button.setAttribute('aria-controls',routePlan.id);
+    button.addEventListener('click',()=>{
+      const url=new URL(location.href);
       url.searchParams.set('route',route.id);
       history.replaceState(null,'',url);
       showRoute(route.id);
     });
     routeButtons.append(button);
   }
-  showRoute(new URL(location.href).searchParams.get('route'));
+  const shelf=$('#saved');
+  const knownChapters=new Map();
+  for (const topic of topics) {
+    if(topic.href.startsWith('topics/pencil-docs-zh.')) {
+      const href=topic.href+'#home';
+      knownChapters.set(study.stepKey({href}),{topic,chapter:{label:L.read},href});
+    }
+    for (const chapter of topic.sections) {
+      const href=(chapter.href||topic.href)+'#'+chapter.id;
+      knownChapters.set(study.stepKey({href}),{topic,chapter,href});
+    }
+  }
+  function refreshShelf(){
+    const entries=study.saves().map(key=>knownChapters.get(key)).filter(Boolean);
+    shelf.hidden=!entries.length;
+    if(!entries.length){shelf.replaceChildren();return;}
+    const open=shelf.querySelector('details')?.open || location.hash==='#saved';
+    shelf.innerHTML=`<details${open?' open':''}><summary>${study.copy.shelf} · ${entries.length}</summary>
+      <ul>${entries.map(({topic,chapter,href})=>`<li><a href="${esc(href)}"><small>${esc(topic.title)}</small>${esc(chapter.label)}</a>
+      <button type="button" data-remove="${esc(study.stepKey({href}))}" aria-label="${esc(study.copy.remove+' '+chapter.label)}">×</button></li>`).join('')}</ul></details>`;
+  }
+  shelf.addEventListener('click',event=>{
+    const key=event.target.closest('[data-remove]')?.dataset.remove;
+    if(key){study.save(key,false);(shelf.querySelector('summary')||$('#q')).focus({preventScroll:true});}
+  });
+  function refreshStudy(){
+    refreshShelf();
+    if(currentRoute) showRoute(currentRoute.id);
+  }
+  refreshShelf();
+  window.addEventListener('studychange',refreshStudy);
+  window.addEventListener('storage',event=>{if(!event.key||event.key.startsWith('pkb-steps-')||event.key.startsWith('learning-guide-v2:')||event.key==='pkb-stars-v1')refreshStudy();});
   $('#learnGrid').innerHTML=LEARN.map(l=>`<article class="learn"><span class="learn-tag">${esc(l.tag)}</span><h3><a href="${esc(l.href)}"${attrs(l.href)}>${esc(l.title)} ↗</a></h3><p>${esc(l.desc)}</p><div class="quick">${(l.links||[]).map(k=>`<a href="${esc(k.href)}"${attrs(k.href)}>${esc(k.label)}</a>`).join('')}</div></article>`).join('');
   function refreshResume() {
     const resume = $('#resume');
     resume.hidden = true;
     let last;
     try { last = JSON.parse(store.get('pkb-last')); } catch { return; }
-    if (!last || typeof last.page !== 'string' || store.get('pkb-resume-dismissed') === String(last.ts)) return;
+    if (!last || typeof last.page !== 'string' || (last.anchor && typeof last.anchor !== 'string') || store.get('pkb-resume-dismissed') === String(last.ts)) return;
     const filename = last.page.replace(/(?:\.html)?$/, '.html');
     const path = topics.flatMap(t => [t.href, ...t.sections.map(s => s.href)])
       .find(href => href && href.split('/').pop() === filename);
     if (!path) return;
     resume.hidden = false;
     const resumeUrl = new URL(path, location.href);
-    if (PATHS.some(route => route.id === last.route)) resumeUrl.searchParams.set('route', last.route);
+    const pathData=PATHS.find(route => route.id === last.route);
+    if(pathData?.steps.some(s=>s.href===path+'#'+String(last.anchor||'').split('--')[0]))resumeUrl.searchParams.set('route', last.route);
     resumeUrl.hash = last.anchor || '';
     $('#resumeLink').href = resumeUrl.href;
     $('#resumeLabel').textContent = [last.doc, last.label].filter(Boolean).join(' › ');
@@ -122,41 +168,24 @@
     };
   }
   refreshResume();
-  window.addEventListener('pageshow', refreshResume);
+  window.addEventListener('pageshow', () => { refreshResume();refreshStudy(); });
   window.addEventListener('storage', refreshResume);
-  const intents = lang === 'zh' ? {
-    'ai-leverage-guide#map': '会议纪要 会议记录 整理会议纪要 会议总结 行动清单',
-    'ai-leverage-guide#writing': '写周报 周报模板 通知公告 会议通知',
-    'prompt-context-engineering#templates': '提示词模板 prompt模板 怎么提问',
-    'workshop#clean': '清洗表格 数据清洗 Excel去重 数据去重',
-    'workshop#metrics': '数据分析 Excel公式 到场率 平均数 加权平均',
-    'workshop#feedback': '用户反馈 评论归类 用户访谈',
-    'workshop#slides': '做一份报告 做报告 汇报材料 幻灯片 演示文稿 做PPT',
-    'workshop#charts': '数据可视化 画图表 制图 柱状图',
-    'workshop#email': '写邮件 询价 邮件模板',
-    'workshop#study': '错题本 自测 复习备考',
-    'workshop#decision': '决策报告 方案对比 比价',
-    'workshop#sources': '事实核查 幻觉 查资料 调研报告',
-    'codex-guide#first-task': '做网页 生成网页 写网站',
-    'claude-code-guide#first-task': '做网页 生成网页 写网站',
-    'env-auth-clinic#overview': '登录报错 登录失败 无法登录',
-    'codex-guide#account-switch': '换号 切换账号 切换账户',
-    'claude-code-guide#account-switch': '换号 切换账号 切换账户'
-  } : {};
   const index=[];const byHref=new Map(topics.map(t=>[t.href,t]));
   topics.forEach(t=>t.sections.forEach(s=>{if(s.href)byHref.set(s.href,{...t,href:s.href});}));
   topics.forEach(t=>{
     const keywords=t.keywords||'';
     index.push({topic:t,label:t.title,id:'',text:`${t.title} ${t.desc} ${t.tag} ${keywords}`.toLowerCase(),isTopic:true});
     for (const chapter of t.sections) {
-      const aliases = [chapter.quickLabel, intents[t.href.slice(7,-5)+'#'+chapter.id]].filter(Boolean).join(' ').toLowerCase();
+      const aliases = [chapter.quickLabel].filter(Boolean).join(' ').toLowerCase();
       const topic = chapter.href ? {...t, href:chapter.href} : t;
       const text = [chapter.label, t.title, aliases].join(' ').toLowerCase();
       index.push({topic, label:chapter.label, id:chapter.id, text, aliases});
     }
   });
   LEARN.forEach(t=>index.push({topic:t,label:t.title,id:'',text:`${t.title} ${t.desc} ${t.tag}`.toLowerCase(),isTopic:true}));
-  const pageSize = 20;
+  const searchIndex = index.map(LibrarySearch.prepare);
+  const pageSize = 12;
+  let pendingEnter = '';
   let state = 'idle', selected = 0, shown = [], limit = pageSize;
   const q=$('#q'),results=$('#results'),browse=$('#browse'),status=$('#searchStatus');
   results.removeAttribute('aria-live');
@@ -164,7 +193,13 @@
   function ensureContent(){
     if(state!=='idle')return;state='loading';status.textContent=L.loading;
     const script=document.createElement('script');script.src=`assets/js/search-index${suffix}.js`;
-    const markUnavailable=()=>{state='error';if(q.value.trim())search();};
+    const settle=()=>{
+      if(!q.value.trim()){status.textContent='';return;}
+      search();
+      if(pendingEnter && pendingEnter===q.value)results.querySelector('.res.sel')?.click();
+      pendingEnter='';
+    };
+    const markUnavailable=()=>{state='error';settle();};
     script.onload=()=>{
       if(typeof CONTENT_INDEX==='undefined'||!Array.isArray(CONTENT_INDEX)){markUnavailable();return;}
       for (const chapter of CONTENT_INDEX) {
@@ -173,11 +208,11 @@
         const segments = [[chapter.id, chapter.text], ...(chapter.parts || [])];
         for (const [target, raw] of segments) {
           if (!raw) continue;
-          index.push({topic, id: chapter.id, target, raw, label: chapter.label,
-            text: [topic.title, chapter.label, raw].join(' ').toLowerCase()});
+          searchIndex.push(LibrarySearch.prepare({topic, id: chapter.id, target, raw, label: chapter.label,
+            heading:target!==chapter.id?raw.slice(0,raw.indexOf(' ',12)>0?raw.indexOf(' ',12):32):''}));
         }
       }
-      state='ready';status.textContent='';if(q.value.trim())search();
+      state='ready';settle();
     };
     script.onerror=markUnavailable;document.body.appendChild(script);
   }
@@ -189,6 +224,7 @@
       let next = text.length;
       let length = 0;
       for (const term of terms) {
+        if (!term) continue;
         const position = lower.indexOf(term, cursor);
         if (position >= 0 && position < next) {
           next = position;
@@ -203,95 +239,30 @@
   }
   function snippet(text, terms) {
     const lower = text.toLowerCase();
-    const positions = terms.map(term => lower.indexOf(term)).filter(index => index >= 0);
-    const start = Math.max(0, (positions.length ? Math.min(...positions) : 0) - 35);
-    const end = start + 150;
+    const focus=terms.filter(t=>!/^(codex|claude|code|claude code)$/i.test(t));
+    const positions = (focus.length?focus:terms).map(term => lower.indexOf(term)).filter(index => index >= 0);
+    const first=positions.length ? Math.min(...positions) : 0;
+    const start = first<70?0:first-25;
+    const end = start + 115;
     return (start ? '…' : '') + highlight(text.slice(start, end), terms) + (end < text.length ? '…' : '');
   }
-  function fuzzy(text,query){let at=-1,first=-1;for(const ch of query){at=text.indexOf(ch,at+1);if(at<0)return false;if(first<0)first=at;}return at-first<Math.max(12,query.length*5);}
-  function selectResult(){results.querySelectorAll('.res').forEach((r,i)=>r.classList.toggle('sel',i===selected));const item=results.querySelector('.res.sel');if(item)item.scrollIntoView({block:'nearest'});}
+  function selectResult(){results.querySelectorAll('.res').forEach((r,i)=>r.classList.toggle('sel',i===selected));const item=results.querySelector('.res.sel');if(item){item.scrollIntoView({block:'nearest'});status.textContent=(selected+1)+' / '+shown.length+' · '+item.querySelector('h3').textContent;}}
   function search(){
     const query=q.value.trim().toLowerCase();$('#clearSearch').hidden=!q.value;
     saveQuery();
     document.body.classList.toggle('is-searching',!!query);
-    if(!query){status.classList.remove('count-only');results.hidden=true;browse.hidden=false;shown=[];status.textContent='';return;}
+    if(!query){pendingEnter='';status.classList.remove('count-only');results.hidden=true;browse.hidden=false;shown=[];status.textContent='';return;}
     status.textContent=state==='loading'?L.loading:state==='error'?L.error:'';
     ensureContent();
-    const normalized = lang === 'zh'
-      ? query.replace(/^(?:请问|请帮我|帮我|我想|我要|如何|怎样|怎么|请)+/u,'').replace(/[？?]+$/u,'').trim() || query
-      : query;
-    // Search by intent as well as literal words. Chinese questions often contain
-    // filler words (怎么、在哪、为什么) while the page uses the task name
-    // (配置、平均数、恢复). Keep technical tokens exact and expand only a
-    // small, visible vocabulary so results stay local and predictable.
-    const stopwords = new Set(['如何','怎么','怎样','在哪','哪里','为什么','能不能','可以吗','请问','帮我','我想','我要','一个','一下','怎么让','如何把','怎样写','怎么写','怎么用','的','了','吗','呢','啊','用','做','弄']);
-    const aliases = [
-      [['百分比','平均','比例','到场率','加权'],['workshop','metrics','charts','平均数','百分比','到场率','报名']],
-      [['命令找不到','安装','版本','codex'],['codex','setup','config','troubleshooting']],
-      [['deepseek','kimi','openrouter','国内模型'],['third-party-models','模型','供应商','API']],
-      [['配置文件','配置不生效','配置'],['config','configuration','config-examples','settings','project-rules']],
-      [['ppt','演示','汇报','幻灯片'],['slides','报告','workshop','演示稿','汇报','幻灯片']],
-      [['误删','删除','恢复'],['recovery','恢复','reset','backup']],
-      [['python','网页','浏览器'],['browser','html','web','computer-use']],
-      [['海报','图片','图像','文字错'],['image','text-rendering','gpt-image']],
-      [['figma','pencil','设计转代码'],['design','pencil','design-to-code','ai-ui-design']],
-      [['复习','学习计划','错题'],['study','学习','自测']],
-      [['prompt','提示词','提问'],['prompt','templates','context']],
-      [['docker','容器','端口'],['docker','lifecycle','ops']],
-      [['瞎编','幻觉','核对','引用'],['sources','fact','research','引用']],
-      [['claude.md','agents.md','项目规则'],['project-rules','rules','memory']],
-      [['继续上次','记忆','上下文'],['memory','context','resume']],
-      [['excel','表格','重复','去重'],['clean','workshop','表格']],
-      [['方案','比较','决策','报价'],['decision','比较','方案']],
-      [['anr','安卓','崩溃'],['android','anr','crash']],
-      [['移动端','验收','发布'],['verify','production','ship','发布']],
-      [['dots','your dot'],['dots','your dot','codex','持久','长任务']],
-      [['零基础','入门','开始学','新手'],['ai-leverage-guide','learning-path','first-task','入门']]
-    ];
-    const rawTerms = normalized.split(/\s+/).filter(t=>t && !stopwords.has(t));
-    const groups = rawTerms.map(t=>[t]);
-    const lowerQuery = normalized.toLowerCase();
-    for (const [needles, termsForMatch] of aliases) {
-      if (needles.some(n=>lowerQuery.includes(n))) groups.push(termsForMatch);
-    }
-    if (!groups.length) groups.push([normalized]);
-    const terms = rawTerms.length ? rawTerms : [normalized];
-    const matches = new Map();
-    for(const item of index){
-      const itemText = item.text;
-      const matchedGroups = groups.filter(group=>group.some(t=>itemText.includes(t.toLowerCase())));
-      if(!matchedGroups.length || (rawTerms.length > 1 && matchedGroups.length < Math.min(2, groups.length))) continue;
+    const parsed=LibrarySearch.parse(query,lang);
+    const terms=parsed.terms;
+    const matches=new Map();
+    for(const item of LibrarySearch.rank(searchIndex,parsed)){
       const key=item.topic.href+'#'+item.id;
-      const label = item.label.toLowerCase();
-      const content = item.raw?.toLowerCase() || '';
-      const headingBoost = item.aliases?.split(' ').includes(normalized) ? 210 :
-        item.isTopic && label.includes(normalized) ? 150 : 0;
-      const topicTitle = item.topic.title.toLowerCase();
-      let score = matchedGroups.reduce((total, group) => total + Math.max(...group.map(term =>
-        (label.includes(term) ? 100 : topicTitle.includes(term) ? 95 : 0) + (content.includes(term) ? 15 : 0) +
-        (content.startsWith(term) ? 20 : 0))), headingBoost);
-      // A few high-intent questions have a clearly preferred chapter. This is
-      // a ranking nudge only, never a hard-coded result, so other useful hits stay visible.
-      const keyText = (item.topic.href + '#' + item.id).toLowerCase();
-      if (/换账号|切换账号|切换账户/.test(lowerQuery)) {
-        if (keyText.includes('claude-code-guide.html#account-switch') || keyText.includes('codex-guide.html#account-switch')) score += 500;
-      }
-      if (/百分比|平均|到场率/.test(lowerQuery) && keyText.includes('workshop.html#metrics')) score += 450;
-      if (/ppt|演示|汇报|幻灯片/.test(lowerQuery) && keyText.includes('workshop.html#slides')) score += 450;
-      if (/误删|恢复|删除.*书/.test(lowerQuery) && keyText.includes('recovery')) score += 450;
-      if (/海报|画张|图片|文字错/.test(lowerQuery) && keyText.includes('gpt-image-guide.html')) score += 450;
-      if (/python.*网页|网页.*python|浏览器/.test(lowerQuery) && keyText.includes('ai-browser-computer-use.html')) score += 450;
-      if (/dots|your dot/.test(lowerQuery) && keyText.includes('codex-guide.html#dots')) score += 500;
-      if (/提示词|prompt/.test(lowerQuery) && keyText.includes('prompt-context-engineering.html#templates')) score += 450;
-      if (/继续上次|上次.*对话/.test(lowerQuery) && (keyText.includes('memory') || keyText.includes('context'))) score += 250;
-      if(!matches.has(key)||matches.get(key).score<score)matches.set(key,{...item,score});
+      if(!matches.has(key))matches.set(key,item);
     }
-    if(matches.size<8&&query.replace(/\s/g,'').length>=2){
-      for(const item of index){const key=item.topic.href+'#'+item.id;if(matches.has(key)||item.raw)continue;
-        if(fuzzy(item.label.toLowerCase(),query.replace(/\s/g,'')))matches.set(key,{...item,score:-1,related:true});
-      }
-    }
-    shown=[...matches.values()].sort((a,b)=>b.score-a.score).slice(0,limit);selected=Math.min(selected,Math.max(0,shown.length-1));
+    shown=[...matches.values()].slice(0,limit);
+    selected=Math.min(selected,Math.max(0,shown.length-1));
     if(state==='ready') status.textContent=`${matches.size} ${L.resultUnit}`;
     status.classList.toggle('count-only',state==='ready');
     results.hidden=false;browse.hidden=true;
@@ -310,20 +281,23 @@
       results.append(more);
     }
   }
-  function clear(){q.value='';selected=0;limit=pageSize;search();q.focus();}
+  function clear(){q.value='';selected=0;limit=pageSize;search();q.focus();q.scrollIntoView({block:'center',behavior:'instant'});}
   $('#clearSearch').addEventListener('click',clear);results.addEventListener('click',e=>{if(e.target.closest('[data-clear]'))clear();});
-  q.addEventListener('focus',ensureContent,{once:true});q.addEventListener('input',()=>{selected=0;limit=pageSize;search();});
+  q.addEventListener('focus',ensureContent,{once:true});q.addEventListener('input',event=>{pendingEnter='';selected=0;limit=pageSize;if(!event.isComposing)search();});
+  q.addEventListener('compositionend',search);
   q.addEventListener('keydown',e=>{
     if(e.isComposing || e.keyCode===229)return;
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();selected=Math.max(0,Math.min(shown.length-1,selected+(e.key==='ArrowDown'?1:-1)));selectResult();}
-    else if(e.key==='Enter'){e.preventDefault();results.querySelectorAll('.res')[selected]?.click();}
+    else if(e.key==='Enter'){e.preventDefault();if(state==='loading')pendingEnter=q.value;else results.querySelectorAll('.res')[selected]?.click();}
     else if(e.key==='Escape'){clear();q.blur();}
   });
-  $('#hot').insertAdjacentHTML('beforeend',[...L.hot,'MCP'].map(t=>`<button type="button">${esc(t)}</button>`).join(''));
+  $('#hot').insertAdjacentHTML('beforeend',L.hot.map(t=>`<button type="button">${esc(t)}</button>`).join(''));
   $('#hot').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;selected=0;limit=pageSize;search();q.focus();}});
-  document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();q.focus();q.select();}});
+  document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();q.focus();q.select();q.scrollIntoView({block:'center',behavior:'instant'});}});
   document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{q.value='';search();setActiveNav(a);}));
-  function restoreBrowse(){const url=new URL(location.href);q.value=url.searchParams.get('q')||'';showRoute(url.searchParams.get('route'));selected=0;const category=Number(url.searchParams.get('category'));filter(Number.isInteger(category)&&category>=0&&category<=tags.length?category:0);search();}
+  function restoreBrowse(){const url=new URL(location.href);q.value=url.searchParams.get('q')||'';
+    let last;try{last=JSON.parse(store.get('pkb-last'));}catch{}
+    showRoute(url.searchParams.get('route')||last?.route||PATHS.find(r=>study.done(r).size)?.id);selected=0;const category=Number(url.searchParams.get('category'));filter(Number.isInteger(category)&&category>=0&&category<=tags.length?category:0);search();}
   window.addEventListener('popstate',restoreBrowse);
   restoreBrowse();
   window.addEventListener('pageshow', event => { if(event.persisted) restoreBrowse(); });

@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>19. Illustrated: Layer Caching Magic - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Image layers and build cache · Docker 19</title>
+<meta name="description" content="Trace which layers rebuild after a file change and order Dockerfile instructions to reuse cached work.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Image layers and build cache · Docker 19">
+<meta property="og:description" content="Trace which layers rebuild after a file change and order Dockerfile instructions to reuse cached work.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html","name":"Image layers and build cache · Docker 19","description":"Trace which layers rebuild after a file change and order Dockerfile instructions to reuse cached work.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"Lesson 19: Illustrated: Layer Caching Magic (Crucial!)","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html"}]},"mainEntity":{"@type":"Article","headline":"Lesson 19: Illustrated: Layer Caching Magic (Crucial!)","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/19-layer-caching.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid box */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page nav */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -383,26 +394,24 @@ pre:hover .copy-btn { opacity: 1; }
 <main class="main-wrap">
   <div class="chapter-badge">🐳 Phase: Image Customization · Lesson 19 / 35</div>
   <h1>Lesson 19: Illustrated: Layer Caching Magic (Crucial!)</h1>
-<p>Why does <code>docker build</code> take 2 seconds for some engineers, but 5 minutes for others? The core secret lies in: <strong>whether you write your Dockerfile properly to gracefully leverage Docker's "Layer Caching Mechanism."</strong></p>
+<p>Change one line in <code>server.js</code> and rebuild. Which step has to run again? The answer depends on what each build instruction reads.</p>
 <p>This may very well be the most critical lesson in your Docker journey.</p>
 
 <h2>1. What Are Image Layers?</h2>
 <p>In Lesson 18, we saw that the build process executes step by step (Step 1/7). Docker images are <strong>stacked like layers of a mille-feuille cake</strong>. Beyond purely configuration metadata, every <code>RUN</code>, <code>COPY</code>, and <code>ADD</code> instruction in your Dockerfile generates a brand-new immutable layer.</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-graph TD
-    A[FROM node:24-alpine] --&gt; B[WORKDIR /app]
-    B --&gt; C[COPY package.json .]
-    C --&gt; D["RUN npm install"]
-    D --&gt; E[COPY . .]
-    E --&gt; F["CMD ['node', 'server.js']"]
-    style A fill:#bfdbfe,stroke:#2563eb
-    style C fill:#bbf7d0,stroke:#16a34a
-    style D fill:#fef08a,stroke:#ca8a04
-    style E fill:#bbf7d0,stroke:#16a34a
-</code></pre>
-</div>
+<figure class="docker-diagram docker-sequence" aria-labelledby="docker-diagram-19">
+  <figcaption id="docker-diagram-19">Read the build in dependency order</figcaption>
+  <ol role="list">
+    <li><span class="docker-index" aria-hidden="true">01</span><div><strong>FROM node:24-alpine</strong><span>Choose the base image.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">02</span><div><strong>WORKDIR /app</strong><span>Set the working directory.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">03</span><div><strong>COPY package.json .</strong><span>Bring in the dependency list.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">04</span><div><strong>RUN npm install</strong><span>Install the dependencies.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">05</span><div><strong>COPY . .</strong><span>Copy the application code.</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">06</span><div><strong>CMD [&quot;node&quot;, &quot;server.js&quot;]</strong><span>Set the default startup command.</span></div></li>
+  </ol>
+  <p>This is an outline. For a project with a committed package-lock.json, copy it with package.json before installing dependencies. <a href="https://docs.docker.com/build/cache/optimize/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
 <h2>2. The Avalanche Effect of Cache Invalidation</h2>
 <p>Docker is smart. During a build, it checks: Has the instruction or source file in this layer changed? If nothing changed (for example, the files in <code>COPY</code> are identical), it will not re-execute the step, directly reusing the cached layer from a previous build (marked as <code>CACHED</code>).</p>
@@ -420,7 +429,7 @@ COPY . .
 <span class="bash-comment"># Then install dependencies</span>
 RUN npm install
 CMD ["node", "server.js"]</pre>
-    <p><strong>Disaster:</strong> Today you only modified a single line of text in <code>server.js</code>. This causes the <code>COPY . .</code> layer files to change, invalidating its cache. Consequently, <strong>the downstream <code>RUN npm install</code> layer also invalidates!</strong> Docker will redownload dozens of megabytes of node_modules over the internet every single time, wasting minutes on every minor edit!</p>
+    <p>Changing <code>server.js</code> invalidates the preceding copy step. The install command must run again, even when the dependencies are unchanged.</p>
   </div>
 </div>
 
@@ -436,21 +445,18 @@ RUN npm install
 <span class="bash-comment"># Step 3: Copy source code</span>
 COPY . .
 CMD ["node", "server.js"]</pre>
-    <p><strong>Delightful Experience:</strong> When you modify <code>server.js</code>, <code>package.json</code> remains unchanged. Therefore, Step 1 uses cache! Step 2 <code>RUN npm install</code> also uses cache! Only Step 3 <code>COPY . .</code> invalidates cache, taking a fraction of a second to copy code files. <strong>Your build time drops from 5 minutes to 2 seconds!</strong></p>
+    <p>Keep the base image and dependencies unchanged. The first copy and installation can now reuse their cached results. The elapsed time depends on the build environment.</p>
   </div>
 </div>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart LR
-    subgraph "Bad Practice"
-        A1(COPY . .) --&gt; B1("Code changed!<br>Re-upload code") --&gt; C1("RUN npm install<br>Cache invalidated!<br>Painful re-install")
-    end
-    subgraph "Best Practice"
-        A2(COPY package.json .) --&gt; B2("Unchanged! Use cache") --&gt; C2("RUN npm install<br>Use cache! Instant") --&gt; D2("COPY . .<br>Upload code")
-    end
-</code></pre>
-</div>
+<figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-19-2">
+  <figcaption id="docker-diagram-19-2">Change only server.js and rebuild</figcaption>
+  <ul role="list">
+    <li><div><strong>All files first</strong><span>COPY . . sees the edit. RUN npm install must run again.</span></div></li>
+    <li><div><strong>Dependencies first</strong><span>COPY package.json . and RUN npm install can reuse the cache. COPY . . picks up the edited file.</span></div></li>
+  </ul>
+  <p>Compare both builds with the same base image and an available cache. Look for CACHED on the install step. <a href="https://docs.docker.com/build/cache/optimize/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
 <h2>4. Minimizing Layers: The Art of Chaining RUN Commands</h2>
 <p>As mentioned, each <code>RUN</code> statement adds a new layer, increasing the overall image size. When installing system packages, chain commands with <code>&amp;&amp;</code> and clean up package manager caches in the same layer. If you remove files with <code>rm</code> in a separate subsequent layer, the image size will NOT decrease (just like Git commit history, deleted data remains trapped in parent layers).</p>

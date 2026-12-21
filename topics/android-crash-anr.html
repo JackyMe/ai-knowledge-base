@@ -3,14 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="用原始堆栈、版本、源码和时间线区分实际触发条件与潜在风险，设计回归样本。">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Android 崩溃与 ANR 排查">
-<meta property="og:description" content="用原始堆栈、版本、源码和时间线区分实际触发条件与潜在风险，设计回归样本。">
-<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
-<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
-<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
 <title>Android 崩溃与 ANR 排查 · AI 知识库</title>
+<meta name="description" content="从异常堆栈、线程状态、版本和源码定位 Android 崩溃与 ANR。区分已证实的触发条件和需要复查的线索。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Android 崩溃与 ANR 排查 · AI 知识库">
+<meta property="og:description" content="从异常堆栈、线程状态、版本和源码定位 Android 崩溃与 ANR。区分已证实的触发条件和需要复查的线索。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="AI 知识库">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-zh.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 知识库">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html","name":"Android 崩溃与 ANR 排查 · AI 知识库","description":"从异常堆栈、线程状态、版本和源码定位 Android 崩溃与 ANR。区分已证实的触发条件和需要复查的线索。","inLanguage":"zh","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 知识库","item":"https://jackyme.github.io/ai-knowledge-base/index.html"},{"@type":"ListItem","position":2,"name":"Android 崩溃与 ANR 排查","item":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html"}]},"mainEntity":{"@type":"Article","headline":"Android 崩溃与 ANR 排查","inLanguage":"zh","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html"},"hasPart":[{"@type":"WebPageElement","name":"先判断事件类型，再选证据","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#overview"},{"@type":"WebPageElement","name":"第一课:读懂一次崩溃","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#read-crash"},{"@type":"WebPageElement","name":"常见 Crash 图鉴与根治","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#crash-catalog","citation":["https://developer.android.com/topic/libraries/architecture/saving-states","https://developer.android.com/guide/fragments/lifecycle","https://kotlinlang.org/docs/exception-handling.html"]},{"@type":"WebPageElement","name":"ANR 排查：从超时类型追到阻塞源","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#anr","citation":["https://developer.android.com/topic/performance/anrs/diagnose-and-fix-anrs","https://developer.android.com/reference/android/content/SharedPreferences","https://developer.android.com/topic/performance/vitals/anr"]},{"@type":"WebPageElement","name":"Native Crash：从信号到源码行","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#native","citation":["https://developer.android.com/ndk/guides/debug","https://source.android.com/docs/core/tests/debug/native-crash","https://developer.android.com/ndk/guides/memory-debug","https://developer.android.com/training/articles/perf-jni"]},{"@type":"WebPageElement","name":"工具箱与用法：先问证据在哪","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#toolbox","citation":["https://developer.android.com/tools/logcat","https://perfetto.dev/docs/getting-started/system-tracing","https://developer.android.com/reference/android/app/ActivityManager#getHistoricalProcessExitReasons(java.lang.String,%20int,%20int)"]},{"@type":"WebPageElement","name":"Play Console 与 Firebase：线上问题的两副镜头","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#consoles","citation":["https://firebase.google.com/docs/crashlytics/android/get-deobfuscated-reports","https://firebase.google.com/docs/crashlytics/ndk-reports","https://developer.android.com/topic/performance/vitals","https://firebase.google.com/docs/crashlytics/android/customize-crash-reports","https://firebase.google.com/docs/crashlytics/ai-assistance-mcp","https://firebase.google.com/docs/crashlytics/bigquery-export"]},{"@type":"WebPageElement","name":"测试机数据导出：把事故现场完整带走","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#device-data","citation":["https://developer.android.com/studio/debug/bug-report","https://developer.android.com/tools/dumpsys","https://developer.android.com/reference/android/app/ApplicationExitInfo"]},{"@type":"WebPageElement","name":"疑难杂症侦查术：把不可观测变成可验证","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#detective","citation":["https://developer.android.com/topic/performance/vitals","https://developer.android.com/topic/performance/memory-overview","https://source.android.com/docs/core/tests/debug","https://git-scm.com/docs/git-bisect"]},{"@type":"WebPageElement","name":"AI 结合：证据质量决定排查上限","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#ai-method","citation":["https://firebase.google.com/docs/crashlytics/ai-assistance","https://code.claude.com/docs/en/best-practices","https://developers.openai.com/codex/learn/best-practices"]},{"@type":"WebPageElement","name":"AI 工作流与原创 crash-triage Skill","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#ai-workflow","citation":["https://firebase.google.com/docs/crashlytics/ai-assistance-mcp","https://code.claude.com/docs/en/headless","https://learn.chatgpt.com/docs/non-interactive-mode","https://developers.openai.com/codex/skills"]},{"@type":"WebPageElement","name":"治理体系：从救火到稳定性复利","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html#governance","citation":["https://developer.android.com/topic/performance/vitals","https://support.google.com/googleplay/android-developer/answer/9844486","https://firebase.google.com/docs/crashlytics"]}]}}</script>
 <style>
 :root{
   --accent:#65a30d; --accent-2:#84cc16; --accent-soft:#f1f8e5;
@@ -180,8 +194,8 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
     </div>
     <a href="../index.html">◂ 主题中心</a>
-    <span>整理于 2026-07-15</span>
-      <span>稳定性指标 · 2026-12-15</span>
+
+      <span>Crashlytics MCP · 2026-12-21</span>
 
 
   </div>
@@ -701,7 +715,7 @@ android {
 <p class="src">来源：<a href="https://firebase.google.com/docs/crashlytics/android/get-deobfuscated-reports" target="_blank">Firebase：Get deobfuscated crash reports</a> · <a href="https://firebase.google.com/docs/crashlytics/ndk-reports" target="_blank">Firebase：Get and customize NDK reports</a></p>
 
 <h3 data-reveal>Gemini AI insights 与 MCP</h3>
-<p>Firebase 控制台的 AI insights 可对 issue 生成摘要、潜在根因和调试建议，但它不能读取或修改你的本地代码。官方 Firebase MCP server 可让编码代理读取 issue、事件样本、堆栈、用户/事件数、版本维度与 notes，也能新增/删除 note、更新或关闭 issue；它使用运行环境中 Firebase CLI 的当前凭据。数据交给外部 AI 工具后如何处理取决于该工具条款，因此应使用最小权限账号、限制可用项目，所有写操作要求人工确认并保留审计。<strong>截至 2026-07-15，该能力仍为 Experimental</strong>，可能发生不兼容变更，接入时固定版本并准备人工回退。</p>
+<p>Firebase 控制台的 AI insights 可对 issue 生成摘要、潜在根因和调试建议，但它不能读取或修改你的本地代码。官方 Firebase MCP server 可让编码代理读取 issue、事件样本、堆栈、用户/事件数、版本维度与 notes，也能新增/删除 note、更新或关闭 issue；它使用运行环境中 Firebase CLI 的当前凭据。数据交给外部 AI 工具后如何处理取决于该工具条款，因此应使用最小权限账号、限制可用项目，所有写操作要求人工确认并保留审计。<strong>截至 2026-12-21，该能力仍为 Experimental</strong>，可能发生不兼容变更，接入时固定版本并准备人工回退。</p>
 <div class="callout warn"><b class="t">后台结论不是根因证明</b>聚类、AI insight 和告警只是排序与假设来源。最终仍要回到源码、对版符号、可复现条件或灰度指标完成验证。</div>
 <table class="tbl">
   <tr><th>确认的线上证据</th><th>根治</th><th>预防 / 收案</th></tr>
@@ -943,7 +957,9 @@ App 版本与 commit：___；Android/机型/ABI：___；
 
 <section id="ai-workflow">
 <div class="sec-tag">实践 10</div>
-<h2>AI 工作流与原创 crash-triage Skill</h2>
+<h2>AI 工作流与原创 crash-triage Skill</h2><p>使用 Codex 或 Claude Code 时，可先查看官方 Firebase 插件是否已启用。获取 Crashlytics 事件需要 Firebase MCP server，仅安装技能无法读取数据。优先在获准的测试项目核对当前身份与项目 ID。确认工具可见后，用下方只读任务练习。</p><pre><code class="language-text">只读取指定测试项目最近两个版本的同一条问题，不要更新、关闭或写备注。
+列出样本版本、时间窗口、受影响的去重用户数和事件数。
+若缺少活跃用户总数，不要推断崩溃率。给出两种可能原因和能区分它们的下一项检查。</code></pre><p class="src"><a href="https://firebase.google.com/docs/crashlytics/ai-assistance-mcp">Firebase · Crashlytics MCP</a> · 2026-12-21</p>
 
 <h3 data-reveal>工作流一：官方 Crashlytics MCP × 编码代理</h3>
 <pre><code><span class="c"># 方案 A（交互式官方推荐）：安装 Firebase 插件；与方案 B 二选一</span>
@@ -968,7 +984,7 @@ npx -y firebase-tools@$FIREBASE_TOOLS_VERSION mcp \
   <li>让代理定位相关源码与 diff，只输出事实/假设/验证；验证后再写失败测试与最小补丁；</li>
   <li>由人审核后，代理可把调查摘要和 PR 链接写回 note；关闭 issue 是写操作，必须人工确认。</li>
 </ol>
-<div class="callout warn"><b class="t">最小权限</b>MCP 使用 Firebase CLI 当前凭据，且 Crashlytics MCP 截至 2026-07-15 仍是 Experimental。示例用 <code>--only crashlytics</code> 收窄 feature group，但 core tools 仍可能存在；必须审查生成的 tool list。生产项目使用专用最小权限身份、固定已验证 firebase-tools 版本；禁止代理自动关闭 issue、合并代码或读取无关用户数据。</div>
+<div class="callout warn"><b class="t">最小权限</b>MCP 使用 Firebase CLI 当前凭据，且 Crashlytics MCP 截至 2026-12-21 仍是 Experimental。示例用 <code>--only crashlytics</code> 收窄 feature group，但 core tools 仍可能存在；必须审查生成的 tool list。生产项目使用专用最小权限身份、固定已验证 firebase-tools 版本；禁止代理自动关闭 issue、合并代码或读取无关用户数据。</div>
 
 <h3 data-reveal>工作流二：告警 → CI 自动分诊，默认只读</h3>
 <h4><code>triage-schema.json</code>（Claude 与 Codex 共用同一输出契约）</h4>
@@ -1182,7 +1198,7 @@ Return these headings exactly:
 <button class="top-btn" id="topBtn" title="回到顶部">↑</button>
 
 <script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script>
 <script src="../assets/js/motion.js"></script>
 <script src="../assets/js/theme-toggle.js"></script>
 </body>

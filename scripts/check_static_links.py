@@ -37,6 +37,7 @@ def locale(path):
 def main():
     paths = sorted([
         *ROOT.glob('*.html'),
+        *(ROOT / 'read').glob('*.html'),
         *(path for path in (ROOT / 'topics').rglob('*.html')
           if not any(part.startswith(('.', '_')) for part in path.relative_to(ROOT).parts)),
     ])
@@ -56,6 +57,8 @@ def main():
                 destination = (path.parent / unquote(target.path)).resolve()
             else:
                 destination = path
+            if destination == ROOT / 'sitemap.xml' and destination.is_file():
+                continue
             if destination not in pages:
                 if not (destination.is_relative_to(ROOT / 'assets') and destination.is_file()):
                     errors.append(f'{relative}: missing target {href}')

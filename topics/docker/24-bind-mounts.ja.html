@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24. 開発の神技：バインドマウント - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>開発用のバインドマウント · Docker 24</title>
+<meta name="description" content="ホストのディレクトリをコンテナにマウントし、手元でのコード変更が Node.js アプリに反映されるか確かめます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="開発用のバインドマウント · Docker 24">
+<meta property="og:description" content="ホストのディレクトリをコンテナにマウントし、手元でのコード変更が Node.js アプリに反映されるか確かめます。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ja.html","name":"開発用のバインドマウント · Docker 24","description":"ホストのディレクトリをコンテナにマウントし、手元でのコード変更が Node.js アプリに反映されるか確かめます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"第24レッスン：開発の神技：バインドマウント","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ja.html"}]},"mainEntity":{"@type":"Article","headline":"第24レッスン：開発の神技：バインドマウント","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/24-bind-mounts.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャートボックス */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページネーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -392,23 +403,14 @@ pre:hover .copy-btn { opacity: 1; }
 <h2>図解：バインドマウント（ホストとコンテナを直結）</h2>
 <p>バインドマウントを使用すると、ホストマシン上の<strong>任意の絶対パス</strong>をコンテナ内部の特定ディレクトリへ直接マウントできます。ホスト側の作業フォルダとコンテナ内のフォルダの間に、リアルタイムな双方向の「どこでもドア」を開通させるようなイメージです。VS Code でファイルを保存した瞬間、コンテナ側にも<strong>リアルタイムに即座に</strong>反映されます。</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart LR
-    subgraph Host ["ホストマシン (作業用PC)"]
-        A["D:\projects\my-web<br>VS Code で編集中"]:::host
-    end
-    
-    subgraph Container ["Docker コンテナ"]
-        B["マウント先 /app<br>Node.js アプリが実行中"]:::container
-    end
-    
-    A &lt;==&gt;|どこでもドア：リアルタイム双方向同期| B
-    
-    classDef host fill:#e0f2fe,stroke:#0284c7;
-    classDef container fill:#fef3c7,stroke:#d97706;
-</code></pre>
-</div>
+<figure class="docker-diagram docker-mount" aria-labelledby="docker-diagram-24">
+  <figcaption id="docker-diagram-24">一つのソースフォルダーを二つのパスから見る</figcaption>
+  <ul role="list">
+    <li><div><strong>ホスト側</strong><span>ホスト上のプロジェクトで server.js を編集する。</span></div></li>
+    <li><div><strong>コンテナ側</strong><span>同じファイルがコンテナの /app/server.js に見える。</span></div></li>
+  </ul>
+  <p>既定ではコンテナからも書き込めます。読み取り専用には :ro を使います。アプリへの反映にはファイル監視か再起動が必要です。 <a href="https://docs.docker.com/engine/storage/bind-mounts/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>基本構文：コロンによるパス指定</h2>
 <p>使い方は Volume とほぼ共通ですが、コロン <code>:</code> の左側にホストマシンの<strong>絶対パス</strong>を指定します。</p>

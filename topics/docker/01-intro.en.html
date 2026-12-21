@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>01. Prologue: Xiao Ming's Dilemma - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>When an app runs on just one machine · Docker 01</title>
+<meta name="description" content="See how missing libraries and mismatched runtimes break a software handoff, and where containers help.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When an app runs on just one machine · Docker 01">
+<meta property="og:description" content="See how missing libraries and mismatched runtimes break a software handoff, and where containers help.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.en.html","name":"When an app runs on just one machine · Docker 01","description":"See how missing libraries and mismatched runtimes break a software handoff, and where containers help.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"01. Prologue: Xiao Ming's Dilemma","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.en.html"}]},"mainEntity":{"@type":"Article","headline":"01. Prologue: Xiao Ming's Dilemma","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/01-intro.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid chart box */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page navigation */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -423,23 +434,15 @@ OSError: cannot load library 'libcairo.so.2': error 0x7e
     </li>
   </ol>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart TD
-    subgraph XiaoMingMac["Xiao Ming's Mac"]
-        A[Flawless Runtime Env] --&gt; |Package Code| B(Source Code)
-    end
-    subgraph LaoWangWin["Lao Wang's Windows"]
-        B --&gt; |Missing Dependencies| C{Error: ModuleNotFound}
-    end
-    subgraph StagingCentOS["Staging Server CentOS"]
-        B --&gt; |Legacy C Libraries| D{Error: Compilation Failure}
-    end
-    C -.-&gt; E["Xiao Ming: But it works on my machine!"]
-    D -.-&gt; E
-    style E fill:#fee2e2,stroke:#ef4444,stroke-width:2px,color:#991b1b
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-01">
+  <figcaption id="docker-diagram-01">One codebase, three environments</figcaption>
+  <ul role="list">
+    <li><div><strong>macOS</strong><span>The developer has all the required libraries. The program runs.</span></div></li>
+    <li><div><strong>Windows</strong><span>A required Python package is missing. Import fails.</span></div></li>
+    <li><div><strong>CentOS</strong><span>An older C library on the staging host breaks the build.</span></div></li>
+  </ul>
+  <p>The team shared the source files. Which libraries and versions must travel with them? <a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
   <h3>Breaking the Deadlock: Packaging "My Entire Computer"</h3>
 

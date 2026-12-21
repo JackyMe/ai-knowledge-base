@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>26. ネットワーク探求：BridgeとHost - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>ネットワークの種類とポート公開 · Docker 26</title>
+<meta name="description" content="ブリッジとホストのネットワークを比較し、公開ポートからコンテナ内のサービスへ向かう経路を調べます。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ネットワークの種類とポート公開 · Docker 26">
+<meta property="og:description" content="ブリッジとホストのネットワークを比較し、公開ポートからコンテナ内のサービスへ向かう経路を調べます。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ja.html","name":"ネットワークの種類とポート公開 · Docker 26","description":"ブリッジとホストのネットワークを比較し、公開ポートからコンテナ内のサービスへ向かう経路を調べます。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"第26レッスン：ネットワーク探求：BridgeとHost","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ja.html"}]},"mainEntity":{"@type":"Article","headline":"第26レッスン：ネットワーク探求：BridgeとHost","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/26-network-types.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャートボックス */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページネーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -391,21 +402,14 @@ pre:hover .copy-btn { opacity: 1; }
 
 <p>具体的なコマンドに入る前に、Docker ネットワークの全体像を図解で確認しましょう。Docker エンジンはホスト内部に「仮想スイッチ（仮想ブリッジ）」を構築し、複数のコンテナを効率よく束ねています。</p>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart TD
-    Internet((インターネット)) &lt;--&gt; HostPort["ホストポート: 8080"]
-    HostPort &lt;--&gt; DockerEngine{"Docker Engine (NAT)"}
-    
-    subgraph HostOS ["ホストOS Host OS"]
-        DockerEngine &lt;--&gt; Bridge["Bridge ネットワーク (docker0)<br>172.17.0.0/16"]
-        Bridge &lt;--&gt; C1["コンテナ 1: Web<br>(172.17.0.2)"]
-        Bridge &lt;--&gt; C2["コンテナ 2: DB<br>(172.17.0.3)"]
-        
-        HostNet["Host ネットワーク"] &lt;--&gt; C3["コンテナ 3: 高速アプリ<br>(ホストのIPを直接利用)"]
-    end
-</code></pre>
-</div>
+<figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-26">
+  <figcaption id="docker-diagram-26">Linux での二つの通信経路</figcaption>
+  <ul role="list">
+    <li><div><strong>bridge</strong><span>ホストの 8080 番を公開先へ転送する。同じブリッジ上のコンテナはコンテナ側ポートに直接接続できる。</span></div></li>
+    <li><div><strong>host</strong><span>ホストのネットワーク名前空間を共有する。サービスがホストのポートを直接使う。</span></div></li>
+  </ul>
+  <p>172.17.0.2 や 172.17.0.3 は例です。実際の割り当ては docker network inspect bridge で確認します。 <a href="https://docs.docker.com/engine/network/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>2. Docker 標準の主要ネットワークモード</h2>
 

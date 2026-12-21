@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>21. 궁극의 경량화: 멀티 스테이지 빌드 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>멀티 스테이지 빌드 · Docker 21</title>
+<meta name="description" content="Go와 Java 예제로 빌드 단계와 실행 단계를 비교하고 최종 이미지에 복사할 결과물을 고릅니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="멀티 스테이지 빌드 · Docker 21">
+<meta property="og:description" content="Go와 Java 예제로 빌드 단계와 실행 단계를 비교하고 최종 이미지에 복사할 결과물을 고릅니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html","name":"멀티 스테이지 빌드 · Docker 21","description":"Go와 Java 예제로 빌드 단계와 실행 단계를 비교하고 최종 이미지에 복사할 결과물을 고릅니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"제21레슨: 궁극의 경량화: 멀티 스테이지 빌드","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html"}]},"mainEntity":{"@type":"Article","headline":"제21레슨: 궁극의 경량화: 멀티 스테이지 빌드","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/21-multi-stage.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -276,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -401,21 +419,15 @@ myapp       latest      a1b2c3d4e5f6   About a minute ago   <span class="bash-ar
   <h2>멀티 스테이지 빌드: 필요한 결과물만 챙기기</h2>
   <p>멀티 스테이지 빌드(Multi-stage Build)는 건축 과정과 완성된 건물을 분리하는 기술입니다. 1단계(공사 현장 Builder)에서 코드를 컴파일하고, 2단계(입주 단계 Production)에서는 컴파일된 바이너리 실행 파일만 가져오고 나머지 도구는 모두 버립니다.</p>
 
-  <div class="mermaid-box">
-<pre class="mermaid">flowchart LR
-    subgraph S1 ["1단계: 건축 현장 Builder"]
-        A["베이스 이미지 golang:1.20"] --&gt; B["소스코드 복사"]
-        B --&gt; C["go build 실행"]
-        C -.-&gt; D{"바이너리 실행파일 생성"}
-    end
-    
-    subgraph S2 ["2단계: 인테리어 완료 Production"]
-        E["초경량 베이스 alpine"] --&gt; F["1단계에서 바이너리만 복사"]
-        D ==&gt; F
-        F --&gt; G["최종 이미지: 단 20MB!"]
-    end
-</pre>
-  </div>
+  <figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-21">
+  <figcaption id="docker-diagram-21">다음 단계로 넘기는 파일</figcaption>
+  <ol role="list">
+    <li><div><strong>1 · 빌드</strong><span>Go 이미지에서 소스를 /app/myapp으로 컴파일합니다.</span></div></li>
+    <li><div><strong>COPY --from=builder</strong><span>빌드한 실행 파일만 선택해 복사합니다.</span></div></li>
+    <li><div><strong>2 · 실행</strong><span>Alpine 이미지에 필요한 런타임 파일을 준비해 실행합니다.</span></div></li>
+  </ol>
+  <p>크기를 비교한 뒤 최종 이미지를 실행해 런타임 의존성도 확인하세요. <a href="https://docs.docker.com/build/building/multi-stage/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <h2>실전 사례: Go 언어 프로젝트의 궁극의 다이어트</h2>
   <p>멀티 스테이지 빌드를 적용하여 Dockerfile을 리팩토링해 보겠습니다:</p>

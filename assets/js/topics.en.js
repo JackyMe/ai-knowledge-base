@@ -19,7 +19,7 @@ const LEARN = [
   {
     href: "https://coding.stormzhang.ai/", icon: "🎓", tag: "Chinese · System Tutorial", color: "#f59e0b", featured: true,
     title: "AI Coding Guide (stormzhang)",
-    desc: "Chinese tutorials on setup, sign-in and a first coding task.",
+    desc: "A Chinese-language introduction to installation, sign-in and a first coding task.",
     links: [
       { label: "GitHub Repo", href: "https://github.com/stormzhang/ai-coding-guide" }
     ]
@@ -27,31 +27,31 @@ const LEARN = [
   {
     href: "https://code.claude.com/docs", icon: "📖", tag: "Official · Primary Source", color: "#d9634a",
     title: "Claude Code Official Docs",
-    desc: "Check setup, permissions and project settings against the official documentation.",
+    desc: "Check the current command syntax, authentication and settings.",
     links: [ { label: "Best Practices →", href: "https://code.claude.com/docs/en/best-practices" } ]
   },
   {
     href: "https://learn.chatgpt.com/docs/cli", icon: "📗", tag: "Official · Primary Source", color: "#0d9373",
     title: "Codex Official Docs",
-    desc: "Authoritative reference for CLI / IDE / Cloud all forms; Config and Authentication chapters are the most frequently checked.",
+    desc: "Find CLI, IDE, configuration and sign-in documentation.",
     links: [ { label: "Best Practices →", href: "https://learn.chatgpt.com/guides/best-practices" } ]
   },
   {
     href: "https://codexguide.io/paths", icon: "🚀", tag: "Practical · Learning Paths", color: "#10b981",
     title: "CodexGuide Practical Guide",
-    desc: "4 goal-oriented learning paths, selection prisms, 4-stage long task discipline, memory loop, browser E2E validation, and practical case studies.",
+    desc: "Compare suggested project workflows and verification steps.",
     links: [ { label: "Learning Paths →", href: "https://codexguide.io/paths" } ]
   },
   {
     href: "https://blakecrosley.com/guides/claude-code", icon: "🧭", tag: "English · Practical Guide", color: "#6366f1",
     title: "Blake Crosley Guides",
-    desc: "One comprehensive article for Claude Code and another for Codex: the most thorough single-page explanation of Hooks / MCP / Skills, with ready-to-use examples.",
+    desc: "One developer’s approach to project rules, MCP tools and extensions.",
     links: [ { label: "Codex Guide →", href: "https://blakecrosley.com/guides/codex" } ]
   },
   {
     href: "https://github.com/hesreallyhim/awesome-claude-code", icon: "⭐", tag: "Resource Hub", color: "#64748b",
     title: "awesome-claude-code",
-    desc: "The most complete curated community list: skills, hooks, subagents, workflows, and tools. You can find everything here."
+    desc: "Explore community tools. Check scope, maintenance and permissions before installing."
   }
 ];
 
@@ -62,210 +62,295 @@ const PATHS = [
   {
     "id": "start",
     "title": "First steps",
-    "desc": "Turn rough notes into an action list you can check.",
+    "desc": "Turn five meeting notes into a reliable event notice.",
     "steps": [
       {
         "href": "topics/ai-leverage-guide.en.html#map",
-        "label": "Organize notes",
-        "note": "Separate decisions from open items"
+        "label": "Sort the notes",
+        "note": "Find the changed date"
       },
       {
         "href": "topics/prompt-context-engineering.en.html#overview",
-        "label": "Improve the request",
-        "note": "Specify audience and format"
+        "label": "Refine a prompt",
+        "note": "Compare two replies"
       },
       {
-        "href": "topics/workshop.en.html#sources",
-        "label": "Check a conflict",
-        "note": "Compare two capacity claims"
+        "href": "topics/ai-leverage-guide.en.html#writing",
+        "label": "Write a notice",
+        "note": "Keep internal debate out"
       },
       {
-        "href": "topics/workshop.en.html#email",
-        "label": "Draft an email",
-        "note": "Check facts and commitments"
+        "href": "topics/ai-leverage-guide.en.html#principles",
+        "label": "Correct an error",
+        "note": "Is Room 203 confirmed?"
+      },
+      {
+        "href": "topics/ai-leverage-guide.en.html#cases",
+        "label": "Update the notice",
+        "note": "Check Room 305 and capacity"
       }
     ]
   },
   {
     "id": "report",
     "title": "Data and reports",
-    "desc": "From a messy CSV to a three-slide briefing.",
+    "desc": "Turn 54 raw records into a three-slide report you can audit.",
     "steps": [
       {
         "href": "topics/workshop.en.html#clean",
-        "label": "Clean the CSV",
-        "note": "Check why 7 rows become 4"
+        "label": "Clean the data",
+        "note": "Get from 54 to 50"
       },
       {
         "href": "topics/workshop.en.html#metrics",
-        "label": "Check the rate",
-        "note": "Compare 56% with 65%"
+        "label": "Check attendance",
+        "note": "Compare 56% and 65%"
+      },
+      {
+        "href": "topics/workshop.en.html#feedback",
+        "label": "Read feedback",
+        "note": "Four replies, five mentions"
       },
       {
         "href": "topics/workshop.en.html#charts",
-        "label": "Choose a chart",
-        "note": "Keep counts and rates separate"
+        "label": "Pick a chart",
+        "note": "Counts vs. rates"
       },
       {
         "href": "topics/workshop.en.html#slides",
-        "label": "Build three slides",
-        "note": "Back each claim with evidence"
+        "label": "Draft slides",
+        "note": "Claim, evidence, action"
       },
       {
         "href": "topics/workshop.en.html#review",
-        "label": "Audit the draft",
-        "note": "Verify the figures and scope"
+        "label": "Audit the report",
+        "note": "Review three claims and save"
       }
     ]
   },
   {
     "id": "research",
-    "title": "Research and study",
-    "desc": "Trace a claim, compare options and test what you learned.",
+    "title": "Research",
+    "desc": "Resolve three conflicting sources and build a traceable task board.",
     "steps": [
       {
+        "href": "topics/google-ai-ecosystem.en.html#intro",
+        "label": "Read the records",
+        "note": "Draft, change and advice"
+      },
+      {
         "href": "topics/google-ai-ecosystem.en.html#ch2-2",
-        "label": "Prepare sources",
-        "note": "Record versions and origins"
+        "label": "Organize sources",
+        "note": "Preserve dates and status"
       },
       {
         "href": "topics/google-ai-ecosystem.en.html#ch2-1",
-        "label": "Verify citations",
-        "note": "Check the supporting passage"
+        "label": "Check citations",
+        "note": "Locate the new date"
       },
       {
-        "href": "topics/workshop.en.html#decision",
-        "label": "Compare options",
-        "note": "Check constraints before cost"
-      },
-      {
-        "href": "topics/workshop.en.html#study",
-        "label": "Practice recall",
-        "note": "Explain a new example"
+        "href": "topics/google-ai-ecosystem.en.html#ch5-1",
+        "label": "Test the board",
+        "note": "Apply one amendment"
       }
     ]
   },
   {
     "id": "code",
     "title": "Build a web app",
-    "desc": "Build and test a reading list, then fix a bug.",
+    "desc": "Create a reading list that survives reloads and handles identical titles.",
     "steps": [
       {
         "href": "topics/codex-guide.en.html#setup",
         "label": "Set up",
-        "note": "Check account and folder"
+        "note": "Check the folder"
       },
       {
         "href": "topics/codex-guide.en.html#first-task",
-        "label": "Create a list",
-        "note": "Add, delete and refresh"
+        "label": "Build the list",
+        "note": "Save a book"
       },
       {
         "href": "topics/codex-guide.en.html#feature-workflow",
-        "label": "Add filtering",
-        "note": "Keep existing records"
+        "label": "Filter",
+        "note": "Show unread only"
       },
       {
         "href": "topics/codex-guide.en.html#bug-workflow",
-        "label": "Fix a bug",
-        "note": "Retest the original input"
+        "label": "Reproduce a bug",
+        "note": "Track record IDs"
       },
       {
-        "href": "topics/ai-browser-computer-use.en.html#overview",
-        "label": "Test in a browser",
-        "note": "Try a real flow on this site"
+        "href": "topics/codex-guide.en.html#tool-stack",
+        "label": "Test the app",
+        "note": "Delete, reload and resize"
       }
     ]
   },
   {
     "id": "design",
-    "title": "Design and images",
-    "desc": "Take a design from requirements to visual checks.",
+    "title": "Design",
+    "desc": "Take a travel mug page from a visual draft to a working cart.",
     "steps": [
       {
         "href": "topics/ai-ui-design-collab.en.html#cases",
-        "label": "Define the states",
-        "note": "Find missing interactions"
+        "label": "Try the page",
+        "note": "Add one item"
       },
       {
-        "href": "topics/gpt-image-guide.en.html#prompt-framework",
-        "label": "Describe the image",
-        "note": "Specify layout and text"
+        "href": "topics/gpt-image-guide.en.html#scenarios",
+        "label": "Plan the image",
+        "note": "Keep text separate"
       },
       {
         "href": "topics/pencil-docs-zh.en.html#components",
-        "label": "Reuse components",
-        "note": "Check instances and originals"
+        "label": "Reuse a button",
+        "note": "Compare instances"
       },
       {
-        "href": "topics/codex-guide.en.html#design-workflow",
-        "label": "Implement from Figma",
-        "note": "Use a specific node"
+        "href": "topics/ai-ui-design-collab.en.html#ios-web",
+        "label": "Inspect the HTML",
+        "note": "Trace an event"
       },
       {
         "href": "topics/ai-ui-design-collab.en.html#verify",
-        "label": "Check the result",
-        "note": "Compare sizes and states"
+        "label": "Verify",
+        "note": "Retry, sold out, slow clicks"
       }
     ]
   },
   {
     "id": "fix",
-    "title": "Troubleshooting",
-    "desc": "Trace an error to its source and repeat the original check.",
+    "title": "Troubleshoot",
+    "desc": "Find the first difference and make one reversible change.",
     "steps": [
       {
         "href": "topics/env-auth-clinic.en.html#overview",
-        "label": "Match the symptom",
-        "note": "Separate setup and sign-in"
+        "label": "Capture the error",
+        "note": "Note the failing step"
       },
       {
         "href": "topics/env-auth-clinic.en.html#diagnose",
-        "label": "Inspect the environment",
-        "note": "Find the active client"
+        "label": "Check the setup",
+        "note": "Path and version"
       },
       {
         "href": "topics/env-auth-clinic.en.html#cases",
-        "label": "Follow a case",
-        "note": "Review evidence"
+        "label": "Test a theory",
+        "note": "Look for counterevidence"
       },
       {
         "href": "topics/env-auth-clinic.en.html#reset",
-        "label": "Recover and retest",
-        "note": "Change one factor"
+        "label": "Restore and retest",
+        "note": "Revert one setting"
       }
     ]
   },
   {
     "id": "ship",
-    "title": "Ship a project",
-    "desc": "Change an existing project and plan the release.",
+    "title": "Publish",
+    "desc": "Publish and roll back an event notice on your own computer.",
     "steps": [
       {
-        "href": "topics/claude-code-guide.en.html#existing-code-lab",
-        "label": "Modify a project",
-        "note": "Test new and existing behavior"
+        "href": "topics/ops-basics.en.html#intro",
+        "label": "Edit a notice",
+        "note": "Set v2 and 15:30"
       },
       {
         "href": "topics/ai-browser-computer-use.en.html#production-sops",
-        "label": "Automate checks",
-        "note": "Rerun a user flow"
+        "label": "Verify",
+        "note": "Time and directions"
       },
       {
         "href": "topics/ops-basics.en.html#stage4",
-        "label": "Plan deployment",
-        "note": "Review rollback options"
+        "label": "Publish locally",
+        "note": "Replace and roll back"
       },
       {
-        "href": "topics/codex-guide.en.html#dots",
-        "label": "Delegate follow-up",
-        "note": "Set scope and stop conditions"
+        "href": "topics/ops-basics.en.html#stage5",
+        "label": "Find a mismatch",
+        "note": "Compare draft and preview"
+      }
+    ]
+  },
+  {
+    "id": "practice",
+    "title": "Field guide",
+    "desc": "Use a simulated cart to practice six ways to check AI-assisted work.",
+    "steps": [
+      {
+        "href": "topics/field-guide.en.html#roles",
+        "label": "Assign roles",
+        "note": "Set the policy"
+      },
+      {
+        "href": "topics/field-guide.en.html#spec",
+        "label": "Write a spec",
+        "note": "Set boundaries"
+      },
+      {
+        "href": "topics/field-guide.en.html#reproduce",
+        "label": "Reproduce",
+        "note": "Break a copy"
+      },
+      {
+        "href": "topics/field-guide.en.html#grade",
+        "label": "Grade",
+        "note": "Spot false positives"
+      },
+      {
+        "href": "topics/field-guide.en.html#handoff",
+        "label": "Hand off",
+        "note": "Replay one check"
+      },
+      {
+        "href": "topics/field-guide.en.html#reuse",
+        "label": "Reuse",
+        "note": "Try a different page"
       }
     ]
   }
 ];
 
 const TOPICS = [
+  /* field-guide:start */
+  {
+    "href": "topics/field-guide.en.html",
+    "title": "AI field guide",
+    "desc": "Practice scoping, testing, grading and handing off a change with one simulated cart.",
+    "tag": "AI fundamentals",
+    "keywords": "Addy Osmani Simon Willison Hamel Husain Antaripa Saha Meituan Ethan Mollick TDD",
+    "sections": [
+      {
+        "id": "roles",
+        "label": "Decide who does what"
+      },
+      {
+        "id": "spec",
+        "label": "Set boundaries before editing",
+        "quick": true
+      },
+      {
+        "id": "reproduce",
+        "label": "Turn a reproduction into a test"
+      },
+      {
+        "id": "grade",
+        "label": "Grade the process and the result",
+        "quick": true
+      },
+      {
+        "id": "handoff",
+        "label": "Leave a reproducible handoff",
+        "quick": true
+      },
+      {
+        "id": "reuse",
+        "label": "Transfer a pattern to another project"
+      }
+    ]
+  },
+  /* field-guide:end */
   /* workshop:start */
   {
     "href": "topics/workshop.en.html",
@@ -334,12 +419,12 @@ const TOPICS = [
   {
     href: "topics/ai-browser-computer-use.en.html", icon: "🌐", tag: "Automation & Agents", color: "#2563eb",
     title: "Browser and desktop testing with AI",
-    desc: "Test search, navigation and form controls on desktop and mobile, then turn a reliable sequence into a repeatable check.",
+    desc: "Reproduce a browser issue step by step. Check search, navigation and controls, then turn the sequence into a repeatable test.",
     keywords: "Playwright browser UI desktop E2E QA 自动化 测试 浏览器 桌面",
     sections: [
   {
     "id": "overview",
-    "label": "Learning to test a search flow",
+    "label": "Try Skydive on a practice page",
     "group": "Start a check"
   },
   {
@@ -404,7 +489,7 @@ const TOPICS = [
   },
   {
     "id": "production-sops",
-    "label": "Exercise · Search and return"
+    "label": "Check a release in the browser"
   },
   {
     "id": "safety-sandboxing",
@@ -420,9 +505,8 @@ const TOPICS = [
   {
     href: "topics/pencil-docs-zh.en.html", icon: "📘", tag: "Design & creation", color: "#5b5bf6",
     title: "Pencil documentation",
-    desc: "Covers all 16 pages of docs.pencil.dev, including official videos and images, with links to the original text in each section.",
+    desc: "Set up pen.dev, connect an AI tool through MCP and work with .pen files. Look up variables, components, exports and common errors.",
     keywords: "pencil design pen files components variables shortcuts installation activation import export cli canvas",
-    meta: ["16 pages", "Includes official videos", "Verified 2026-08-17"],
     sections: [
   {
     "id": "installation",
@@ -431,11 +515,11 @@ const TOPICS = [
   },
   {
     "id": "authentication",
-    "label": "Authentication"
+    "label": "Check the pen.dev and provider accounts"
   },
   {
     "id": "ai-integration",
-    "label": "AI Integration"
+    "label": "Connect Claude Code or Codex via MCP"
   },
   {
     "id": "pen-files",
@@ -456,7 +540,7 @@ const TOPICS = [
   },
   {
     "id": "components",
-    "label": "Components"
+    "label": "Two buttons, one reusable component"
   },
   {
     "id": "slots",
@@ -495,16 +579,15 @@ const TOPICS = [
   },
   {
     "id": "pencil-cli",
-    "label": "pen.dev CLI"
+    "label": "Export PNG and PDF with the pen.dev CLI"
   }
 ]
   },
   {
     href: "topics/pencil-claude-code-best-practices.en.html", icon: "⚡", tag: "Design & creation", color: "#0ea5e9",
     title: "Pencil × Claude Code",
-    desc: "Aggregates 9+ sources: 4 core workflows, prompt templates, design system engineering, CI/CD, pitfalls, and real cases (with 16 screenshots).",
+    desc: "Connect a .pen canvas to Claude Code. Share a selection, reuse existing components and compare the implementation with the design.",
     keywords: "pencil claude workflow prompt design system pitfalls cases best practices",
-    meta: ["9+ Sources", "16 Screenshots", "Verified 2026-08-17"],
     sections: [
   {
     "id": "intro",
@@ -556,23 +639,22 @@ const TOPICS = [
   {
     href: "topics/ai-ui-design-collab.en.html", icon: "🎨", tag: "Design & creation", color: "#7c3aed",
     title: "AI & UI design workflows",
-    desc: "pen.dev / Figma / Stitch / Galileo / v0 + Claude Code / Codex + Android Jetpack Compose Material 3: Tool map, 3 MCP channels, Android 5-step end-to-end pipeline, Design Token engineering, Paparazzi / Roborazzi visual regression, bi-directional sync, anti-patterns, and prompt library.",
+    desc: "Map a design to existing components and design tokens. Test the add-to-cart flow, including slow responses, failures and narrow screens.",
     keywords: "figma pencil.dev stitch galileo v0 claude code codex mcp design token variables compose material3 theme android visual regression paparazzi roborazzi screenshots collaboration design system",
-    meta: ["3 Entry Points", "5-Step Android Pipeline", "Paparazzi/Roborazzi Dual Regression", "Verified 2026-08-17"],
     sections: [
   {
     "id": "intro",
-    "label": "Panorama: Why This Suddenly Became \"Must-Do\" in 2026",
+    "label": "What a screenshot cannot tell you",
     "group": "Introduction"
   },
   {
     "id": "map",
-    "label": "Design-Side Tool Map: Five Roles, Don't Choose Wrong",
+    "label": "Choose a tool for your design source",
     "group": "Tool Map"
   },
   {
     "id": "consume",
-    "label": "consume"
+    "label": "Read a design with MCP, screenshots and tokens"
   },
   {
     "id": "pipeline",
@@ -589,30 +671,30 @@ const TOPICS = [
   },
   {
     "id": "verify",
-    "label": "Real/Virtual Screenshot Regression: Safety Catch After AI UI Mods",
+    "label": "Verify the cart in five states",
     "group": "Quality & Regression"
   },
   {
     "id": "sync",
-    "label": "Bidirectional Sync: Make the Design System Truly \"Alive\""
+    "label": "Track one design change through the code"
   },
   {
     "id": "cases",
-    "label": "Example: a product detail page",
+    "label": "Test the travel mug cart",
     "group": "Practice"
   },
   {
     "id": "antipatterns",
-    "label": "Anti-patterns and Pitfalls Checklist"
+    "label": "Ten UI failures and how to fix them"
   },
   {
     "id": "prompts",
-    "label": "Prompt Template Library (Copy-Pasteable)",
+    "label": "Six design handoff prompts",
     "group": "Appendix"
   },
   {
     "id": "ios-web",
-    "label": "Cross-Platform Rollout: iOS × Web (Copying the Android Pipeline)"
+    "label": "Trace the button on Web, iOS and Android"
   },
   {
     "id": "resources",
@@ -623,9 +705,9 @@ const TOPICS = [
   {
     href: "topics/claude-code-guide.en.html", icon: "⛏️", tag: "Coding tools & models", color: "#d9634a",
     title: "Claude Code guide",
-    desc: "Practice a safe code change, switch accounts and learn to verify a reusable workflow.",
+    desc: "Work through a reading list and an existing project. Check Claude Code settings, account access, project rules, model providers and regression tests.",
     keywords: "claude code settings.json authentication permissions model skills hooks MCP",
-    meta: ["2026-12-15", "settings.json", "Official sources"],
+    meta: ["2026-12-21", "settings.json", "Official sources"],
     sections: [
   {
     "id": "mental-model",
@@ -713,7 +795,7 @@ const TOPICS = [
   },
   {
     "id": "feature-workflow",
-    "label": "Add a feature without expanding its scope"
+    "label": "Add an unread filter to the reading list"
   },
   {
     "id": "existing-code-lab",
@@ -814,9 +896,9 @@ const TOPICS = [
   {
     href: "topics/codex-guide.en.html", icon: "🟢", tag: "Coding tools & models", color: "#0d9373",
     title: "Codex guide",
-    desc: "Set up a project, choose a model, try Persistent mode and delegate ongoing work to Your dot.",
+    desc: "Build a reading list, configure Codex, change accounts and test a model provider. Compare Skydive, task voice, Persistent mode and Your dot.",
     keywords: "codex config.toml model_provider requires_openai_auth base_url env_key responses profile permissions MCP",
-    meta: ["2026-12-15", "config.toml", "Official sources"],
+    meta: ["2026-12-21", "config.toml", "Official sources"],
     sections: [
   {
     "id": "overview",
@@ -835,6 +917,7 @@ const TOPICS = [
     "id": "first-task",
     "label": "Build a small reading list"
   },
+  {"id": "skydive", "label": "Skydive and voice in Codex", "quick": true, "quickLabel": "Skydive"},
   {
     "id": "whats-new",
     "label": "What changed in this update"
@@ -968,7 +1051,7 @@ const TOPICS = [
   },
   {
     "id": "feature-workflow",
-    "label": "Add a feature without expanding its scope"
+    "label": "Add an unread filter to the reading list"
   },
   {
     "id": "design-workflow",
@@ -1007,13 +1090,12 @@ const TOPICS = [
   {
     href: "topics/gpt-image-guide.en.html", icon: "🎨", tag: "Design & creation", color: "#7c3aed",
     title: "GPT image generation",
-    desc: "Comprehensive image generation guide for GPT subscribers: Complete evolution from DALL-E to GPT-4o native image and Image 2.5, Six-Element Prompt Framework, 15+ scenario templates, style vocabulary, image editing loop, text rendering guide, competitive comparison, and enterprise compliance.",
+    desc: "Create a prompt for a poster or product image. Check typography, composition and visual consistency, then revise one detail at a time.",
     keywords: "image generation dall-e gpt-4o prompt style text rendering image editing transparent background png ghibli pixel art logo design ui ecommerce product infographic social media stickers copyright safety midjourney stable diffusion comparison character consistency seed custom gpt image 2.0 2.5",
-    meta: ["4 Generations Evolution", "Six-Element Framework", "15+ Scenario Templates", "100+ Sources Aggregated", "Verified 2026-09-09"],
     sections: [
   {
     "id": "evolution",
-    "label": "Image models and interfaces",
+    "label": "GPT-Image-2.6 Flare or Sunburst?",
     "group": "Cognition & Evolution"
   },
   {
@@ -1022,7 +1104,7 @@ const TOPICS = [
   },
   {
     "id": "prompt-framework",
-    "label": "Six-Element Prompt Framework",
+    "label": "Describe the subject and the composition",
     "group": "Prompt Engineering"
   },
   {
@@ -1038,11 +1120,11 @@ const TOPICS = [
   },
   {
     "id": "text-rendering",
-    "label": "Typography & Text Rendering Strategy"
+    "label": "Keep labels and prices accurate"
   },
   {
     "id": "image-editing",
-    "label": "Image Editing & Iteration Workflows",
+    "label": "Change only the background",
     "group": "Image Editing"
   },
   {
@@ -1051,7 +1133,7 @@ const TOPICS = [
   },
   {
     "id": "scenarios",
-    "label": "15+ Production Scenario Templates",
+    "label": "Product image exercise and 16 prompts",
     "quick": true,
     "quickLabel": "Scenario Prompt Templates",
     "group": "Production Scenarios"
@@ -1077,81 +1159,80 @@ const TOPICS = [
   },
   {
     href: "topics/env-auth-clinic.en.html", icon: "🚑", tag: "Troubleshooting", color: "#e11d48",
-    title: "Environment & login help",
-    desc: "Fix login errors, config conflicts, and machine-switching issues in one page: 30-second symptom triage, 5-layer diagnostic methodology + one-click health check script, dual-tool 5-category first-aid tables, 3 scenarios (shared PC, new PC, headless/CI), and 3-level universal reset solutions.",
+    title: "Environment and login help",
+    desc: "Trace a login, billing or configuration problem in Claude Code or Codex. Test one change and verify the original task.",
     keywords: "login error environment variables switch computer multi-account shared subscription invalid api key 401 403 429 529 rate limit quota usage limit auth credentials reset fix troubleshoot diagnose keychain proxy ssh container ci token vs code windows node version case study credit balance wsl econnreset timeout",
-    meta: ["Symptom Triage", "5-Layer Diagnostics", "3-Tier Reset", "Verified 2026-08-17"],
+    meta: ["Reviewed 2026-12-21", "Claude Code 2.1.353", "Codex CLI 0.179.0"],
     sections: [
   {
     "id": "overview",
-    "label": "Symptom Quick Check + Problem Map",
-    "group": "Methodology"
+    "label": "Where did it first fail?",
+    "group": "First checks"
   },
   {
     "id": "diagnose",
-    "label": "5-Layer Diagnosis + 1-Click Health Check Script"
+    "label": "Check the host, program and settings"
   },
   {
     "id": "claude-cred",
-    "label": "Claude Code · Credential Mechanism & Priority",
+    "label": "Claude Code still uses an API key",
     "group": "Claude Code"
   },
   {
     "id": "claude-config",
-    "label": "Claude Code · settings.json Complete Guide: Minimal to Full Dictionary"
+    "label": "Which Claude setting took effect?"
   },
   {
     "id": "claude-er",
-    "label": "Claude Code · Symptom ER Guide"
+    "label": "Claude Code errors, limits and missing tools"
   },
   {
     "id": "codex-cred",
-    "label": "Codex · Credential Mechanism & Storage",
+    "label": "Codex signed in to the wrong account",
     "group": "Codex"
   },
   {
     "id": "codex-config",
-    "label": "Codex · config.toml Complete Guide: Minimal to Full Dictionary"
+    "label": "Codex ignores config.toml or a profile"
   },
   {
     "id": "codex-er",
-    "label": "Codex · Symptom ER Guide"
+    "label": "Codex errors, timeouts and approvals"
   },
   {
     "id": "shared",
-    "label": "Playbook A · Shared Computer / Inheriting a Pre-configured Machine",
-    "group": "Scenarios"
+    "label": "An unfamiliar account on a shared computer",
+    "group": "Devices and remote access"
   },
   {
     "id": "machines",
-    "label": "Playbook B · Switching Computers / Multi-Machine Roaming"
+    "label": "Move a project to a new computer"
   },
   {
     "id": "headless",
-    "label": "Playbook C · SSH / Containers / Headless / CI"
+    "label": "Sign in over SSH, in a container or in CI"
   },
   {
     "id": "cases",
-    "label": "Case Studies: From Symptoms to Root Causes",
-    "group": "Case Studies"
+    "label": "Four ways to test a diagnosis",
+    "group": "Worked examples"
   },
   {
     "id": "reset",
-    "label": "Recoverable diagnostics and resets",
-    "group": "Ultimate Solutions"
+    "label": "Undo one change and verify recovery",
+    "group": "Recovery and reference"
   },
   {
     "id": "map",
-    "label": "Dual Tool Concept Map + Resource Index"
+    "label": "Command and configuration reference"
   }
 ]
   },
   {
     href: "topics/android-crash-anr.en.html", icon: "⚡", tag: "Troubleshooting", color: "#65a30d",
     title: "Android Crash & ANR",
-    desc: "From beginner to expert: Crash catalog, ANR anatomy, Native crash triage, full toolchain, GP/Firebase console, tricky issue detective techniques, and AI triage workflow with original crash-triage skill.",
+    desc: "Read Android stack traces and thread snapshots, investigate native crashes, and use test cases to verify a suspected cause.",
     keywords: "android anr crash stability firebase play console native stack trace logs triage",
-    meta: ["12 Progressive Chapters", "20+ Crash Catalog", "Original AI Skill", "Verified 2026-08-17"],
     sections: [
   {
     "id": "overview",
@@ -1210,39 +1291,38 @@ const TOPICS = [
   {
     href: "topics/ai-leverage-guide.en.html", icon: "🧭", tag: "AI fundamentals", color: "#7c3aed",
     title: "Getting started with AI",
-    desc: "Aggregated web research: Capability boundary table, 8 major scenario ROI matrix, 5 paradigms (coding, writing, research, data automation, life), 3 tool selections, 7 sourced core mindsets, replicable case studies, and a learning roadmap for everyday people.",
+    desc: "Turn meeting notes into a checklist and a notice. Learn how to check facts, flag missing details and adapt the same input for different readers.",
     keywords: "what can ai do efficiency scenarios writing documentation weekly report research learning data analysis automation life mindset prompt pitfalls beginner learn ai choose tools comparison gemini chatgpt claude codex deep research vibe coding",
-    meta: ["8 Major Scenarios", "7 Core Mindsets", "7 Real Cases", "Verified 2026-08-17"],
     sections: [
   {
     "id": "map",
-    "label": "Panorama Map: What AI is Good at and What it isn't",
+    "label": "Turn five notes into a checklist",
     "group": "Cognition"
   },
   {
     "id": "matrix",
-    "label": "Scenario × Benefit Matrix: Where Efficiency Gains Are Greatest"
+    "label": "Which AI task is worth trying first?"
   },
   {
     "id": "coding",
-    "label": "Programming Scenario Best Paradigms (Claude Code / Codex)",
+    "label": "Plan and test a small code change",
     "group": "Scenario Paradigms"
   },
   {
     "id": "writing",
-    "label": "Writing & Documentation Scenario Paradigms"
+    "label": "Write for attendees and organizers"
   },
   {
     "id": "research",
-    "label": "Research & Learning Scenario Paradigms"
+    "label": "Check a source and test your understanding"
   },
   {
     "id": "data-auto",
-    "label": "Data & Automation Scenario Paradigms"
+    "label": "Check totals before automating"
   },
   {
     "id": "life",
-    "label": "Life & Self-Management Scenario Paradigms"
+    "label": "Plan everyday tasks with real constraints"
   },
   {
     "id": "tools",
@@ -1251,48 +1331,47 @@ const TOPICS = [
   },
   {
     "id": "principles",
-    "label": "7 Universal Mental Models (Cross-Scenario)",
+    "label": "Fix two unsupported claims",
     "group": "Inner Skills"
   },
   {
     "id": "cases",
-    "label": "Real Cases: One Reproducible Template per Scenario"
+    "label": "How many seats are left?"
   },
   {
     "id": "learning-path",
-    "label": "Ordinary Person's Learning Path: From Zero to Proficient",
+    "label": "Turn one success into a repeatable task",
     "group": "Getting Started"
   },
   {
     "id": "resources",
-    "label": "Resource Index (Sorted by Credibility)"
+    "label": "Guides, studies and worked examples"
   }
 ]
   },
   {
     href: "topics/prompt-context-engineering.en.html", icon: "🎯", tag: "AI fundamentals", color: "#0891b2",
     title: "Prompt & context engineering",
-    desc: "Foundational discipline: 7 basic techniques (each with ❌/✅ contrast), multimodal & RAG feed strategies, 3-model prompt nuances, dynamic model routing state of the art, prompt injection & security defense, token economics & caching cost optimization, 6 full rewrite cases, 12 verbatim templates, iteration & versioning, anti-patterns, and layer assignment in CC/Codex.",
+    desc: "Compare prompts on the same source material. Set output requirements, choose relevant documents and test how a change affects difficult examples.",
     keywords: "prompt context engineering few-shot cot chain of thought xml role prefill json structured outputs system prompt claude.md agents.md compression subagents templates hallucination eval anti-patterns attention multimodal vision rag citations gpt gemini model differences token economics caching cost injection security owasp cases versioning a/b testing model routing litellm routellm cascade",
-    meta: ["7 Techniques Contrast", "12 Verbatim Templates", "6 Full Cases", "Model Routing SOTA", "Verified 2026-08-17"],
     sections: [
   {
     "id": "overview",
-    "label": "Overview: From Prompt Engineering to Context Engineering",
+    "label": "Compare two prompts on the same notes",
     "group": "Cognition"
   },
   {
     "id": "basics",
-    "label": "Seven Basic Techniques (each with ❌/✅ contrast)",
+    "label": "Seven ways to improve a request",
     "group": "Techniques"
   },
   {
     "id": "structured",
-    "label": "Structured Output & Format Control"
+    "label": "Check both JSON and its meaning"
   },
   {
     "id": "multimodal",
-    "label": "Multimodal Prompts: How to Feed Images/Docs/Screenshots"
+    "label": "Did the model read the last row?"
   },
   {
     "id": "models",
@@ -1314,7 +1393,7 @@ const TOPICS = [
   },
   {
     "id": "cost",
-    "label": "Token Economics and Cost Control: Organizing Context to Save Money"
+    "label": "Measure cost per accepted answer"
   },
   {
     "id": "routing",
@@ -1322,20 +1401,20 @@ const TOPICS = [
   },
   {
     "id": "security",
-    "label": "Prompt Injection and Security Defenses"
+    "label": "Separate document content from actions"
   },
   {
     "id": "cases",
-    "label": "Case Studies: 6 Full Rewrite Processes",
+    "label": "Six rewrites and their acceptance tests",
     "group": "Practice"
   },
   {
     "id": "templates",
-    "label": "Word-for-Word Template Library (12 Forms, Copy & Tweak to Use)"
+    "label": "12 prompts you can adapt"
   },
   {
     "id": "eval",
-    "label": "Evaluation, Iteration and Versioning: Don't change prompts based on feelings"
+    "label": "Check a revision against earlier examples"
   },
   {
     "id": "antipatterns",
@@ -1355,44 +1434,43 @@ const TOPICS = [
   {
     href: "topics/ai-capability-expansion.en.html", icon: "🧗", tag: "AI fundamentals", color: "#ea580c",
     title: "Extending AI capabilities",
-    desc: "Not about a specific tech stack, but a universal methodology to expand your technical boundaries using AI: Gap diagnosis → AI speed learning → Scaffold startup → Validation loop → Deepen & precipitate. Includes cross-domain mapping techniques and two end-to-end cases (Full-stack cross-platform / Tech indie dev).",
+    desc: "Use a small project to apply familiar techniques in a new field. Compare approaches, test the result and identify where an analogy breaks down.",
     keywords: "full-stack transition expansion boundary mobile android ios web backend server indie developer solopreneur one-person company learning method methodology cross-domain mapping",
-    meta: ["5-Step Methodology", "2 End-to-End Cases", "Cross-Domain Mapping", "Verified 2026-08-17"],
     sections: [
   {
     "id": "mindset",
-    "label": "Cognitive Framework",
+    "label": "Choose a skill you can test",
     "group": "Mindset & Methodology"
   },
   {
     "id": "engine",
-    "label": "General Methodology: 5-Step Expansion Engine"
+    "label": "Five steps from example to independent work"
   },
   {
     "id": "mapping",
-    "label": "Cross-Domain Mapping Technique"
+    "label": "Find where an analogy breaks"
   },
   {
     "id": "case-studies",
-    "label": "End-to-End Deep Cases",
+    "label": "Build a web page or a backend",
     "group": "End-to-End Cases"
   },
   {
     "id": "indie",
-    "label": "Technical Solo Company / Indie Hacker",
+    "label": "Scope a one-person project",
     "group": "Deepening"
   },
   {
     "id": "learning-system",
-    "label": "AI-Assisted Learning System"
+    "label": "Test yourself after a break"
   },
   {
     "id": "pitfalls",
-    "label": "Pitfalls and Mental Models"
+    "label": "Signs that you still need the assistant"
   },
   {
     "id": "resources",
-    "label": "Resource Library",
+    "label": "References and practice material",
     "group": "Resources"
   }
 ]
@@ -1400,9 +1478,8 @@ const TOPICS = [
   {
     href: "topics/toolchain-changelog.en.html", icon: "📅", tag: "Changelog", color: "#b45309",
     title: "AI tools changelog",
-    desc: "Version updates for Claude Code and Codex, only including changes that affect usage habits: breaking changes indexed separately (check here first if issues occur after upgrading), behavior changes and new features categorized, monthly archives, with official sources and local check commands.",
+    desc: "Check release notes for changes that affect your setup. Compare versions and rollout dates, test the same task and plan a rollback.",
     keywords: "update changes version changelog release notes upgrade breaking change new features deprecated migration opus 5 sonnet 5 gpt-5.6 subtask fork permission mode manual latest timing",
-    meta: ["Breaking Changes Index", "Monthly Archive", "3-Level Categories", "Verified 2026-08-17"],
     sections: [
   {
     "id": "how-to-read",
@@ -1427,13 +1504,12 @@ const TOPICS = [
   {
     href: "topics/ops-basics.en.html", icon: "🛠️", tag: "Engineering basics", color: "#a16207",
     title: "Servers, networking & deployment",
-    desc: "For indie devs who only used Vercel / Netlify / Cloudflare Pages to cross the DevOps wall: 5-stage roadmap + 3 modules (Linux/Network/Deploy) of 24 lessons (Network module is 13-lesson detailed edition: VPN/Ports/Localhost/NAT/HTTP3/IPv6), plus 5 troubleshooting 30-sec tables. After this, you can independently manage a medium project's server.",
+    desc: "Preview a local page and verify a release. Diagnose stale content by checking ports, file paths and the version served, then practise rolling back.",
     keywords: "server operations deployment network linux vps ssh systemd nginx reverse proxy https tls ssl certbot let's encrypt dns firewall ufw security group github actions ci cd process hosting ports package manager apt dnf apk permissions sudo chmod chown docker container keys env environment variables troubleshooting 502 504 ssh connection failed disk full oom ssl expired pitfalls indie developer full-stack basics 101 foundation",
-    meta: ["5-Stage Roadmap", "3 Modules 24 Lessons", "13-Lesson Network", "5 Troubleshooting Tables", "Verified 2026-08-17"],
     sections: [
   {
     "id": "intro",
-    "label": "Why Learn This",
+    "label": "Edit an event announcement locally",
     "group": "Intro"
   },
   {
@@ -1455,11 +1531,11 @@ const TOPICS = [
   },
   {
     "id": "stage4",
-    "label": "R4 · Deployment Pipeline"
+    "label": "Practice a release and rollback"
   },
   {
     "id": "stage5",
-    "label": "R5 · Troubleshooting"
+    "label": "Why does the old time still appear?"
   },
   {
     "id": "m1-1",
@@ -1564,7 +1640,7 @@ const TOPICS = [
   },
   {
     "id": "appA",
-    "label": "5 Types of Failures 30-Second Remedy Table",
+    "label": "First checks for five deployment failures",
     "quick": true,
     "quickLabel": "30-Sec Troubleshooting",
     "group": "Appendix"
@@ -1582,17 +1658,16 @@ const TOPICS = [
   {
     href: "topics/google-ai-ecosystem.en.html", icon: "🌐", tag: "Coding tools & models", color: "#1a73e8",
     title: "Google AI ecosystem",
-    desc: "Latest comprehensive guide: Google Antigravity (CLI/2.0/IDE/SDK/Customizations/Sandbox) deep deconstruction + NotebookLM knowledge research + AI Studio 2M context + 5-step super pipeline best practices.",
+    desc: "Check conflicting notes with Gemini Notebook, trace the evidence for each decision and test a filterable task board. Try the Gemini API examples.",
     keywords: "google antigravity agy notebooklm ai studio gemini canvas sketch agents agentic cli ide sdk slash commands subagent planning mode sandbox python sdk source grounding 2m context podcast generation pipeline",
-    meta: ["4 Interaction Forms", "26 Chapters", "Antigravity Deconstruction", "5-Step Pipeline", "Verified 2026-08-17"],
     sections: [
   {
     "id": "intro",
-    "label": "Choose tools by task"
+    "label": "Three sources, one decision log"
   },
   {
     "id": "ch1-1",
-    "label": "API access and model selection"
+    "label": "Call Gemini Helium and check model changes"
   },
   {
     "id": "ch1-2",
@@ -1606,11 +1681,11 @@ const TOPICS = [
   },
   {
     "id": "ch2-1",
-    "label": "NotebookLM: citations and verification"
+    "label": "Gemini Notebook (formerly NotebookLM) · Verify citations"
   },
   {
     "id": "ch2-2",
-    "label": "Prepare useful sources"
+    "label": "Separate drafts, decisions and suggestions"
   },
   {
     "id": "ch2-3",
@@ -1618,7 +1693,7 @@ const TOPICS = [
   },
   {
     "id": "ch3-1",
-    "label": "Canvas and visual prototypes"
+    "label": "Build a filterable board in Canvas"
   },
   {
     "id": "ch4-1",
@@ -1630,16 +1705,15 @@ const TOPICS = [
   },
   {
     "id": "ch5-1",
-    "label": "From sources to working code"
+    "label": "Test the board with one new decision"
   }
 ]
   },
   {
     href: "topics/antigravity-usage.en.html", icon: "🛸", tag: "Coding tools & models", color: "#8b5cf6",
     title: "Antigravity guide",
-    desc: "Google Agentic programming infrastructure handbook: CLI subcommands, Agentic IDE interaction, .agents customizations, Subagents orchestration, MCP tool extensions, and sandbox defense in practice.",
+    desc: "Choose a desktop, CLI or IDE workflow, sign in and check permissions. Learn how to verify a task and diagnose common failures.",
     keywords: "antigravity agy ide cli sdk google gemini subagents mcp custom skill rule plugin sandbox bypass reactive wakeup",
-    meta: ["4 Forms", "10 Core Chapters", "Subagent Isolation", "Verified 2026-08-17"],
     sections: [
   {
     "id": "sec1",
@@ -1682,9 +1756,8 @@ const TOPICS = [
   {
     href: "topics/grok-ecosystem-guide.en.html", icon: "𝕏", tag: "Coding tools & models", color: "#d97706",
     title: "Grok & xAI guide",
-    desc: "The most hardcore practical guide: Memphis Colossus 200k supercluster + Grok 3/4 reasoning matrix + Grok Build cloud sandbox IDE + Python/TS SDK structured outputs + Real-Time X Grounding + 10 industrial-grade Prompt templates.",
+    desc: "Verify a claim against original posts on X. Choose between Grok chat, Grok Bot, Grok Build and API calls, and check the results.",
     keywords: "xai grok grok3 grok4 grokbuild build colossus x search grounding think deepsearch reasoning function calling prompt caching agent swarm memphis",
-    meta: ["Memphis 200k Supercluster", "Grok Build Cloud Sandbox", "Real-Time X", "10 Prompt Templates", "Verified 2026-08-17"],
     sections: [
   {
     "id": "intro",
@@ -1757,9 +1830,8 @@ const TOPICS = [
   {
     href: "topics/docker/01-intro.en.html", icon: "🐳", tag: "Engineering basics", color: "#0284c7",
     title: "Docker: basics to deployment",
-    desc: "From concept ice-breaking, the Three Musketeers, Dockerfile magic, data persistence to Compose microservices. Expanded to a 35-lesson in-depth illustrated column, holding your hand to eliminate errors.",
+    desc: "Learn images, containers, storage, networking and Compose in 35 lessons.",
     keywords: "docker container image registry dockerfile compose deployment microservices environment basics zero-basis tutorial volume wsl2 network cgroups healthcheck multi-stage",
-    meta: ["35 In-Depth Lessons", "Mermaid Diagrams", "Pitfall Rescue Room", "Verified 2026-08-17"],
     sections: [
   {
     "id": "",

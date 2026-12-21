@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>08. 最初のコマンドに隠された仕組み - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>hello-world の実行 · Docker 08</title>
+<meta name="description" content="イメージの取得からコンテナの作成、メッセージの表示、終了までを追い、実行後の一覧を確認します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="hello-world の実行 · Docker 08">
+<meta property="og:description" content="イメージの取得からコンテナの作成、メッセージの表示、終了までを追い、実行後の一覧を確認します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html","name":"hello-world の実行 · Docker 08","description":"イメージの取得からコンテナの作成、メッセージの表示、終了までを追い、実行後の一覧を確認します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"08. 最初のコマンドに隠された仕組み","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html"}]},"mainEntity":{"@type":"Article","headline":"08. 最初のコマンドに隠された仕組み","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/08-hello-world.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -407,21 +418,17 @@ To generate this message, Docker took the following steps:
   <h2>二、この10秒間に一体何が起きたのか？</h2>
   <p>出力されたメッセージは一連の流れを要約しています。シーケンス図を使って、背後で発生したイベントを正確に追ってみましょう。</p>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">sequenceDiagram
-    participant U as ユーザー (Client CLI)
-    participant D as Docker デーモン (Engine)
-    participant R as レジストリ (Docker Hub)
-    
-    U-&gt;&gt;D: 1. docker run hello-world を実行
-    D--&gt;&gt;D: 2. ローカルディスク確認: イメージがあるか? (なし)
-    D-&gt;&gt;R: 3. リモートレジストリからイメージレイヤーを取得
-    R--&gt;&gt;D: 4. hello-world イメージデータを返却
-    D--&gt;&gt;D: 5. イメージからコンテナを実体化して起動
-    D-&gt;&gt;U: 6. バイナリを実行し Hello メッセージを端末へ出力
-    D--&gt;&gt;D: 7. プロセス終了、コンテナは Exited 状態へ遷移
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-sequence" aria-labelledby="docker-diagram-08">
+  <figcaption id="docker-diagram-08">docker run から挨拶が出るまで</figcaption>
+  <ol role="list">
+    <li><span class="docker-index" aria-hidden="true">01</span><div><strong>docker run hello-world</strong><span>CLI がデーモンに hello-world の実行を依頼する。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">02</span><div><strong>ローカル確認</strong><span>すでに手元にあれば、標準の設定では次のダウンロードを省く。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">03</span><div><strong>Docker Hub</strong><span>手元にないときは、デーモンがイメージのレイヤーを取得・保存する。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">04</span><div><strong>Hello from Docker!</strong><span>コンテナを作成し、プログラムを起動する。出力が端末に届く。</span></div></li>
+    <li><span class="docker-index" aria-hidden="true">05</span><div><strong>Exited (0)</strong><span>挨拶を出力したプログラムは正常終了する。削除するまでは停止したコンテナが残る。</span></div></li>
+  </ol>
+  <p>docker ps -a で停止済みのコンテナを確認できます。一回だけ実行するプログラムなら正常な結果です。 <a href="https://docs.docker.com/reference/cli/docker/container/run/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
   <p><strong>各ステップの詳細解説：</strong></p>
   <ol>

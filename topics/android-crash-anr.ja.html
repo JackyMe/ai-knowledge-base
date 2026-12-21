@@ -3,14 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="初心者からエキスパートへ: クラッシュ図鑑、ANR の解剖、Native クラッシュ、完全なツールチェーン、GP/Firebase コンソール、難解バグの調査術、そして AI トリアージワークフローとオリジナル crash-triage スキル。">
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Android のクラッシュと ANR の調査 · AI ナレッジベース</title>
+<meta name="description" content="Android の例外ログやスレッドの状態から、クラッシュと ANR の原因を絞り込みます。ネイティブコードの調査と再現テストも扱います。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Android Crash &amp; ANR 調査・根本解決 × AI 効率化 · 初心者からエキスパートへ · 2026.07">
-<meta property="og:description" content="初心者からエキスパートへ: クラッシュ図鑑、ANR の解剖、Native クラッシュ、完全なツールチェーン、GP/Firebase コンソール、難解バグの調査術、そして AI トリアージワークフローとオリジナル crash-triage スキル。">
+<meta property="og:title" content="Android のクラッシュと ANR の調査 · AI ナレッジベース">
+<meta property="og:description" content="Android の例外ログやスレッドの状態から、クラッシュと ANR の原因を絞り込みます。ネイティブコードの調査と再現テストも扱います。">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html">
-<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
 <meta name="twitter:card" content="summary_large_image">
-<title>Android Crash & ANR 調査・根本解決 × AI 効率化 · 初心者からエキスパートへ · 2026.07</title>
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html","name":"Android のクラッシュと ANR の調査 · AI ナレッジベース","description":"Android の例外ログやスレッドの状態から、クラッシュと ANR の原因を絞り込みます。ネイティブコードの調査と再現テストも扱います。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"Android のクラッシュと ANR の調査","item":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html"}]},"mainEntity":{"@type":"Article","headline":"Android のクラッシュと ANR の調査","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html"},"hasPart":[{"@type":"WebPageElement","name":"全体像と方法論","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#overview"},{"@type":"WebPageElement","name":"第1課: クラッシュログを読み解く","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#read-crash"},{"@type":"WebPageElement","name":"頻出 Crash 図鑑と根本解決","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#crash-catalog","citation":["https://developer.android.com/topic/libraries/architecture/saving-states","https://developer.android.com/guide/fragments/lifecycle","https://kotlinlang.org/docs/exception-handling.html"]},{"@type":"WebPageElement","name":"ANR の徹底解剖：メインスレッドのスナップショットからブロック源を突き止める","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#anr","citation":["https://developer.android.com/topic/performance/anrs/diagnose-and-fix-anrs","https://developer.android.com/reference/android/content/SharedPreferences","https://developer.android.com/topic/performance/vitals/anr"]},{"@type":"WebPageElement","name":"Native Crash：シグナルからソースコード行へ","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#native","citation":["https://developer.android.com/ndk/guides/debug","https://source.android.com/docs/core/tests/debug/native-crash","https://developer.android.com/ndk/guides/memory-debug","https://developer.android.com/training/articles/perf-jni"]},{"@type":"WebPageElement","name":"ツールボックスと活用法：まず「証拠はどこにあるか」を問う","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#toolbox","citation":["https://developer.android.com/tools/logcat","https://perfetto.dev/docs/getting-started/system-tracing","https://developer.android.com/reference/android/app/ActivityManager#getHistoricalProcessExitReasons(java.lang.String,%20int,%20int)"]},{"@type":"WebPageElement","name":"Play Console と Firebase：本番課題を捉える 2 つのレンズ","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#consoles","citation":["https://firebase.google.com/docs/crashlytics/android/get-deobfuscated-reports","https://firebase.google.com/docs/crashlytics/ndk-reports","https://developer.android.com/topic/performance/vitals","https://firebase.google.com/docs/crashlytics/android/customize-crash-reports","https://firebase.google.com/docs/crashlytics/ai-assistance-mcp","https://firebase.google.com/docs/crashlytics/bigquery-export"]},{"@type":"WebPageElement","name":"実機データの抽出：事故現場を完全に持ち帰る","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#device-data","citation":["https://developer.android.com/studio/debug/bug-report","https://developer.android.com/tools/dumpsys","https://developer.android.com/reference/android/app/ApplicationExitInfo"]},{"@type":"WebPageElement","name":"難解バグの調査術：観測不能を検証可能に変える","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#detective","citation":["https://developer.android.com/topic/performance/vitals","https://developer.android.com/topic/performance/memory-overview","https://source.android.com/docs/core/tests/debug","https://git-scm.com/docs/git-bisect"]},{"@type":"WebPageElement","name":"AI 連携：証拠の品質が調査の上限を決める","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#ai-method","citation":["https://firebase.google.com/docs/crashlytics/ai-assistance","https://code.claude.com/docs/en/best-practices","https://developers.openai.com/codex/learn/best-practices"]},{"@type":"WebPageElement","name":"AI ワークフローとオリジナル crash-triage Skill","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#ai-workflow","citation":["https://firebase.google.com/docs/crashlytics/ai-assistance-mcp","https://code.claude.com/docs/en/headless","https://learn.chatgpt.com/docs/non-interactive-mode","https://developers.openai.com/codex/skills"]},{"@type":"WebPageElement","name":"ガバナンス体制：対症療法から安定性の複利効果へ","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html#governance","citation":["https://developer.android.com/topic/performance/vitals","https://support.google.com/googleplay/android-developer/answer/9844486","https://firebase.google.com/docs/crashlytics"]}]}}</script>
 <style>
 :root{
   --accent:#65a30d; --accent-2:#84cc16; --accent-soft:#f1f8e5;
@@ -180,8 +194,8 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
     </div>
     <a href="../index.ja.html">◂ トピック一覧</a>
-    <span>作成日: 2026-07-15</span>
-    <span>検証日: 2026-08-17</span>
+
+    <span>Crashlytics MCP · 2026-12-21</span>
   </div>
 </header>
 
@@ -216,17 +230,7 @@ kbd{font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(
 </nav>
 
 <main class="main">
-<div class="wrap">
-
-<div class="hero" id="top">
-  <div class="badge">🤖 Android 安定性 · 初心者からエキスパートへのロードマップ · 公式ドキュメント検証日: 2026-08-17</div>
-  <h1>Crash & ANR 調査・根本解決<br><span class="grad">× AI 効率化実践</span></h1>
-  <p class="lead">スタックトレースの最初の1行を読み解くところから、本番環境の難解バグの根本治療、さらには AI エージェントにクラッシュチケットのトリアージを任せるまで――完全なステップアップパス。クラッシュ図鑑、ANR の解剖、Native クラッシュ、完全なツールチェーン、Play Console / Firebase コンソールの活用法、実機からのデータ抽出、そして本リポジトリオリジナルの crash-triage AI スキルまでを完全網羅。</p>
-  <div class="meta">
-    <span>全12章のステップアップ</span><span>20種以上のクラッシュ図鑑</span><span>全ツールチェーンコマンド早見表</span><span>そのまま使えるオリジナル AI Skill</span>
-  </div>
-</div>
-
+<div class="wrap"><div class="hero" id="top"><h1>Android のクラッシュと ANR の調査</h1><p class="lead">Android の例外ログやスレッドの状態から、クラッシュと ANR の原因を絞り込みます。ネイティブコードの調査と再現テストも扱います。</p></div>
 <section id="overview">
 <div class="sec-tag">入門 00</div>
 <h2>全体像と方法論</h2>
@@ -939,7 +943,7 @@ retrace 済みの完全な stack / ANR trace / tombstone を貼り付け。ス�
 
 <section id="ai-workflow">
 <div class="sec-tag">エキスパート 10</div>
-<h2>AI ワークフローとオリジナル crash-triage Skill</h2>
+<h2>AI ワークフローとオリジナル crash-triage Skill</h2><p>Codex と Claude Code では公式 Firebase プラグインの MCP サーバーを確認します。スキルだけではイベントを取得できません。許可されたテストプロジェクトと現在のユーザーを確認し、読み取りから始めます。</p><pre><code class="language-text">テスト用プロジェクトの同じ問題を二つの版で比較し、期間、影響ユーザー数、イベント数を記録します。母数がなければ発生率を推測せず、反例を一つ挙げます。書き込みはしません。</code></pre><p class="src"><a href="https://firebase.google.com/docs/crashlytics/ai-assistance-mcp">Firebase · Crashlytics MCP</a> · 2026-12-21</p>
 
 <h3 data-reveal>ワークフロー 1: 公式 Crashlytics MCP × コーディングエージェント</h3>
 <pre><code><span class="c"># パターン A（対話型・公式推奨）: Firebase プラグインをインストール（パターン B と二者択一）</span>
@@ -964,7 +968,7 @@ npx -y firebase-tools@$FIREBASE_TOOLS_VERSION mcp \
   <li>エージェントに関連ソースコードと diff を特定させ、事実／仮説／検証のみを出力させる。検証完了後に失敗するテストと最小パッチを作成;</li>
   <li>人間のレビュー後、エージェントが調査サマリーと PR リンクを note に書き戻す。issue のクローズは書き込み操作であるため、必ず人間が確認する。</li>
 </ol>
-<div class="callout warn"><b class="t">最小権限の原則</b>MCP は Firebase CLI の現在の認証情報を使用し、Crashlytics MCP は 2026-07-15 現在も Experimental です。例では <code>--only crashlytics</code> で機能グループを絞り込んでいますが、core tools が残る可能性があるため、生成された tool list を必ず監査してください。本番プロジェクトでは専用の最小権限アカウントを使用し、検証済みの firebase-tools バージョンを固定してください。エージェントによる issue の自動クローズ、コードの自動マージ、無関係なユーザーデータの読み取りは禁止してください。</div>
+<div class="callout warn"><b class="t">最小権限の原則</b>MCP は Firebase CLI の現在の認証情報を使用し、Crashlytics MCP は 2026-12-21 現在も Experimental です。例では <code>--only crashlytics</code> で機能グループを絞り込んでいますが、core tools が残る可能性があるため、生成された tool list を必ず監査してください。本番プロジェクトでは専用の最小権限アカウントを使用し、検証済みの firebase-tools バージョンを固定してください。エージェントによる issue の自動クローズ、コードの自動マージ、無関係なユーザーデータの読み取りは禁止してください。</div>
 
 <h3 data-reveal>ワークフロー 2: アラート → CI 自動トリアージ（デフォルト読み取り専用）</h3>
 <h4><code>triage-schema.json</code>（Claude と Codex で共通の出力契約）</h4>
@@ -1178,7 +1182,7 @@ Return these headings exactly:
 <button class="top-btn" id="topBtn" title="ページ上部へ戻る">↑</button>
 
 <script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script>
 <script src="../assets/js/motion.js"></script>
 <script src="../assets/js/theme-toggle.js"></script>
 </body>

@@ -10,6 +10,7 @@
   const status=document.getElementById('guideSearchStatus');
   const clear = document.getElementById('clearGuideSearch');
   const records = [];
+  const topic={href:'topics/'+course+'-guide.html',title:course==='codex'?'Codex':'Claude Code'};
   document.querySelectorAll('section').forEach(section => {
     const title = section.querySelector('h2').textContent.trim();
     let target = section.id, heading = '';
@@ -22,8 +23,7 @@
       if (node.matches('li') && node.querySelector('p,pre,li')) continue;
       const text = (node.querySelector('code') && node.matches('pre') ? node.querySelector('code') : node)
         .textContent.replace(/\s+/g, ' ').trim();
-      const fields = [heading, title, text].map(value => value.toLowerCase());
-      if (text) records.push({title, heading, target, text, fields});
+      if(text)records.push(LibrarySearch.prepare({topic,id:section.id,label:title,heading,target,raw:text}));
     }
   });
 
@@ -34,31 +34,26 @@
     clear.hidden = !search.value;
     status.textContent = '';
     if (!query) return;
-    const terms = query.split(/\s+/);
-    const best = new Map();
-    for (const record of records) {
-      const [heading, title, text] = record.fields;
-      let score = 0;
-      for (const term of terms) {
-        const weight = (heading.includes(term) ? 6 : 0) + (title.includes(term) ? 3 : 0) + (text.includes(term) ? 1 : 0);
-        if (!weight) { score = 0; break; }
-        score += weight;
-      }
-      if (score > (best.get(record.target)?.score || 0)) best.set(record.target, {record,score});
+    const parsed=LibrarySearch.parse(query,'zh');
+    const terms=parsed.terms;
+    const best=new Map();
+    for(const record of LibrarySearch.rank(records,parsed)) {
+      if(!best.has(record.target))best.set(record.target,record);
     }
-    const matches = [...best.values()].sort((a,b) => b.score-a.score);
+    // Prefer the actual section over the course map when the same words occur in both.
+    const matches=[...best.values()];
     status.textContent = matches.length ? `找到 ${matches.length} 处内容` : '没有找到。试试模型名、错误码或配置字段。';
     function append(start) {
       const batch = matches.slice(start, start + 10);
-      for (const {record} of batch) {
+      for (const record of batch) {
         const link = document.createElement('a');
         link.href = '#' + record.target;
         const title = document.createElement('strong');
-        title.textContent = [record.title,record.heading].filter(Boolean).join(' › ');
+        title.textContent = [record.label,record.originalHeading].filter(Boolean).join(' › ');
         const snippet = document.createElement('span');
-        const offsets = terms.map(term => record.fields[2].indexOf(term)).filter(offset => offset >= 0);
+        const offsets = terms.map(term => record.raw.toLowerCase().indexOf(term)).filter(offset => offset >= 0);
         const at = Math.max(0, (offsets.length ? Math.min(...offsets) : 0) - 35);
-        snippet.textContent = (at ? '…' : '') + record.text.slice(at,at+150) + (record.text.length>at+150 ? '…' : '');
+        snippet.textContent = (at ? '…' : '') + record.raw.slice(at,at+150) + (record.raw.length>at+150 ? '…' : '');
         link.append(title, snippet);
         results.append(link);
       }
@@ -80,7 +75,8 @@
       event.preventDefault();
       results.querySelector('a')?.focus();
     }
-    if (event.key === 'Enter') results.querySelector('a')?.click();
+    if (event.key === 'Enter') { event.preventDefault();results.querySelector('a')?.click(); }
+    if (event.key === 'Escape') clear.click();
   });
   clear.addEventListener('click', () => { search.value = ''; runSearch(); search.focus(); });
   function focusSearch() {
@@ -100,19 +96,58 @@
   });
   window.addEventListener('hashchange', focusSearch);
   focusSearch();
+  const wide = matchMedia('(min-width: 1240px)');
+  const outlines=[...document.querySelectorAll('.lesson-toc')];
+  for (const outline of outlines) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent='本章目录 · '+outline.querySelectorAll('a').length;
+    button.setAttribute('aria-expanded','false');
+    button.addEventListener('click',()=>{
+      const open=outline.dataset.open!=='true';
+      outline.dataset.open=String(open);
+      button.setAttribute('aria-expanded',String(open));
+    });
+    outline.prepend(button);
+  }
+  let destinations=[],last=null,scheduled=false;
+  function highlightSection(){
+    scheduled=false;
+    if (!wide.matches || !destinations.length) return;
+    let current=destinations[0].link;
+    for (const {link,node} of destinations) {
+      if(node?.getClientRects().length && node.getBoundingClientRect().top<150) current=link;
+    }
+    if(current===last)return;
+    last?.removeAttribute('aria-current');
+    last=current;
+    last.setAttribute('aria-current','location');
+    const box=current.closest('.lesson-toc');
+    if (current.offsetTop<box.scrollTop || current.offsetTop+current.offsetHeight>box.scrollTop+box.clientHeight) {
+      box.scrollTop=current.offsetTop-20;
+    }
+  }
+  function loadOutline(){
+    const visible=outlines.find(toc=>!toc.closest('.page-hidden'));
+    destinations=visible?[...visible.querySelectorAll('a')].map(link=>({link,node:document.getElementById(link.hash.slice(1))})):[];
+    highlightSection();
+  }
+  document.addEventListener('chapterchange',loadOutline);
+  window.addEventListener('resize',loadOutline);
+  window.addEventListener('scroll',()=>{if(!scheduled && destinations.length){scheduled=true;requestAnimationFrame(highlightSection);}}, {passive:true});
+  loadOutline();
   const boxes=[...document.querySelectorAll('[data-lesson]')];
   const key='learning-guide-v2:'+course;
   const progress=document.getElementById('courseProgress');
   const bar=document.getElementById('courseProgressBar');
-  let completed=new Set(),storageAvailable=true;
-  try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))completed=new Set(data.filter(x=>typeof x==='string'));}catch{storageAvailable=false;}
+  let completed=study.lessonIds(key);
   function refresh(){
     let count=0;
     boxes.forEach(box=>{
       box.checked=completed.has(box.dataset.lesson);if(box.checked)count++;
       document.querySelector('.sidebar a[href="#'+box.dataset.lesson+'"]')?.classList.toggle('lesson-done',box.checked);
     });
-    progress.textContent=`${count} / ${boxes.length} 章已完成${storageAvailable?'':'（本次会话）'}`;
+    progress.textContent=`${count} / ${boxes.length} 章已完成${study.available?'':'（本次会话）'}`;
     bar.value=count;
     const next = boxes.find(box => !box.checked && !['learning-paths','overview','mental-model'].includes(box.dataset.lesson))
       || boxes.find(box => !box.checked);
@@ -126,10 +161,14 @@
     }
   }
   boxes.forEach(box=>box.addEventListener('change',()=>{
+    completed=study.lessonIds(key);
     if(box.checked)completed.add(box.dataset.lesson);else completed.delete(box.dataset.lesson);
-    try{localStorage.setItem(key,JSON.stringify([...completed]));}catch{storageAvailable=false;}
-    refresh();
+    study.write(key,[...completed]);
   }));
+  function syncCourse(){completed=study.lessonIds(key);refresh();}
+  addEventListener('storage',event=>{if(!event.key||event.key===key)syncCourse();});
+  addEventListener('studychange',syncCourse);
+  addEventListener('pageshow',syncCourse);
   refresh();
   document.querySelectorAll('[data-reviewed]').forEach(el=>{
     const days=Math.floor((Date.now()-Date.parse(el.dataset.reviewed+'T00:00:00+08:00'))/86400000);

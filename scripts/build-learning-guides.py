@@ -51,21 +51,19 @@ for slug in ('codex','claude-code'):
   links.append(f'<a href="#{e(c["id"])}"><span class="no">{i:02}</span><span>{e(c["title"])}</span></a>')
   evidence=''.join(f'<a href="{e(sources[s]["url"])}">{e(sources[s]["kind"])} · {e(sources[s]["title"])}</a>' for s in c['sources'])
   aliases=''.join(f'<span id="{e(a)}" class="legacy-anchor" aria-hidden="true"></span>' for a in c.get('aliases',[]))
-  wayfinding = '' if c['id'] == 'learning-paths' else '<nav class="lesson-wayfinding" aria-label="学习导航"><a href="#course-map">学习地图</a><a href="#course-finder">搜索全部内容</a></nav>'
+  wayfinding = '' if c['id'] == 'learning-paths' else '<nav class="lesson-wayfinding" aria-label="学习导航"><a href="#course-finder">搜本课</a><a href="#course-map">学习地图</a></nav>'
   sections.append(f'''<section id="{e(c['id'])}">{aliases}
-<div class="sec-tag">{e(c['group'])} · {i:02} / {len(chapters)}</div><h2>{e(c['title'])}</h2>
-<div class="lesson-meta"><span>{e(c['level'])}</span><span>约 {c['minutes']} 分钟</span><span>{e(c['kind'])}</span></div>
-<aside class="chapter-key"><span>学完能做</span><p>{e(c['outcome'])}</p></aside>
-{wayfinding}
-{reader_body(c)}
-<aside class="lesson-check"><b>本章过关标准</b><p>{e(c['check'])}</p><label><input type="checkbox" data-lesson="{e(c['id'])}"> 我已完成练习并理解结果</label></aside>
-<div class="lesson-sources"><b>依据与延伸阅读</b>{evidence or '<span>本站原创练习与工程建议。</span>'}<small>资料核对 {e(c.get("reviewed", date))}</small></div>
+<header class="lesson-head"><h2>{e(c['title'])}</h2>
+<div class="lesson-meta"><span>{e(c['level'])} · 约 {c['minutes']} 分钟</span>{wayfinding}</div></header>
+<div class="lesson-layout">{reader_body(c)}</div>
+<aside class="lesson-check"><b>完成这章，你可以</b><p>{e(c['outcome'])}</p><b>自己检查</b><p>{e(c['check'])}</p><label><input type="checkbox" data-lesson="{e(c['id'])}"> 我已完成练习并理解结果</label></aside>
+<div class="lesson-sources"><b>依据与延伸阅读 · {e(c['kind'])}</b>{evidence or '<span>本站原创练习与工程建议。</span>'}<small>资料核对 {e(c.get("reviewed", date))}</small></div>
 </section>''')
  links.append('</div>')
- desc = ('从首次编程到长期跟进，学会配置、切换模型和使用 Your dot。' if slug == 'codex'
+ desc = ('从第一个网页到交付，掌握 Skydive、Your dot、切换模型与配置排错。' if slug == 'codex'
          else '安装、换号、写项目规则，跟着示例修改旧项目并验证结果。')
- featured = ([('dots','Your dot'),('automation','Persistent 长任务'),('model-cost','模型选择')] if slug == 'codex'
-             else [('existing-code-lab','下载实战项目'),('project-rules','CLAUDE.md'),('model-cost','模型选择')])
+ featured = ([('skydive','Skydive 语音控制'),('dots','Your dot'),('automation','Persistent 长任务'),('model-cost','模型选择')] if slug == 'codex'
+             else [('existing-code-lab','下载实战项目'),('project-rules','CLAUDE.md'),('voice-dictation','语音听写'),('model-cost','模型选择')])
  featured.append(('whats-new','版本变化'))
  topic_links = ''.join(f'<a href="#{target}">{label}</a>' for target,label in featured)
  config_name = 'config.toml' if slug == 'codex' else 'settings.json'
@@ -89,7 +87,7 @@ for slug in ('codex','claude-code'):
 <a class="course-start" id="courseStart" href="#first-task">开始第一个练习 →</a></div>
 {''.join(sections)}
 </div></main><button class="top-btn" id="topBtn" title="回到顶部">↑</button>
-<script src="../assets/js/reading.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/motion.js"></script><script src="../assets/js/theme-toggle.js"></script><script src="../assets/js/learning-guides.js"></script></body></html>'''
+<script src="../assets/js/reading.js"></script><script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/motion.js"></script><script src="../assets/js/theme-toggle.js"></script><script src="../assets/js/find.js"></script><script src="../assets/js/learning-guides.js"></script></body></html>'''
  (ROOT/f'topics/{slug}-guide.html').write_text(page)
  # Replace only the requested topic in the existing JS registry.
  pattern=r'(^    href: "topics/'+re.escape(slug)+r'-guide\.html".*?\n    sections: )\[.*?\n\](\n  })'
@@ -97,6 +95,7 @@ for slug in ('codex','claude-code'):
  for c in chapters:
   item={'id':c['id'],'label':c['title']}
   if c['group']!=last:item['group']=c['group'];last=c['group']
+  if c['id']=='skydive':item.update(quick=True,quickLabel='Skydive 语音')
   if c['id']=='dots':item.update(quick=True,quickLabel='Your dot 实战')
   if c['id']=='existing-code-lab':item.update(quick=True,quickLabel='下载实战项目')
   if c['id'] in ('troubleshooting','config-auth','account-switch'):item.update(quick=True,quickLabel={'troubleshooting':'故障排查','config-auth':'配置入门','account-switch':'换账号'}[c['id']])

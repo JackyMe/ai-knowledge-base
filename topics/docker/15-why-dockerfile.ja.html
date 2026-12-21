@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>15. 手動環境構築からの脱却 - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Dockerfile でビルド手順を残す · Docker 15</title>
+<meta name="description" content="コンテナを手作業で保存する方法と Dockerfile でビルド手順を記述する方法を比較します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dockerfile でビルド手順を残す · Docker 15">
+<meta property="og:description" content="コンテナを手作業で保存する方法と Dockerfile でビルド手順を記述する方法を比較します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html","name":"Dockerfile でビルド手順を残す · Docker 15","description":"コンテナを手作業で保存する方法と Dockerfile でビルド手順を記述する方法を比較します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"15. 手動環境構築からの脱却","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html"}]},"mainEntity":{"@type":"Article","headline":"15. 手動環境構築からの脱却","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/15-why-dockerfile.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -453,18 +464,15 @@ docker commit container_id my-app</code></pre>
 <span class="bash-comment"># 末尾の . は現在のディレクトリ（ビルドコンテキスト）を表す</span>
 <span class="bash-cmd">docker build</span> -t my-python-app:v1 <span class="bash-arg">.</span></code></pre>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">flowchart LR
-    A["Dockerfile<br>(構築手順レシピ)"] --&gt;|実行| B(docker build)
-    C["ソースコード / 静的ファイル<br>(ビルドコンテキスト)"] --&gt;|送信| B
-    B --&gt;|レイヤーごとに自動ビルド| D[(コンテナイメージ)]
-    D --&gt;|実行| E(docker run)
-    E --&gt; F[稼働中コンテナ]
-    
-    style B fill:#f97316,color:#fff
-    style D fill:#0ea5e9,color:#fff
-</code></pre>
-</div>
+<figure class="docker-diagram docker-flow" aria-labelledby="docker-diagram-15">
+  <figcaption id="docker-diagram-15">定義から実行まで</figcaption>
+  <ol role="list">
+    <li><div><strong>入力</strong><span>Dockerfile に手順を書き、ビルドコンテキストからファイルを渡す。</span></div></li>
+    <li><div><strong>docker build</strong><span>指定した入力を使ってイメージを作成する。</span></div></li>
+    <li><div><strong>docker run</strong><span>イメージからコンテナを作成し、プロセスを起動する。</span></div></li>
+  </ol>
+  <p>イメージをビルドし直しても、既存のコンテナは変わりません。対象のコンテナを新しいイメージで作り直します。 <a href="https://docs.docker.com/build/concepts/dockerfile/" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <div class="trouble-box">
   <div class="trouble-title">🚑 トラブル救護室</div>

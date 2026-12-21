@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>23. Ultimate Lifesaver: Docker Volumes - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Named and anonymous volumes · Docker 23</title>
+<meta name="description" content="Create and inspect volumes, then use a MySQL example to see how data can outlive a container.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Named and anonymous volumes · Docker 23">
+<meta property="og:description" content="Create and inspect volumes, then use a MySQL example to see how data can outlive a container.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html","name":"Named and anonymous volumes · Docker 23","description":"Create and inspect volumes, then use a MySQL example to see how data can outlive a container.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"Lesson 23: Ultimate Lifesaver: Docker Volumes","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html"}]},"mainEntity":{"@type":"Article","headline":"Lesson 23: Ultimate Lifesaver: Docker Volumes","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/23-volumes.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid box */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page nav */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
   <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -390,26 +401,14 @@ pre:hover .copy-btn { opacity: 1; }
 
 <h2>Illustrated Volume Architecture</h2>
 
-<div class="mermaid-box">
-<pre class="mermaid">flowchart LR
-    subgraph Host Machine
-        A[Docker Managed Area<br>/var/lib/docker/volumes/]:::vol
-    end
-    
-    subgraph Container 1
-        B[Mount point: /var/lib/mysql]
-    end
-    
-    subgraph Container 2
-        C[Mount point: /data]
-    end
-    
-    A &lt;==&gt;|Bi-directional Sync| B
-    A &lt;==&gt;|Sharable Across Containers| C
-    
-    classDef vol fill:#dcfce3,stroke:#22c55e,stroke-width:2px;
-</pre>
-</div>
+<figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-23">
+  <figcaption id="docker-diagram-23">One named volume, two mount points</figcaption>
+  <ul role="list">
+    <li><div><strong>Container A</strong><span>A mounts the Docker-managed volume at /var/lib/mysql.</span></div></li>
+    <li><div><strong>Container B</strong><span>B can mount the same volume at /data, for example as read-only.</span></div></li>
+  </ul>
+  <p>These paths point to the same data. Never run two database writers on the same data files. Use a database-aware procedure to obtain a consistent backup. <a href="https://docs.docker.com/engine/storage/volumes/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
 <h2>Everyday Operations: Volume CRUD</h2>
 <p>Let's first learn how to manage these storage vaults independently.</p>

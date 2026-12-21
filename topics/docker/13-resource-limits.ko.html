@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>13. 리소스 제한: OOM 서버 다운 방지 - Docker 35단계 완벽 마스터</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>CPU와 메모리 사용량 제한 · Docker 13</title>
+<meta name="description" content="컨테이너의 CPU와 메모리 사용 한도를 설정하고 실제 사용량과 비교합니다.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CPU와 메모리 사용량 제한 · Docker 13">
+<meta property="og:description" content="컨테이너의 CPU와 메모리 사용 한도를 설정하고 실제 사용량과 비교합니다.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html","name":"CPU와 메모리 사용량 제한 · Docker 13","description":"컨테이너의 CPU와 메모리 사용 한도를 설정하고 실제 사용량과 비교합니다.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"13. 리소스 제한: OOM 서버 다운 방지","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html"}]},"mainEntity":{"@type":"Article","headline":"13. 리소스 제한: OOM 서버 다운 방지","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/13-resource-limits.ko.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid 차트 컨테이너 */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* 하단 이전/다음 페이지 내비게이션 */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -434,12 +445,14 @@ pre:hover .copy-btn { opacity: 1; }
   <p>기본값은 1024입니다. CPU가 유휴 상태일 때는 자유롭게 쓰다가, 시스템 CPU 부하가 100%에 도달하여 컨테이너 간에 자원 쟁탈전이 벌어질 때 가중치 비율에 따라 연산력을 분배합니다.</p>
 <pre><code><span class="bash-cmd">docker run</span> -d --name priority-app <span class="bash-arg">--cpu-shares</span> 2048 my-image</code></pre>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">pie title CPU 100% 포화 시 자원 배분 비율 (--cpu-shares)
-    "핵심 서비스 컨테이너 (shares 2048)" : 66.6
-    "일반 백그라운드 작업 (shares 1024)" : 33.3
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-weights" aria-labelledby="docker-diagram-13">
+  <figcaption id="docker-diagram-13">두 컨테이너가 CPU를 동시에 요구할 때</figcaption>
+  <ul role="list">
+    <li><div><strong>A · 2048</strong><span>2048 / 3072 ≈ 66.7%</span></div></li>
+    <li><div><strong>B · 1024</strong><span>1024 / 3072 ≈ 33.3%</span></div></li>
+  </ul>
+  <p>조건이 같은 두 작업만 경쟁하는 예입니다. --cpu-shares의 상대 가중치는 2 대 1입니다. 여유 CPU가 있으면 어느 쪽이든 더 사용할 수 있습니다. <a href="https://docs.docker.com/engine/containers/resource_constraints/" target="_blank" rel="noopener">Docker 공식 문서 ↗</a></p>
+</figure>
 
   <h2>4. 실시간 리소스 제한 모니터링: <code>docker stats</code></h2>
   <p>제한 정책이 정상적으로 적용되었는지 확인하려면 <code>docker stats</code> 명령어를 실행합니다. <strong>LIMIT</strong> 컬럼에 호스트 전체 사양이 아닌 우리가 지정한 512MiB 한계치가 표시되는 것을 볼 수 있습니다.</p>

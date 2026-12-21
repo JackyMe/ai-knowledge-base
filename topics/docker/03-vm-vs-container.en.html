@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>03. Dimensional Strike: VM vs Container - Docker 35-Stage Mastery Column</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Virtual machines and containers · Docker 03</title>
+<meta name="description" content="Compare the operating system, kernel and resource requirements of a virtual machine and a container.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Virtual machines and containers · Docker 03">
+<meta property="og:description" content="Compare the operating system, kernel and resource requirements of a virtual machine and a container.">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI Knowledge Base">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Knowledge Base">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html","name":"Virtual machines and containers · Docker 03","description":"Compare the operating system, kernel and resource requirements of a virtual machine and a container.","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Knowledge Base","item":"https://jackyme.github.io/ai-knowledge-base/index.en.html"},{"@type":"ListItem","position":2,"name":"03. Dimensional Strike: VM vs Container","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html"}]},"mainEntity":{"@type":"Article","headline":"03. Dimensional Strike: VM vs Container","inLanguage":"en","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/03-vm-vs-container.en.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid chart box */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* Page navigation */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -413,33 +424,14 @@ pre:hover .copy-btn { opacity: 1; }
     </div>
   </div>
 
-  <div class="mermaid-box">
-<pre><code class="language-mermaid">
-flowchart TB
-    subgraph VMArch["Virtual Machine Architecture (VM)"]
-        direction BT
-        V1[App A] --&gt; V2[Guest OS e.g. CentOS]
-        V3[App B] --&gt; V4[Guest OS e.g. Ubuntu]
-        V2 --&gt; V5(Hypervisor Layer)
-        V4 --&gt; V5
-        V5 --&gt; V6[Host OS]
-        V6 --&gt; V7[(Physical Server Hardware)]
-    end
-    
-    subgraph DockerArch["Container Architecture (Docker)"]
-        direction BT
-        D1[App A + Libs] --&gt; D3(Docker Engine)
-        D2[App B + Libs] --&gt; D3
-        D3 --&gt; D4[Host OS / Shared Kernel]
-        D4 --&gt; D5[(Physical Server Hardware)]
-    end
-    
-    style V5 fill:#fef08a,stroke:#ca8a04
-    style V2 fill:#e0f2fe,stroke:#0284c7
-    style V4 fill:#e0f2fe,stroke:#0284c7
-    style D3 fill:#bbf7d0,stroke:#16a34a
-</code></pre>
-  </div>
+  <figure class="docker-diagram docker-compare" aria-labelledby="docker-diagram-03">
+  <figcaption id="docker-diagram-03">Two applications on one machine</figcaption>
+  <ul role="list">
+    <li><div><strong>Virtual machines</strong><span>App A and App B each run on a guest operating system with its own kernel. The hypervisor allocates hardware to both guests.</span></div></li>
+    <li><div><strong>Linux containers</strong><span>A and B have separate files and dependencies. Both use the same Linux kernel on the Docker host.</span></div></li>
+  </ul>
+  <p>A container can run inside a VM. For example, Docker Desktop on a Mac provides a Linux VM for Linux containers. <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener">Docker Docs ↗</a></p>
+</figure>
 
   <h3>Real-World Metrics Comparison (Let the Numbers Speak)</h3>
 
@@ -453,8 +445,8 @@ flowchart TB
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">Startup Speed</td>
-      <td style="padding:10px; color:#ef4444;">Minutes (Full OS boot cycle &amp; hardware POST checks)</td>
-      <td style="padding:10px; color:#10b981;">Milliseconds to Seconds (Starts like a native process)</td>
+      <td style="padding:10px;">Minutes (Full OS boot cycle &amp; hardware POST checks)</td>
+      <td style="padding:10px;">Milliseconds to Seconds (Starts like a native process)</td>
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">Disk Footprint</td>
@@ -469,12 +461,12 @@ flowchart TB
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">Density / Capacity</td>
       <td style="padding:10px;">Dozens per physical host (limited by heavy memory footprint)</td>
-      <td style="padding:10px; color:#10b981;">Hundreds to thousands per host (scales with available RAM)</td>
+      <td style="padding:10px;">Hundreds to thousands per host (scales with available RAM)</td>
     </tr>
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding:10px; font-weight:bold;">Isolation Level</td>
-      <td style="padding:10px; color:#10b981;">Very High (Hardware-level boundary separation)</td>
-      <td style="padding:10px; color:#ef4444;">Medium (Process-level isolation, shared kernel)</td>
+      <td style="padding:10px;">Very High (Hardware-level boundary separation)</td>
+      <td style="padding:10px;">Medium (Process-level isolation, shared kernel)</td>
     </tr>
   </tbody></table>
 

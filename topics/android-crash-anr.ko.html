@@ -3,14 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="스택 트레이스 첫 줄을 읽는 것부터 프로덕션 난치성 결함 근본 해결, AI 에이전트를 통한 크래시 트리아지까지——Android Crash/ANR/Native 크래시 원인 분석, 20+ 빈출 도감, traces.txt 분석, adb 툴체인, Play Console/Firebase 연동, 커스텀 crash-triage AI 스킬 완벽 가이드.">
+<link rel="icon" href="../assets/img/bookmark.svg" type="image/svg+xml">
+<title>Android 크래시와 ANR 분석 · AI 지식 베이스</title>
+<meta name="description" content="예외 로그와 스레드 상태를 읽고 Android 크래시와 ANR의 원인을 좁힙니다. 네이티브 오류와 재현 테스트도 살펴보세요.">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Android 안정성 가이드 · Crash & ANR 조사·근본 해결 × AI 실전">
-<meta property="og:description" content="스택 트레이스 첫 줄을 읽는 것부터 프로덕션 난치성 결함 근본 해결, AI 에이전트를 통한 크래시 트리아지까지——Android Crash/ANR/Native 크래시 원인 분석, 20+ 빈출 도감, traces.txt 분석, adb 툴체인, Play Console/Firebase 연동, 커스텀 crash-triage AI 스킬 완벽 가이드.">
+<meta property="og:title" content="Android 크래시와 ANR 분석 · AI 지식 베이스">
+<meta property="og:description" content="예외 로그와 스레드 상태를 읽고 Android 크래시와 ANR의 원인을 좁힙니다. 네이티브 오류와 재현 테스트도 살펴보세요.">
 <meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html">
-<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AI 지식 베이스">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ko.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 지식 베이스">
 <meta name="twitter:card" content="summary_large_image">
-<title>Android 안정성 가이드 · Crash & ANR 조사·근본 해결 × AI 실전</title>
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html","name":"Android 크래시와 ANR 분석 · AI 지식 베이스","description":"예외 로그와 스레드 상태를 읽고 Android 크래시와 ANR의 원인을 좁힙니다. 네이티브 오류와 재현 테스트도 살펴보세요.","inLanguage":"ko","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 지식 베이스","item":"https://jackyme.github.io/ai-knowledge-base/index.ko.html"},{"@type":"ListItem","position":2,"name":"Android 크래시와 ANR 분석","item":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html"}]},"mainEntity":{"@type":"Article","headline":"Android 크래시와 ANR 분석","inLanguage":"ko","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html"},"hasPart":[{"@type":"WebPageElement","name":"전체 개요와 방법론","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#overview"},{"@type":"WebPageElement","name":"제1강: 크래시 로그 올바르게 읽기","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#read-crash"},{"@type":"WebPageElement","name":"빈출 Crash 도감과 근본 해결","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#crash-catalog"},{"@type":"WebPageElement","name":"ANR 심층 해부: 메인 스레드 블로킹의 8대 원인","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#anr"},{"@type":"WebPageElement","name":"Native C/C++ Crash 추적","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#native"},{"@type":"WebPageElement","name":"분석 툴체인과 명령어 빠른 참조","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#toolbox"},{"@type":"WebPageElement","name":"Play Console과 Firebase Crashlytics 연동","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#consoles"},{"@type":"WebPageElement","name":"실기기 데이터 추출 가이드","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#device-data"},{"@type":"WebPageElement","name":"난치성·간헐적 결함 추적 기법","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#detective"},{"@type":"WebPageElement","name":"AI 연동: 분석 기법 및 프롬프트 설계","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#ai-method"},{"@type":"WebPageElement","name":"AI 워크플로우 & 오리지널 crash-triage Skill","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#ai-workflow","citation":["https://firebase.google.com/docs/crashlytics/ai-assistance-mcp"]},{"@type":"WebPageElement","name":"품질 거버넌스 체계와 리소스","url":"https://jackyme.github.io/ai-knowledge-base/topics/android-crash-anr.ko.html#governance"}]}}</script>
 <style>
 :root{
   --accent:#65a30d; --accent-2:#84cc16; --accent-soft:#f7fee7;
@@ -173,7 +187,7 @@ pre .c{color:#7d9663}
       <button type="button" data-lang="ko" class="lang-btn" style="border:none;background:none;border-radius:10px;padding:2px 7px;cursor:pointer;color:var(--text-3);font-size:11px;font-weight:700;transition:.2s;line-height:1.2;font-family:inherit;">KO</button>
     </div>
     <a href="../index.ko.html">◂ 주제 목록</a>
-    <span>검증일: 2026-08-17</span>
+    <span>Crashlytics MCP · 2026-12-21</span>
   </div>
 </header>
 
@@ -208,17 +222,7 @@ pre .c{color:#7d9663}
 </nav>
 
 <main class="main">
-<div class="wrap">
-
-<div class="hero" id="top">
-  <div class="badge">🤖 Android 안정성 엔지니어링 · 입문부터 마스터까지 · 공식 문서 검증: 2026-08-17</div>
-  <h1>Crash & ANR 분석·근본 해결<br><span class="grad">× AI 생산성 실전</span></h1>
-  <p class="lead">스택 트레이스의 첫 줄을 읽는 것부터 프로덕션 난치성 결함의 근본 치료, 나아가 AI 에이전트에게 크래시 티켓 트리아지(Triage)를 위임하기까지의 완벽한 성장 로드맵. 크래시 도감, ANR 해부, Native C/C++ 크래시, 툴체인 빠른 참조, Play Console / Firebase 콘솔 활용법, 실기기 데이터 추출, 그리고 본 지식 베이스 오리지널 crash-triage AI 스킬까지 전면 정리했습니다.</p>
-  <div class="meta">
-    <span>전 12장 단계별 구성</span><span>20+ 빈출 크래시 도감</span><span>전 툴체인 명령어 빠른 참조</span><span>즉시 활용 가능한 오리지널 AI Skill</span>
-  </div>
-</div>
-
+<div class="wrap"><div class="hero" id="top"><h1>Android 크래시와 ANR 분석</h1><p class="lead">예외 로그와 스레드 상태를 읽고 Android 크래시와 ANR의 원인을 좁힙니다. 네이티브 오류와 재현 테스트도 살펴보세요.</p></div>
 <section id="overview">
 <div class="sec-tag">입문 00</div>
 <h2>전체 개요와 방법론</h2>
@@ -469,7 +473,7 @@ hprof-conv heap.hprof heap_converted.hprof   <span class="c"># Android Studio �
 
 <section id="ai-workflow">
 <div class="sec-tag">AI 10</div>
-<h2>AI 워크플로우 & 오리지널 crash-triage Skill</h2>
+<h2>AI 워크플로우 & 오리지널 crash-triage Skill</h2><p>Codex나 Claude Code에서 공식 Firebase 플러그인의 MCP 서버를 확인하세요. 스킬만으로는 이벤트를 읽을 수 없습니다. 허가된 연습 프로젝트와 현재 계정을 확인하고 읽기 전용으로 시작하세요.</p><pre><code class="language-text">테스트 프로젝트에서 같은 문제를 두 버전으로 비교하세요. 기간, 영향받은 사용자 수와 이벤트 수를 구분하세요. 활성 사용자 수가 없으면 비율을 추정하지 말고 반례를 제시하세요. 쓰기는 금지합니다.</code></pre><p class="src"><a href="https://firebase.google.com/docs/crashlytics/ai-assistance-mcp">Firebase · Crashlytics MCP</a> · 2026-12-21</p>
 
 <p>Claude Code 또는 Codex에 마운트하여 사용할 수 있는 전용 <code>crash-triage</code> 스킬 표준 정의:</p>
 
@@ -521,7 +525,7 @@ description: Android Crash 및 ANR 로그를 분석하여 근본 원인을 진�
 <button class="top-btn" id="topBtn" title="맨 위로 이동">↑</button>
 
 <script src="../assets/js/reading.js"></script>
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script>
 <script src="../assets/js/motion.js"></script>
 <script src="../assets/js/theme-toggle.js"></script>
 </body>

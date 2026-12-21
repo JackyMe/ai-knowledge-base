@@ -1,7 +1,28 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>14. ヘルスチェック：コンテナの自己診断 - Docker 35段階完全マスター</title>
+<link rel="icon" href="../../assets/img/bookmark.svg" type="image/svg+xml">
+<title>コンテナのヘルスチェック · Docker 14</title>
+<meta name="description" content="稼働中のサービスがリクエストを処理できるか、ヘルスチェックを設定して結果を確認します。">
+<link rel="canonical" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ja.html">
+<link rel="alternate" hreflang="zh" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.html">
+<link rel="alternate" hreflang="en" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.en.html">
+<link rel="alternate" hreflang="ja" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ja.html">
+<link rel="alternate" hreflang="ko" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="コンテナのヘルスチェック · Docker 14">
+<meta property="og:description" content="稼働中のサービスがリクエストを処理できるか、ヘルスチェックを設定して結果を確認します。">
+<meta property="og:url" content="https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AI ナレッジベース">
+<meta property="og:image" content="https://jackyme.github.io/ai-knowledge-base/assets/img/social-preview-ja.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI ナレッジベース">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="page-discovery">{"@context":"https://schema.org","@type":"WebPage","@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ja.html","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ja.html","name":"コンテナのヘルスチェック · Docker 14","description":"稼働中のサービスがリクエストを処理できるか、ヘルスチェックを設定して結果を確認します。","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI ナレッジベース","item":"https://jackyme.github.io/ai-knowledge-base/index.ja.html"},{"@type":"ListItem","position":2,"name":"14. ヘルスチェック：コンテナの自己診断","item":"https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ja.html"}]},"mainEntity":{"@type":"Article","headline":"14. ヘルスチェック：コンテナの自己診断","inLanguage":"ja","url":"https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ja.html","mainEntityOfPage":{"@id":"https://jackyme.github.io/ai-knowledge-base/topics/docker/14-healthcheck.ja.html"}}}</script>
 <style>
 :root {
   --accent: #0284c7;
@@ -223,13 +244,6 @@ pre:hover .copy-btn { opacity: 1; }
 .trouble-item .q { font-weight: 700; color: var(--ink); margin-bottom: 4px; font-size: 14.5px; }
 .trouble-item .a { color: var(--text-2); font-size: 14px; line-height: 1.6; }
 
-/* Mermaid チャート */
-.mermaid-box {
-  display: flex; justify-content: center; margin: 28px 0;
-  background: #f8fafc; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--border); overflow-x: auto;
-}
-
 /* ページナビゲーション */
 .page-nav {
   display: flex; justify-content: space-between; gap: 16px;
@@ -283,12 +297,9 @@ pre:hover .copy-btn { opacity: 1; }
   .page-nav-link.next { text-align: left; }
 }
 </style>
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
-</script>
 <script src="../../assets/js/i18n.js"></script>
 <link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/css/docker-diagrams.css">
 </head>
 <body>
 
@@ -406,16 +417,16 @@ pre:hover .copy-btn { opacity: 1; }
   <li><code>Up (unhealthy)</code>：診断コマンドが規定回数連続で失敗。サービス異常と判定された状態。</li>
 </ul>
 
-<div class="mermaid-box">
-<pre><code class="language-mermaid">stateDiagram-v2
-    [*] --&gt; starting : コンテナ起動
-    starting --&gt; healthy : 診断プローブ成功
-    starting --&gt; unhealthy : 起動猶予時間超過 &amp; 失敗
-    healthy --&gt; unhealthy : N回連続失敗
-    unhealthy --&gt; healthy : 診断プローブが復旧成功
-    unhealthy --&gt; Restart : 自動復旧連携 (オーケストレーター)
-</code></pre>
-</div>
+<figure class="docker-diagram docker-transition" aria-labelledby="docker-diagram-14">
+  <figcaption id="docker-diagram-14">ヘルスチェックの結果と状態の対応</figcaption>
+  <ul role="list">
+    <li><div><strong>starting</strong><span>ヘルスチェックが設定されたコンテナが起動する。</span></div></li>
+    <li><div><strong>healthy</strong><span>起動猶予期間中でも、チェックが一度成功した。</span></div></li>
+    <li><div><strong>unhealthy</strong><span>判定対象の連続失敗が retries の回数に達した。</span></div></li>
+    <li><div><strong>unhealthy → healthy</strong><span>次のチェックが成功し、同じコンテナで復旧できる。</span></div></li>
+  </ul>
+  <p>初回成功まで start-period 中の失敗はカウントされません。unhealthy だけでは Docker の再起動ポリシーは作動しません。 <a href="https://docs.docker.com/reference/dockerfile/#healthcheck" target="_blank" rel="noopener">Docker 公式資料 ↗</a></p>
+</figure>
 
 <h2>三、ヘルスチェックの設定方法</h2>
 <p>実務でのベストプラクティスは <code>Dockerfile</code> 内にヘルスチェックルールを宣言することですが（第4フェーズで解説）、<code>docker run</code> の起動時引数として直接指定することも可能です。</p>
