@@ -12,6 +12,8 @@
 
 ## 维护入口
 
-- 中文 Codex 和 Claude Code 课程编辑 `content/learning-guides/` 中的 JSON，通过 `scripts/build-learning-guides.py` 生成。其余语言保留各自的页面和目录。
+- 中文 Codex 和 Claude Code 课程编辑 `content/learning-guides/` 中的 JSON，通过 `scripts/build-learning-guides.py` 生成。其余语言保留各自的页面和目录。四语 Codex 配置速查共用 `codex-fields.json` 的稳定编号与类型、`codex-fields-*.json` 的本地化说明。官网删除字段时保留编号、名称和迁移提示，不把旧编号分配给新字段。
 - 资料变化可用 `scripts/check-guide-sources.py` 辅助发现。指纹变化只提供核查线索，抓取失败单独处理。新产品还需主动查官方更新入口。
 - 办公课程编辑 `content/workshop/`，路线和首页目录在 `assets/js/topics*.js`。四语言保持同一项目、相同步骤与交付物。
+- 更新编程工具后，分别核对官方字段清单、正式版的 Schema 和实际启动结果。文档、结构文件、账号可用功能可能不一致。配置样例不得含密钥，优先在独立目录和本地模拟服务上验证。套餐、地区、协议与模型 ID 要一起核对。
+- 新增小节时保留既有编号，跨语言同义小节可在 `assets/js/i18n.js` 的 `equivalentAnchors` 配对。运行 `build-reference.py` 生成缺失锚点映射，再从首页搜索、复制链接、切换语言和刷新复查。弱网和无脚本模式也要能读原文、核算练习、找到出处。

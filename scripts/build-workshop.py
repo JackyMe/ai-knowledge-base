@@ -27,20 +27,33 @@ def prompt(text):
     return f'<pre><code class="language-text">{escape(text)}</code></pre>'
 
 
-def calculator(ui):
+def calculator(ui, stats, note):
+    # The static answer comes from the same cleaned rows as the table above.
+    # Enable editing only once the browser has registered the input handlers.
     rows = []
-    for label, total, count in [(ui['am'],10,8), (ui['pm'],40,20)]:
-        rows.append(f'''<div class="metric-row"><strong>{label}</strong>
-          <label>{ui['signed']}<input type="number" min="1" max="1000000" required value="{total}"></label>
-          <label>{ui['present']}<input type="number" min="0" required value="{count}"></label>
-          <output></output></div>''')
+    for label, (total, count) in zip((ui['am'], ui['pm']), stats, strict=True):
+        rows.append(f'''<div class="metric-row" role="group" aria-label="{label}"><strong>{label}</strong>
+          <label>{ui['signed']}<input type="number" disabled min="1" max="1000000" required value="{total}"></label>
+          <label>{ui['present']}<input type="number" disabled min="0" required value="{count}"></label>
+          <output>{count / total:.0%}</output></div>''')
+    signed = sum(n for n, k in stats)
+    present = sum(k for n, k in stats)
+    mean = sum(k / n for n, k in stats) / len(stats)
+    rates = ' + '.join(f'{k} ÷ {n}' for n, k in stats)
     return f'''<form class="calculator" data-invalid="{ui['invalid']}">
-        <h3>{ui['change']}</h3>{''.join(rows)}
+        <div class="live-inputs" hidden><h3>{ui['change']}</h3>{''.join(rows)}</div>
         <div class="comparison" aria-live="polite">
-          <p>{ui['combined']} <strong></strong></p><p>{ui['average']} <strong></strong></p>
+          <p>{ui['combined']} <strong>{present / signed:.0%}</strong><small>{present} ÷ {signed}</small></p>
+          <p>{ui['average']} <strong>{mean:.0%}</strong><small>({rates}) ÷ {len(stats)}</small></p>
         </div>
-        <p role="status"></p><button type="reset">{ui['reset']}</button>
+        <p role="status"></p>
+        <div class="live-reset" hidden><button type="reset" disabled>{ui['reset']}</button>
+          <p class="project-note">{escape(note)}</p></div>
       </form>'''
+
+
+def scroll_table(table, description):
+    return f'<div class="table-scroll" role="region" tabindex="0" aria-label="{escape(description)}">{table}</div>'
 
 
 DOWNLOADS = ROOT / 'assets/downloads'
@@ -118,8 +131,10 @@ def project_sections(lang, lessons, ui, data, labels):
     for n, (count, name) in enumerate(zip(counts, labels['stages'])):
         steps.append(f'''<label><input type="radio" name="clean-step" value="{n}"{' checked' if not n else ''}>
                <span><strong>{count}</strong>{escape(name)}</span></label>''')
-    reasons = ''.join(f'<p data-reason="{n}"{"" if n == 0 else " hidden"}>{escape(note)}</p>'
-                      for n, note in enumerate(labels['reasons']))
+    reasons = ''.join(
+        f'<p data-reason="{n}"><b>{count} · {escape(name)}</b> {escape(note)}</p>'
+        for n, (count, name, note) in enumerate(zip(counts, labels['stages'], labels['reasons'], strict=True))
+    )
     header = '<thead><tr><th>#</th>'+''.join(f'<th>{key}</th>' for key in COLUMNS)+'</tr></thead>'
     def show_rows(records):
         return ''.join(f'<tr data-until="{step}"><td>{i}</td>' +
@@ -127,16 +142,18 @@ def project_sections(lang, lessons, ui, data, labels):
                        for i, row, step in records)
     samples = [record for record in changes if record[1][1] in highlight_ids]
     audit_table = f'''<table class="audit-rows">{header}<tbody>{show_rows(changes)}</tbody></table>'''
+    sample_table = f'<table class="audit-rows"><caption>A01 · P40 · P41</caption>{header}<tbody>{show_rows(samples)}</tbody></table>'
     clean_block = f'''<article class="project-dataset">
-        <h3>{escape(labels['title'])}</h3><p>{escape(labels['goal'])}</p>
+        <h3>{escape(labels['title'])}</h3>
+        <p data-interactive="{escape(labels['goal'])}">{escape(ui['staticGoal'])}</p>
         <div class="project-files">{raw}{clean}</div>
-        <fieldset class="project-steps"><legend>{escape(labels['select'])}</legend>
+        <fieldset class="project-steps" hidden disabled><legend>{escape(labels['select'])}</legend>
           {''.join(steps)}
         </fieldset>
         <div class="step-evidence" role="status">{reasons}</div>
-        <table class="audit-rows"><caption>A01 · P40 · P41</caption>{header}<tbody>{show_rows(samples)}</tbody></table>
-        <details class="all-records"><summary>{escape(labels['preview'])} <output>{counts[0]}</output></summary>
-          {audit_table}
+        {scroll_table(sample_table, 'A01 · P40 · P41')}
+        <details class="all-records"><summary><span data-interactive="{escape(labels['preview'])}">{escape(labels['stages'][0])}</span> <output>{counts[0]}</output></summary>
+          {scroll_table(audit_table, labels['title'])}
         </details>
         <details class="recalculate"><summary>{escape(labels['recalculate'])}</summary>
           <p>{escape(labels['compare'])}</p>
@@ -156,7 +173,7 @@ def project_sections(lang, lessons, ui, data, labels):
     chart_modes, charts = [], []
     for key, maximum in [('counts',max(k for _, k in stats)), ('rates',100)]:
         is_count = key == 'counts'
-        chart_modes.append(f'''<label><input type="radio" name="chart-mode" value="{key}"{' checked' if is_count else ''}>
+        chart_modes.append(f'''<label><input type="radio" disabled name="chart-mode" value="{key}"{' checked' if is_count else ''}>
             <span>{escape(labels[key])}</span></label>''')
         bars = []
         for slot, (n,k) in zip(slots, stats):
@@ -167,12 +184,13 @@ def project_sections(lang, lessons, ui, data, labels):
               <span aria-hidden="true"><i style="width:{100*value/maximum:.1f}%"></i></span>
               <strong>{value_label}</strong></div>''')
         note = labels['count_note' if is_count else 'rate_note']
-        charts.append(f'''<div data-chart="{key}"{'' if is_count else ' hidden'}>
+        charts.append(f'''<div data-chart="{key}">
+            <h4>{escape(labels[key])}</h4>
             {''.join(bars)}<p class="chart-insight">{escape(note)}</p>
           </div>''')
     chart = f'''<figure class="project-chart">
-        <figcaption>{escape(labels['figure'])}</figcaption>
-        <div class="chart-switch">{''.join(chart_modes)}</div>
+        <figcaption data-interactive="{escape(labels['figure'])}">{escape(ui['staticChart'])}</figcaption>
+        <div class="chart-switch" role="group" aria-label="{escape(ui['staticChart'])}" hidden>{''.join(chart_modes)}</div>
         <div aria-live="polite">{''.join(charts)}</div>
       </figure>'''
     slides = entries['slides']['result'].split('\n\n')
@@ -192,7 +210,8 @@ def project_sections(lang, lessons, ui, data, labels):
     (DOWNLOADS/f'workshop-report-{lang}.md').write_text('\n\n'.join(report_md)+'\n',encoding='utf-8')
     return {
         'clean':clean_block,
-        'metrics':summary_table+f'<p>{escape(labels["proposal"])}</p><p class="project-note">{escape(labels["exercise"])}</p>',
+        'metrics': scroll_table(summary_table, labels['summary']) + calculator(ui, stats, labels['exercise'])
+                   + f'<p>{escape(labels["proposal"])}</p>',
         'feedback':f'<p class="project-note">{escape(labels["observations"])}</p>',
         'charts':chart,
         'slides':f'''<div class="report-sheets"><h3>{escape(labels['copycards'])}</h3>
@@ -207,24 +226,17 @@ def chapter(item, group, ui, number, project):
     css = ' csv-input' if key in ('metrics','clean') else ''
     source, url = SOURCES[item['source']]
     answers = ''.join(
-        f'<button type="button" aria-pressed="false" data-answer="{index}">{escape(answer)}</button>'
-        for index, answer in enumerate(item['answers'])
+        f'<li>{escape(answer)}</li>' for answer in item['answers']
     )
     download = ''
     if key == 'clean':
         download = f'<a class="download-data" href="../assets/downloads/workshop-attendance.csv" download>{ui["csv"]}</a>'
     task = item['task'] + '\n\n' + item['input']
-    # The working calculator belongs beside its inputs, ahead of the optional AI prompt.
-    exercise = project.get(key, "")
-    if key == 'metrics':
-        note = exercise.index('<p class="project-note">')
-        exercise = exercise[:note].replace('</table>', '</table>' + calculator(ui).replace(
-            '</form>', exercise[note:] + '</form>'), 1)
     return f'''<section id="{key}">
       <div class="sec-tag">{group} · {number:02}</div>
       <h2>{escape(item['title'])}</h2>
       <p class="workshop-lead">{escape(item['lead'])}</p>
-      {exercise}
+      {project.get(key, "")}
       <div class="sample-block{css}">
         <h3>{ui['drill'] if key == 'clean' else ui['example']}</h3><p>{ui['copy']}</p>
         {prompt(task)}{download}
@@ -235,8 +247,13 @@ def chapter(item, group, ui, number, project):
         <h3>{ui['fix']}</h3>{prompt(item['repair'])}
       </details>
       <fieldset class="quiz" data-correct="{item['correct']}">
-        <legend>{escape(item['question'])}</legend>{answers}
-        <p role="status"></p><p class="explanation" hidden>{escape(item['feedback'])}</p>
+        <legend>{escape(item['question'])}</legend>
+        <ol class="quiz-options" type="A">{answers}</ol>
+        <p role="status"></p>
+        <details class="quiz-review"><summary>{escape(ui['checkQuiz'])}</summary>
+          <p class="quiz-solution"><strong>{'AB'[item['correct']]} · {escape(item['answers'][item['correct']])}</strong></p>
+          <p class="explanation">{escape(item['feedback'])}</p>
+        </details>
       </fieldset>
       <p class="reference">{ui['method']} · <a href="{url}" target="_blank" rel="noopener">{source} ↗</a></p>
     </section>'''
@@ -266,6 +283,11 @@ def build(lang, ui, lessons, data):
         navigation.append(f'<div class="nav-group"><div class="gt">{heading}</div>{"".join(links)}</div>')
     languages = ''.join(f'<button type="button" class="lang-btn" data-lang="{key}" aria-label="{label}">{short}</button>'
                         for key, label, short in [('zh','中文','中'),('en','English','EN'),('ja','日本語','JA'),('ko','한국어','KO')])
+    text_links = ''.join(
+        f'<a href="workshop{"" if key=="zh" else "."+key}.html" hreflang="{key}" lang="{key}">{name}</a>'
+        for key, name in [('zh','中文'), ('en','English'), ('ja','日本語'), ('ko','한국어')] if key != lang
+    )
+    chapter_links = ''.join(f'<a href="#{item["id"]}">{escape(item["title"])}</a>' for item in lessons)
     page = f'''<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -287,6 +309,9 @@ def build(lang, ui, lessons, data):
   {''.join(navigation)}
 </nav>
 <main class="main"><div class="wrap">
+  <noscript><nav class="workshop-static" aria-label="{ui['contents']}">
+    <div>{text_links}</div><details><summary>{ui['contents']}</summary>{chapter_links}</details>
+  </nav></noscript>
   <div class="workshop-intro"><h1>{ui['name']}</h1><p>{ui['intro']}</p></div>
   {''.join(sections)}
 </div></main>

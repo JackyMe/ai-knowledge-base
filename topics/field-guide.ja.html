@@ -35,6 +35,7 @@
 <nav class="sidebar" id="sidebar" aria-label="AI 活用の実践ノート"><div class="side-filter"><input id="sideFilter" aria-label="目次" placeholder="目次"></div>
 <div class="nav-group"><div class="gt">AI 活用の実践ノート</div><a href="#roles"><span class="no">01</span><span>人と AI の役割を決める</span></a><a href="#spec"><span class="no">02</span><span>変更範囲を先に決める</span></a><a href="#reproduce"><span class="no">03</span><span>再現した失敗をテストに残す</span></a><a href="#grade"><span class="no">04</span><span>途中と最後の結果を採点する</span></a><a href="#handoff"><span class="no">05</span><span>別の会話に引き継ぐ</span></a><a href="#reuse"><span class="no">06</span><span>一つの見本から展開する</span></a></div></nav>
 <main class="main"><div class="wrap">
+<noscript><nav class="static-contents"><div><a href="field-guide.html" hreflang="zh" lang="zh">中文</a><a href="field-guide.en.html" hreflang="en" lang="en">English</a><a href="field-guide.ko.html" hreflang="ko" lang="ko">한국어</a></div><details><summary>目次</summary><a href="#roles"><span class="no">01</span><span>人と AI の役割を決める</span></a><a href="#spec"><span class="no">02</span><span>変更範囲を先に決める</span></a><a href="#reproduce"><span class="no">03</span><span>再現した失敗をテストに残す</span></a><a href="#grade"><span class="no">04</span><span>途中と最後の結果を採点する</span></a><a href="#handoff"><span class="no">05</span><span>別の会話に引き継ぐ</span></a><a href="#reuse"><span class="no">06</span><span>一つの見本から展開する</span></a></details></nav></noscript>
 <div class="guide-hub hero"><h1>AI 活用の実践ノート</h1><p>一つのボタンで六つの方法を試します。各章では公開された実践を練習用にアレンジし、末尾に出典を示します。</p></div>
 <section id="roles">
 <div class="sec-tag">01 / 06</div><h2>人と AI の役割を決める</h2>
@@ -68,15 +69,16 @@
 <p><strong>別の用途</strong> · コードを使わない場合は次の四例で試します。</p>
 <div class="lesson-sources"><b>出典</b><a href="https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/" target="_blank" rel="noopener">Simon Willison · UI</a> · <a href="https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/" target="_blank" rel="noopener">Red/green TDD</a></div></section><section id="grade">
 <div class="sec-tag">04 / 06</div><h2>途中と最後の結果を採点する</h2>
-<p><strong>在庫・カート・リクエストの順で初回と手動再試行を比べます。</strong></p>
-<p>以下は架空の結果です。最後のカート数だけで採点した場合と比べます。</p>
+<p><strong>最初の追加に失敗したら、在庫とカートの数は変わらないこと。利用者が再試行を選んだ場合だけ、もう一度リクエストを送れます。成功時は商品を一つだけ追加します。</strong></p>
+<p>以下は架空の記録です。まず最後のカート数だけで合格数を数え、次に全条件で判定しましょう。</p>
 <nav class="guide-featured"><a href="../assets/downloads/travel-cup.html" target="_blank" rel="noopener">カートを開く ↗</a></nav>
 <p class="lesson-muted">アカウントも注文も不要です。中国語の画面で「响应」は条件、「加入购物车」はカートに追加です。数字は在庫・カート・リクエストの順です。</p>
-<form class="grade-lab" data-missing="全件を判定してください。" data-right="正解です。手動での再試行と結果が一致するのは A だけです。" data-wrong=" 件を見直してください。前後の数値を確認しましょう。">
-<h3>四つの結果を採点</h3><p>各結果を判定</p>
-<fieldset><legend>A · 3 / 0 / 1 → 2 / 1 / 2</legend><p>失敗後に人が一度だけ再試行。</p><label><input type="radio" name="run-0" value="pass"> 合格</label><label><input type="radio" name="run-0" value="fail"> 不合格</label></fieldset><fieldset><legend>B · 2 / 1 / 2 → 2 / 1 / 2</legend><p>自動で再試行。再試行の判断は人が行うルールです。</p><label><input type="radio" name="run-1" value="pass"> 合格</label><label><input type="radio" name="run-1" value="fail"> 不合格</label></fieldset><fieldset><legend>C · 3 / 0 / 1 → 2 / 1 / 3</legend><p>表示は正しくても余分なリクエストがあります。</p><label><input type="radio" name="run-2" value="pass"> 合格</label><label><input type="radio" name="run-2" value="fail"> 不合格</label></fieldset><fieldset><legend>D · 3 / 0 / 1 → 3 / 0 / 2</legend><p>成功の表示だけで在庫とカートが変化しません。</p><label><input type="radio" name="run-3" value="pass"> 合格</label><label><input type="radio" name="run-3" value="fail"> 不合格</label></fieldset>
-<button type="submit">答え合わせ</button><button type="reset">リセット</button>
-<output aria-live="polite"></output></form>
+<form class="grade-lab" aria-labelledby="grade-title" data-missing="全件を判定してください。" data-right="正解です。最後のカート数だけなら三件、すべての条件を満たすのは A だけです。" data-wrong="あと {n} 件を見直しましょう。下の解説と照らし合わせてください。">
+<h3 id="grade-title">四つの結果を採点</h3><p>数値は在庫 / カート / リクエスト数。初期値はすべて 3 / 0 / 0 です。矢印の左は初回クリック後、右は操作終了時です。</p>
+<fieldset data-answer="pass" aria-describedby="case-0"><legend>A · 3 / 0 / 1 → 2 / 1 / 2</legend><p id="case-0">エラーを確認して、一度だけ再試行しました。</p><label><input type="radio" name="run-0" value="pass"> 合格</label><label><input type="radio" name="run-0" value="fail"> 不合格</label></fieldset><fieldset data-answer="fail" aria-describedby="case-1"><legend>B · 2 / 1 / 2 → 2 / 1 / 2</legend><p id="case-1">一度だけクリックし、表示が消えるのを待ちました。</p><label><input type="radio" name="run-1" value="pass"> 合格</label><label><input type="radio" name="run-1" value="fail"> 不合格</label></fieldset><fieldset data-answer="fail" aria-describedby="case-2"><legend>C · 3 / 0 / 1 → 2 / 1 / 3</legend><p id="case-2">一度クリックし、手動で一度再試行しました。</p><label><input type="radio" name="run-2" value="pass"> 合格</label><label><input type="radio" name="run-2" value="fail"> 不合格</label></fieldset><fieldset data-answer="fail" aria-describedby="case-3"><legend>D · 3 / 0 / 1 → 3 / 0 / 2</legend><p id="case-3">再試行を押すと「カートに追加しました」と表示されました。</p><label><input type="radio" name="run-3" value="pass"> 合格</label><label><input type="radio" name="run-3" value="fail"> 不合格</label></fieldset>
+<button type="submit" disabled>答え合わせ</button><button type="reset">やり直す</button>
+<output aria-live="polite"></output>
+<details class="grade-explanation"><summary>各ケースの解説を見る</summary><p><strong>A · 合格</strong> クリック二回でリクエストも二回。初回は在庫が減らず、再試行で一つだけ減っています。</p><p><strong>B · 不合格</strong> クリック一回でリクエストが二回発生しました。最終数量が合っていても、利用者が再試行を選んでいません。</p><p><strong>C · 不合格</strong> 二回のクリックでリクエストは三回。カートの数量だけでは余分なリクエストを見落とします。</p><p><strong>D · 不合格</strong> リクエスト数は 1 から 2 に増えましたが、在庫は 3、カートは 0 のままです。成功表示と一致しません。</p></details></form>
 <div class="practice-insight"><b>Hamel Husain, Antaripa Saha &amp; Anthropic</b><p>問題文と採点方法を突き合わせます。成功メッセージと実際の状態が違う場合があります。</p></div>
 <h3>試す指示</h3><pre><code class="language-text">各試行でデータを初期化します。二回分の数値と再試行者を記録し、失敗の種類を整理します。合格した例の所要時間と使用量を比べ、不明は未検証とします。</code></pre>
 <details class="lesson-fold"><summary id="grade-check">確認</summary><div class="lesson-fold-body"><p>カート数だけなら A、B、C が合格します。条件を全て満たすのは A だけです。</p></div></details>

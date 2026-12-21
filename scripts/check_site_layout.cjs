@@ -64,7 +64,22 @@ async function main() {
         layouts++;
       }
     }
-    const report = {engine, files:files.length, layouts, chapters, failures, errors};
+    // A local script may be unavailable. Check the native layout before and
+    // after opening every disclosure, including the longest tables and commands.
+    const plain=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:844}});
+    let staticLayouts=0;
+    for (const file of files.filter(name=>!name.startsWith('topics/codex-config.'))) {
+      await plain.goto(base+'/'+file,{waitUntil:'load'});
+      const [initial,expanded]=await plain.evaluate(()=>{
+        const width=()=>document.documentElement.scrollWidth-innerWidth;
+        const before=width();
+        for (const item of document.querySelectorAll('details')) item.open=true;
+        return [before,width()];
+      });
+      if(initial>2 || expanded>2)failures.push({file,width:320,noScripts:true,initial,expanded});
+      staticLayouts+=2;
+    }
+    const report = {engine, files:files.length, layouts, chapters, staticLayouts, failures, errors};
     if (process.env.LAYOUT_REPORT) fs.writeFileSync(process.env.LAYOUT_REPORT, JSON.stringify(report,null,2));
     console.log(JSON.stringify({...report, failures:failures.slice(0,10), failureCount:failures.length},null,2));
     if (failures.length || errors.length) process.exitCode = 1;

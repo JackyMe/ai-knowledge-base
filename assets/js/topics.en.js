@@ -1297,7 +1297,7 @@ const TOPICS = [
   {
     "id": "map",
     "label": "Turn five notes into a checklist",
-    "group": "Cognition"
+    "group": "First steps"
   },
   {
     "id": "matrix",
@@ -1306,7 +1306,7 @@ const TOPICS = [
   {
     "id": "coding",
     "label": "Plan and test a small code change",
-    "group": "Scenario Paradigms"
+    "group": "Everyday tasks"
   },
   {
     "id": "writing",
@@ -1327,12 +1327,12 @@ const TOPICS = [
   {
     "id": "tools",
     "label": "Choose for task and environment",
-    "group": "Tool Selection"
+    "group": "Choose a tool"
   },
   {
     "id": "principles",
     "label": "Fix two unsupported claims",
-    "group": "Inner Skills"
+    "group": "Check your work"
   },
   {
     "id": "cases",
@@ -1341,7 +1341,7 @@ const TOPICS = [
   {
     "id": "learning-path",
     "label": "Turn one success into a repeatable task",
-    "group": "Getting Started"
+    "group": "Reuse and practice"
   },
   {
     "id": "resources",

@@ -9,7 +9,19 @@
   const external = href => /^https?:\/\//.test(href);
   const attrs = href => external(href) ? ' target="_blank" rel="noopener"' : '';
   const store = {get(key){try{return localStorage.getItem(key)}catch{return null}},set(key,value){try{localStorage.setItem(key,value)}catch{}}};
-  const topics = [...TOPICS];
+  // If the registry didn't load, rebuild the searchable index from visible links.
+  function readTopic(card) {
+    const link=card.querySelector('h3 a');
+    const sections=[...card.querySelectorAll('.chapter-links a')].map(a=>{
+      const [href,id='']=a.getAttribute('href').split('#');
+      return {label:a.textContent,href,id};
+    });
+    return {href:link.getAttribute('href'),title:link.textContent,desc:card.querySelector('p').textContent,
+      tag:card.dataset.tag || L.topics,sections};
+  }
+  const topics = typeof TOPICS !== 'undefined' ? [...TOPICS] : [...document.querySelectorAll('#grid article')].map(readTopic);
+  const paths = typeof PATHS !== 'undefined' ? PATHS : [];
+  const enhancedPaths = window.study && paths.length;
   const priority = ['codex-guide','claude-code-guide','ai-leverage-guide','workshop','field-guide','prompt-context-engineering','env-auth-clinic','google-ai-ecosystem'];
   const rank = t => {const i=priority.findIndex(p=>t.href.split('/').pop().startsWith(p+'.'));return i<0?priority.length:i;};
   topics.sort((a,b)=>rank(a)-rank(b));
@@ -61,6 +73,7 @@
       return `<a href="${esc(section.href || topic.href)}#${esc(section.id)}">${esc(label)} ↗</a>`;
     });
   }).join('');
+  $('#quickref').closest('.quick-panel').hidden = !$('#quickref').childElementCount;
   const routes = $('#paths');
   const routeButtons = document.createElement('div');
   routeButtons.className = 'route-choices';
@@ -69,17 +82,18 @@
   const routePlan = document.createElement('div');
   routePlan.className = 'route-plan';
   routePlan.id = 'selectedRoute';
-  routes.replaceChildren(routeButtons, routePlan);
+  if (enhancedPaths) routes.replaceChildren(routeButtons, routePlan);
   let currentRoute;
   function showRoute(id) {
-    const route = PATHS.find(item => item.id === id) || PATHS[0];
+    if (!enhancedPaths) return;
+    const route = paths.find(item => item.id === id) || paths[0];
     currentRoute = route;
     const done = study.done(route);
     const next = route.steps.find(step=>!done.has(study.stepKey(step)));
     for (const button of routeButtons.children) {
       const on = button.dataset.route === route.id;
       button.setAttribute('aria-pressed',String(on));
-      const path = PATHS.find(r=>r.id===button.dataset.route);
+      const path = paths.find(r=>r.id===button.dataset.route);
       button.classList.toggle('has-progress',study.done(path).size>0);
     }
     const steps = route.steps.map((step,i) => {
@@ -98,7 +112,7 @@
       </div></div><a class="route-start" href="${esc(study.routeHref(route,target,location.href))}">${label} <span aria-hidden="true">→</span></a></div>
       <ol style="--steps:${steps.length}">${steps.join('')}</ol>`;
   }
-  for (const route of PATHS) {
+  if (enhancedPaths) for (const route of paths) {
     const button = document.createElement('button');
     button.type='button';
     button.textContent=route.title;
@@ -114,7 +128,7 @@
   }
   const shelf=$('#saved');
   const knownChapters=new Map();
-  for (const topic of topics) {
+  if (window.study) for (const topic of topics) {
     if(topic.href.startsWith('topics/pencil-docs-zh.')) {
       const href=topic.href+'#home';
       knownChapters.set(study.stepKey({href}),{topic,chapter:{label:L.read},href});
@@ -125,6 +139,7 @@
     }
   }
   function refreshShelf(){
+    if(!window.study)return;
     const entries=study.saves().map(key=>knownChapters.get(key)).filter(Boolean);
     shelf.hidden=!entries.length;
     if(!entries.length){shelf.replaceChildren();return;}
@@ -144,7 +159,6 @@
   refreshShelf();
   window.addEventListener('studychange',refreshStudy);
   window.addEventListener('storage',event=>{if(!event.key||event.key.startsWith('pkb-steps-')||event.key.startsWith('learning-guide-v2:')||event.key==='pkb-stars-v1')refreshStudy();});
-  $('#learnGrid').innerHTML=LEARN.map(l=>`<article class="learn"><span class="learn-tag">${esc(l.tag)}</span><h3><a href="${esc(l.href)}"${attrs(l.href)}>${esc(l.title)} ↗</a></h3><p>${esc(l.desc)}</p><div class="quick">${(l.links||[]).map(k=>`<a href="${esc(k.href)}"${attrs(k.href)}>${esc(k.label)}</a>`).join('')}</div></article>`).join('');
   function refreshResume() {
     const resume = $('#resume');
     resume.hidden = true;
@@ -157,7 +171,7 @@
     if (!path) return;
     resume.hidden = false;
     const resumeUrl = new URL(path, location.href);
-    const pathData=PATHS.find(route => route.id === last.route);
+    const pathData=paths.find(route => route.id === last.route);
     if(pathData?.steps.some(s=>s.href===path+'#'+String(last.anchor||'').split('--')[0]))resumeUrl.searchParams.set('route', last.route);
     resumeUrl.hash = last.anchor || '';
     $('#resumeLink').href = resumeUrl.href;
@@ -182,8 +196,16 @@
       index.push({topic, label:chapter.label, id:chapter.id, text, aliases});
     }
   });
-  LEARN.forEach(t=>index.push({topic:t,label:t.title,id:'',text:`${t.title} ${t.desc} ${t.tag}`.toLowerCase(),isTopic:true}));
-  const searchIndex = index.map(LibrarySearch.prepare);
+  if (typeof LEARN !== 'undefined') LEARN.forEach(t=>index.push({topic:t,label:t.title,id:'',text:`${t.title} ${t.desc} ${t.tag}`.toLowerCase(),isTopic:true}));
+  // When the ranking module is unavailable, still find literal terms in the index.
+  const lookup = window.LibrarySearch || {
+    prepare: item=>item,
+    parse: query=>({terms:[query]}),
+    rank: (records,{terms:[text]})=>records.filter(item=>
+      [item.label,item.text,item.raw].some(value=>value?.toLowerCase().includes(text)))
+      .sort((a,b)=>Number(b.label.toLowerCase().includes(text))-Number(a.label.toLowerCase().includes(text)))
+  };
+  const searchIndex = index.map(lookup.prepare);
   const pageSize = 12;
   let pendingEnter = '';
   let state = 'idle', selected = 0, shown = [], limit = pageSize;
@@ -206,10 +228,10 @@
         const topic = byHref.get(chapter.href);
         if (!topic) continue;
         const segments = [[chapter.id, chapter.text], ...(chapter.parts || [])];
-        for (const [target, raw] of segments) {
+        for (const [target, raw, subheading] of segments) {
           if (!raw) continue;
-          searchIndex.push(LibrarySearch.prepare({topic, id: chapter.id, target, raw, label: chapter.label,
-            heading:target!==chapter.id?raw.slice(0,raw.indexOf(' ',12)>0?raw.indexOf(' ',12):32):''}));
+          searchIndex.push(lookup.prepare({topic, id: chapter.id, target, raw, subheading, label: chapter.label,
+            heading:subheading || ''}));
         }
       }
       state='ready';settle();
@@ -246,6 +268,17 @@
     const end = start + 115;
     return (start ? '…' : '') + highlight(text.slice(start, end), terms) + (end < text.length ? '…' : '');
   }
+  function resultLink(item,i,terms){
+    const {topic,label,id,target,raw,subheading}=item;
+    const url=topic.href+(id?'#'+(target||id):'');
+    const title=subheading||label;
+    const parent=subheading?label:topic.tag;
+    const trail=[topic.title,parent].filter((s,j,a)=>s && !a.slice(0,j).includes(s) && s!==title).join(' · ');
+    const body=raw?.startsWith(title)?raw.slice(title.length).trim():raw;
+    return `<a class="res${i===selected?' sel':''}" href="${esc(url)}"${attrs(topic.href)}>`+
+      `<small>${esc(trail)}${item.related?' · '+L.fuzzy:''}${external(topic.href)?' · '+L.external+' ↗':''}</small>`+
+      `<h3>${highlight(title,terms)}</h3>${body?'<p>'+snippet(body,terms)+'</p>':''}</a>`;
+  }
   function selectResult(){results.querySelectorAll('.res').forEach((r,i)=>r.classList.toggle('sel',i===selected));const item=results.querySelector('.res.sel');if(item){item.scrollIntoView({block:'nearest'});status.textContent=(selected+1)+' / '+shown.length+' · '+item.querySelector('h3').textContent;}}
   function search(){
     const query=q.value.trim().toLowerCase();$('#clearSearch').hidden=!q.value;
@@ -254,10 +287,10 @@
     if(!query){pendingEnter='';status.classList.remove('count-only');results.hidden=true;browse.hidden=false;shown=[];status.textContent='';return;}
     status.textContent=state==='loading'?L.loading:state==='error'?L.error:'';
     ensureContent();
-    const parsed=LibrarySearch.parse(query,lang);
+    const parsed=lookup.parse(query,lang);
     const terms=parsed.terms;
     const matches=new Map();
-    for(const item of LibrarySearch.rank(searchIndex,parsed)){
+    for(const item of lookup.rank(searchIndex,parsed)){
       const key=item.topic.href+'#'+item.id;
       if(!matches.has(key))matches.set(key,item);
     }
@@ -266,7 +299,7 @@
     if(state==='ready') status.textContent=`${matches.size} ${L.resultUnit}`;
     status.classList.toggle('count-only',state==='ready');
     results.hidden=false;browse.hidden=true;
-    results.innerHTML=`<div class="result-heading"><h2>${L.results} <small>· ${matches.size} ${L.resultUnit}</small></h2><button class="text-button" type="button" data-clear>${L.back} ↗</button></div>`+(shown.length?shown.map((it,i)=>`<a class="res${i===selected?' sel':''}" href="${esc(it.topic.href)}${it.id?'#'+esc(it.target || it.id):''}"${attrs(it.topic.href)}><small>${esc(it.topic.tag)} · ${esc(it.topic.title)}${it.related?' · '+L.fuzzy:''}${external(it.topic.href)?' · '+L.external+' ↗':''}</small><h3>${highlight(it.label,terms)}</h3>${it.raw?'<p>'+snippet(it.raw,terms)+'</p>':''}</a>`).join(''):`<div class="res-empty"><strong>${state==='loading'?L.loading:L.empty}</strong><p>${L.emptyHint}</p><button class="text-button" type="button" data-clear>${L.back} →</button></div>`);
+    results.innerHTML=`<div class="result-heading"><h2>${L.results} <small>· ${matches.size} ${L.resultUnit}</small></h2><button class="text-button" type="button" data-clear>${L.back} ↗</button></div>`+(shown.length?shown.map((it,i)=>resultLink(it,i,terms)).join(''):`<div class="res-empty"><strong>${state==='loading'?L.loading:L.empty}</strong><p>${L.emptyHint}</p><button class="text-button" type="button" data-clear>${L.back} →</button></div>`);
     if (shown.length < matches.size) {
       const more = document.createElement('button');
       more.type = 'button';
@@ -297,7 +330,7 @@
   document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{q.value='';search();setActiveNav(a);}));
   function restoreBrowse(){const url=new URL(location.href);q.value=url.searchParams.get('q')||'';
     let last;try{last=JSON.parse(store.get('pkb-last'));}catch{}
-    showRoute(url.searchParams.get('route')||last?.route||PATHS.find(r=>study.done(r).size)?.id);selected=0;const category=Number(url.searchParams.get('category'));filter(Number.isInteger(category)&&category>=0&&category<=tags.length?category:0);search();}
+    showRoute(url.searchParams.get('route')||last?.route||(window.study && paths.find(r=>study.done(r).size)?.id));selected=0;const category=Number(url.searchParams.get('category'));filter(Number.isInteger(category)&&category>=0&&category<=tags.length?category:0);search();}
   window.addEventListener('popstate',restoreBrowse);
   restoreBrowse();
   window.addEventListener('pageshow', event => { if(event.persisted) restoreBrowse(); });

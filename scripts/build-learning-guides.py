@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Render the Chinese learning courses from reviewed, editable content. No network."""
-import html,json,re
+import html,json,re,sys
+sys.dont_write_bytecode=True
+import codex_fields
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 CONTENT=ROOT/'content/learning-guides'
@@ -17,6 +19,9 @@ def reader_body(chapter):
   entries.append((target,title,tag))
   if not found:attrs+=f' id="{target}"'
   return f'<{tag}{attrs}>{label}</{tag}>'
+ if chapter['id']=='config-reference':
+  assert chapter['body'].count('<!-- codex-fields -->')==1
+  return '<div class="lesson-content">'+chapter['body'].replace('<!-- codex-fields -->',codex_fields.render('zh'))+'</div>'
  body=re.sub(r'<(h3|h4|summary)([^>]*)>(.*?)</\1>',heading,chapter['body'],flags=re.S)
  toc=''
  if chapter['id']=='third-party-models':
@@ -64,12 +69,14 @@ for slug in ('codex','claude-code'):
          else '安装、换号、写项目规则，跟着示例修改旧项目并验证结果。')
  featured = ([('skydive','Skydive 语音控制'),('dots','Your dot'),('automation','Persistent 长任务'),('model-cost','模型选择')] if slug == 'codex'
              else [('existing-code-lab','下载实战项目'),('project-rules','CLAUDE.md'),('voice-dictation','语音听写'),('model-cost','模型选择')])
+ if slug=='codex':featured.append(('config-reference','字段速查'))
  featured.append(('whats-new','版本变化'))
  topic_links = ''.join(f'<a href="#{target}">{label}</a>' for target,label in featured)
  config_name = 'config.toml' if slug == 'codex' else 'settings.json'
  tasks=[('第一次使用','setup','安装 → 第一个完整任务'),('提高使用效果','official-practice','官方方法 → 社区经验 → 上下文'),('配置、登录与换号','config-auth','配置文件 → 完整示例 → 账号切换'),('切换第三方模型','third-party-models','DeepSeek 实例 → Kimi / OpenRouter 等'),('解决当前报错','troubleshooting','按现象定位 → 检查配置 → 恢复'),('结合设计与其他工具','design-workflow','Figma → Pencil / pen.dev → 工具组合')]
  task_links=''.join(f'<a href="#{target}"><strong>{label}<span aria-hidden="true"> ↗</span></strong><small>{hint}</small></a>' for label,target,hint in tasks)
  finder=f'''<div id="course-finder" class="course-finder"><label for="guideSearch">搜索{name}指南</label><div class="guide-search-box"><input id="guideSearch" type="search" placeholder="搜索换账号、Kimi、401、{config_name}…" autocomplete="off" aria-controls="guideSearchResults"><button type="button" id="clearGuideSearch" hidden>清空</button></div><p id="guideSearchStatus" role="status"></p><div id="guideSearchResults" hidden></div></div>'''
+ plain_contents=''.join(f'<a href="#{e(c["id"])}">{e(c["title"])}</a>' for c in chapters)
  page=f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{name} 使用指南 · 从入门到实战 · AI 知识库</title><meta name="description" content="{e(desc)}">
@@ -81,13 +88,15 @@ for slug in ('codex','claude-code'):
 <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="打开目录">☰</button><a class="logo" href="../index.html"><span class="mark">AI</span><span>{name}<small>学习中心</small></span></a><div class="right"><a href="{('claude-code' if slug=='codex' else 'codex')}-guide.html">{'Claude Code' if slug=='codex' else 'Codex'} ↗</a><a href="../index.html">主题中心</a>{language_menu}<span class="review-date">最近章节更新 {latest_review}</span></div></header>
 <div class="progress" id="prog"></div>
 <nav class="sidebar" id="sidebar" aria-label="课程目录"><div class="course-progress"><strong id="courseProgress" aria-live="polite">0 / {len(chapters)} 章已完成</strong><progress id="courseProgressBar" max="{len(chapters)}" value="0" aria-label="学习完成进度"></progress><small>手动标记 · 保存在本浏览器</small></div><div class="side-filter"><input id="sideFilter" placeholder="查找章节…" aria-label="查找章节"></div>{''.join(links)}</nav>
-<main class="main"><div class="wrap"><div class="hero guide-hub" id="top"><h1>{name} 使用指南</h1>
+<main class="main"><div class="wrap"><noscript><nav class="static-contents"><details><summary>全部章节</summary>{plain_contents}</details></nav></noscript><div class="hero guide-hub" id="top"><h1>{name} 使用指南</h1>
 {finder}
 <nav class="guide-featured" aria-label="常用章节">{topic_links}</nav><nav class="task-entrances" aria-label="按任务进入">{task_links}</nav>
 <a class="course-start" id="courseStart" href="#first-task">开始第一个练习 →</a></div>
 {''.join(sections)}
 </div></main><button class="top-btn" id="topBtn" title="回到顶部">↑</button>
 <script src="../assets/js/reading.js"></script><script src="../assets/js/study.js"></script><script src="../assets/js/site.js"></script><script src="../assets/js/motion.js"></script><script src="../assets/js/theme-toggle.js"></script><script src="../assets/js/find.js"></script><script src="../assets/js/learning-guides.js"></script></body></html>'''
+ if slug=='codex':
+  page=page.replace('</head>',codex_fields.ASSETS[0]+'</head>').replace('</body>',codex_fields.ASSETS[1]+'</body>')
  (ROOT/f'topics/{slug}-guide.html').write_text(page)
  # Replace only the requested topic in the existing JS registry.
  pattern=r'(^    href: "topics/'+re.escape(slug)+r'-guide\.html".*?\n    sections: )\[.*?\n\](\n  })'
@@ -96,6 +105,7 @@ for slug in ('codex','claude-code'):
   item={'id':c['id'],'label':c['title']}
   if c['group']!=last:item['group']=c['group'];last=c['group']
   if c['id']=='skydive':item.update(quick=True,quickLabel='Skydive 语音')
+  if c['id']=='config-reference':item.update(quick=True,quickLabel='配置字段速查')
   if c['id']=='dots':item.update(quick=True,quickLabel='Your dot 实战')
   if c['id']=='existing-code-lab':item.update(quick=True,quickLabel='下载实战项目')
   if c['id'] in ('troubleshooting','config-auth','account-switch'):item.update(quick=True,quickLabel={'troubleshooting':'故障排查','config-auth':'配置入门','account-switch':'换账号'}[c['id']])
@@ -109,3 +119,4 @@ for slug in ('codex','claude-code'):
  if n!=1:raise SystemExit(f'Expected one registry entry for {slug}, got {n}')
  print(f'{slug}: {len(chapters)} lessons')
 (ROOT/'assets/js/topics.js').write_text(registry)
+codex_fields.publish_locales()

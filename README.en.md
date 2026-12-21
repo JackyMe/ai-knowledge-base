@@ -2,7 +2,7 @@
 
 [English edition](https://jackyme.github.io/ai-knowledge-base/index.en.html) · [中文](README.md)
 
-Explore 20 topics in Chinese, English, Japanese and Korean. The eight guided projects cover first prompts, reporting, evidence checks, coding, design, troubleshooting, deployment and evaluating AI work. Each language has six standalone reference pages. The site includes 35 Docker lessons per language.
+Explore 20 topics in Chinese, English, Japanese and Korean. The eight guided projects cover first prompts, reporting, evidence checks, coding, design, troubleshooting, deployment and evaluating AI work. Each language has eight standalone reference pages. The site includes 35 Docker lessons per language.
 
 ## Try a project
 
@@ -12,7 +12,7 @@ Explore 20 topics in Chinese, English, Japanese and Korean. The eight guided pro
 - [Choose between Skydive and Codex voice](https://jackyme.github.io/ai-knowledge-base/read/codex-skydive.en.html). Check eligibility, microphone permissions and stopping controls.
 - [Find the first failing step in a setup](https://jackyme.github.io/ai-knowledge-base/topics/env-auth-clinic.en.html). Compare the terminal, project and account before changing settings.
 
-The browser saves progress and bookmarks locally. Chapter completion is manual. Product access and settings can vary by plan, region and client. The localized configuration reference preserves its October 20, 2026 snapshot.
+The browser saves progress and bookmarks locally. Chapter completion is manual. Product access and settings can vary by plan, region and client. The [Codex field lookup](https://jackyme.github.io/ai-knowledge-base/read/codex-config-reference.en.html) covers 341 documented fields with a separate October 20, 2026 archive. The [Claude Code settings exercise](https://jackyme.github.io/ai-knowledge-base/read/claude-code-config-auth.en.html) covers scope, merging changes and undoing one preference.
 
 ## Preview
 
@@ -42,4 +42,4 @@ python3 scripts/check_codex_reference.py
 git diff --check
 ```
 
-With Playwright and the preview running, use `node scripts/check-reader.cjs` for the guided projects, search, saved work, offline directory and interaction checks. Set `LAYOUT_BROWSER` to `chromium`, `firefox` or `webkit` for cross-engine testing. See the [full test list](README.md) and [license](LICENSE).
+With Playwright and the preview running, use `node scripts/check-reader.cjs` for the guided projects, search, saved work, offline directory and interaction checks. Use `node scripts/check-config-lookup.cjs` to test current fields, archived links, filtering, and language switching. Set `LAYOUT_BROWSER` to `chromium`, `firefox` or `webkit` for cross-engine testing. See the [full test list](README.md) and [license](LICENSE).

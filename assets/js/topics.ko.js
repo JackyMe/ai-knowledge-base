@@ -1293,7 +1293,7 @@ const TOPICS = [
   {
     "id": "map",
     "label": "기록 다섯 줄로 체크리스트 만들기",
-    "group": "인지적 기반"
+    "group": "첫걸음"
   },
   {
     "id": "matrix",
@@ -1302,7 +1302,7 @@ const TOPICS = [
   {
     "id": "coding",
     "label": "작은 코드 변경 계획과 검증",
-    "group": "시나리오별 패러다임"
+    "group": "일상 업무"
   },
   {
     "id": "writing",
@@ -1323,12 +1323,12 @@ const TOPICS = [
   {
     "id": "tools",
     "label": "작업과 환경에 맞춰 선택",
-    "group": "도구 선정"
+    "group": "도구 선택"
   },
   {
     "id": "principles",
     "label": "근거 없는 약속 두 가지 고치기",
-    "group": "핵심 내공"
+    "group": "결과 검토"
   },
   {
     "id": "cases",
@@ -1337,7 +1337,7 @@ const TOPICS = [
   {
     "id": "learning-path",
     "label": "잘된 절차를 반복해 쓰기",
-    "group": "실행 로드맵"
+    "group": "복습과 응용"
   },
   {
     "id": "resources",

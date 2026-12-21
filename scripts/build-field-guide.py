@@ -25,17 +25,21 @@ EDITIONS = {
 
 
 def exercise(d):
-    cases = []
-    for i, (name, counts, note) in enumerate(d['cases']):
+    cases, explanations = [], []
+    for i, (name, counts, note, answer, reason) in enumerate(d['cases']):
+        if answer not in ('pass', 'fail') or not reason:
+            raise ValueError(f'Missing verdict or explanation for {name}')
         inputs = ''.join(
             f'<label><input type="radio" name="run-{i}" value="{k}"> {e(d[k+"Label"])}</label>'
             for k in ('pass', 'fail'))
-        cases.append(f'<fieldset><legend>{e(name)} · {e(counts)}</legend><p>{e(note)}</p>{inputs}</fieldset>')
-    return f'''<form class="grade-lab" data-missing="{e(d['check'])}" data-right="{e(d['right'])}" data-wrong="{e(d['wrong'])}">
-<h3>{e(d['scoreTitle'])}</h3><p>{e(d['scoreLabel'])}</p>
+        cases.append(f'<fieldset data-answer="{answer}" aria-describedby="case-{i}"><legend>{e(name)} · {e(counts)}</legend><p id="case-{i}">{e(note)}</p>{inputs}</fieldset>')
+        explanations.append(f'<p><strong>{e(name)} · {e(d[answer+"Label"])}</strong> {e(reason)}</p>')
+    return f'''<form class="grade-lab" aria-labelledby="grade-title" data-missing="{e(d['check'])}" data-right="{e(d['right'])}" data-wrong="{e(d['wrong'])}">
+<h3 id="grade-title">{e(d['scoreTitle'])}</h3><p>{e(d['scoreLabel'])}</p>
 {''.join(cases)}
-<button type="submit">{e(d['show'])}</button><button type="reset">{e(d['again'])}</button>
-<output aria-live="polite"></output></form>'''
+<button type="submit" disabled>{e(d['show'])}</button><button type="reset">{e(d['again'])}</button>
+<output aria-live="polite"></output>
+<details class="grade-explanation"><summary>{e(d['explain'])}</summary>{''.join(explanations)}</details></form>'''
 
 
 def build(lang):
@@ -77,6 +81,8 @@ def build(lang):
 <div class="lesson-sources"><b>{e(d['source'])}</b>{sources}</div></section>''')
     languages = ''.join(f'<button type="button" class="lang-btn" data-lang="{key}" aria-label="{label}">{short}</button>'
                         for key,label,short in [('zh','中文','中'),('en','English','EN'),('ja','日本語','JA'),('ko','한국어','KO')])
+    plain_links = ''.join(f'<a href="field-guide{"" if key=="zh" else "."+key}.html" hreflang="{key}" lang="{key}">{name}</a>'
+                          for key,name in [('zh','中文'),('en','English'),('ja','日本語'),('ko','한국어')] if key!=lang)
     doc = f'''<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -93,6 +99,7 @@ def build(lang):
 <nav class="sidebar" id="sidebar" aria-label="{title}"><div class="side-filter"><input id="sideFilter" aria-label="{contents}" placeholder="{contents}"></div>
 <div class="nav-group"><div class="gt">{title}</div>{''.join(links)}</div></nav>
 <main class="main"><div class="wrap">
+<noscript><nav class="static-contents"><div>{plain_links}</div><details><summary>{contents}</summary>{''.join(links)}</details></nav></noscript>
 <div class="guide-hub hero"><h1>{title}</h1><p>{e(d['intro'])}</p></div>
 {''.join(chapters)}
 </div></main>

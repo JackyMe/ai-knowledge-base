@@ -10,7 +10,7 @@ const base=process.env.SITE_BASE_URL||'http://127.0.0.1:4173';
  for(const suffix of ['', '.en','.ja','.ko']){
   await page.goto(`${base}/topics/codex-guide${suffix}.html#setup`);
   const login = suffix ? 'config-login' : 'account-switch';
-  const reference = suffix ? 'config-reference' : 'resources';
+  const reference = 'config-reference';
   const initial=await page.evaluate(()=>history.length);
   await page.locator('.sidebar a[href="#config-provider"]').click();
   await page.locator('.sidebar a[href="#'+login+'"]').click();

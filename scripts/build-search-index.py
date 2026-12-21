@@ -30,7 +30,9 @@ def lesson_parts(body):
     headings = list(LESSON_HEADING.finditer(body))
     for index, heading in enumerate(headings):
         end = headings[index + 1].start() if index + 1 < len(headings) else len(body)
-        yield [heading[1], strip_tags(body[heading.start():end])]
+        part=body[heading.start():end]
+        title=strip_tags(re.split(r'</(?:h3|h4|summary)>',part,1)[0])
+        yield [heading[1],strip_tags(part),title]
 
 
 def strip_tags(raw: str) -> str:
@@ -48,7 +50,12 @@ def extract_sections(html_path: Path):
         label = strip_tags(h2m.group(1)) if h2m else sec_id
         lesson = re.search(r'<div class="lesson-content">(.*?)<aside class="lesson-check">', body, re.S)
         chapter = {"id": sec_id, "label": label, "text": strip_tags(body)}
-        if lesson:
+        if sec_id == 'config-reference':
+            # Index each entry once. Keep the 2026-10 archive out of current field results.
+            chapter['text'] = strip_tags(body.split('<div id="configGroups">',1)[0])
+            chapter['parts'] = [[key,strip_tags(item),strip_tags(item.split('</code>',1)[0])] for key,item in
+                                re.findall(r'<li id="([^"]+)" data-previous>(.*?)</li>',body,re.S)]
+        elif lesson:
             intro = LESSON_HEADING.split(lesson[1], maxsplit=1)[0]
             chapter["text"] = strip_tags(intro)
             chapter["parts"] = list(lesson_parts(lesson[1]))
@@ -57,7 +64,7 @@ def extract_sections(html_path: Path):
             # example into its disclosure, so the text is visible on arrival.
             parts = []
             def extract_answer(match):
-                parts.append([match[1], strip_tags(match[0])])
+                parts.append([match[1],strip_tags(match[0]),strip_tags(match[0].split('</summary>',1)[0])])
                 return ' '
             rest = re.sub(r'<summary id="([^"]+)">.*?</details>', extract_answer, body, flags=re.S)
             chapter['text'] = strip_tags(rest)

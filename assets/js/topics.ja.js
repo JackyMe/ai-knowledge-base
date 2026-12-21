@@ -1301,7 +1301,7 @@ const TOPICS = [
   {
     "id": "map",
     "label": "5 行の記録を確認リストにする",
-    "group": "認識"
+    "group": "最初の一歩"
   },
   {
     "id": "matrix",
@@ -1310,7 +1310,7 @@ const TOPICS = [
   {
     "id": "coding",
     "label": "小さなコード変更を計画して検証する",
-    "group": "シナリオ別パラダイム"
+    "group": "日常の作業"
   },
   {
     "id": "writing",
@@ -1331,12 +1331,12 @@ const TOPICS = [
   {
     "id": "tools",
     "label": "作業と環境で選ぶ",
-    "group": "ツール選定"
+    "group": "ツールを選ぶ"
   },
   {
     "id": "principles",
     "label": "根拠のない 2 つの約束を直す",
-    "group": "メンタルモデル"
+    "group": "結果を確かめる"
   },
   {
     "id": "cases",
@@ -1345,7 +1345,7 @@ const TOPICS = [
   {
     "id": "learning-path",
     "label": "うまくいった手順を再利用する",
-    "group": "学習・実践"
+    "group": "復習と応用"
   },
   {
     "id": "resources",

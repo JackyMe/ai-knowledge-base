@@ -286,7 +286,7 @@ $$('h2, h3').forEach((h,i)=>{
 if (!document.body.classList.contains('learning-guide') && !document.querySelector('script[src*="guide-reading.js"]')) {
   const jumpLabel = isEn ? 'In this chapter' : isJa ? 'この章の内容' : isKo ? '이 장의 내용' : '本章速查';
   for (const section of $$('.wrap > section[id]')) {
-    if (section.querySelector('.chapter-toc,.lesson-toc,.chapter-jump,.config-field')) continue;
+    if (section.querySelector('.chapter-toc,.lesson-toc,.chapter-jump,.config-field,.provider-jump')) continue;
     const headings = [...section.querySelectorAll('h3[id]')].filter(heading => !heading.closest('details'));
     if (headings.length < 3) continue;
     const jump = document.createElement('details');
@@ -411,7 +411,14 @@ if (order.length && window.study) {
     url.search='';
     url.hash=curPage;
     const standalone=document.getElementById(curPage)?.querySelector('a[rel="bookmark"]');
-    const value=standalone?.href||url.href;
+    const selected=document.getElementById(location.hash.slice(1));
+    const link=new URL(standalone?.href||url.href);
+    // A specific result can be shared directly. Keep the standalone address
+    // only when that fragment is present in its extracted chapter body.
+    if (selected?.closest('section[id]')?.id===curPage && selected.matches('summary,h3,h4,.config-field,[data-previous]')) {
+      link.hash=selected.id;
+    }
+    const value=link.href;
     try {
       await navigator.clipboard.writeText(value);
       saveWarning.textContent=study.copy.copied;

@@ -9,10 +9,26 @@
   const results=document.getElementById('guideSearchResults');
   const status=document.getElementById('guideSearchStatus');
   const clear = document.getElementById('clearGuideSearch');
+  const lookup = window.LibrarySearch || {
+    prepare: item=>({...item,originalHeading:item.heading}),
+    parse: query=>({terms:[query]}),
+    rank: (items,{terms:[text]})=>items.filter(item=>
+      [item.label,item.heading,item.raw].some(value=>value?.toLowerCase().includes(text)))
+      .sort((a,b)=>Number(b.label.toLowerCase().includes(text))-Number(a.label.toLowerCase().includes(text)))
+  };
   const records = [];
   const topic={href:'topics/'+course+'-guide.html',title:course==='codex'?'Codex':'Claude Code'};
   document.querySelectorAll('section').forEach(section => {
     const title = section.querySelector('h2').textContent.trim();
+    if (section.id==='config-reference') {
+      for (const item of section.querySelectorAll('[data-search-entry],[data-previous]')) {
+        const key=item.querySelector('code').textContent;
+        const text=item.querySelector('p')?.textContent || title;
+        records.push(lookup.prepare({topic,id:item.id,target:item.id,label:key,heading:title,raw:key+' '+text}));
+      }
+      records.push(lookup.prepare({topic,id:section.id,target:section.id,label:title,raw:title+' '+section.querySelector('.lesson-content>p').textContent}));
+      return;
+    }
     let target = section.id, heading = '';
     const nodes = section.querySelectorAll('.lesson-content :is(h3,h4,summary,p,li,pre,tr)');
     for (const node of nodes) {
@@ -23,7 +39,7 @@
       if (node.matches('li') && node.querySelector('p,pre,li')) continue;
       const text = (node.querySelector('code') && node.matches('pre') ? node.querySelector('code') : node)
         .textContent.replace(/\s+/g, ' ').trim();
-      if(text)records.push(LibrarySearch.prepare({topic,id:section.id,label:title,heading,target,raw:text}));
+      if(text)records.push(lookup.prepare({topic,id:section.id,label:title,heading,target,raw:text}));
     }
   });
 
@@ -34,10 +50,10 @@
     clear.hidden = !search.value;
     status.textContent = '';
     if (!query) return;
-    const parsed=LibrarySearch.parse(query,'zh');
+    const parsed=lookup.parse(query,'zh');
     const terms=parsed.terms;
     const best=new Map();
-    for(const record of LibrarySearch.rank(records,parsed)) {
+    for(const record of lookup.rank(records,parsed)) {
       if(!best.has(record.target))best.set(record.target,record);
     }
     // Prefer the actual section over the course map when the same words occur in both.
@@ -140,14 +156,15 @@
   const key='learning-guide-v2:'+course;
   const progress=document.getElementById('courseProgress');
   const bar=document.getElementById('courseProgressBar');
-  let completed=study.lessonIds(key);
+  let completed=window.study?.lessonIds(key) || new Set();
+  if(!window.study)progress.parentElement.querySelector('small').textContent='当前页可勾选，刷新后会丢失';
   function refresh(){
     let count=0;
     boxes.forEach(box=>{
       box.checked=completed.has(box.dataset.lesson);if(box.checked)count++;
       document.querySelector('.sidebar a[href="#'+box.dataset.lesson+'"]')?.classList.toggle('lesson-done',box.checked);
     });
-    progress.textContent=`${count} / ${boxes.length} 章已完成${study.available?'':'（本次会话）'}`;
+    progress.textContent=`${count} / ${boxes.length} 章已完成${window.study?.available?'':'（本次会话）'}`;
     bar.value=count;
     const next = boxes.find(box => !box.checked && !['learning-paths','overview','mental-model'].includes(box.dataset.lesson))
       || boxes.find(box => !box.checked);
@@ -161,11 +178,12 @@
     }
   }
   boxes.forEach(box=>box.addEventListener('change',()=>{
-    completed=study.lessonIds(key);
+    if(window.study)completed=study.lessonIds(key);
     if(box.checked)completed.add(box.dataset.lesson);else completed.delete(box.dataset.lesson);
-    study.write(key,[...completed]);
+    if(window.study)study.write(key,[...completed]);
+    else refresh();
   }));
-  function syncCourse(){completed=study.lessonIds(key);refresh();}
+  function syncCourse(){if(window.study)completed=study.lessonIds(key);refresh();}
   addEventListener('storage',event=>{if(!event.key||event.key===key)syncCourse();});
   addEventListener('studychange',syncCourse);
   addEventListener('pageshow',syncCourse);

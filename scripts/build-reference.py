@@ -29,8 +29,18 @@ GUIDES = {
         ('Switch model providers in Claude Code', 'Choose a provider with an Anthropic-compatible endpoint. Try it in a separate session and confirm the route in the provider’s usage log.'),
         ('Claude Code で外部モデルに接続する', 'Anthropic 互換の接続先を選びます。別のセッションで試してから、サービス側の利用記録で経路を確認します。'),
         ('Claude Code에서 외부 모델 연결하기', 'Anthropic 호환 주소를 사용해 별도 세션에서 연결한 뒤 공급자의 사용 기록을 확인하세요.')],
+    ('codex', 'config-reference'): [
+        ('Codex 配置字段速查', '按字段名或用途查找可选值，先用独立 profile 试一次，再改日常配置。模型供应商要在用户配置或 profile 里设置。'),
+        ('Codex config.toml field lookup', 'Search by key or task. Try changes in a separate profile. Set the model provider in a user configuration or profile file.'),
+        ('Codex の config.toml 設定早見表', '項目名や用途から設定値を探し、独立したプロファイルで試します。プロバイダーはユーザー設定またはプロファイルで指定します。'),
+        ('Codex config.toml 필드 검색', '필드 이름이나 용도로 값을 찾고 별도 프로필에서 시험하세요. 모델 공급자는 사용자 설정이나 프로필에서 지정합니다.')],
+    ('claude-code', 'config-auth'): [
+        ('Claude Code 配置放哪里？', '只给当前项目试一项设置，用 .claude/settings.local.json。团队共享用 .claude/settings.json，个人默认用 ~/.claude/settings.json。改完核对生效来源。'),
+        ('Which Claude Code settings.json should I edit?', 'Try project-only changes in .claude/settings.local.json. Use .claude/settings.json for the team and ~/.claude/settings.json for your personal defaults.'),
+        ('Claude Code の settings.json はどこに置く？', '個人の試用は .claude/settings.local.json、チーム共有は .claude/settings.json、個人の既定値は ~/.claude/settings.json に保存します。'),
+        ('Claude Code settings.json은 어디에 둘까요?', '프로젝트에서 혼자 시험할 때는 .claude/settings.local.json을 사용하세요. 팀 설정은 .claude/settings.json, 개인 기본값은 ~/.claude/settings.json에 둡니다.')],
     ('codex', 'account-switch'): [
-        ('Codex 如何换账号并确认扣费用的是谁？', '先在实际运行的终端检查 codex login status。切换后核对工作区、模型提供商和用量，特别留意项目配置是否仍在指向旧网关。'),
+        ('Codex 换账号后，怎样确认费用记在哪？', '先在实际运行的终端检查 codex login status。切换后核对工作区、模型提供商和用量，再看用户配置或所选 profile 是否仍指向旧网关。'),
         ('Switch Codex accounts and verify billing', 'Run codex login status in the environment that runs your task. Check the active workspace and provider separately after switching accounts.'),
         ('Codex のアカウント変更と請求先の確認', '実際に使う端末で codex login status を実行し、切り替え後にワークスペースと接続先を個別に確認します。'),
         ('Codex 계정 전환과 청구 경로 확인', '작업을 실행하는 터미널에서 codex login status를 실행하고 전환 후 작업 공간과 공급자를 확인합니다.')],
@@ -54,7 +64,7 @@ def entries(path):
     # Registry files are classic local scripts. Data never comes from a request.
     code = """const fs=require('node:fs'),vm=require('node:vm');
     const s=fs.readFileSync(process.argv[1],'utf8');
-    const out=vm.runInNewContext(s+';({TOPICS,PATHS})');
+    const out=vm.runInNewContext(s+';({TOPICS,PATHS,LEARN})');
     process.stdout.write(JSON.stringify(out));"""
     return json.loads(subprocess.check_output(['node','-e',code,str(path)],text=True))
 
@@ -66,6 +76,17 @@ def block(raw,name,body):
     return raw[:raw.index(mark)+len(mark)]+'\n'+body+'\n'+raw[raw.index(end):]
 
 
+def resource(item):
+    def link(href,label):
+        if not href.startswith('https://'):
+            raise ValueError(f'Expected an HTTPS resource, got {href}')
+        return f'<a href="{escape_html(href)}" target="_blank" rel="noopener">{escape_html(label)}</a>'
+    extras=''.join(link(child['href'],child['label']) for child in item.get('links',[]))
+    return (f'<article class="learn"><span class="learn-tag">{escape_html(item["tag"])}</span>'
+            f'<h3>{link(item["href"],item["title"]+" ↗")}</h3><p>{escape_html(item["desc"])}</p>'
+            f'<div class="quick">{extras}</div></article>')
+
+
 def handout(lang, i, suffix, pair, strings):
     product, key = pair
     path = ROOT / f'topics/{product}-guide{suffix}.html'
@@ -75,6 +96,9 @@ def handout(lang, i, suffix, pair, strings):
     chapter = re.sub(r'<a class="solo-link".*?</a>', '',section[1],flags=re.S)
     course = path.name
     lesson_ref = f'../topics/{course}#{key}'
+    field_lookup = key=='config-reference'
+    field_css = '<link rel="stylesheet" href="../assets/css/codex-fields.css">' if field_lookup else ''
+    field_js = '<script src="../assets/js/codex-fields.js"></script>' if field_lookup else ''
     name = SLUGS[pair] + suffix + '.html'
     headline, answer = (escape_html(x) for x in GUIDES[pair][i])
     _,_,back,solo,_,related,_,toggle = INTERFACE[lang]
@@ -107,7 +131,7 @@ def handout(lang, i, suffix, pair, strings):
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/reading.css">
 <link rel="stylesheet" href="../assets/css/learning-guides.css">
-<link rel="stylesheet" href="../assets/css/reference.css">
+<link rel="stylesheet" href="../assets/css/reference.css">{field_css}
 <script src="../assets/js/theme-toggle.js" defer></script></head>
 <body class="learning-guide standalone {'claude-course' if product=='claude-code' else ''}">
 <header class="topbar">
@@ -121,7 +145,7 @@ def handout(lang, i, suffix, pair, strings):
 <nav class="related"><h2>{related}</h2>{links}<a href="{lesson_ref}">{back} →</a></nav>
 </article></main>
 <script src="../assets/js/reading.js"></script>
-<script src="../assets/js/reference.js"></script></body></html>
+<script src="../assets/js/reference.js"></script>{field_js}</body></html>
 '''
     (OUT/name).write_text(doc,encoding='utf-8')
     bookmark=f'<a class="solo-link" rel="bookmark" href="../read/{name}">{solo} ↗</a>'
@@ -132,6 +156,31 @@ def handout(lang, i, suffix, pair, strings):
     assert chapter.count('rel="bookmark"')==1
     path.write_text(text[:section.start(1)]+chapter+text[section.end(1):],encoding='utf-8')
     return f'<a href="read/{name}"><small>{BRANDS[product]}</small><span>{headline}</span><b aria-hidden="true">↗</b></a>'
+
+
+def generate_variants():
+    """Record exceptional chapter-local IDs that have no exact target in another edition."""
+    variants = {}
+    for file in sorted((ROOT/'topics').glob('*.html')):
+        if any(file.stem.endswith('.'+lang) for lang in ('en','ja','ko')):
+            continue
+        local_ids = {}
+        for lang in INTERFACE:
+            suffix='' if lang=='zh' else '.'+lang
+            data=file.with_name(file.stem+suffix+'.html').read_text(encoding='utf-8')
+            sections=re.findall(r'<section id="([^"]+)">(.*?)</section>',data,re.S)
+            local_ids[lang]={key for key,_ in sections} | {item for _,body in sections
+                              for item in re.findall(r'\bid="([^"]+)"',body)}
+        all_ids=set.union(*local_ids.values())
+        partial=all_ids-set.intersection(*local_ids.values())
+        if partial:
+            variants[file.stem]={key:[lang for lang,ids in local_ids.items() if key not in ids] for key in sorted(partial)}
+    script=ROOT/'assets/js/i18n.js'
+    text=script.read_text(encoding='utf-8')
+    start,end='  /* chapter-variants:start */','  /* chapter-variants:end */'
+    data=json.dumps(variants,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+    assert text.count(start)==text.count(end)==1
+    script.write_text(text[:text.index(start)]+start+'\n  const chapterVariants = '+data+';\n'+text[text.index(end):],encoding='utf-8')
 
 
 def main():
@@ -150,7 +199,7 @@ def main():
         items=[]
         for topic in registry['TOPICS']:
             chapters=''.join('<a href="'+c.get('href',topic['href'])+('#'+c['id'] if c['id'] else '')+'">'+escape_html(c['label'])+'</a>' for c in topic['sections'])
-            items.append(f'''<article class="topic"><h3><a href="{topic['href']}">{escape_html(topic['title'])}</a></h3>
+            items.append(f'''<article class="topic" data-tag="{escape_html(topic['tag'])}"><h3><a href="{topic['href']}">{escape_html(topic['title'])}</a></h3>
 <p>{escape_html(topic['desc'])}</p><details><summary>{len(topic['sections'])} {strings['chapterUnit']}</summary><div class="chapter-links">{chapters}</div></details></article>''')
         doc=block(doc,'catalog','\n'.join(items))
         paths=[]
@@ -158,10 +207,13 @@ def main():
             steps=''.join(f'<li><a href="{step["href"].replace("#","?route="+route["id"]+"#")}">{escape_html(step["label"])}</a> · {escape_html(step["note"])}</li>' for step in route['steps'])
             paths.append(f'<details><summary>{escape_html(route["title"])}</summary><p>{escape_html(route["desc"])}</p><ol>{steps}</ol></details>')
         doc=block(doc,'paths','\n'.join(paths))
+        doc=block(doc,'resources','\n'.join(map(resource, registry['LEARN'])))
         if 'href="sitemap.xml"' not in doc:
             doc=doc.replace('<span>Curated by','<a href="sitemap.xml">'+INTERFACE[lang][6]+'</a><span>Curated by',1)
         home.write_text(doc,encoding='utf-8')
         print(f'{lang}: {len(links)} reference pages, {len(items)} topics, {len(paths)} projects')
+
+    generate_variants()
 
 
 if __name__=='__main__':

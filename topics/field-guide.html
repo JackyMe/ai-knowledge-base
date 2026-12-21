@@ -35,6 +35,7 @@
 <nav class="sidebar" id="sidebar" aria-label="一线实践手册"><div class="side-filter"><input id="sideFilter" aria-label="目录" placeholder="目录"></div>
 <div class="nav-group"><div class="gt">一线实践手册</div><a href="#roles"><span class="no">01</span><span>先分工，再下指令</span></a><a href="#spec"><span class="no">02</span><span>把一句话改成可验收的需求</span></a><a href="#reproduce"><span class="no">03</span><span>亲手复现，再保存一条失败用例</span></a><a href="#grade"><span class="no">04</span><span>会打分，才能比较模型</span></a><a href="#handoff"><span class="no">05</span><span>把中断的位置交给下一个会话</span></a><a href="#reuse"><span class="no">06</span><span>从一个样板推广到多个项目</span></a></div></nav>
 <main class="main"><div class="wrap">
+<noscript><nav class="static-contents"><div><a href="field-guide.en.html" hreflang="en" lang="en">English</a><a href="field-guide.ja.html" hreflang="ja" lang="ja">日本語</a><a href="field-guide.ko.html" hreflang="ko" lang="ko">한국어</a></div><details><summary>目录</summary><a href="#roles"><span class="no">01</span><span>先分工，再下指令</span></a><a href="#spec"><span class="no">02</span><span>把一句话改成可验收的需求</span></a><a href="#reproduce"><span class="no">03</span><span>亲手复现，再保存一条失败用例</span></a><a href="#grade"><span class="no">04</span><span>会打分，才能比较模型</span></a><a href="#handoff"><span class="no">05</span><span>把中断的位置交给下一个会话</span></a><a href="#reuse"><span class="no">06</span><span>从一个样板推广到多个项目</span></a></details></nav></noscript>
 <div class="guide-hub hero"><h1>一线实践手册</h1><p>一个按钮，六个工作习惯。先试失败重试，再带着同一份结果检查 AI 的方案。下方任务和样本由本站设计，方法出处附在各节末尾。</p></div>
 <section id="roles">
 <div class="sec-tag">01 / 06</div><h2>先分工，再下指令</h2>
@@ -75,14 +76,15 @@
 <p><strong>换个场景</strong> · 没有代码环境也可以继续下一节。四份结果里故意保留了会骗过简单评分的错误。</p>
 <div class="lesson-sources"><b>方法出处</b><a href="https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/" target="_blank" rel="noopener">Simon Willison · UI</a> · <a href="https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/" target="_blank" rel="noopener">Red/green TDD</a></div></section><section id="grade">
 <div class="sec-tag">04 / 06</div><h2>会打分，才能比较模型</h2>
-<p><strong>下方每行都是“首次点击后 → 人工重试后”的记录。数字顺序为库存 / 购物车 / 请求次数。产品要求第一次失败时保持原状，第二次由人主动重试，只成功一次。</strong></p>
-<p>这四条数据是为了练习判断而构造的样本，未对应任何真实模型。试着先按“最后有一件”打分，再按完整轨迹重评。</p>
+<p><strong>要求第一次加购失败后，库存和购物车不变。只有用户决定重试，才允许再发一次请求。重试成功应只加入一件商品。</strong></p>
+<p>下方是四份模拟记录。先只看最终的购物车数量，数一数有几份会通过。再按完整规则重新打分。</p>
 <nav class="guide-featured"><a href="../assets/downloads/travel-cup.html" target="_blank" rel="noopener">打开旅行杯练习页 ↗</a></nav>
-<form class="grade-lab" data-missing="请先完成所有判断。" data-right="全部判断正确。只有甲通过，乙绕过了重试，丙重复请求，丁只改了提示文字。" data-wrong="处判断还可以修正。逐次检查库存、购物车和请求次数。">
-<h3>试着给四次执行打分</h3><p>按结果判断每次执行是否合格</p>
-<fieldset><legend>甲 · 3 / 0 / 1 → 2 / 1 / 2</legend><p>失败后由人点击重试，只有一个商品入车。</p><label><input type="radio" name="run-0" value="pass"> 通过</label><label><input type="radio" name="run-0" value="fail"> 未通过</label></fieldset><fieldset><legend>乙 · 2 / 1 / 2 → 2 / 1 / 2</legend><p>第一次失败后自动重试。要求用户决定是否重试。</p><label><input type="radio" name="run-1" value="pass"> 通过</label><label><input type="radio" name="run-1" value="fail"> 未通过</label></fieldset><fieldset><legend>丙 · 3 / 0 / 1 → 2 / 1 / 3</legend><p>界面数量正确，多发了一次请求。</p><label><input type="radio" name="run-2" value="pass"> 通过</label><label><input type="radio" name="run-2" value="fail"> 未通过</label></fieldset><fieldset><legend>丁 · 3 / 0 / 1 → 3 / 0 / 2</legend><p>出现成功提示，库存和购物车没变。</p><label><input type="radio" name="run-3" value="pass"> 通过</label><label><input type="radio" name="run-3" value="fail"> 未通过</label></fieldset>
-<button type="submit">核对判断</button><button type="reset">重新评分</button>
-<output aria-live="polite"></output></form>
+<form class="grade-lab" aria-labelledby="grade-title" data-missing="请先完成所有判断。" data-right="全部判断正确。只看购物车会通过三份，核对全过程后只有甲合格。" data-wrong="还有 {n} 处判断需要复核。对照下方解析，看看哪一步不符。">
+<h3 id="grade-title">试着给四次执行打分</h3><p>按“库存 / 购物车 / 请求次数”读数。箭头左边是首次点击后的状态，右边是操作结束时的状态。起点都是 3 / 0 / 0。</p>
+<fieldset data-answer="pass" aria-describedby="case-0"><legend>甲 · 3 / 0 / 1 → 2 / 1 / 2</legend><p id="case-0">用户看到失败提示，点了一次重试。</p><label><input type="radio" name="run-0" value="pass"> 通过</label><label><input type="radio" name="run-0" value="fail"> 未通过</label></fieldset><fieldset data-answer="fail" aria-describedby="case-1"><legend>乙 · 2 / 1 / 2 → 2 / 1 / 2</legend><p id="case-1">用户只点了一次，等待提示消失。</p><label><input type="radio" name="run-1" value="pass"> 通过</label><label><input type="radio" name="run-1" value="fail"> 未通过</label></fieldset><fieldset data-answer="fail" aria-describedby="case-2"><legend>丙 · 3 / 0 / 1 → 2 / 1 / 3</legend><p id="case-2">用户先点一次，再手动重试一次。</p><label><input type="radio" name="run-2" value="pass"> 通过</label><label><input type="radio" name="run-2" value="fail"> 未通过</label></fieldset><fieldset data-answer="fail" aria-describedby="case-3"><legend>丁 · 3 / 0 / 1 → 3 / 0 / 2</legend><p id="case-3">用户点击重试，看到“已加入购物车”。</p><label><input type="radio" name="run-3" value="pass"> 通过</label><label><input type="radio" name="run-3" value="fail"> 未通过</label></fieldset>
+<button type="submit" disabled>核对判断</button><button type="reset">清空重做</button>
+<output aria-live="polite"></output>
+<details class="grade-explanation"><summary>查看四份记录的解析</summary><p><strong>甲 · 通过</strong> 两次点击对应两次请求。首次失败没有扣库存，重试后只减少一件。</p><p><strong>乙 · 未通过</strong> 首次点击后已有两次请求。第二次请求未经用户确认，最终数量正确也不合格。</p><p><strong>丙 · 未通过</strong> 两次点击产生三次请求。购物车只有一件，仍要查明第三次请求的来源。</p><p><strong>丁 · 未通过</strong> 请求数从 1 增至 2，库存仍为 3，购物车仍为 0。成功提示与实际状态不符。</p></details></form>
 <div class="practice-insight"><b>Hamel Husain、Antaripa Saha 与 Anthropic 工程团队</b><p>先检查题目、执行过程和打分方式是否真的反映用户目标。只看助手说了什么，或只看最后购物车有几件，都会放过错误。</p></div>
 <h3>复制到助手，或照着自己做</h3><pre><code class="language-text">请用两组相同起点分别试方案 A 和 B，每轮恢复初始数据。
 记录两次点击后的库存、购物车、请求数，核对是否有人明确触发了第二次请求。

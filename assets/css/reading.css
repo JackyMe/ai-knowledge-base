@@ -324,3 +324,19 @@ html.dark .main-wrap td,html.dark .main-wrap th { background:var(--bg); color:va
 .wrap .prompt-box .copy-btn { position:static; padding:5px 10px; border:1px solid var(--border-2); color:var(--accent); background:var(--bg); cursor:pointer; font-size:13px; opacity:1; text-transform:none; letter-spacing:normal; }
 .wrap .prompt-box>.pt+code { display:block; white-space:pre-wrap; overflow-wrap:anywhere; }
 .wrap .prompt-box .copy-btn.ok { background:var(--accent-soft); }
+
+/* With scripting disabled the document is one long page. Deep links should land immediately. */
+@media (scripting: none) {
+  html { scroll-behavior:auto!important; }
+  main, .main-wrap { overflow-wrap:anywhere; }
+  main figure, .main-wrap figure { min-width:0; max-width:100%; }
+  main img, .main-wrap img { max-width:100%; height:auto; }
+  :is(main,.main-wrap) :not(pre)>code { overflow-wrap:anywhere; white-space:normal; }
+  :is(main,.main-wrap) :not(.table-scroll)>table { display:block; max-width:100%; overflow-x:auto; }
+  :is(main,.main-wrap) :not(.table-scroll)>table :is(th,td) { min-width:8em; white-space:normal; }
+  :is(main,.main-wrap) pre { max-width:100%; overflow:auto; }
+  .menu-btn,.top-btn,.reader-theme,.lang-switcher,.side-filter,.course-progress,
+  .course-finder,.lesson-wayfinding a[href="#course-finder"],.lesson-check label,
+  .grade-lab button[type=submit],.kbtn,.reference-tools { display:none!important; }
+  .wrap section[id] { scroll-margin-top:90px; }
+}

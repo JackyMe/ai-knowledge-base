@@ -17,11 +17,15 @@
 | 部署项目 | [公告发布和回退](https://jackyme.github.io/ai-knowledge-base/index.html?route=ship#learning) | 在本地对照 v1、v2 和恢复后的页面 |
 | 学别人如何检查 AI | [一线实践手册](https://jackyme.github.io/ai-knowledge-base/index.html?route=practice#learning) | 六种可迁移的方法，四组可独立评分的结果 |
 
-全站有 20 个主题。中文有 324 个章节入口，英语和韩语各 347 个，日语 351 个。中文 [Codex](https://jackyme.github.io/ai-knowledge-base/topics/codex-guide.html) 和 [Claude Code](https://jackyme.github.io/ai-knowledge-base/topics/claude-code-guide.html) 共 65 章。配置字段表保留 2026-10-20 的历史快照。
+全站有 20 个主题。中文有 325 个章节入口，英语和韩语各 347 个，日语 351 个。中文 [Codex](https://jackyme.github.io/ai-knowledge-base/topics/codex-guide.html) 和 [Claude Code](https://jackyme.github.io/ai-knowledge-base/topics/claude-code-guide.html) 共 66 章。每种语言都有 8 篇独立速查，可直接分享。
 
 按 `/` 查找内容，按 `Ctrl K` 或 `⌘ K` 打开章节跳转。收藏和完成进度保存在本浏览器，浏览一个章节不会自动完成练习。被禁用的存储无法跨页保留进度。
 
 [Skydive 与语音](https://jackyme.github.io/ai-knowledge-base/read/codex-skydive.html) · [Your dot](https://jackyme.github.io/ai-knowledge-base/read/codex-dots.html) · [Codex 第三方模型](https://jackyme.github.io/ai-knowledge-base/read/codex-third-party-models.html) · [Claude Code 第三方模型](https://jackyme.github.io/ai-knowledge-base/read/claude-code-third-party-models.html) · [工具版本与迁移](https://jackyme.github.io/ai-knowledge-base/topics/toolchain-changelog.html#breaking)
+
+[Codex 配置字段速查](https://jackyme.github.io/ai-knowledge-base/read/codex-config-reference.html)支持按名称和用途查询 341 个字段。试搜 `model_providers.demo.env_key`，用独立配置试改终端宽度，或对照 10 月清单查旧字段。[Claude Code 配置与恢复](https://jackyme.github.io/ai-knowledge-base/read/claude-code-config-auth.html)用一个显示偏好练习合并和撤销设置。
+
+[阅读论文与更正记录](https://jackyme.github.io/ai-knowledge-base/topics/ai-leverage-guide.html#research--paper) · [文献去重与比较](https://jackyme.github.io/ai-knowledge-base/topics/ai-leverage-guide.html#research--review) · [用材料写文章](https://jackyme.github.io/ai-knowledge-base/topics/ai-leverage-guide.html#writing--article)
 
 ## 本地预览
 
@@ -38,12 +42,13 @@ python3 -m http.server 4173 --bind 127.0.0.1
 | 要修改的内容 | 维护位置 |
 | --- | --- |
 | 中文编程课程 | `content/learning-guides/{codex,claude-code,sources}.json` |
+| Codex 配置字段与旧链接 | `content/learning-guides/codex-fields.json` 记录名称、类型、分组、稳定编号和结构版本。四语说明在 `codex-fields-*.json`，界面文字在 `codex-field-ui.json` |
 | 办公项目、练习数据、报告模板 | `content/workshop/` 与 `scripts/build-workshop.py` |
 | 一线实践手册 | `content/field-guide/` 与 `scripts/build-field-guide.py` |
 | 其他主题及编程课外语版 | `topics/`，Docker 独立课在 `topics/docker/` |
 | 首页、学习路线、分类与快捷入口 | `index*.html` 和 `assets/js/topics*.js`，保留生成区标记 |
 | 检索、进度与阅读 | `assets/js/find.js`、`study.js`、`home.js`、`site.js` 和 `reading.js` |
-| 速查与固定网址 | `scripts/build-reference.py` 从课程提取正文，生成 `read/`、回链和无脚本目录 |
+| 速查与固定网址 | `scripts/build-reference.py` 从课程提取正文，生成 `read/`、回链、无脚本目录与跨语言缺失锚点清单 |
 | 页面摘要、规范地址、语言互链与结构化数据 | `scripts/build-discovery.py` 的 GUIDES、DOCKER 及页面原始标题摘要 |
 
 改动后按下面的顺序生成。生成页面和索引一并提交。不要手工修改生成区、历史快照或 `topics/_backup/`。
@@ -62,11 +67,14 @@ python3 scripts/build-discovery.py
 
 ```sh
 python3 scripts/check-guide-sources.py --output /tmp/guide-source-report.json
+python3 scripts/check-guide-sources.py --only cx-releases-all cc-releases-all cx-reference-live --output /tmp/guide-versions.json
 ```
+
+第二条只检查两个稳定发行版以及 Codex 公开配置表。报告分别列出新增字段、从文档消失的旧字段和类型变化。核对过某个来源后，用 `--only` 指定相应 ID 再加 `--accept-reviewed`。请求失败或字段差异未处理时不会覆盖该来源的旧指纹。命令不修改教程。
 
 ## 验收与发布
 
-结构验证需要 Python 3.11+ 和 Node.js 20+。配置样例的完整 Draft 7 验证可另加 `--json-schema`，需安装 `jsonschema`。
+结构验证需要 Python 3.11+ 和 Node.js 20+。结构和翻译检查默认离线运行。英文、日文和韩文 Codex 课程中，字段清单也由编程课程生成器更新。
 
 ```sh
 python3 scripts/check_content_structure.py
@@ -79,10 +87,20 @@ python3 scripts/check_codex_reference.py
 git diff --check
 ```
 
+要独立核对公开文档和真实发行版，安装 `jsonschema` 后将官方同版文件下载到临时目录。下方命令对照官网字段名和类型，先核对固定版文件的 SHA-256，再校验课程示例。官网内容若有变化，先审阅差异。编程课程保留 2026-10-20 的历史结构，当前示例使用 CLI 0.179.0 的结构校验。
+
+```sh
+check_dir=$(mktemp -d)
+curl -fsSL https://learn.chatgpt.com/docs/config-file/config-reference.md -o "$check_dir/reference.md"
+curl -fsSL https://raw.githubusercontent.com/openai/codex/rust-v0.179.0/codex-rs/core/config.schema.json -o "$check_dir/release.json"
+python3 scripts/check_codex_reference.py --reference-markdown "$check_dir/reference.md" --release-schema "$check_dir/release.json" --json-schema
+```
+
 交互测试需本地预览服务器、Playwright 及对应浏览器。默认使用 Chromium，用 `LAYOUT_BROWSER=firefox` 或 `LAYOUT_BROWSER=webkit` 切换引擎。可用 `SITE_BASE_URL` 指定其他预览目录。测试使用临时浏览器，不要提供个人凭据。
 
 ```sh
 node scripts/check-reader.cjs
+node scripts/check-config-lookup.cjs
 node scripts/check_navigation.cjs
 node scripts/check-learning-guides.cjs
 node scripts/check-practical-exercises.cjs

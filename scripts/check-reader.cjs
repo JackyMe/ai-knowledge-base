@@ -16,6 +16,27 @@ const routes = {
   practice:'roles spec reproduce grade handoff reuse'
 };
 const queries = {
+  'claude code记忆失效':'claude-code-guide#memory-index',
+  'Codex 百炼':'codex-guide#third-party-models--part-16','codex qwen':'codex-guide#third-party-models--part-16',
+  'Your dot 怎么停止':'codex-guide#dots--part-9','Claude Code /effort':'claude-code-guide#model-effort-trial',
+  'Claude code 关掉提示':'claude-code-guide#config-auth-start',
+  '我想学AI':'ai-leverage-guide#map','我是小白':'ai-leverage-guide#map',
+  '不会写代码':'ai-leverage-guide#coding','用 AI 写文章':'ai-leverage-guide#writing--article',
+  '帮我看论文':'ai-leverage-guide#research--paper','文献综述':'ai-leverage-guide#research--review',
+  '收集资料':'ai-leverage-guide#research','怎样学提示词':'prompt-context-engineering#overview',
+  'Codex 入门':'codex-guide#learning-paths','cluade code 换号':'claude-code-guide#account-switch',
+  '如何高效用Codex':'codex-guide#community-practice','Claude Code 使用教程':'claude-code-guide#learning-paths',
+  'Claude Code skills':'claude-code-guide#skill-engineering','codex skills':'codex-guide#extensions',
+  'codex mcp figma':'codex-guide#design-workflow','如何配置codex':'codex-guide#config-auth',
+  'AGENTS.md 不生效':'codex-guide#project-rules','codex --profile':'codex-guide#profiles',
+  'model_providers.demo.env_key':'codex-guide#config-field-028',
+  '我想做表格':'workshop#clean','codex换成deepseek':'codex-guide#third-party-models--part-1',
+  'config.toml':'codex-guide#config-reference','settings.json':'claude-code-guide#config-auth',
+  'Claude Code /status':'claude-code-guide#commands',
+  'tui.max_conversation_width':'codex-guide#config-field-345',
+  'Codex 终端宽度':'codex-guide#config-field-345',
+  'requires_openai_auth':'codex-guide#config-field-031',
+  'codex配置字段':'codex-guide#config-reference',
   'skydrive':'codex-guide#skydive', 'Codex怎么开启语音':'codex-guide#skydive',
   'Skydive 怎么关闭':'codex-guide#skydive', 'Claude Code /voice':'claude-code-guide#voice-dictation',
   'Quick write':'claude-code-guide#quick-write', 'codex dots':'codex-guide#dots',
@@ -33,6 +54,38 @@ const queries = {
   'Gemini Helium':'google-ai-ecosystem#ch1-1','Docker 端口映射':'docker/10-lifecycle-cmds',
   '一周复习计划':'workshop#study','升级后怎么回退':'toolchain-changelog#method',
 };
+const localized = {
+  '.en':['Codex voice','Claude Code change account','Codex switch model','Claude Code settings.json','read a paper','literature review'],
+  '.ja':['Codex 音声','Claude Code アカウント切替','Codex モデル切り替え','Claude Code 設定','論文','文献レビュー'],
+  '.ko':['Codex 음성','Claude Code 계정 전환','Codex 모델 바꾸기','Claude Code 설정','논문','문헌고찰']
+};
+const destinations=['codex-guide#skydive','claude-code-guide#account-switch','codex-guide#third-party-models',
+  'claude-code-guide#config-auth','ai-leverage-guide#research--paper','ai-leverage-guide#research--review',
+  'codex-guide#config-reference','codex-guide#config-field-028'];
+
+async function crossLanguageSearch(page){
+  for (const [suffix,phrases] of Object.entries(localized)){
+    await page.goto(start(suffix));
+    const q=page.locator('#q');
+    await q.focus();
+    await page.waitForFunction(()=>typeof CONTENT_INDEX!=='undefined');
+    for(const [index,value] of [...phrases,'config.toml','model_providers.demo.env_key'].entries()){
+      await q.fill(value);
+      const dest=destinations[index].replace('#',suffix+'.html#');
+      const link=page.locator('.res').first();
+      assert((await link.getAttribute('href')).startsWith('topics/'+dest),suffix+' '+value+' '+await link.getAttribute('href'));
+      if (index===4 || index===5) {
+        await q.press('Enter');
+        await page.locator('#'+dest.split('#')[1]).waitFor();
+        const box=page.locator('#'+dest.split('#')[1]+' + p');
+        assert(await box.isVisible(),dest);
+        await page.goBack();
+        await page.waitForFunction(()=>typeof CONTENT_INDEX!=='undefined');
+      }
+    }
+  }
+  console.log(engine,'PASS',Object.keys(localized).length*destinations.length,'localized queries and article anchors');
+}
 const start = (suffix='')=>base+'/index'+suffix+'.html';
 
 async function search(page) {
@@ -50,6 +103,8 @@ async function search(page) {
     assert.equal(await page.locator('.res').count(),0);
     assert.equal(await page.locator('#results img').count(),0);
   }
+  await q.fill('帮我看论文');
+  assert.match(await page.locator('.res h3').first().textContent(),/读论文/);
   await q.fill('codex 用 kimi');
   await q.press('Enter');
   await page.locator('#third-party-models--part-9').waitFor();
@@ -115,14 +170,21 @@ async function throughProjects(page, suffix) {
       }
       if(key==='practice' && anchor==='grade') {
         const form=page.locator('.grade-lab');
+        const key= form.locator('.grade-explanation');
+        assert.equal(await key.locator('p:visible').count(),0);
         for (const input of await form.locator('input[value="pass"]').all()) await input.check();
         await form.locator('[type="submit"]').click();
         assert.equal(await form.locator('[aria-invalid=true]').count(),3);
+        assert.equal(await form.locator('output').innerText(),(await form.getAttribute('data-wrong')).replace('{n}',3));
+        assert.equal(await key.locator('p:visible').count(),4);
         for(const radio of (await form.locator('input[value="fail"]').all()).slice(1))await radio.check();
+        assert.equal(await key.locator('p:visible').count(),0);
         await form.locator('[type="submit"]').click();
         assert.equal(await form.locator('output').innerText(),await form.getAttribute('data-right'));
         await form.locator('[type="reset"]').click();
         assert.equal(await form.locator('input:checked').count(),0);
+        assert.equal(await key.locator('p:visible').count(),0);
+        assert.equal(await form.locator('output').textContent(),'');
       }
       await toggle.click();
       assert.equal(await toggle.getAttribute('aria-pressed'),'true');
@@ -142,7 +204,81 @@ async function throughProjects(page, suffix) {
     assert.equal(await page.locator('#selectedRoute li.complete').count(),anchors.length);
   }
 }
+async function networkFailures(browser) {
+  const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  ctx.setDefaultTimeout(10000);
+  const errors=[];
+  ctx.on('page',p=>p.on('pageerror',error=>errors.push([p.url(),error.message])));
+  const grade=await ctx.newPage();
+  let release;
+  const wait=new Promise(resolve=>{release=resolve;});
+  try {
+    await grade.route('**/assets/js/field-guide.js',async route=>{
+      await wait;
+      await route.continue();
+    });
+    const lesson=base+'/topics/field-guide.html?route=practice#grade';
+    await grade.goto(lesson,{waitUntil:'commit'});
+    const form=grade.locator('.grade-lab');
+    const submit=form.locator('[type="submit"]');
+    const first=form.locator('input[value="pass"]').first();
+    await first.check();
+    assert(await submit.isDisabled(),'A native form submission would lose the exercise');
+    release();
+    await grade.waitForLoadState('domcontentloaded');
+    await submit.click();
+    assert.equal(grade.url(),lesson);
+    assert(await first.isChecked());
+    assert.equal(await form.locator('output').innerText(),await form.getAttribute('data-missing'));
+    assert.equal(await grade.evaluate(()=>document.activeElement.name),'run-1');
+    for(const file of ['find','study','topics','search-index']){
+      const p=await ctx.newPage();
+      await p.route('**/assets/js/'+file+'.js',r=>r.abort());
+      await p.goto(start()+'?q=Skydive');
+      assert.equal(await p.locator('.res').first().getAttribute('href'),'topics/codex-guide.html#skydive',file);
+      await p.locator('#clearSearch').click();
+      assert.equal(await p.locator('#grid article').count(),20);
+      assert(await p.locator('#paths a').count()>0);
+      assert(await p.locator('#learnGrid article').count()>0);
+      await p.goto(base+'/topics/codex-guide.html#skydive');
+      assert((await p.locator('#skydive .lesson-content').boundingBox()).y<430);
+      await p.locator('#skydive .lesson-toc button').click();
+      await p.locator('#skydive .lesson-toc a[href="#skydive-cli"]').waitFor();
+      await p.locator('#skydive [data-lesson]').check();
+      assert((await p.locator('#courseProgress').textContent()).startsWith('1 / '+await p.locator('[data-lesson]').count()));
+      if(file==='study')assert.match(await p.locator('#courseProgress').textContent(),/本次会话/);
+      await p.locator('#skydive a[href="#course-finder"]').click();
+      await p.locator('#guideSearch').fill('Skydive');
+      assert.match(await p.locator('#guideSearchResults a').first().getAttribute('href'),/^#skydive/);
+      await p.close();
+    }
+    assert.deepEqual(errors,[]);
+  } finally {
+    release();
+    await ctx.close();
+  }
+}
 async function behavior(page) {
+  for (const [path,shared] of [
+    ['topics/ai-leverage-guide.html?route=start#research--paper','topics/ai-leverage-guide.html#research--paper'],
+    ['topics/codex-guide.html#config-field-028','read/codex-config-reference.html#config-field-028'],
+    ['topics/claude-code-guide.html#third-party-models--part-10','read/claude-code-third-party-models.html#third-party-models--part-10']
+  ]) {
+    await page.goto(base+'/'+path);
+    await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>{window.shared=value;}}}));
+    await page.locator('.chapter-tools button').last().click();
+    const url=await page.evaluate(()=>window.shared);
+    assert.equal(url,base+'/'+shared);
+    await page.goto(url);
+    assert(await page.locator(new URL(url).hash).isVisible());
+  }
+  await page.goto(base+'/topics/prompt-context-engineering.html#templates--example-4');
+  await page.locator('.lang-switcher [data-lang=en]').click();
+  await page.waitForURL(base+'/topics/prompt-context-engineering.en.html#templates--item-3');
+  assert(await page.locator('#templates--item-3').isVisible());
+  await page.locator('.lang-switcher [data-lang=zh]').click();
+  await page.waitForURL(base+'/topics/prompt-context-engineering.html#templates--example-4');
+  assert(await page.locator('#templates--example-4').isVisible());
   await page.goto(base+'/topics/workshop.html?route=invalid#metrics');
   await page.locator('.pager').waitFor();
   await page.goto(base+'/topics/workshop.html?route=report#metrics');
@@ -268,6 +404,9 @@ async function main(){
    await search(page);
    console.log(engine,'PASS',Object.keys(queries).length,'top results, typos, empty results, folded answers, bookmarks');
    if(!process.env.SEARCH_ONLY){
+     await crossLanguageSearch(page);
+     await networkFailures(browser);
+     console.log(engine,'PASS delayed scoring and isolated network failures');
      await readingList(ctx);
      for (const locale of languages) {
        await throughProjects(page,locale);
@@ -279,8 +418,14 @@ async function main(){
      for (const suffix of languages){
        await doc.goto(start(suffix));
        const guides=await doc.locator('#reference a').evaluateAll(items=>items.map(a=>a.href));
-       assert.equal(guides.length,6);
+       assert.equal(guides.length,8);
+       assert.equal(await doc.locator('nav.static-languages a:visible').count(),3);
        assert.equal(await doc.locator('#grid article').count(),20);
+       assert(await doc.locator('#learnGrid a:visible').count()>0);
+       await doc.goto(base+'/topics/field-guide'+suffix+'.html#grade');
+       assert(await doc.locator('.grade-lab [type=submit]').isDisabled());
+       await doc.locator('.grade-explanation summary').click();
+       assert.equal(await doc.locator('.grade-explanation p:visible').count(),4);
        for(const path of guides){
          await doc.goto(path);
          assert(await doc.locator('article h1').isVisible());

@@ -680,7 +680,7 @@ const TOPICS = [
   },
   {
     "id": "config-auth",
-    "label": "settings.json：配置放哪里，哪一层生效",
+    "label": "settings.json 放哪，谁优先？",
     "quick": true,
     "quickLabel": "配置入门"
   },
@@ -884,7 +884,7 @@ const TOPICS = [
     title: "Codex 使用指南",
     desc: "从第一个网页到交付，掌握 Skydive、Your dot、切换模型与配置排错。",
     keywords: "Codex 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
-    meta: ["2026-12-21", "31 个学习单元", "官方 × 社区 × 实操"],
+    meta: ["2026-12-21", "32 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
     "id": "learning-paths",
@@ -905,7 +905,7 @@ const TOPICS = [
   },
   {
     "id": "skydive",
-    "label": "Skydive 语音操控电脑与 Codex 实时对话",
+    "label": "Skydive 与 Codex 语音怎么用",
     "group": "02 把工具用好",
     "quick": true,
     "quickLabel": "Skydive 语音"
@@ -1011,7 +1011,7 @@ const TOPICS = [
   },
   {
     "id": "dots",
-    "label": "Your dot：持续跟进工作，再交给 Codex 实施",
+    "label": "Your dot 怎么跟进任务",
     "quick": true,
     "quickLabel": "Your dot 实战"
   },
@@ -1023,6 +1023,12 @@ const TOPICS = [
   {
     "id": "whats-new",
     "label": "近期变化与升级验收"
+  },
+  {
+    "id": "config-reference",
+    "label": "config.toml 字段速查与迁移",
+    "quick": true,
+    "quickLabel": "配置字段速查"
   },
   {
     "id": "resources",

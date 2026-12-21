@@ -34,6 +34,26 @@ sample={'docDetailData':{'storeData':{'data':{'content':'<p>Checking a real para
 assert m.normalized('<script>window.__ICE_PAGE_PROPS__='+json.dumps(sample)+';</script>','text/html')=='Checking a real paragraph.'
 assert m.normalized('<script>window.__ICE_PAGE_PROPS__=bad;</script><main>Fallback</main>','text/html')=='Fallback'
 assert baseline=={'official':{'sha256':'old'}}
+sample='## `config.toml`\nkey: "model",\n type: "boolean",\nkey: "sample_new",\n type: "string",\n## `requirements.toml`\nkey: "ignored",\n type: "boolean",'
+changes=m.field_changes(sample)
+assert changes['type_changed']==['model'] and changes['added']==['sample_new'] and 'review_model' in changes['absent']
+release={'tag_name':'stable','html_url':'https://example.org','prerelease':False}
+assert m.stable_release(release)==m.stable_release(dict(release,assets=[{'download_count':999}]))
+for invalid in [dict(release,draft=True),dict(release,prerelease=True),{}]:
+ try:
+  m.stable_release(invalid)
+ except ValueError:pass
+ else:raise AssertionError('Preview or missing release was accepted')
+
+record={'id':'test','supported_parameters':['tools'],'pricing':{'prompt':'0.002'},'context_length':1024}
+meta=m.model_record({'data':[record]},'test')
+assert meta['tools'] and meta==m.model_record({'data':[dict(record,rank=7)]},'test')
+assert not m.model_record({'data':[record]},'missing')['listed']
+assert not m.model_record({'data':[dict(record,supported_parameters=[])]},'test')['tools']
+try:
+ m.model_record({'data':[]},'test')
+except ValueError:pass
+else:raise AssertionError('An empty provider response must not count as a delisting')
 deadline={'review_by':'2027-01-03'}
 assert not m.review_status(deadline,datetime.date(2026,12,1))
 assert '前复核' in m.review_status(deadline,datetime.date(2026,12,21))

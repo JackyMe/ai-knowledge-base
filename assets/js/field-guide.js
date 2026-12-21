@@ -2,9 +2,11 @@
 (() => {
   const form = document.querySelector('.grade-lab');
   const result = form.querySelector('output');
+  const key = form.querySelector('.grade-explanation');
   const runs = Array.from(form.querySelectorAll('fieldset'));
   function clear() {
     result.textContent = '';
+    key.open = false;
     for (const row of runs) row.removeAttribute('aria-invalid');
   }
   form.addEventListener('reset', clear);
@@ -20,10 +22,13 @@
     }
     let errors = 0;
     runs.forEach((row, index) => {
-      const wrong = answers[index] !== (index === 0 ? 'pass' : 'fail');
+      const wrong = answers[index] !== row.dataset.answer;
       row.setAttribute('aria-invalid', String(wrong));
       if (wrong) errors++;
     });
-    result.textContent = errors ? errors + ' ' + form.dataset.wrong : form.dataset.right;
+    result.textContent = errors ? form.dataset.wrong.replace('{n}', errors) : form.dataset.right;
+    key.open = true;
   });
+  // Keep the sample readable while loading. Never let a native GET erase the selections.
+  form.querySelector('[type="submit"]').disabled = false;
 })();

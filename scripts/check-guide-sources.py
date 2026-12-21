@@ -3,9 +3,11 @@
 --accept-reviewed explicitly records successfully fetched content as a new baseline.
 Run that option only AFTER reviewing changed material. Failures never overwrite it.
 """
-import argparse,concurrent.futures,datetime,hashlib,json,os,re,ssl,urllib.request
+import argparse,concurrent.futures,datetime,hashlib,json,os,re,ssl,sys,urllib.request
+sys.dont_write_bytecode=True
 from html.parser import HTMLParser
 from pathlib import Path
+from codex_fields import SPEC, official_fields
 ROOT=Path(__file__).resolve().parent.parent
 CONTENT=ROOT/'content/learning-guides'
 def trust_store():
@@ -62,6 +64,35 @@ def compare(result,baseline):
     previous=baseline.get(result['id'])
     if not previous or not previous.get('sha256'):return 'unreviewed'
     return 'unchanged' if previous['sha256']==result['sha256'] else 'changed'
+def field_changes(raw):
+    current=official_fields(raw)
+    saved={key:item['type'] for key,item in SPEC['fields'].items()}
+    return {'added':sorted(current.keys()-saved.keys()),
+            'absent':sorted(saved.keys()-current.keys()),
+            'type_changed':sorted(k for k in saved.keys() & current.keys() if saved[k]!=current[k])}
+
+
+def stable_release(data):
+    if not data.get('tag_name') or not data.get('html_url') or data.get('draft') or data.get('prerelease'):
+        raise ValueError('Expected a published stable release')
+    return {k:data.get(k) for k in ('tag_name','html_url','published_at','body','prerelease')}
+
+
+def model_record(data, slug):
+    # Ignore rankings, request counters and changes to unrelated models.
+    records=data.get('data')
+    if not isinstance(records,list) or not records:
+        raise ValueError('Expected a nonempty public model list')
+    record=next((m for m in records if m.get('id')==slug),None)
+    if not record:
+        return {'id':slug,'listed':False}
+    if not isinstance(record.get('supported_parameters'),list):
+        raise ValueError('Incomplete model capabilities')
+    return {'id':slug,'listed':True,'tools':'tools' in record['supported_parameters'],
+            'context_length':record.get('context_length'),'pricing':record.get('pricing'),
+            'expiration_date':record.get('expiration_date')}
+
+
 def fetch(item, context=None):
     key,source=item;url=source.get('monitor_url',source['url'])
     result={'id':key,'title':source['title'],'url':source['url'],'fetched_url':url}
@@ -76,15 +107,31 @@ def fetch(item, context=None):
                     raise ValueError('Invalid or incomplete PDF')
                 result.update(sha256=hashlib.sha256(payload).hexdigest(), bytes=len(payload), resolved_url=response.url)
                 return result
-            if content_type == 'application/json' and source.get('track_release'):
-                data = json.loads(payload)
-                if not data.get('tag_name') or not data.get('html_url'):
-                    raise ValueError('Release metadata is incomplete')
-                # Assets may change download counters without a new release.
-                body=json.dumps({k:data.get(k) for k in ('tag_name','html_url','published_at','body','prerelease')}, sort_keys=True)
+            if source.get('track_catalog'):
+                models=json.loads(payload).get('data')
+                if not models or not isinstance(models,list):
+                    raise ValueError('Missing model catalog')
+                # A popular listing can reorder its models even if no ID changed.
+                codes=sorted({entry['id'] for entry in models})
+                result['catalog_size']=len(codes)
+                body=json.dumps(codes)
+            elif source.get('track_model'):
+                metadata=model_record(json.loads(payload),source['track_model'])
+                result['model']=metadata
+                body=json.dumps(metadata,sort_keys=True)
+            elif source.get('track_release'):
+                release=stable_release(json.loads(payload))
+                result['stable_tag']=release['tag_name']
+                result['release_date']=release['published_at']
+                result['release_url']=release['html_url']
+                # Asset downloads and reaction counters change without a release.
+                body=json.dumps(release, sort_keys=True)
             else:
-                body=normalized(payload.decode('utf-8'), content_type)
-            if len(body)<80:raise ValueError('Empty or unexpectedly short source')
+                raw=payload.decode('utf-8')
+                if key=='cx-reference-live':
+                    result['field_changes']=field_changes(raw)
+                body=normalized(raw,content_type)
+            if len(body)<80 and 'model' not in result:raise ValueError('Empty or unexpectedly short source')
             if any(x in body[:500].lower() for x in ('just a moment...','verify you are human','checking your browser')):raise ValueError('Access challenge instead of article')
             result.update(sha256=hashlib.sha256(body.encode()).hexdigest(),characters=len(body),resolved_url=response.url)
     except Exception as exc:result['error']=str(exc)
@@ -92,10 +139,16 @@ def fetch(item, context=None):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--accept-reviewed',action='store_true')
+    parser.add_argument('--accept-reviewed',action='store_true',help='Record confirmed content for the selected sources')
+    parser.add_argument('--only',nargs='+',metavar='ID',help='Check only the specified source IDs')
     parser.add_argument('--output',type=Path,default=ROOT/'docs/guide-source-report.json')
     args=parser.parse_args()
     sources=json.loads((CONTENT/'sources.json').read_text())
+    if args.only:
+        unknown=set(args.only)-sources.keys()
+        if unknown:
+            parser.error('Unknown source IDs: '+', '.join(sorted(unknown)))
+        sources={key:value for key,value in sources.items() if key in args.only}
     baseline_path=CONTENT/'source-baseline.json'
     baseline=json.loads(baseline_path.read_text()) if baseline_path.exists() else {}
     stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec='seconds')
@@ -107,6 +160,7 @@ def main():
         guide=json.loads((CONTENT/(slug+'.json')).read_text())
         for chapter in guide['chapters']:
             for key in chapter['sources']:
+                if key not in mapping:continue
                 mapping[key].append(f'topics/{slug}-guide.html#{chapter["id"]}')
     today=datetime.date.fromisoformat(stamp[:10])
     for item in results:
@@ -115,13 +169,19 @@ def main():
         item['affected_chapters']=mapping[item['id']]
         item['review_window']=review_status(source,today)
         item['priority']=source.get('priority','reference')
-        if args.accept_reviewed and not item.get('error'):
+        if any(item.get('field_changes',{}).values()):
+            item['state']='changed'
+        if args.accept_reviewed and not item.get('error') and not any(item.get('field_changes',{}).values()):
             baseline[item['id']]={'sha256':item['sha256'],'accepted_at':stamp,'fetched_url':item['fetched_url']}
     report={'checked_at':stamp,'note':'Detection is not content review. Source changes require editorial verification; unavailable is not unchanged.','results':results}
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     if args.accept_reviewed:baseline_path.write_text(json.dumps(baseline,ensure_ascii=False,indent=2)+'\n')
     labels={'changed':'内容有变化，待复核','unreviewed':'尚无已确认指纹','unchanged':'指纹未变化','unavailable':'获取失败，状态未知'}
     md=['# 学习指南来源检测',f'检查时间：{stamp}（北京时间）','这里只检测内容变化，不证明教程已经同步或事实未变化。','','| 来源 | 状态 | 受影响章节数 |','| --- | --- | --- |']
+    releases=[x for x in results if x.get('stable_tag') and x['fetched_url'].endswith('/latest')]
+    if releases:
+        md.insert(4,' · '.join(f"[{item['title']} · {item['stable_tag']}]({item['release_url']})" for item in releases))
+        md.insert(5,'')
     priority=[r for r in results if r['review_window'] or (r['priority']=='product' and r['state']!='unchanged')]
     if priority:
         notes=['## 优先核查产品变化与到期事项','',
@@ -130,7 +190,18 @@ def main():
             flag=' · '.join(filter(None,[labels[item['state']],item['review_window']]))
             links='、'.join(f"[{ref.split('/')[1].replace('-guide.html#',' / ')}](https://jackyme.github.io/ai-knowledge-base/{ref})" for ref in item['affected_chapters'])
             notes.append(f"- [{item['title']}]({item['url']}) · {flag}　{links}")
-        md[4:4]=notes+['','## 全部来源','']
+            if item.get('model'):
+                model=item['model']
+                if model.get('listed'):
+                    notes.append(f"  - `{model['id']}` · 工具调用 {'支持' if model['tools'] else '未列出'} · 上下文 {model['context_length']} · 停用日期 {model['expiration_date'] or '未列出'}")
+                else:
+                    notes.append(f"  - 当前公开目录中查不到 `{model['id']}`，请复核教程示例和替代模型。")
+            for field,status in [('added','新列出'),('absent','不再列出'),('type_changed','类型有变化')]:
+                keys=item.get('field_changes',{}).get(field,[])
+                if keys:
+                    notes.append(f"  - {status} {len(keys)} 项　"+'、'.join(f'`{k}`' for k in keys[:12]))
+        split=md.index('| 来源 | 状态 | 受影响章节数 |')
+        md[split:split]=notes+['','## 全部来源','']
     for item in results:md.append(f'| [{item["title"]}]({item["url"]}) | {labels[item["state"]]} | {len(item["affected_chapters"])} |')
     md += ['','获取失败应通过浏览器或官方替代入口复核，不能自动更新核对日期。','详细错误、来源指纹与章节映射见同名 JSON 报告。']
     args.output.with_suffix('.md').write_text('\n'.join(md)+'\n')

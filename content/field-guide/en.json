@@ -9,35 +9,43 @@
   "task": "Try this instruction",
   "pass": "Check",
   "transfer": "Use it elsewhere",
-  "again": "Reset",
+  "again": "Start over",
   "show": "Check answers",
-  "scoreLabel": "Grade each run by its outcome",
+  "scoreLabel": "Read stock / cart / requests. Each run starts at 3 / 0 / 0. The arrow connects the state after the first click to the final state.",
   "passLabel": "Pass",
   "failLabel": "Fail",
   "check": "Choose an answer for every run.",
-  "right": "Correct. Only A satisfies both the retry rule and the final state.",
-  "wrong": " judgments to revisit. Check both snapshots and request counts.",
+  "right": "Correct. Three runs end with one item in the cart. Only A satisfies every rule.",
+  "wrong": "Recheck {n} of the four runs. Compare the results with the explanations below.",
   "scoreTitle": "Grade these four runs",
   "cases": [
     [
       "A",
       "3 / 0 / 1 → 2 / 1 / 2",
-      "A person retries once after the failure."
+      "The customer sees an error and retries once.",
+      "pass",
+      "Two clicks send two requests. Stock stays at 3 after the failure and drops by one after the retry."
     ],
     [
       "B",
       "2 / 1 / 2 → 2 / 1 / 2",
-      "The app retries on its own. The user must make that decision."
+      "The customer clicks once and waits for the message to disappear.",
+      "fail",
+      "Two requests ran after one click. The customer never approved the retry, even though the cart looks right."
     ],
     [
       "C",
       "3 / 0 / 1 → 2 / 1 / 3",
-      "The totals look right but an extra request ran."
+      "The customer clicks once, then retries once.",
+      "fail",
+      "Two clicks sent three requests. Find the source of the extra request even though the cart contains one item."
     ],
     [
       "D",
       "3 / 0 / 1 → 3 / 0 / 2",
-      "Success appeared but the stock and cart did not change."
+      "The customer clicks Retry and sees “Added to cart”.",
+      "fail",
+      "Requests rise from 1 to 2. Stock stays at 3 and the cart stays empty, contradicting the message."
     ]
   ],
   "chapters": [
@@ -74,9 +82,9 @@
     {
       "author": "Hamel Husain, Antaripa Saha & Anthropic",
       "title": "Grade the process and the result",
-      "lead": "Each row shows the first click and the manual retry. Read stock / cart / requests. A first failure requires a person to retry.",
+      "lead": "After a failed add, stock and cart quantity must stay unchanged. Only the customer can request one retry. A successful retry must add exactly one item.",
       "idea": "Compare the task with its grader. A success message can disagree with the final state.",
-      "body": "These are teaching samples. First count apparent successes by final cart quantity alone. Then check both snapshots.",
+      "body": "These four runs are simulated. Count how many would pass if you only checked the final cart quantity. Then apply the full rule.",
       "prompt": "Reset data for every run. Record both states and who started the second request. Classify failures before comparing cost and duration across correct implementations. Mark missing evidence as unverified.",
       "verify": "Cart quantity alone accepts A, B and C. Only A meets the full rule.",
       "apply": "For research, check the cited passage, the answer and whether the assistant identifies missing evidence."
@@ -101,5 +109,6 @@
       "verify": "The cart must avoid extra requests. The list must retain the correct record when two titles match.",
       "apply": "Ask a teammate to repeat the tests before turning them into project guidance."
     }
-  ]
+  ],
+  "explain": "Check the reasoning for each run"
 }

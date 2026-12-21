@@ -1,13 +1,6 @@
 /* Enhancements scoped to the Codex and Claude guides. Content remains in HTML. */
 (() => {
   const lang=document.documentElement.lang.split('-')[0];
-  const messages={
-    zh:{results:n=>`找到 ${n} / 306 条配置`,all:'306 条公开配置 · 13 个分组',empty:'没有匹配项。试试更短的字段名，或清除搜索。'},
-    en:{results:n=>`${n} of 306 fields`,all:'306 public fields · 13 groups',empty:'No matches. Try a shorter field name or clear the search.'},
-    ja:{results:n=>`306 項目中 ${n} 件`,all:'306 の公開項目 · 13 グループ',empty:'一致する項目がありません。短い名前で検索するか、検索をクリアしてください。'},
-    ko:{results:n=>`306개 중 ${n}개`,all:'공개 필드 306개 · 13개 그룹',empty:'일치하는 항목이 없습니다. 짧은 이름으로 검색하거나 검색을 지우세요.'}
-  }[lang]||{results:n=>`${n} / 306`,all:'306 fields',empty:'No matches'};
-
   // Preserve table semantics and add readable labels for the mobile card layout.
   document.querySelectorAll('.wrap table').forEach(table=>{
     const headers=[...table.querySelectorAll('thead th')];
@@ -40,7 +33,7 @@
   // Long chapters get a compact local navigator; it never adds another page.
   const jumpText={zh:'本章导航',en:'In this chapter',ja:'この章の内容',ko:'이 장의 내용'}[lang]||'In this chapter';
   document.querySelectorAll('.wrap>section').forEach(section=>{
-    if(section.id==='config-reference'||section.querySelector('.chapter-toc'))return;
+    if(section.id==='config-reference'||section.querySelector('.chapter-toc,.provider-jump'))return;
     const headings=[...section.querySelectorAll('h3,h4')];
     if(headings.length<3)return;
     const details=document.createElement('details');details.className='chapter-jump';
@@ -59,32 +52,8 @@
     intro.after(details);
   });
 
-  const input=document.getElementById('configSearch');
-  const groups=[...document.querySelectorAll('#configGroups>.reference-group')];
-  const fields=[...document.querySelectorAll('.config-field')].map(el=>({el,text:el.textContent.toLocaleLowerCase()}));
-  const count=document.getElementById('configCount');
-  let savedOpen=null;
-  function filter(){
-    if(!input)return;
-    const query=input.value.trim().toLocaleLowerCase();
-    if(query && !savedOpen)savedOpen=new Set(groups.filter(g=>g.open));
-    let total=0;
-    fields.forEach(({el,text})=>{const match=!query||text.includes(query);el.hidden=!match;if(match)total++;});
-    groups.forEach(group=>{
-      const matches=group.querySelectorAll('.config-field:not([hidden])').length;
-      group.hidden=!!query&&!matches;
-      group.querySelector('.group-count').textContent=String(matches);
-      if(query)group.open=matches>0;
-      else if(savedOpen)group.open=savedOpen.has(group);
-    });
-    if(!query)savedOpen=null;
-    count.textContent=query?(total?messages.results(total):messages.empty):messages.all;
-  }
-  input?.addEventListener('input',filter);
-  document.getElementById('configClear')?.addEventListener('click',()=>{input.value='';filter();input.focus();});
   function openTarget(id){
     const target=document.getElementById(id);if(!target)return;
-    if(input && input.value && target.closest('.reference-group')){input.value='';filter();}
     for(let node=target;node;node=node.parentElement){if(node.tagName==='DETAILS')node.open=true;}
   }
   // Open collapsed ancestors before shared pagination resolves an internal link.
