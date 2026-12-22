@@ -66,7 +66,7 @@
     if(promptBox)block.querySelector(':scope > .pt').append(button);
     else block.append(button);
   });
-  document.querySelectorAll('table').forEach(table => {
+  document.querySelectorAll('table').forEach((table,tableIndex) => {
     let scroller = table.parentElement;
     if (!scroller.classList.contains('table-scroll')) {
       scroller = document.createElement('div');
@@ -76,7 +76,10 @@
     }
     scroller.tabIndex = 0;
     scroller.setAttribute('role', 'region');
-    scroller.setAttribute('aria-label', copy[2]);
+    const columns=Array.from(table.querySelectorAll('tr:first-child th')).slice(0,3)
+      .map(cell=>cell.textContent.trim()).filter(Boolean);
+    const tableName=table.caption?.textContent.trim() || columns.join(' / ');
+    scroller.setAttribute('aria-label', [copy[2],tableIndex+1,tableName].filter(Boolean).join(' · '));
     // Preserve true tables for matrices and multi-level headers. The older
     // localized guides have their own card layout and semantics.
     if (table.classList.contains('project-totals') || document.querySelector('link[href*="guide-reading.css"]') ||
@@ -115,6 +118,21 @@
   const topicTitle = document.title.split('·')[0].trim();
   current.textContent = location.pathname.includes('/docker/') ? title || topicTitle : topicTitle;
   locationBar.append(home,sep,current);
+  // When the first page and its h1 are hidden, keep a document title for
+  // screen readers even on phones where the visual breadcrumb is shortened.
+  const docHeading=main?.querySelector('.hero h1');
+  if(docHeading){
+    const readerTitle=document.createElement('span');
+    readerTitle.className='reader-context-title';
+    readerTitle.textContent=docHeading.textContent.trim();
+    readerTitle.setAttribute('role','heading');
+    readerTitle.setAttribute('aria-level','1');
+    readerTitle.hidden=true;
+    main.prepend(readerTitle);
+    document.addEventListener('chapterchange',()=>{
+      readerTitle.hidden=!docHeading.closest('.page-hidden');
+    });
+  }
   if(main&&!document.body.classList.contains('standalone')){const wrap=main.querySelector('.wrap');if(wrap){locationBar.classList.add('reader-location-outside');main.prepend(locationBar);}else main.prepend(locationBar);}
   const body=document.body;
   const sidebar=document.getElementById('sidebar')||document.querySelector('.sidebar');

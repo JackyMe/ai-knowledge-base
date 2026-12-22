@@ -1,0 +1,1129 @@
+{
+  "tool": "kimi",
+  "version": "2.10.2",
+  "reviewed": "2026-12-22",
+  "sources": {
+    "cli": {
+      "title": "Kimi Code · CLI reference",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html"
+    },
+    "slash": {
+      "title": "Kimi Code · Slash commands",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/slash-commands.html"
+    },
+    "keys": {
+      "title": "Kimi Code · Keyboard shortcuts",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code-cli/reference/keyboard.html"
+    },
+    "migrate": {
+      "title": "Kimi Code · Migrating from kimi-cli",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/migration.html"
+    },
+    "start": {
+      "title": "Kimi Code · Getting started",
+      "url": "https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html"
+    },
+    "florian": {
+      "title": "Florian Strauf · How I Code Today",
+      "url": "https://www.learnedlate.com/writing/how-i-code-today"
+    }
+  },
+  "items": [
+    {
+      "id": "status",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "start",
+      "action": "/status",
+      "sources": [
+        "slash"
+      ],
+      "tags": "模型 目录 权限 版本 mode version",
+      "gem": false,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "先看现在在哪个项目",
+        "在 Kimi 会话中核对版本、模型、工作目录与权限模式。",
+        "目录不对就先停下。从正确目录启动新会话，再交代任务。"
+      ],
+      "en": [
+        "Check the active project",
+        "Check the version, model, working directory and permission mode inside Kimi.",
+        "Wrong folder? Stop and start a fresh session in the correct one."
+      ],
+      "ja": [
+        "今のプロジェクトを確認",
+        "Kimi の会話でバージョン、モデル、作業先と権限を確認する。",
+        "場所が違えば止めて正しい場所から新しい会話を始める。"
+      ],
+      "ko": [
+        "현재 프로젝트 확인",
+        "Kimi 세션에서 버전, 모델, 작업 폴더와 권한 모드를 확인한다.",
+        "경로가 다르면 멈추고 올바른 폴더에서 새 세션을 시작한다."
+      ]
+    },
+    {
+      "id": "plan",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "steer",
+      "action": "/plan on",
+      "sources": [
+        "slash",
+        "keys"
+      ],
+      "tags": "shift tab 计划 模式 plan mode 先读",
+      "gem": false,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "先做方案，不急着改",
+        "明确开启计划模式。Shift + Tab 只做切换，已经开启时再按会关闭。",
+        "仍可写计划文件。Bash 沿用当前权限，先核对权限再发任务。退出用 /plan off。"
+      ],
+      "en": [
+        "Ask for the plan first",
+        "Turn planning on explicitly. Shift + Tab toggles, so it can also turn planning off.",
+        "The plan file remains writable and normal Bash permissions apply. Check them and use /plan off to leave."
+      ],
+      "ja": [
+        "変更前に計画を確認する",
+        "計画モードを明示的に有効化。Shift + Tab は切り替えなので、すでに有効なら解除される。",
+        "計画ファイルは書き込め、Bash は通常の権限に従う。確認してから依頼し、/plan off で解除。"
+      ],
+      "ko": [
+        "수정 전 계획부터 보기",
+        "계획 모드를 명시적으로 켠다. Shift + Tab은 전환이므로 이미 켜져 있으면 꺼진다.",
+        "계획 파일은 쓸 수 있고 Bash에는 기존 권한이 적용된다. 확인 후 요청하고 /plan off로 종료한다."
+      ],
+      "example": {
+        "zh": "先给我一个能复现筛选后误删的例子。只读当前项目，指出相关文件、错误假设和验收方式，不执行命令或改代码。",
+        "en": "Give one example of wrong deletion after filtering. Inspect only this project. Identify files, faulty assumption and a check. Do not run commands or change code.",
+        "ja": "絞り込み後の誤削除の再現例を一つ示してください。現在のプロジェクトを読むだけで、対象、誤った前提と確認方法を挙げてください。実行と変更は不要です。",
+        "ko": "필터 뒤 잘못 삭제되는 예시 하나를 줘. 현재 프로젝트를 읽고 관련 파일, 잘못된 가정, 검증법을 알려 줘. 명령 실행과 코드 수정은 하지 마."
+      }
+    },
+    {
+      "id": "resume",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/sessions",
+      "sources": [
+        "slash"
+      ],
+      "tags": "/resume 历史 继续 选择会话",
+      "gem": false,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "从多条历史里挑一条",
+        "空闲时打开历史列表，别名是 /resume。切到目标会话后先核对项目。",
+        "尚未进入 Kimi 时，在终端运行 kimi --session 打开选择器。"
+      ],
+      "en": [
+        "Pick a previous session",
+        "When idle, open the list. /resume is an alias. Check the project after switching.",
+        "From the shell, run kimi --session to choose interactively."
+      ],
+      "ja": [
+        "過去の会話を選ぶ",
+        "待機時に一覧を開く。/resume でもよい。切り替え後にプロジェクトを確認する。",
+        "シェルからは kimi --session で選択画面に入る。"
+      ],
+      "ko": [
+        "이전 세션 선택",
+        "대기 중 목록을 연다. /resume도 같은 명령이다. 전환 후 프로젝트를 확인한다.",
+        "셸에서는 kimi --session으로 선택 화면을 연다."
+      ]
+    },
+    {
+      "id": "queue",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "steer",
+      "action": "Ctrl + Q",
+      "sources": [
+        "keys"
+      ],
+      "tags": "排队 下一轮 Enter queue 不打断",
+      "gem": true,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "下一条排队，不打断当前轮",
+        "正在输出时写下一件事，再按组合键。Enter 默认也排队，但可能被设置改掉。",
+        "要在本轮纠偏，改用 Ctrl + S。两种动作可在 /settings 的 Follow-up behavior 核对。"
+      ],
+      "en": [
+        "Queue a follow-up",
+        "Type while Kimi is streaming, then queue it. Enter normally queues too, unless configured otherwise.",
+        "Use Ctrl + S to steer the current turn. Check Follow-up behavior in /settings."
+      ],
+      "ja": [
+        "今の処理の後に依頼する",
+        "出力中に次の依頼を書いてキューへ。Enter も通常は同じだが設定次第。",
+        "今の処理を修正するなら Ctrl + S。/settings の Follow-up behavior を確認する。"
+      ],
+      "ko": [
+        "현재 작업 뒤에 요청 예약",
+        "응답 중 다음 요청을 쓰고 대기열에 넣는다. Enter도 기본은 대기지만 설정에 따라 다르다.",
+        "현재 요청을 바로 수정하려면 Ctrl + S를 쓴다. /settings의 Follow-up behavior를 확인한다."
+      ]
+    },
+    {
+      "id": "btw",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "steer",
+      "action": "/btw",
+      "sources": [
+        "slash"
+      ],
+      "tags": "旁问 临时问题 /side side chat 不打断",
+      "gem": true,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "临时开个旁问面板",
+        "在子代理里开侧聊。命令后可直接加问题，也可先打开面板。",
+        "当前主任务继续运行。旁问也可能消耗模型用量，别让两边同时编辑同一文件。"
+      ],
+      "en": [
+        "Open a side conversation",
+        "Start a side conversation in a forked subagent. Append a question or open the panel first.",
+        "The main turn continues. Side work can use quota. Avoid simultaneous edits to one file."
+      ],
+      "ja": [
+        "横から質問する",
+        "分岐したサブエージェントの質問画面を開く。コマンドに続けて質問してもよい。",
+        "元の処理は続く。追加の使用量が発生し得るため、同じファイルを同時に編集させない。"
+      ],
+      "ko": [
+        "옆 대화 열기",
+        "분기된 하위 에이전트에서 보조 대화를 연다. 질문을 붙이거나 먼저 패널만 연다.",
+        "주 작업은 계속된다. 사용량이 들 수 있으므로 한 파일을 양쪽에서 동시에 편집하지 않는다."
+      ],
+      "example": {
+        "zh": "/btw 只用现有记录解释，为什么按下标删除可能删错？不要执行工具。",
+        "en": "/btw From this conversation only, why can deletion by index fail? Use no tools.",
+        "ja": "/btw 今の記録だけから、添字で削除すると誤る理由を説明して。ツール不要。",
+        "ko": "/btw 현재 기록만 보고 인덱스로 삭제할 때 틀리는 이유를 설명해 줘. 도구는 쓰지 마."
+      }
+    },
+    {
+      "id": "version",
+      "surface": "cli",
+      "kind": "terminal",
+      "goal": "start",
+      "action": "kimi --version",
+      "sources": [
+        "start",
+        "cli"
+      ],
+      "tags": "版本 命令行 Kimi CLI 2.x",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "分清新旧 Kimi CLI",
+        "本表是新版 Kimi Code CLI，按 2.10.2 核对。旧版也可能叫 kimi。",
+        "再查 kimi --help。新版默认目录为 ~/.kimi-code，旧目录为 ~/.kimi。"
+      ],
+      "en": [
+        "Identify the installed CLI",
+        "This list targets Kimi Code CLI 2.10.2. A legacy installation can use the same executable name.",
+        "Also check kimi --help. The new default is ~/.kimi-code. Older data uses ~/.kimi."
+      ],
+      "ja": [
+        "導入済みの CLI を確認",
+        "この一覧は新しい Kimi Code CLI 2.10.2 が基準。旧版でも名前が kimi の場合がある。",
+        "kimi --help も確認。既定の保存先は ~/.kimi-code、旧版は ~/.kimi。"
+      ],
+      "ko": [
+        "설치된 CLI 버전 확인",
+        "이 목록은 새 Kimi Code CLI 2.10.2 기준이다. 구버전도 실행 이름은 kimi일 수 있다.",
+        "kimi --help도 확인한다. 새 기본 경로는 ~/.kimi-code이고 예전 데이터는 ~/.kimi에 있다."
+      ]
+    },
+    {
+      "id": "doctor",
+      "surface": "cli",
+      "kind": "terminal",
+      "goal": "verify",
+      "action": "kimi doctor",
+      "sources": [
+        "cli"
+      ],
+      "tags": "配置文件 配置报错 config.toml tui.toml doctor 校验",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "不启动界面先检查配置",
+        "校验 config.toml 和 tui.toml。优先查看 KIMI_CODE_HOME 指定的目录。",
+        "检查不会改这两份文件。默认文件不存在会跳过，仍需单独验证实际登录。"
+      ],
+      "en": [
+        "Check settings outside the UI",
+        "Validate config.toml and tui.toml. KIMI_CODE_HOME selects the configuration folder when set.",
+        "This check leaves the files untouched. Missing defaults are skipped. Verify sign-in separately."
+      ],
+      "ja": [
+        "起動せず設定を検査する",
+        "config.toml と tui.toml を検証。KIMI_CODE_HOME があればその場所を確認する。",
+        "設定は書き換えない。既定ファイルがなければスキップする。ログインは別途確認する。"
+      ],
+      "ko": [
+        "실행 전에 설정 검사",
+        "config.toml과 tui.toml을 검사한다. KIMI_CODE_HOME이 있으면 지정 경로를 본다.",
+        "두 파일은 바꾸지 않는다. 기본 파일이 없으면 건너뛴다. 로그인 상태는 별도로 확인한다."
+      ]
+    },
+    {
+      "id": "help",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "start",
+      "action": "/help",
+      "sources": [
+        "keys",
+        "slash"
+      ],
+      "tags": "命令速查 快捷键 /h /? 斜杠 帮助 指令列表",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "先查命令，再按回车",
+        "会话里打开内置帮助，方向键浏览，Esc 关闭。输入 / 也可筛选候选项。",
+        "未识别的斜杠内容可能当普通消息发送。不要在后面附密钥做测试。"
+      ],
+      "en": [
+        "Check a command before sending",
+        "Browse help with the arrows and exit with Esc. Type / to filter available commands.",
+        "An unknown slash command can be sent as a message. Never test with a key attached."
+      ],
+      "ja": [
+        "実行前にコマンドを確認",
+        "矢印で一覧を見て Esc で閉じる。/ を入力して候補を絞れる。",
+        "未認識のコマンドは通常メッセージとして送られる場合がある。鍵を付けて試さない。"
+      ],
+      "ko": [
+        "전송 전 명령 확인",
+        "화살표로 도움말을 보고 Esc로 닫는다. /를 입력해 후보를 좁힐 수도 있다.",
+        "인식되지 않은 명령은 일반 메시지로 전송될 수 있다. 키를 붙여 시험하지 않는다."
+      ]
+    },
+    {
+      "id": "continue",
+      "surface": "cli",
+      "kind": "terminal",
+      "goal": "resume",
+      "action": "kimi -c",
+      "sources": [
+        "cli",
+        "start"
+      ],
+      "tags": "--continue 继续上次 恢复 终端",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "回原目录继续上一条",
+        "回到之前启动 Kimi 的目录，用 -c 继续该目录的上一条会话。",
+        "任务名相似时改用 kimi -S 自己挑选。进入后先核对上一次检查结果。"
+      ],
+      "en": [
+        "Continue in the original folder",
+        "Return to the original directory. Use -c to continue its previous session.",
+        "Use kimi -S to choose if titles are similar. Recheck the previous result."
+      ],
+      "ja": [
+        "元の場所で直前の会話を続ける",
+        "元の起動ディレクトリで -c を使い、前回の会話に戻る。",
+        "紛らわしい時は kimi -S で選択し、前の確認結果を見直す。"
+      ],
+      "ko": [
+        "기존 폴더에서 이어가기",
+        "처음 시작한 폴더에서 -c로 직전 세션을 이어간다.",
+        "이름이 비슷하면 kimi -S로 직접 고르고 이전 결과를 재확인한다."
+      ]
+    },
+    {
+      "id": "steer",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "steer",
+      "action": "Ctrl + S",
+      "sources": [
+        "keys"
+      ],
+      "tags": "插话 纠偏 立即发送 改方向 steer",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "把纠正带入正在运行的任务",
+        "输出还在继续时写纠正内容。模型会在可接收消息的时点读取，未读前文字变淡。",
+        "要马上中止输出请按 Esc。已发生的文件修改仍要核对。"
+      ],
+      "en": [
+        "Steer the running turn",
+        "Send a correction while output streams. The message stays dim until the next point when the agent can read it.",
+        "To interrupt output now press Esc. Inspect any edits already made."
+      ],
+      "ja": [
+        "実行中に方針を変える",
+        "出力中に修正を送る。読み取れる時点まで文字が薄く表示される。",
+        "出力を止める時は Esc。既存の変更は確認する。"
+      ],
+      "ko": [
+        "진행 중 방향 수정",
+        "응답 중 수정 내용을 보낸다. 에이전트가 읽을 수 있을 때까지 흐리게 표시된다.",
+        "출력을 즉시 끊으려면 Esc를 누른다. 이미 반영된 변경은 확인한다."
+      ]
+    },
+    {
+      "id": "undo",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/undo",
+      "sources": [
+        "slash",
+        "keys"
+      ],
+      "tags": "Esc Esc 双击 ESC 回退 撤销 文件 恢复",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "回退消息，文件仍保留",
+        "空闲时选回退点。连续按两次 Esc 也能打开选择器，最近一次压缩之前的提示不能回退。",
+        "待办和计划模式会跟着回退，代码改动不会。先保存当前差异，另查版本控制。"
+      ],
+      "en": [
+        "Rewind prompts while keeping files",
+        "When idle, open the picker. Esc twice also works. Prompts before the last compaction are out of reach.",
+        "Todos and planning state roll back too. Code changes remain. Save your diff and check version control."
+      ],
+      "ja": [
+        "ファイルを残して会話を戻す",
+        "待機中に選択画面を開く。Esc 2 回でもよい。最後の圧縮より前には戻れない。",
+        "タスクと計画モードの状態も戻るが、コード変更は残る。差分を保存して版管理を確認する。"
+      ],
+      "ko": [
+        "파일은 유지하고 대화 되돌리기",
+        "대기 중 선택기를 연다. Esc 두 번도 가능하다. 마지막 압축 전의 요청은 취소할 수 없다.",
+        "할 일과 계획 모드 상태도 돌아가지만 코드는 유지된다. 차이를 백업하고 버전 관리를 확인한다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "fork",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/fork",
+      "sources": [
+        "slash"
+      ],
+      "tags": "分支 分叉 克隆会话 branch 副本",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "留一份对话副本再试别的方案",
+        "空闲时把完整历史分出一份。操作后你仍留在原会话，用 /sessions 选择副本。",
+        "文件目录仍可能共用。并行写代码前先分离工作目录。"
+      ],
+      "en": [
+        "Keep a copy before testing an alternative",
+        "Fork the history when idle. You stay in the original. Open the copy with /sessions.",
+        "Workspaces may still be shared. Separate directories before parallel edits."
+      ],
+      "ja": [
+        "別案の前に会話を複製",
+        "待機時に履歴を複製。元の会話に残るため /sessions から複製先を選ぶ。",
+        "作業先を共有している場合がある。並行編集前に作業ディレクトリを分ける。"
+      ],
+      "ko": [
+        "다른 방안 전에 대화 복제",
+        "대기 중 전체 기록을 복제한다. 원래 세션에 남으므로 /sessions로 사본을 고른다.",
+        "작업 폴더는 같을 수 있다. 동시 수정 전에 작업 폴더를 나눈다."
+      ]
+    },
+    {
+      "id": "search",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "context",
+      "action": "Ctrl + F",
+      "sources": [
+        "keys",
+        "slash"
+      ],
+      "tags": "查找 全文搜索 消息 /find",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "从长对话中找第一次失败",
+        "在全屏终端里搜错误码、文件名或唯一测试名。也可输入 /find 加关键词。",
+        "搜索范围是当前会话。没找到，先用 /sessions 核对会话。"
+      ],
+      "en": [
+        "Find the first failure in a long chat",
+        "In fullscreen search for a code, filename or unique test name. /find also takes a query.",
+        "This searches one session. Check /sessions first if the result is missing."
+      ],
+      "ja": [
+        "長い会話から最初の失敗を探す",
+        "全画面でエラー番号やファイル名、テスト名を検索。/find に検索語を続けてもよい。",
+        "検索対象は今の会話だけ。見つからなければ /sessions で確認する。"
+      ],
+      "ko": [
+        "긴 대화에서 첫 실패 찾기",
+        "전체 화면에서 오류 코드, 파일명, 테스트 이름을 찾는다. /find에 검색어를 붙여도 된다.",
+        "현재 세션만 검색한다. 없다면 /sessions로 대화를 확인한다."
+      ],
+      "example": {
+        "zh": "/find AssertionError",
+        "en": "/find AssertionError",
+        "ja": "/find AssertionError",
+        "ko": "/find AssertionError"
+      }
+    },
+    {
+      "id": "output",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "verify",
+      "action": "Ctrl + O",
+      "sources": [
+        "keys"
+      ],
+      "tags": "输出 工具结果 展开 压缩 摘要 shell",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "展开刚被折叠的工具输出",
+        "展开命令、工具调用或压缩摘要。再按一次收起。",
+        "遇到“已修好”，查看最后一次测试的退出结果和未运行的检查。"
+      ],
+      "en": [
+        "Expand hidden tool output",
+        "Expand tool results, shell output or a compaction summary. Repeat to collapse.",
+        "When a fix is claimed, inspect the last test and identify skipped checks."
+      ],
+      "ja": [
+        "省略されたツール出力を開く",
+        "コマンド、ツール出力、圧縮要約を開く。もう一度押すとたたむ。",
+        "修正済みと言われたら最後のテスト結果と未実施の項目を確認する。"
+      ],
+      "ko": [
+        "접힌 도구 출력 펼치기",
+        "명령, 도구 결과 또는 압축 요약을 펼친다. 다시 누르면 접힌다.",
+        "해결됐다는 답을 보면 마지막 테스트 결과와 빠진 검사를 확인한다."
+      ]
+    },
+    {
+      "id": "approval",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "verify",
+      "action": "Ctrl + E",
+      "sources": [
+        "keys"
+      ],
+      "tags": "审批 预览 文件 修改 权限 diff",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "批准前展开完整修改",
+        "只有审批面板带差异或文件预览时才用。展开后检查路径和修改内容。",
+        "展开不会替你同意。范围不对，在审批面板按 Esc 拒绝。"
+      ],
+      "en": [
+        "Inspect an approval preview",
+        "Use this inside an approval panel with a diff or a file preview. Review paths and edits.",
+        "Expanding does not approve. Press Esc inside the approval panel to reject."
+      ],
+      "ja": [
+        "承認前に差分を開く",
+        "差分やファイルのプレビューがある承認画面で使う。対象パスと変更内容を確認する。",
+        "展開だけでは承認されない。範囲が違うなら承認画面で Esc を押して拒否。"
+      ],
+      "ko": [
+        "승인 전에 전체 변경 확인",
+        "차이나 파일 미리보기가 있는 승인 창에서 사용한다. 경로와 변경을 확인한다.",
+        "펼치기만 해서는 승인되지 않는다. 범위가 다르면 승인 창에서 Esc로 거부한다."
+      ]
+    },
+    {
+      "id": "model",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "start",
+      "action": "/model",
+      "sources": [
+        "slash"
+      ],
+      "tags": "换模型 切换 供应商 provider refresh",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "换模型前看可用清单",
+        "选择当前会话的模型。清单过旧时先运行 /provider refresh 更新供应商列表。",
+        "用 /status 确认。主模型与子代理的默认模型可以不同。"
+      ],
+      "en": [
+        "Switch the active model",
+        "Choose a session model. If the catalog is stale, run /provider refresh first.",
+        "Verify with /status. Subagents can use a different default."
+      ],
+      "ja": [
+        "利用可能なモデルを選ぶ",
+        "会話のモデルを選択。一覧が古い場合は /provider refresh で更新する。",
+        "/status で確認する。サブエージェントの既定値は異なる場合がある。"
+      ],
+      "ko": [
+        "사용 가능한 모델 선택",
+        "세션 모델을 선택한다. 목록이 오래됐다면 /provider refresh로 갱신한다.",
+        "/status로 확인한다. 하위 에이전트의 기본 모델은 다를 수 있다."
+      ]
+    },
+    {
+      "id": "usage",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/usage",
+      "sources": [
+        "slash"
+      ],
+      "tags": "上下文 余额 剩余 额度 用量 tokens",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "区分上下文和剩余额度",
+        "分别读 token 使用、上下文占用和套餐额度。",
+        "长对话快满时才考虑 /compact。套餐用尽时压缩不会补回额度。"
+      ],
+      "en": [
+        "Separate context from quota",
+        "Read token use, occupied context and available quota separately.",
+        "Consider /compact near the context limit. It will not refill a quota."
+      ],
+      "ja": [
+        "文脈と利用枠を区別",
+        "トークン使用量、文脈使用量と契約の利用枠を分けて見る。",
+        "文脈が埋まったら /compact を検討する。契約の利用枠は増えない。"
+      ],
+      "ko": [
+        "맥락과 한도 구분",
+        "토큰 사용량, 맥락 점유율, 요금제 한도를 구분한다.",
+        "맥락이 가득 찰 때 /compact를 고려한다. 사용 한도는 늘지 않는다."
+      ]
+    },
+    {
+      "id": "compact",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "context",
+      "action": {
+        "zh": "/compact 保留失败的用例、允许改的文件和最后一次测试结果",
+        "en": "/compact Keep failing cases, allowed files and the last test result",
+        "ja": "/compact 失敗例、変更してよいファイルと最後のテスト結果を残す",
+        "ko": "/compact 실패 사례, 변경 허용 파일, 마지막 테스트 결과 유지"
+      },
+      "sources": [
+        "slash"
+      ],
+      "tags": "压缩 继续 记录 保存",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "压缩前指定要保留的证据",
+        "把依赖的事实写清楚。任务繁忙时命令会等当前轮结束后再处理。",
+        "压缩前的消息无法再用 /undo 退回。重要记录先另存，再核对摘要。"
+      ],
+      "en": [
+        "Guide a compaction",
+        "State the evidence to keep. A busy session handles the request after this turn.",
+        "/undo cannot reach earlier prompts after compaction. Save evidence and check the summary."
+      ],
+      "ja": [
+        "圧縮後も必要な情報を指定",
+        "残したい根拠を書く。処理中なら今のターンの後に実行される。",
+        "圧縮前の依頼へは /undo で戻れない。先に記録を控え、要約を確認する。"
+      ],
+      "ko": [
+        "압축 후 남길 근거 지정",
+        "보존할 근거를 적는다. 실행 중이면 현재 차례가 끝나고 처리된다.",
+        "압축 전 요청은 /undo로 되돌릴 수 없다. 먼저 기록을 저장하고 요약을 확인한다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "draft",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + G",
+      "sources": [
+        "keys"
+      ],
+      "tags": "多行 长提示 编辑 草稿 编辑器 editor",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "把长草稿送到外部编辑器",
+        "光标在输入框时打开外部编辑器。想换默认工具，先在 /editor 指定。",
+        "只想另起一行可以直接按 Ctrl + J。"
+      ],
+      "en": [
+        "Edit a draft externally",
+        "Open the draft in an external editor. Use /editor to select your preferred one.",
+        "For a simple line break use Ctrl + J."
+      ],
+      "ja": [
+        "下書きを外部で編集",
+        "入力欄から外部エディターを開く。変更したい場合は /editor で選ぶ。",
+        "改行だけなら Ctrl + J で十分。"
+      ],
+      "ko": [
+        "외부 편집기로 초안 편집",
+        "입력란에서 외부 편집기를 연다. 바꾸려면 /editor에서 선택한다.",
+        "줄 바꿈만 필요하면 Ctrl + J를 누른다."
+      ]
+    },
+    {
+      "id": "paste",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + V",
+      "sources": [
+        "keys"
+      ],
+      "tags": "图片 剪贴板 截图 视频 Windows Alt+V",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "把截图贴进终端",
+        "复制一张去掉账号与密钥的截图。Unix 与 macOS 用 Ctrl + V，Windows 用 Alt + V。",
+        "输入框先出现占位符。确认图片正确且模型支持后再发送。"
+      ],
+      "en": [
+        "Paste a screenshot",
+        "Copy a redacted screenshot. Use Ctrl + V on Unix or macOS and Alt + V on Windows.",
+        "Check the placeholder and model support before submitting."
+      ],
+      "ja": [
+        "端末に画像を貼る",
+        "アカウントと鍵を消した画像をコピーする。Unix と macOS は Ctrl + V、Windows は Alt + V。",
+        "プレースホルダーとモデルの対応を確認してから送信する。"
+      ],
+      "ko": [
+        "터미널에 화면 캡처 붙이기",
+        "계정과 키를 가린 화면을 복사한다. Unix와 macOS는 Ctrl + V, Windows는 Alt + V다.",
+        "입력란의 표시와 모델 지원을 확인한 뒤 전송한다."
+      ],
+      "win": "Alt + V"
+    },
+    {
+      "id": "copy",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "create",
+      "action": "/copy",
+      "sources": [
+        "slash"
+      ],
+      "tags": "复制 答复 clipboard",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "复制助手最后一条答案",
+        "等输出停止后执行。要的是最后一段文字时，无需导出整个会话。",
+        "对外粘贴前在私有文本框确认没有路径、密钥和内部名称。"
+      ],
+      "en": [
+        "Copy the latest reply",
+        "Wait for output to stop. Copy just the last answer without exporting the conversation.",
+        "Inspect it privately for paths, keys and internal names before pasting elsewhere."
+      ],
+      "ja": [
+        "直前の回答をコピー",
+        "応答完了後に実行する。履歴全体を書き出さず最後の回答だけをコピーできる。",
+        "外部に貼る前に非公開の場所でパス、鍵、内部名を確認する。"
+      ],
+      "ko": [
+        "마지막 답변 복사",
+        "출력이 끝나면 실행한다. 전체 기록을 내보내지 않고 마지막 답변만 복사한다.",
+        "외부에 붙여 넣기 전에 비공개 편집기에서 경로, 키, 내부 이름을 확인한다."
+      ]
+    },
+    {
+      "id": "reload",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/reload",
+      "sources": [
+        "slash"
+      ],
+      "tags": "更新 配置不生效 重载 config.toml 不重启",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "配置改了，当前会话还没读到",
+        "等任务空闲再重载当前会话，读取最新配置、模型信息和界面偏好。",
+        "只改了界面可用 /reload-tui。改模型后用 /status 复核实际结果。"
+      ],
+      "en": [
+        "Reload settings in place",
+        "When idle, reload the session to pick up configuration, model information and UI preferences.",
+        "Use /reload-tui for UI changes alone. Check model changes with /status."
+      ],
+      "ja": [
+        "設定を今の会話に反映",
+        "待機中に会話を再読み込みし、最新の設定、モデル情報と表示設定を反映する。",
+        "画面設定だけなら /reload-tui。モデルは /status で確認する。"
+      ],
+      "ko": [
+        "현재 세션에 설정 다시 적용",
+        "대기 중 세션을 다시 불러와 최신 설정, 모델 정보와 화면 옵션을 반영한다.",
+        "화면만 바꿨다면 /reload-tui를 쓴다. 모델은 /status로 재확인한다."
+      ]
+    },
+    {
+      "id": "import",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/import-sessions",
+      "sources": [
+        "slash"
+      ],
+      "tags": "导入 Codex Claude Code 旧会话 迁移",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "接手 Codex 或 Claude Code 旧会话",
+        "从最近 15 天或 30 天的会话中导入为普通会话。先确认允许向另一工具迁移这些内容。",
+        "先排查密钥、客户材料和工具输出。导入对话不会替你还原工作树。"
+      ],
+      "en": [
+        "Import a Codex or Claude Code conversation",
+        "Import recent sessions from a 15- or 30-day window. Confirm the history can move between tools.",
+        "Check for secrets, customer data and tool output. Importing a conversation does not recreate a worktree."
+      ],
+      "ja": [
+        "Codex や Claude Code の履歴を取り込む",
+        "過去 15 日または 30 日の履歴を取り込む。別ツールへ移してよい情報か確認する。",
+        "鍵、顧客情報とツール出力を確認する。会話を移しても作業ツリーは復元されない。"
+      ],
+      "ko": [
+        "Codex 또는 Claude Code 대화 가져오기",
+        "최근 15일 또는 30일의 세션을 불러온다. 대화가 다른 도구로 이동해도 되는지 확인한다.",
+        "키, 고객 자료와 도구 출력을 확인한다. 대화를 가져와도 워크트리는 복원되지 않는다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "migrate",
+      "surface": "cli",
+      "kind": "terminal",
+      "goal": "resume",
+      "action": "kimi migrate",
+      "sources": [
+        "migrate"
+      ],
+      "tags": "旧版 kimi-cli 迁移 目录 .kimi .kimi-code",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "从旧版迁移本机记录",
+        "在新版中运行交互迁移。核对要迁移的会话和配置，原 ~/.kimi 数据保留。",
+        "OAuth 凭据、MCP 已授权状态和旧插件不会自动迁移。用 /login 重新登录并按需授权。"
+      ],
+      "en": [
+        "Migrate from the legacy CLI",
+        "Run the new CLI’s interactive migration. Review sessions and settings. The old ~/.kimi data stays intact.",
+        "Sign in again with /login. OAuth credentials, MCP grants and old plugins do not migrate."
+      ],
+      "ja": [
+        "旧版からデータを移行",
+        "新版で移行画面を開き対象を確認。従来の ~/.kimi は保持される。",
+        "OAuth、MCP の認可と旧プラグインは移行しない。/login で再ログインして認可する。"
+      ],
+      "ko": [
+        "이전 CLI 데이터 이전",
+        "새 CLI에서 이전할 대화와 설정을 확인한다. 기존 ~/.kimi 데이터는 유지된다.",
+        "OAuth 인증 정보, MCP 권한과 구형 플러그인은 이전되지 않는다. /login으로 다시 로그인한다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "tasks",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "automate",
+      "action": "/tasks",
+      "sources": [
+        "slash"
+      ],
+      "tags": "子代理 后台 作业 进度 subagent",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "找出还在运行的后台任务",
+        "查看后台工作和正在运行的前台子代理。选中任务按回车看输出。",
+        "核对等待输入、报错和最后一次成功记录，再决定是否重试。"
+      ],
+      "en": [
+        "Inspect work in progress",
+        "List background jobs and active foreground subagents. Press Enter on a job for output.",
+        "Look for pending input, errors and the last successful step before retrying."
+      ],
+      "ja": [
+        "実行中の作業を確認",
+        "バックグラウンド作業と実行中の子エージェントを確認。対象で Enter を押して出力を見る。",
+        "待機中の入力、エラーと直前に成功した手順を確認し、再試行を判断する。"
+      ],
+      "ko": [
+        "진행 중인 작업 확인",
+        "백그라운드 작업과 실행 중인 하위 에이전트를 본다. 작업을 고르고 Enter로 출력을 본다.",
+        "입력 대기, 오류와 마지막 성공 단계를 확인한 뒤 재시도를 결정한다."
+      ]
+    },
+    {
+      "id": "pause",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "automate",
+      "action": "/goal pause",
+      "sources": [
+        "slash"
+      ],
+      "tags": "暂停 目标 继续 暂停自动任务 恢复 /goal status",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "暂停长目标，留下恢复点",
+        "当前目标还要继续时，先暂停，再用 /goal status 核对状态、耗时和轮数。",
+        "空闲时用 /goal resume 恢复，可能继续消耗用量。另查 /tasks，别假定别的进程也已停止。"
+      ],
+      "en": [
+        "Pause a goal without removing it",
+        "Pause first. Check state, elapsed time and turns with /goal status.",
+        "Resume with /goal resume when idle. Usage can continue. Check /tasks separately."
+      ],
+      "ja": [
+        "長期目標を残して一時停止",
+        "一時停止し、/goal status で状態、経過時間とターン数を確認する。",
+        "待機中に /goal resume で再開すると利用量が増える場合がある。/tasks も別に確認する。"
+      ],
+      "ko": [
+        "목표를 유지한 채 일시 중지",
+        "일시 중지 후 /goal status로 상태, 경과 시간과 턴 수를 확인한다.",
+        "대기 중 /goal resume으로 재개하면 사용량이 늘 수 있다. /tasks도 별도로 확인한다."
+      ]
+    },
+    {
+      "id": "login",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "start",
+      "action": "/login",
+      "sources": [
+        "start",
+        "slash"
+      ],
+      "tags": "登录 身份 账号 OAuth Key API 密钥",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "确认要用套餐还是平台密钥",
+        "在会话空闲时选 Kimi Code 设备授权，或选择 Kimi Platform 的 API Key 入口。",
+        "两者的用量来源可能不同。密钥只交给认证界面，不要当提示词发送。"
+      ],
+      "en": [
+        "Choose account or API access",
+        "When idle, choose Kimi Code device sign-in or the Kimi Platform API key option.",
+        "Usage may be billed differently. Enter keys only in the authentication UI, never in prompts."
+      ],
+      "ja": [
+        "契約と API キーを選び分ける",
+        "待機中に Kimi Code の端末認証か Kimi Platform の API キーを選ぶ。",
+        "利用枠や請求先を確認する。鍵は認証画面だけに入力し、会話で送信しない。"
+      ],
+      "ko": [
+        "구독 계정과 API 키 구분",
+        "대기 중 Kimi Code 기기 인증 또는 Kimi Platform API 키를 선택한다.",
+        "과금 경로를 확인한다. 키는 인증 화면에만 넣고 대화로 전송하지 않는다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "scope",
+      "surface": "cli",
+      "kind": "prompt",
+      "goal": "verify",
+      "action": {
+        "zh": "把这句反馈变成待排查的问题单草稿。“我只点第二本，第一本也被收藏了。”区分观察和推测，列复现输入、还缺的证据和通过条件。只输出草稿，不发工单也不改文件。",
+        "en": "Draft an issue from “I starred only the second book, but the first was starred too.” Separate observation and hypothesis. Include inputs, missing evidence and pass criteria. Do not file the issue or edit files.",
+        "ja": "「2冊目に星を付けたら1冊目にも付いた」を調査票に整理。観測と推測を分け、入力、必要な証拠、合格条件を書いてください。起票も編集もしません。",
+        "ko": "“두 번째 책만 즐겨찾기 했는데 첫 번째도 표시됩니다”를 조사할 이슈 초안으로 쓰세요. 관찰과 추정을 나누고 입력, 빠진 근거, 통과 조건을 적으세요. 등록하거나 파일을 바꾸지 마세요."
+      },
+      "level": "more",
+      "origin": "practice",
+      "gem": false,
+      "sources": [
+        "florian"
+      ],
+      "tags": "工单 需求 用户反馈 排查 root cause issue scope 复现 bug",
+      "zh": [
+        "把模糊反馈变成可复现的问题",
+        "借鉴 Florian Strauf 先定位、后实施的做法。先用脱敏反馈出草稿，明确还要问什么。",
+        "例子没说两本书是否同名。若模型直接断言是同名导致，要求它补一组不同书名的对照。"
+      ],
+      "en": [
+        "Turn vague feedback into a testable issue",
+        "Adapted from Florian Strauf’s separation of scoping and implementation. Start with a redacted report and ask what is missing.",
+        "The report never says the titles match. If that is asserted as a cause, require a control with different titles."
+      ],
+      "ja": [
+        "曖昧な報告を検証できる課題にする",
+        "Florian Strauf の調査と実装を分ける手法を応用。匿名化した報告から不足情報を探します。",
+        "報告には同名と書かれていません。断定したら、別名の本での比較を追加します。"
+      ],
+      "ko": [
+        "모호한 제보를 재현 가능한 이슈로",
+        "Florian Strauf가 조사와 구현을 분리한 방식입니다. 익명화한 제보에서 빠진 정보를 먼저 찾습니다.",
+        "제보는 같은 제목이라고 하지 않았습니다. 원인으로 단정하면 서로 다른 제목인 대조군을 요청하세요."
+      ]
+    },
+    {
+      "id": "interrupt",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "steer",
+      "action": "Esc",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "keys"
+      ],
+      "tags": "停止 中断 流式 暂停 cancel 出错",
+      "zh": [
+        "停下正在输出的内容",
+        "列表或补全面板可能会先关闭。正在输出时 Ctrl + C 也会直接打断，无需二次确认。",
+        "批准面板里的 Esc 表示拒绝当前请求。停下后检查最后一个工具结果和文件。"
+      ],
+      "en": [
+        "Stop streaming output",
+        "Popups or completions can close first. During streaming, Ctrl + C also interrupts immediately.",
+        "In an approval panel, Esc rejects that request. Inspect the last tool result and files."
+      ],
+      "ja": [
+        "出力を止める",
+        "候補一覧が先に閉じることがあります。出力中の Ctrl + C も即座に中断します。",
+        "承認画面では Esc は拒否です。直前の実行結果とファイルを確認します。"
+      ],
+      "ko": [
+        "출력 중지",
+        "팝업이나 자동 완성창이 먼저 닫힐 수 있습니다. 출력 중 Ctrl + C도 즉시 중단합니다.",
+        "승인 화면의 Esc는 현재 요청 거절입니다. 마지막 도구 결과와 파일을 확인하세요."
+      ]
+    },
+    {
+      "id": "newline",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + J",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "keys"
+      ],
+      "tags": "换行 多行 Shift Enter 换行不发送",
+      "zh": [
+        "另起一行再写验收要求",
+        "输入目标后按组合键，也可以用 Shift + Enter。",
+        "确认输入框里仍保留两行。单按 Enter 会发送或在执行中按设置处理。"
+      ],
+      "en": [
+        "Add a line for acceptance criteria",
+        "After typing the goal, insert a newline. Shift + Enter is another option.",
+        "Verify both lines are in the draft. Enter alone submits or follows your busy-session setting."
+      ],
+      "ja": [
+        "改行して合格条件を追記",
+        "目的の後に改行します。Shift + Enter も使えます。",
+        "下書きに2行あるか確認。Enter は送信または実行中の設定に従います。"
+      ],
+      "ko": [
+        "줄을 바꾸고 통과 조건 추가",
+        "목표 다음에 줄을 넣습니다. Shift + Enter도 가능합니다.",
+        "두 줄 모두 초안에 남아 있는지 확인하세요. Enter만 누르면 전송되거나 실행 중 설정에 따릅니다."
+      ]
+    },
+    {
+      "id": "new",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/new",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "slash"
+      ],
+      "tags": "/clear 新对话 新建 上下文 清空 另开会话",
+      "nocopy": true,
+      "zh": [
+        "沿用当前环境，开个空会话",
+        "先记住原会话名称，再用 /new 或 /clear 开始不相关的任务。",
+        "当前对话上下文会重置。需要沿用讨论时用 /fork，再到 /sessions 找副本。"
+      ],
+      "en": [
+        "Start fresh in the current environment",
+        "Note the session name, then start the unrelated task with /new or /clear.",
+        "This resets conversation context. To keep it, use /fork and find the copy in /sessions."
+      ],
+      "ja": [
+        "同じ環境で新規作成",
+        "名前を控え、別の作業を /new または /clear で始めます。",
+        "文脈はリセットされます。残すには /fork の後に /sessions でコピーを選びます。"
+      ],
+      "ko": [
+        "같은 환경에서 새 세션 시작",
+        "세션 이름을 기록하고 /new 또는 /clear로 별도 작업을 시작하세요.",
+        "대화 맥락이 초기화됩니다. 유지하려면 /fork 후 /sessions에서 사본을 찾으세요."
+      ]
+    }
+  ]
+}

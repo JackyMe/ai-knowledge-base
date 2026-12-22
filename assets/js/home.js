@@ -22,7 +22,7 @@
   const topics = typeof TOPICS !== 'undefined' ? [...TOPICS] : [...document.querySelectorAll('#grid article')].map(readTopic);
   const paths = typeof PATHS !== 'undefined' ? PATHS : [];
   const enhancedPaths = window.study && paths.length;
-  const priority = ['codex-guide','claude-code-guide','ai-leverage-guide','workshop','field-guide','prompt-context-engineering','env-auth-clinic','google-ai-ecosystem'];
+  const priority = ['codex-guide','claude-code-guide','shortcuts','ai-leverage-guide','workshop','field-guide','prompt-context-engineering','env-auth-clinic','google-ai-ecosystem'];
   const rank = t => {const i=priority.findIndex(p=>t.href.split('/').pop().startsWith(p+'.'));return i<0?priority.length:i;};
   topics.sort((a,b)=>rank(a)-rank(b));
   const icon = t => {
@@ -127,6 +127,24 @@
     routeButtons.append(button);
   }
   const shelf=$('#saved');
+  const deskTopic=topics.find(t=>t.href.startsWith('topics/shortcuts.'));
+  const actionRows=[];
+  const deskLabels=JSON.parse($('#desk-labels')?.textContent||'{}');
+  function shortcutHeading(row){
+    if(row.compare)return [deskLabels.modes?.compare,deskLabels.compare?.[row.compare]].filter(Boolean).join(' · ');
+    if(row.overview){
+      const params=new URLSearchParams(row.queryPart||'');
+      const tool=deskTitles[row.tool]||deskTopic.title;
+      const kind=deskLabels.kind?.[params.get('kind')];
+      const surface=deskLabels.surface?.[params.get('surface')];
+      return [tool,surface,kind,row.id==='gems'?deskLabels.modes?.gems:''].filter(Boolean).join(' · ');
+    }
+    let command=row.action;
+    if(row.win)command=row.action+' / '+row.win;
+    if(row.kind==='prompt'||command.length>48)command=row.kind==='slash'?row.action.split(' ')[0]:'';
+    return [command,row.title].filter(Boolean).join(' · ');
+  }
+  const deskTitles=Object.fromEntries(deskTopic?.sections.map(c=>[c.id,c.label])||[]);
   const knownChapters=new Map();
   if (window.study) for (const topic of topics) {
     if(topic.href.startsWith('topics/pencil-docs-zh.')) {
@@ -140,13 +158,20 @@
   }
   function refreshShelf(){
     if(!window.study)return;
-    const entries=study.saves().map(key=>knownChapters.get(key)).filter(Boolean);
+    const saved=study.saves();
+    const entries=saved.map(key=>knownChapters.get(key)).filter(Boolean);
+    // Keep an entry to saved actions even before the search index has loaded.
+    const commands=saved.filter(key=>key.startsWith('topics/shortcuts.html#')&&!knownChapters.has(key));
+    if(commands.length&&deskTopic){
+      entries.push({topic:deskTopic,href:deskTopic.href+'#favorites',collection:true,
+        chapter:{label:study.copy.shelf+' · '+commands.length}});
+    }
     shelf.hidden=!entries.length;
     if(!entries.length){shelf.replaceChildren();return;}
     const open=shelf.querySelector('details')?.open || location.hash==='#saved';
     shelf.innerHTML=`<details${open?' open':''}><summary>${study.copy.shelf} · ${entries.length}</summary>
-      <ul>${entries.map(({topic,chapter,href})=>`<li><a href="${esc(href)}"><small>${esc(topic.title)}</small>${esc(chapter.label)}</a>
-      <button type="button" data-remove="${esc(study.stepKey({href}))}" aria-label="${esc(study.copy.remove+' '+chapter.label)}">×</button></li>`).join('')}</ul></details>`;
+      <ul>${entries.map(({topic,chapter,href,collection})=>`<li><a href="${esc(href)}"><small>${esc(topic.title)}</small>${esc(chapter.label)}</a>
+      ${collection?'':`<button type="button" data-remove="${esc(study.stepKey({href}))}" aria-label="${esc(study.copy.remove+' '+chapter.label)}">×</button>`}</li>`).join('')}</ul></details>`;
   }
   shelf.addEventListener('click',event=>{
     const key=event.target.closest('[data-remove]')?.dataset.remove;
@@ -227,6 +252,14 @@
       for (const chapter of CONTENT_INDEX) {
         const topic = byHref.get(chapter.href);
         if (!topic) continue;
+        if (chapter.actions && window.ShortcutSearch) {
+          for (const fields of chapter.actions) {
+            const row=ShortcutSearch.prepare(chapter.id,fields);
+            actionRows.push(row);
+            knownChapters.set('topics/shortcuts.html#'+row.id, {topic,chapter:{label:chapter.label+' · '+row.title},href:topic.href+'#'+row.id});
+          }
+          continue;
+        }
         const segments = [[chapter.id, chapter.text], ...(chapter.parts || [])];
         for (const [target, raw, subheading] of segments) {
           if (!raw) continue;
@@ -234,7 +267,7 @@
             heading:subheading || ''}));
         }
       }
-      state='ready';settle();
+      state='ready';refreshShelf();settle();
     };
     script.onerror=markUnavailable;document.body.appendChild(script);
   }
@@ -270,7 +303,7 @@
   }
   function resultLink(item,i,terms){
     const {topic,label,id,target,raw,subheading}=item;
-    const url=topic.href+(id?'#'+(target||id):'');
+    const url=topic.href+(item.queryPart||'')+(id?'#'+(target||id):'');
     const title=subheading||label;
     const parent=subheading?label:topic.tag;
     const trail=[topic.title,parent].filter((s,j,a)=>s && !a.slice(0,j).includes(s) && s!==title).join(' · ');
@@ -293,6 +326,21 @@
     for(const item of lookup.rank(searchIndex,parsed)){
       const key=item.topic.href+'#'+item.id;
       if(!matches.has(key))matches.set(key,item);
+    }
+    if (deskTopic && window.ShortcutSearch) {
+      const {results:actions,priority}=ShortcutSearch.home(actionRows,query);
+      const normal=[...matches.entries()];
+      if(priority)matches.clear();
+      for(const row of actions) {
+        const label=row.overview?deskTopic.title:
+          [deskTitles[row.tool],deskLabels.surface?.[row.surface],deskLabels.kind?.[row.kind]].filter(Boolean).join(' · ');
+        const subheading=shortcutHeading(row)||deskTopic.title;
+        const description=deskLabels.takeaway?.[row.compare]||deskLabels.about?.[row.tool]||deskTopic.desc;
+        const key=deskTopic.href+'#'+row.id;
+        if(!matches.has(key))matches.set(key,{topic:deskTopic,id:row.id,label,subheading,
+          queryPart:row.queryPart,raw:row.overview?description:row.how});
+      }
+      if(priority)for(const [key,row] of normal)if(!matches.has(key))matches.set(key,row);
     }
     shown=[...matches.values()].slice(0,limit);
     selected=Math.min(selected,Math.max(0,shown.length-1));

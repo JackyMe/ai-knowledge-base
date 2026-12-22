@@ -45,6 +45,14 @@ for invalid in [dict(release,draft=True),dict(release,prerelease=True),{}]:
  except ValueError:pass
  else:raise AssertionError('Preview or missing release was accepted')
 
+assert m.package_version(b'2.0.25\n','text')=='2.0.25'
+assert m.package_version(b'{"version":"1.6.2","url":"ignored"}','manifest')=='1.6.2'
+for payload,kind in [(b'<html>Access denied</html>','text'),(b'1.2.3-alpha','text'),
+                     (b'{"release_channel":"preview","version":"1.2.5"}','manifest'),
+                     (b'{}','manifest')]:
+ try:m.package_version(payload,kind)
+ except ValueError:pass
+ else:raise AssertionError('Invalid package version accepted')
 record={'id':'test','supported_parameters':['tools'],'pricing':{'prompt':'0.002'},'context_length':1024}
 meta=m.model_record({'data':[record]},'test')
 assert meta['tools'] and meta==m.model_record({'data':[dict(record,rank=7)]},'test')

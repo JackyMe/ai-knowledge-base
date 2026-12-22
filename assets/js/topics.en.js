@@ -313,6 +313,49 @@ const PATHS = [
 ];
 
 const TOPICS = [
+  /* shortcuts:start */
+  {
+    "href": "topics/shortcuts.en.html",
+    "title": "AI coding shortcuts",
+    "desc": "Find commands, keys and hidden features in Codex, Claude Code, Antigravity and five other coding tools. Compare undo, queues and session recovery and try a bug fix.",
+    "tag": "Coding tools & models",
+    "keywords": "命令速查 常用命令 快捷键 隐藏彩蛋 编程助手 keyboard shortcuts commands キーバインド コマンド 단축키 명령어",
+    "sections": [
+      {
+        "id": "codex",
+        "label": "Codex"
+      },
+      {
+        "id": "claude-code",
+        "label": "Claude Code"
+      },
+      {
+        "id": "antigravity",
+        "label": "Antigravity"
+      },
+      {
+        "id": "copilot",
+        "label": "GitHub Copilot"
+      },
+      {
+        "id": "grok-build",
+        "label": "Grok Build"
+      },
+      {
+        "id": "opencode",
+        "label": "OpenCode"
+      },
+      {
+        "id": "kimi",
+        "label": "Kimi Code"
+      },
+      {
+        "id": "trae",
+        "label": "TRAE"
+      }
+    ]
+  },
+  /* shortcuts:end */
   /* field-guide:start */
   {
     "href": "topics/field-guide.en.html",

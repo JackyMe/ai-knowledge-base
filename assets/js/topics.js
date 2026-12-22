@@ -313,6 +313,49 @@ const PATHS = [
 ];
 
 const TOPICS = [
+  /* shortcuts:start */
+  {
+    "href": "topics/shortcuts.html",
+    "title": "AI 编程速查",
+    "desc": "按任务查 Codex、Claude Code、Antigravity 等八款编程工具的命令、快捷键和隐藏技巧。对照撤回、排队和续接的差异，跟做同名书排错练习。",
+    "tag": "编程工具与模型",
+    "keywords": "命令速查 常用命令 快捷键 隐藏彩蛋 编程助手 keyboard shortcuts commands キーバインド コマンド 단축키 명령어",
+    "sections": [
+      {
+        "id": "codex",
+        "label": "Codex"
+      },
+      {
+        "id": "claude-code",
+        "label": "Claude Code"
+      },
+      {
+        "id": "antigravity",
+        "label": "Antigravity"
+      },
+      {
+        "id": "copilot",
+        "label": "GitHub Copilot"
+      },
+      {
+        "id": "grok-build",
+        "label": "Grok Build"
+      },
+      {
+        "id": "opencode",
+        "label": "OpenCode"
+      },
+      {
+        "id": "kimi",
+        "label": "Kimi Code"
+      },
+      {
+        "id": "trae",
+        "label": "TRAE"
+      }
+    ]
+  },
+  /* shortcuts:end */
   /* field-guide:start */
   {
     "href": "topics/field-guide.html",
@@ -633,7 +676,7 @@ const TOPICS = [
     title: "Claude Code 使用指南",
     desc: "安装、换号、写项目规则，跟着示例修改旧项目并验证结果。",
     keywords: "Claude Code 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
-    meta: ["2026-12-21", "34 个学习单元", "官方 × 社区 × 实操"],
+    meta: ["2026-12-22", "34 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
     "id": "learning-paths",
@@ -884,7 +927,7 @@ const TOPICS = [
     title: "Codex 使用指南",
     desc: "从第一个网页到交付，掌握 Skydive、Your dot、切换模型与配置排错。",
     keywords: "Codex 配置 换账号 登录 Figma Pencil pen.dev 故障 最佳实践 第三方模型 OpenRouter DeepSeek Kimi GLM MiniMax Qwen Gemini Grok Llama 课程",
-    meta: ["2026-12-21", "32 个学习单元", "官方 × 社区 × 实操"],
+    meta: ["2026-12-22", "32 个学习单元", "官方 × 社区 × 实操"],
     sections: [
   {
     "id": "learning-paths",

@@ -1,0 +1,1627 @@
+{
+  "tool": "grok-build",
+  "version": "TUI 2.0.25 · Agents Window",
+  "reviewed": "2026-12-22",
+  "sources": {
+    "version": {
+      "title": "Grok Build · The new Grok Build CLI",
+      "url": "https://docs.grok.com/build/whats-new"
+    },
+    "cli": {
+      "title": "Grok Build · CLI reference",
+      "url": "https://docs.grok.com/build/cli/reference"
+    },
+    "keys": {
+      "title": "Grok Build · Terminal UI keyboard shortcuts",
+      "url": "https://docs.grok.com/build/keyboard-shortcuts"
+    },
+    "slash": {
+      "title": "Grok Build · Modes and commands",
+      "url": "https://docs.grok.com/build/modes-and-commands"
+    },
+    "sessions": {
+      "title": "Grok Build · Sessions",
+      "url": "https://docs.grok.com/build/features/sessions"
+    },
+    "plan": {
+      "title": "Grok Build · Terminal UI plan mode",
+      "url": "https://docs.grok.com/build/features/plan-mode"
+    },
+    "permissions": {
+      "title": "Grok Build · Permissions",
+      "url": "https://docs.grok.com/build/features/permissions"
+    },
+    "term": {
+      "title": "Grok Build · Terminal support",
+      "url": "https://docs.grok.com/build/cli/terminal-support"
+    },
+    "background": {
+      "title": "Grok Build · Background tasks",
+      "url": "https://docs.grok.com/build/features/background-tasks"
+    },
+    "tree": {
+      "title": "Grok Build · Terminal UI worktrees",
+      "url": "https://docs.grok.com/build/features/worktrees"
+    },
+    "cloud": {
+      "title": "Grok Build · Cloud send",
+      "url": "https://docs.grok.com/build/features/cloud-send"
+    },
+    "app": {
+      "title": "Grok Build · Agent overview",
+      "url": "https://docs.grok.com/build/agents-window/agent/overview"
+    },
+    "appkeys": {
+      "title": "Grok Build · Agents Window keyboard shortcuts",
+      "url": "https://docs.grok.com/build/agents-window/reference/keyboard-shortcuts"
+    },
+    "appplan": {
+      "title": "Grok Build · Agents Window plan mode",
+      "url": "https://docs.grok.com/build/agents-window/agent/plan-mode"
+    },
+    "side": {
+      "title": "Grok Build · Side chats",
+      "url": "https://docs.grok.com/build/agents-window/help/ai-features/side-chats"
+    },
+    "tab": {
+      "title": "Grok Build · Tab completion",
+      "url": "https://docs.grok.com/build/agents-window/help/ai-features/tab"
+    },
+    "stable": {
+      "title": "Grok Build · Stable unified CLI feed",
+      "url": "https://x.ai/cli/unified/latest"
+    },
+    "lee": {
+      "title": "Lee Robinson · Best practices for coding with agents",
+      "url": "https://cursor.com/blog/agent-best-practices"
+    }
+  },
+  "items": [
+    {
+      "id": "shortcuts",
+      "kind": "key",
+      "goal": "start",
+      "surface": "cli",
+      "action": "Ctrl + .",
+      "sources": [
+        "keys",
+        "slash"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "快捷键 键位 查按键 帮助 /help Ctrl+X Ctrl+P kitty command palette",
+      "zh": [
+        "查这个终端实际能用的键",
+        "在新版 grok 交互界面打开快捷键表。Windows 和不支持 Kitty 键盘协议的终端用 Ctrl + X，当前用不了的动作会变暗。",
+        "按 Esc 关掉面板。也可以输入 /help 查命令，或按 Ctrl + P 开命令面板。桌面窗口另有一套键位。"
+      ],
+      "en": [
+        "Check the keys for this terminal",
+        "Open the shortcuts sheet inside grok. On Windows or without the Kitty keyboard protocol use Ctrl + X. Unavailable actions appear dimmed.",
+        "Press Esc to close. Use /help for commands or Ctrl + P for the palette. The desktop window has different bindings."
+      ],
+      "ja": [
+        "この端末で使えるキーを探す",
+        "新版 grok の対話画面でキー一覧を表示します。Windows や Kitty キーボードプロトコル非対応の端末では Ctrl + X です。使えない項目は薄く表示されます。",
+        "Esc で閉じます。/help でコマンド、Ctrl + P でパレットを開けます。デスクトップ版のキーは別です。"
+      ],
+      "ko": [
+        "현재 터미널에서 되는 키 찾기",
+        "새 grok 대화 화면에서 키 목록을 여세요. Windows나 Kitty 키보드 프로토콜을 지원하지 않는 터미널에서는 Ctrl + X입니다. 쓸 수 없는 항목은 흐리게 보입니다.",
+        "Esc로 닫으세요. /help로 명령을 찾거나 Ctrl + P로 명령 팔레트를 여세요. 데스크톱 키는 다릅니다."
+      ],
+      "win": "Ctrl + X"
+    },
+    {
+      "id": "plan",
+      "kind": "slash",
+      "goal": "steer",
+      "surface": "cli",
+      "action": "/plan",
+      "sources": [
+        "plan",
+        "slash"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "方案 先规划 计划 审批 /view-plan plan mode 只读",
+      "zh": [
+        "先审方案，再决定是否动手",
+        "单独输入后再发任务，或直接在后面加需求。预览里按 c 批注、s 要求修改、q 退出。按 a 会批准并开始实施。",
+        "用 /view-plan 重看。批准前编辑工具仍可写 Markdown，终端命令和外接工具另受权限控制。要严格只读还需核对工具权限。"
+      ],
+      "en": [
+        "Review a plan before building",
+        "Send a task after the command or append it inline. In the preview, c comments, s requests revisions and q exits. Pressing a approves and starts work.",
+        "Reopen with /view-plan. Editors may still write Markdown. Shell and external tools follow separate permissions. Check access before requiring read-only work."
+      ],
+      "ja": [
+        "実装前に計画を確認する",
+        "コマンドの後に依頼を送るか同じ行に続けます。プレビューでは c でコメント、s で修正依頼、q で終了します。a は承認と実装開始です。",
+        "/view-plan で再確認できます。承認前も Markdown 編集は可能です。端末と外部ツールは個別の権限を確認します。"
+      ],
+      "ko": [
+        "구현 전 계획 검토",
+        "명령 뒤에 요청을 보내거나 바로 이어 적으세요. 미리보기에서 c는 주석, s는 수정 요청, q는 종료입니다. a는 승인 후 구현을 시작합니다.",
+        "/view-plan으로 다시 보세요. 승인 전에도 Markdown은 쓸 수 있습니다. 셸과 외부 도구는 별도 권한을 확인하세요."
+      ],
+      "example": {
+        "zh": "/plan 给阅读清单加“只看未读”。先问清刷新后是否记住筛选，再列影响文件、同名书误删风险和最小验收步骤。先别运行命令。",
+        "en": "/plan Add an Unread filter. Ask whether to retain it after reload. List affected files, duplicate-title deletion risk and a minimal check. Run no commands yet.",
+        "ja": "/plan 読書リストに未読フィルターを追加します。再読み込み時の保持を先に質問し、対象ファイル、同名の本の誤削除リスク、検証手順を示してください。コマンドはまだ実行しません。",
+        "ko": "/plan 독서 목록에 미독 필터를 추가해 줘. 새로고침 후 유지할지 먼저 묻고 대상 파일, 동명 도서 오삭제 위험, 최소 검사 절차를 적어 줘. 명령은 아직 실행하지 마."
+      }
+    },
+    {
+      "id": "btw",
+      "kind": "slash",
+      "goal": "steer",
+      "surface": "cli",
+      "action": {
+        "zh": "/btw 为什么按书名删除容易误删？只解释，不改文件。",
+        "en": "/btw Why might deleting by title remove the wrong book? Explain only.",
+        "ja": "/btw 題名で削除すると誤削除するのはなぜですか。説明だけお願いします。",
+        "ko": "/btw 제목으로 삭제하면 왜 엉뚱한 책을 지울 수 있어? 설명만 해 줘."
+      },
+      "sources": [
+        "slash",
+        "keys"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "start",
+      "tags": "临时提问 侧聊 顺便问 不打断 btw 旁支 提问 side question",
+      "zh": [
+        "主任务继续，顺便弄懂一个点",
+        "在终端会话用 /btw 加问题，适合问术语、风险或一个决定的原因。把示例中的问题换成自己的。",
+        "主任务仍会继续执行。若发现方向有误，立即中断或明确纠正，别把侧问当作停止键。"
+      ],
+      "en": [
+        "Ask an aside while work continues",
+        "In the terminal, put a short question after /btw. Try a term, a risk or the reason for a choice. Replace the example question with yours.",
+        "The active task continues. If work is going wrong, interrupt or steer it directly."
+      ],
+      "ja": [
+        "作業を続けたまま別の質問をする",
+        "端末で /btw の後に用語、リスク、判断理由などの質問を続けます。例を自分の質問に置き換えます。",
+        "メインの処理は続きます。方向が違うときは明示的に修正するか中断します。"
+      ],
+      "ko": [
+        "작업을 유지하며 옆에서 질문",
+        "터미널에서 /btw 뒤에 용어, 위험, 판단 이유 같은 질문을 적으세요. 예시를 자신의 질문으로 바꾸세요.",
+        "본 작업은 계속됩니다. 방향이 틀리면 직접 중단하거나 지시를 바꾸세요."
+      ]
+    },
+    {
+      "id": "resume",
+      "kind": "slash",
+      "goal": "resume",
+      "surface": "cli",
+      "action": "/resume",
+      "sources": [
+        "sessions",
+        "cli"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "继续 找回会话 历史 恢复昨天 grok -c grok --resume Ctrl+R",
+      "zh": [
+        "找回关掉的项目对话",
+        "从原项目运行 grok，再从列表选近期会话。确定要接着当前目录最后一条时，在系统终端直接执行 grok -c。",
+        "按 ID 恢复用 grok --resume 加会话 ID。--session-id 用来指定新会话。恢复后先核对分支和文件状态。"
+      ],
+      "en": [
+        "Resume a project chat",
+        "Launch grok in the original project and choose a recent chat. Use grok -c in the shell for the latest session in this directory.",
+        "For a specific chat use grok --resume followed by its ID. --session-id names a new one. Verify the branch and files after resuming."
+      ],
+      "ja": [
+        "閉じた会話を再開",
+        "元のプロジェクトで grok を起動して履歴から選びます。この場所の直近なら端末で grok -c を実行します。",
+        "指定するには grok --resume に ID を続けます。--session-id は新規用です。再開後にブランチとファイルを確認します。"
+      ],
+      "ko": [
+        "닫은 프로젝트 대화 복구",
+        "기존 프로젝트에서 grok을 시작하고 최근 대화를 선택하세요. 이 폴더의 마지막 세션은 터미널에서 grok -c로 여세요.",
+        "특정 세션은 grok --resume 뒤에 ID를 적으세요. --session-id는 새 세션용입니다. 재개 후 브랜치와 파일을 확인하세요."
+      ],
+      "example": {
+        "zh": "grok sessions list",
+        "en": "grok sessions list",
+        "ja": "grok sessions list",
+        "ko": "grok sessions list"
+      }
+    },
+    {
+      "id": "desktop-selection",
+      "kind": "key",
+      "goal": "context",
+      "surface": "ide",
+      "action": "⌘ + Shift + L",
+      "sources": [
+        "appkeys",
+        "app"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "Cursor 选中代码 加到对话 选区文件 Cmd+L Cmd+K focus selection",
+      "zh": [
+        "把选区加进正在聊的任务",
+        "在桌面编辑器选一小段代码，按组合键将其附到当前聊天。确认选区出现，再只问一个行为。",
+        "有选区时，Mac 的 ⌘ + L 或 Windows 的 Ctrl + L 可把选区带到新聊天。没选代码时可能切换侧栏。"
+      ],
+      "en": [
+        "Attach a selection to the current chat",
+        "Select a short range in the desktop editor, add it to chat and verify the context before asking about one behavior.",
+        "With a selection, ⌘ + L on Mac or Ctrl + L on Windows opens a new chat with it. With no selection, the same key can toggle the side panel."
+      ],
+      "ja": [
+        "選択範囲を今の会話に追加",
+        "デスクトップのエディターで短いコードを選び、現在の会話に追加します。添付を確認して一つの動作を質問します。",
+        "選択中に Mac で ⌘ + L、Windows で Ctrl + L を使うと新しい会話に追加します。未選択時はサイドバーを切り替える場合があります。"
+      ],
+      "ko": [
+        "선택 영역을 현재 대화에 첨부",
+        "데스크톱 편집기에서 짧은 코드를 선택해 현재 대화에 첨부하세요. 선택 영역을 확인한 뒤 동작 하나를 질문하세요.",
+        "선택 후 Mac의 ⌘ + L 또는 Windows의 Ctrl + L은 새 대화에 추가합니다. 선택이 없으면 사이드바를 전환할 수 있습니다."
+      ],
+      "win": "Ctrl + Shift + L",
+      "example": {
+        "zh": "只看这段删除逻辑。用两本同名书举例，追踪索引从筛选结果回到原列表时有没有变。不要改文件。",
+        "en": "Read only this deletion logic. Use two books with the same title to trace the index from the filtered view to the original list. No edits.",
+        "ja": "選択した削除処理だけを読み、同名の本二冊で絞り込み後の位置と元の一覧の位置を追ってください。編集は不要です。",
+        "ko": "선택한 삭제 로직만 보고 동명 도서 두 권으로 필터 결과와 원래 목록의 인덱스를 추적해 줘. 수정하지 마."
+      }
+    },
+    {
+      "id": "version",
+      "kind": "terminal",
+      "goal": "start",
+      "surface": "cli",
+      "action": "grok --version",
+      "sources": [
+        "version",
+        "cli",
+        "stable"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "Cursor Agent 旧版 新版 2.x grok update cursor-agent 更新 版本号 切换 unified legacy",
+      "zh": [
+        "看懂同一行里的两个版本号",
+        "看版本行开头的数字。本站隔离实测首个版本为 2.0.25，带 [unified]，同一行的 public 1.0.116 是另一编号。输入 grok 进入会话，/release-notes 看变化。",
+        "2.x 是统一版。升级前先导出重要会话、备份配置，检查团队是否已由管理员统一方案。旧 grok 与旧 cursor-agent 走不同升级路径。"
+      ],
+      "en": [
+        "Identify which CLI you have",
+        "Read the first number. Our isolated run showed 2.0.25 and [unified]. The same line also had a separate public 1.0.116 label. Start grok and open /release-notes.",
+        "2.x is unified. Export important chats and back up settings before updating. Managed teams may need administrator action. Legacy grok and cursor-agent have different upgrade paths."
+      ],
+      "ja": [
+        "新旧の端末版を見分ける",
+        "先頭の番号を見ます。隔離検証では 2.0.25 と [unified] が表示され、同じ行の public 1.0.116 は別の番号でした。grok を起動し /release-notes で変更を確認します。",
+        "2.x が統合版です。更新前に重要な会話を出力し設定を控えます。組織は管理者の対応が必要です。旧 grok と cursor-agent で手順が異なります。"
+      ],
+      "ko": [
+        "신구 터미널 버전 구분",
+        "첫 번호를 보세요. 격리 환경에서는 2.0.25와 [unified]가 표시됐고 같은 줄의 public 1.0.116은 다른 번호였습니다. grok을 시작하고 /release-notes로 변경을 확인하세요.",
+        "2.x가 통합판입니다. 업데이트 전 중요한 대화를 내보내고 설정을 백업하세요. 조직은 관리자 확인이 필요합니다. 이전 grok과 cursor-agent는 경로가 다릅니다."
+      ],
+      "note": {
+        "zh": "确认要迁移后，旧 Grok CLI 对应 grok update --channel unified，旧 agent 对应 cursor-agent update --channel grok。两者都会变更安装。回退也要按原安装方式查官方说明。",
+        "en": "For a deliberate migration, legacy Grok CLI uses grok update --channel unified. Legacy agent uses cursor-agent update --channel grok. Both change the installation. Match rollback steps to your original installation.",
+        "ja": "移行時は旧 Grok CLI が grok update --channel unified、旧 agent が cursor-agent update --channel grok です。どちらもインストールを変更します。戻す方法も元の導入経路で確認します。",
+        "ko": "이전 Grok CLI는 grok update --channel unified, 이전 agent는 cursor-agent update --channel grok으로 이전합니다. 둘 다 설치를 변경합니다. 복구는 처음 설치한 경로에 맞추세요."
+      },
+      "example": {
+        "zh": "grok inspect --json",
+        "en": "grok inspect --json",
+        "ja": "grok inspect --json",
+        "ko": "grok inspect --json"
+      }
+    },
+    {
+      "id": "inspect",
+      "kind": "terminal",
+      "goal": "verify",
+      "surface": "cli",
+      "action": "grok inspect",
+      "sources": [
+        "cli",
+        "permissions"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "配置 没生效 项目规则 MCP 工具 插件 hooks config.toml settings",
+      "zh": [
+        "确认当前目录发现了哪些配置",
+        "在出问题的项目目录运行，查规则、插件、自动脚本和外接服务。更换目录后再查一次，可定位项目差异。",
+        "发现配置只说明找到了它。服务仍可能缺授权。分享前隐去路径和私有信息，结构化输出用 grok inspect --json。"
+      ],
+      "en": [
+        "See what the current folder loads",
+        "Run from the affected folder. Compare rules, plugins, hooks and external servers with another project to spot local differences.",
+        "Discovery alone does not verify authorization. Redact private paths before sharing. Use grok inspect --json for structured output."
+      ],
+      "ja": [
+        "現在の場所で見つかる設定を調べる",
+        "対象の場所で規則、プラグイン、フック、外部サービスを確認し、別の場所と比較します。",
+        "設定が見つかっても認証済みとは限りません。共有前に私有のパスを隠します。JSON は grok inspect --json です。"
+      ],
+      "ko": [
+        "현재 폴더의 설정 확인",
+        "문제가 있는 폴더에서 규칙, 플러그인, 훅, 외부 서버를 보고 다른 프로젝트와 비교하세요.",
+        "설정을 찾았어도 인증은 별도입니다. 공유 전 경로와 민감 정보를 가리세요. 구조화한 출력은 grok inspect --json입니다."
+      ]
+    },
+    {
+      "id": "ask",
+      "kind": "key",
+      "goal": "verify",
+      "surface": "cli",
+      "action": "Shift + Tab",
+      "sources": [
+        "slash",
+        "permissions"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "只读 问问题 问答 不修改 权限 授权 自动审批 Ask Agent Plan Auto",
+      "zh": [
+        "读代码时停在问答模式",
+        "在输入框逐次切换，状态显示 ask 就停。此模式可读和搜索，禁止内置文件修改、删除及终端命令，子代理也受限。",
+        "外接 MCP 仍可能写入外部服务。另核对连接权限。Ask 审批策略是另一项设置，继续切换还可能进入自动批准。"
+      ],
+      "en": [
+        "Switch to Ask for code questions",
+        "Cycle one step at a time until status shows ask. This allows reading and search and blocks built-in edits, deletion and shell commands, including for subagents.",
+        "MCP tools can still write externally. Check permissions separately. Ask approval policy is a separate setting. Cycling further can enable automatic approval."
+      ],
+      "ja": [
+        "コードの質問では Ask で止める",
+        "入力欄で一段ずつ切り替え、ask で止めます。参照や検索ができ、子エージェントを含め内蔵の編集、削除、端末命令を制限します。",
+        "MCP は外部へ書き込める場合があります。権限も確認します。承認方式の Ask は別設定で、さらに切り替えると自動承認に進み得ます。"
+      ],
+      "ko": [
+        "코드 질문은 Ask 모드에서",
+        "한 단계씩 바꿔 ask 표시에서 멈추세요. 읽기와 검색이 가능하고 하위 에이전트도 내장 편집, 삭제, 셸 명령은 차단됩니다.",
+        "MCP는 외부에 쓸 수 있으니 권한을 확인하세요. 승인 정책 Ask는 별도입니다. 계속 바꾸면 자동 승인으로 넘어갈 수 있습니다."
+      ]
+    },
+    {
+      "id": "stash",
+      "kind": "key",
+      "goal": "input",
+      "surface": "cli",
+      "action": "Ctrl + S",
+      "sources": [
+        "keys"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "暂存草稿 取回 恢复 Alt+S stash prompt",
+      "zh": [
+        "把写到一半的长问题先收好",
+        "输入框有文字时暂存。办完插进来的事，把输入框清空，再按同一组合键取回。",
+        "也可试 Alt + S。确认焦点在提示框。重要内容另存一份，暂存只用于切换草稿。"
+      ],
+      "en": [
+        "Put a draft aside briefly",
+        "Stash a nonempty prompt. Handle the intervening question, then use the same keys in an empty prompt to restore the draft.",
+        "Alt + S is an alternative. Keep focus in the prompt. Save important text separately."
+      ],
+      "ja": [
+        "書きかけの依頼を一時退避",
+        "入力中の文を退避し、別の質問を済ませます。空の入力欄で同じキーを押して戻します。",
+        "Alt + S も使えます。入力欄のフォーカスを確認し、重要な文章は別に保存します。"
+      ],
+      "ko": [
+        "작성 중인 요청 잠시 보관",
+        "내용이 있는 입력란에서 임시 보관하세요. 급한 질문을 처리하고 빈 입력란에서 같은 키로 복원하세요.",
+        "Alt + S도 가능합니다. 입력란에 초점을 두고 중요한 내용은 따로 저장하세요."
+      ]
+    },
+    {
+      "id": "newline",
+      "kind": "key",
+      "goal": "input",
+      "surface": "cli",
+      "action": "Shift + Enter",
+      "sources": [
+        "keys",
+        "term"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "换行 多行 不发送 Ctrl+M /multiline VS Code Alt+Enter",
+      "zh": [
+        "长提示词换行前先看模式",
+        "普通单行输入时用组合键换行。VS Code 系终端或不识别该键时试 Alt + Enter。",
+        "开启 /multiline 后 Shift + Enter 变成发送。先用无敏感内容的短句试一次，再写整段。"
+      ],
+      "en": [
+        "Check input mode before a line break",
+        "In the normal single-line prompt, use this chord for a newline. Use Alt + Enter in VS Code-family terminals or when unsupported.",
+        "In /multiline mode Shift + Enter sends. Try a short harmless phrase before composing a long prompt."
+      ],
+      "ja": [
+        "改行前に入力モードを確認",
+        "通常の一行入力ではこのキーで改行します。VS Code 系の端末や未対応時は Alt + Enter を試します。",
+        "/multiline が有効なら Shift + Enter は送信です。先に無害な短文で試します。"
+      ],
+      "ko": [
+        "줄바꿈 전에 입력 모드 확인",
+        "일반 한 줄 모드에서 이 키로 줄을 바꾸세요. VS Code 계열 터미널이나 미지원 환경에서는 Alt + Enter를 쓰세요.",
+        "/multiline을 켜면 Shift + Enter가 전송으로 바뀝니다. 짧고 무해한 문장으로 먼저 시험하세요."
+      ]
+    },
+    {
+      "id": "queue",
+      "kind": "key",
+      "goal": "steer",
+      "surface": "cli",
+      "action": "Enter",
+      "sources": [
+        "keys",
+        "background"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "排队 消息队列 追问 回车 空输入框 Steer Queue Follow-up behavior /queue",
+      "zh": [
+        "把下一件事排到本轮之后",
+        "新版终端在普通任务执行中，默认将写好的消息排队。用 /queue 看顺序。若设置里的 Follow-up behavior 是 steer，回车会指导当前任务。",
+        "已有排队消息且输入框为空时别随手回车。可能中断当前轮并送出队首消息。空闲时回车直接发送。"
+      ],
+      "en": [
+        "Queue the next task",
+        "During an ordinary turn, Enter queues a written follow-up by default. Inspect /queue. With Follow-up behavior set to steer it updates the current task instead.",
+        "An empty Enter with a pending message may interrupt the turn and send the first queued item. When idle, Enter sends."
+      ],
+      "ja": [
+        "次の作業を予約する",
+        "通常の実行中は入力した依頼を既定で予約します。/queue で順番を確認します。Follow-up behavior が steer の場合は現在の処理に届きます。",
+        "予約がある状態で空の Enter を押すと処理を中断し先頭を送る場合があります。待機時は送信です。"
+      ],
+      "ko": [
+        "다음 작업을 대기열에 넣기",
+        "일반 작업 중 입력한 요청은 기본적으로 대기열에 들어갑니다. /queue로 순서를 보세요. Follow-up behavior가 steer이면 현재 작업으로 전달됩니다.",
+        "대기열이 있을 때 빈칸에서 Enter를 누르면 현재 작업을 중단하고 첫 메시지를 보낼 수 있습니다. 대기 중에는 바로 전송합니다."
+      ]
+    },
+    {
+      "id": "edit-queue",
+      "kind": "key",
+      "goal": "steer",
+      "surface": "cli",
+      "action": "↑",
+      "sources": [
+        "keys"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "修改队列 插队 删除消息 撤回 重新排序 上键 /history Shift+J Shift+K",
+      "zh": [
+        "改掉排队中写错的消息",
+        "输入框空着且队列里有内容时按上键。选一条按 e 编辑，回车保存、Esc 取消。Shift + J 下移，Shift + K 上移。",
+        "确认焦点在队列再按 Delete 删除。没有排队消息时，上键会翻历史，也可用 /history 搜以前的提示。"
+      ],
+      "en": [
+        "Fix a queued message",
+        "With an empty prompt and pending items, press Up. Select one, press e to edit, Enter to save or Esc to cancel. Shift + J moves down and Shift + K up.",
+        "Check queue focus before deleting with Delete. With no queue, Up browses history. Use /history to search prompts."
+      ],
+      "ja": [
+        "予約した依頼を修正",
+        "空の入力欄で予約があれば上キーを押します。選択後 e で編集、Enter で保存、Esc で取消です。Shift + J は下、Shift + K は上に移動します。",
+        "削除は対象を確認して Delete。予約がなければ履歴を開きます。/history で過去の依頼を探せます。"
+      ],
+      "ko": [
+        "대기 중인 메시지 수정",
+        "빈 입력란에 대기 항목이 있으면 위 키를 누르세요. 선택 후 e로 편집, Enter로 저장, Esc로 취소합니다. Shift + J는 아래로, Shift + K는 위로 옮깁니다.",
+        "대기열에 초점을 둔 뒤 Delete로 삭제하세요. 대기열이 비면 위 키는 기록을 엽니다. /history로 검색하세요."
+      ]
+    },
+    {
+      "id": "send-now",
+      "kind": "key",
+      "goal": "steer",
+      "surface": "cli",
+      "action": "Ctrl + Enter",
+      "sources": [
+        "keys",
+        "term"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "紧急改方向 插队 立即发出 Ctrl+I Ctrl+L Ctrl+O Apple Terminal VSCode send now",
+      "zh": [
+        "普通任务中马上换一条要求",
+        "有内容且普通回合在跑时，立即发送会中断这一轮。标准终端也可用 Ctrl + I。VS Code 系内置终端用 Ctrl + L。",
+        "Apple Terminal 只有在输入框或队列有可立即发送的内容且任务运行中才用 Ctrl + O。其他位置可能切成始终批准。拿不准就先中断。"
+      ],
+      "en": [
+        "Replace an active prompt immediately",
+        "For a written prompt during a normal run, Send now interrupts the turn. Ctrl + I is an alternative. VS Code-family terminals use Ctrl + L.",
+        "In Apple Terminal, use Ctrl + O only during a turn with a sendable prompt or queue selection. Elsewhere it can toggle always-approve. When unsure, interrupt first."
+      ],
+      "ja": [
+        "実行中に依頼を差し替える",
+        "通常の実行中に文章を即時送信するとその処理を中断します。Ctrl + I も使えます。VS Code 系端末では Ctrl + L です。",
+        "Apple Terminal の Ctrl + O は実行中に送信可能な入力欄かキューでのみ使います。場所によっては常時承認を切り替えます。迷ったら先に中断します。"
+      ],
+      "ko": [
+        "실행 중인 요청 바로 교체",
+        "일반 실행 중 작성한 요청을 즉시 전송하면 현재 작업이 중단됩니다. Ctrl + I도 가능합니다. VS Code 계열 터미널은 Ctrl + L입니다.",
+        "Apple Terminal의 Ctrl + O는 실행 중 보낼 수 있는 입력란이나 대기열에서만 쓰세요. 다른 곳에서는 항상 승인으로 바뀔 수 있습니다. 모르면 먼저 중단하세요."
+      ],
+      "note": {
+        "zh": "/goal 运行时，普通补充会调整目标工作。多数内置命令也按各自规则执行。不要把立即发送当作通用停止键。",
+        "en": "During /goal, ordinary messages steer the goal. Built-in commands have separate behavior too. Use a dedicated interrupt to stop work.",
+        "ja": "/goal 中の通常の補足は目標の進め方を調整します。内蔵命令にも独自の挙動があるため、停止は中断操作で行います。",
+        "ko": "/goal 실행 중 일반 요청은 목표 작업의 방향을 바꿉니다. 내장 명령도 동작이 다릅니다. 중단할 때는 중단 키를 쓰세요."
+      }
+    },
+    {
+      "id": "interrupt",
+      "kind": "key",
+      "goal": "steer",
+      "surface": "cli",
+      "action": "Ctrl + C",
+      "sources": [
+        "keys",
+        "background"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "取消 停下 Esc 中断 回合 终止任务 cancel",
+      "zh": [
+        "真正停下正在跑的这一轮",
+        "终端任务运行时按 Ctrl + C。若焦点在有文字的输入框，第一次会先清空文字。想保留草稿先用 Ctrl + S。",
+        "看状态是否已停止，仍在跑才再按。Esc 只关面板或显示按键提示。用 /tasks 查剩下的后台任务，另查文件改动。"
+      ],
+      "en": [
+        "Interrupt a running turn",
+        "Press Ctrl + C during a turn. If the focused prompt contains text, the first press clears it. Stash with Ctrl + S first to keep the draft.",
+        "Check whether work stopped before pressing again. Esc closes overlays or shows a hint. Inspect /tasks and changed files separately."
+      ],
+      "ja": [
+        "実行中の処理を中断",
+        "処理中に Ctrl + C を押します。入力欄に文字があると最初は文を消します。残すなら先に Ctrl + S で退避します。",
+        "まだ実行中なら再度押します。Esc は画面を閉じるか案内を表示します。/tasks と変更ファイルも確認します。"
+      ],
+      "ko": [
+        "실행 중인 작업 중단",
+        "실행 중 Ctrl + C를 누르세요. 입력란에 글이 있으면 처음에는 글만 지웁니다. 보관하려면 먼저 Ctrl + S를 쓰세요.",
+        "여전히 실행 중일 때만 다시 누르세요. Esc는 창을 닫거나 안내를 표시합니다. /tasks와 파일 변경을 따로 확인하세요."
+      ]
+    },
+    {
+      "id": "rewind",
+      "kind": "slash",
+      "goal": "resume",
+      "surface": "cli",
+      "action": "/rewind",
+      "sources": [
+        "sessions",
+        "keys"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "Esc Esc 回退 倒回 上一条 撤销 回滚 文件没恢复 对话 rewind undo",
+      "zh": [
+        "回到早先的提问，保留文件现状",
+        "空闲时挑一个历史提示作为回退点，也可在空输入框连按两次 Esc。选定后会丢弃后续对话，重要记录先用 /export 留存。",
+        "磁盘上的改动都还在。需要恢复文件，先核对 Git 差异和已有备份。桌面检查点的作用正好相反。"
+      ],
+      "en": [
+        "Rewind the conversation only",
+        "While idle, choose an earlier prompt or open the picker with Esc twice in an empty prompt. Selecting drops later turns. Export important history first.",
+        "Files on disk stay changed. Inspect Git differences and backups to recover them. Desktop checkpoints restore files and keep the conversation."
+      ],
+      "ja": [
+        "会話だけを前の質問まで戻す",
+        "待機中に戻り先を選びます。空の入力欄で Esc 二回でも開けます。選択後の履歴は失われるため必要なら先に /export します。",
+        "ディスクの変更は残ります。ファイルの復元は Git 差分とバックアップを確認します。デスクトップのチェックポイントは会話を残しファイルを戻します。"
+      ],
+      "ko": [
+        "대화만 이전 질문으로 되돌리기",
+        "대기 중 이전 요청을 선택하세요. 빈 입력란에서 Esc 두 번으로도 엽니다. 이후 대화가 사라지므로 중요 기록은 먼저 /export로 보관하세요.",
+        "디스크 변경은 남습니다. 파일 복구는 Git 차이와 백업을 확인하세요. 데스크톱 체크포인트는 대화를 남기고 파일을 복구합니다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "fork",
+      "kind": "slash",
+      "goal": "resume",
+      "surface": "cli",
+      "action": "/fork --worktree",
+      "sources": [
+        "sessions",
+        "tree"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "分叉 复制 并行 分开目录 Git 工作树 隔离 分支 fork",
+      "zh": [
+        "沿用原对话，分目录试另一版",
+        "在 Git 项目里复制当前对话并新建独立工作树。开始前记录 git status，切过去再核对一次，因为未提交的修改也会带过去。",
+        "新目录独立，端口和数据库仍可能共用。终端用 grok worktree list 找目录。重要结果要及时保存到自己的分支。"
+      ],
+      "en": [
+        "Try an alternative in a separate checkout",
+        "Fork this chat in a Git project and create a worktree. Check git status before and after. Uncommitted changes come along too.",
+        "The new checkout can still share ports and databases. Use grok worktree list to locate it. Preserve important work on your branch."
+      ],
+      "ja": [
+        "別の作業場所で代案を試す",
+        "Git プロジェクトで会話を複製し別の作業ツリーを作ります。未コミットの変更も含むため前後で git status を見ます。",
+        "ポートやデータベースは共有され得ます。場所は grok worktree list で調べ、大事な成果は自分のブランチに保存します。"
+      ],
+      "ko": [
+        "다른 작업 폴더에서 대안 시도",
+        "Git 프로젝트의 대화를 복제하고 새 작업 트리를 만드세요. 미커밋 변경도 따라오니 전후 git status를 보세요.",
+        "포트와 데이터베이스는 공유될 수 있습니다. grok worktree list로 위치를 찾고 중요한 결과는 브랜치에 보관하세요."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "resume-codex",
+      "kind": "slash",
+      "goal": "resume",
+      "surface": "cli",
+      "action": "/resume-codex",
+      "sources": [
+        "slash",
+        "sessions"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "迁移 Codex 接力 跨工具 导入 对话 继续之前 Codex session",
+      "zh": [
+        "从 Codex 对话接着做",
+        "在同一项目目录打开新版 grok，继续最近可找到的 Codex 会话。需要指定时，在命令后加描述或会话 ID。",
+        "先确认允许把历史内容交给新服务。找不到时核对原主机、用户和目录。取回对话后再核对磁盘文件、未提交改动和审批设置。"
+      ],
+      "en": [
+        "Pick up a Codex conversation",
+        "Open the unified grok CLI in the same folder to continue a recent Codex session. Add a description or session ID to narrow it down.",
+        "Check that sharing prior context with the new service is allowed. Confirm the original host, user and path if missing. Recheck files, local edits and permissions."
+      ],
+      "ja": [
+        "Codex の会話を引き継ぐ",
+        "同じ場所で統合版 grok を起動し、直近の Codex 会話を引き継ぎます。説明かセッション ID を続けて指定できます。",
+        "履歴を別サービスに渡せるか確認します。見つからなければホスト、ユーザー、場所を確認し、再開後に変更と権限を再確認します。"
+      ],
+      "ko": [
+        "Codex 대화 이어받기",
+        "같은 폴더에서 통합 grok을 열어 최근 Codex 세션을 이어 가세요. 설명이나 세션 ID를 덧붙여 지정할 수 있습니다.",
+        "기존 기록을 새 서비스에 제공해도 되는지 확인하세요. 없으면 원래 호스트, 사용자, 경로를 확인하세요. 이어받은 뒤 파일, 로컬 변경, 권한을 다시 점검하세요."
+      ],
+      "nocopy": true,
+      "example": {
+        "zh": "先只读核对上次会话中的任务、磁盘上确实存在的改动和仍缺的验证。三项分开列，发现分支不对就停。",
+        "en": "Read only. Separate the previous goal, edits actually on disk and checks still missing. Stop if the branch is wrong.",
+        "ja": "読み取りだけで、前回の目標、実ファイルの変更、未実施の確認を分けてください。ブランチが異なれば停止します。",
+        "ko": "읽기 전용으로 이전 목표, 디스크에 있는 변경, 남은 검증을 나눠 정리해 줘. 브랜치가 다르면 멈춰 줘."
+      }
+    },
+    {
+      "id": "resume-claude",
+      "kind": "slash",
+      "goal": "resume",
+      "surface": "cli",
+      "action": "/resume-claude",
+      "sources": [
+        "slash",
+        "cli"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "Claude Code Cursor 迁移 历史 导入会话 配置 /import-claude 继续之前",
+      "zh": [
+        "接手 Claude Code 的未完任务",
+        "在原目录从最近的 Claude Code 会话继续。项目里有多条记录时，在命令后加描述或 ID，再核对最后一个已完成动作。",
+        "先确认有权复用聊天内容。/import-claude 打开设置导入面板。接着讨论时无需先迁移整份配置。"
+      ],
+      "en": [
+        "Continue a Claude Code task",
+        "Resume the latest Claude Code chat for the folder. Add a description or ID for a particular conversation. Confirm its last completed action.",
+        "Check permission to reuse the history. /import-claude opens settings import. Continuing a conversation requires no blanket settings migration."
+      ],
+      "ja": [
+        "Claude Code の作業を引き継ぐ",
+        "元の場所で最新の Claude Code の会話を引き継ぎます。説明や ID を指定でき、最後に完了した処理を確認します。",
+        "履歴を再利用できるか確認します。/import-claude は設定の取り込み画面です。会話の継続に設定一式の移行は不要です。"
+      ],
+      "ko": [
+        "Claude Code 작업 이어받기",
+        "원래 폴더의 최신 Claude Code 대화를 이어 가세요. 설명이나 ID로 지정하고 마지막 완료 작업을 확인하세요.",
+        "대화 재사용 권한을 점검하세요. /import-claude는 설정 가져오기입니다. 대화를 계속하려고 전체 설정까지 옮길 필요는 없습니다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "export",
+      "kind": "slash",
+      "goal": "create",
+      "surface": "cli",
+      "action": "/export",
+      "sources": [
+        "sessions",
+        "slash"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "导出 备份 Markdown 文件 剪贴板 会话记录 恢复 工作交接",
+      "zh": [
+        "升级或回退前留一份会话记录",
+        "选择保存到文件或复制。若从终端处理旧记录，先运行 grok sessions list，再给 grok export 加会话 ID 和新的输出文件路径。",
+        "导出供阅读的 Markdown。代码、配置和本地数据库要各自备份。记录可能含路径和工具输出，公开前逐段检查。"
+      ],
+      "en": [
+        "Keep a readable backup before changes",
+        "Export to a file or clipboard. For an older chat, run grok sessions list in the shell, then use grok export with the ID and a new file path.",
+        "Markdown preserves a readable transcript. Back up code, config and databases separately. Check paths and tool output before sharing."
+      ],
+      "ja": [
+        "更新や巻き戻しの前に記録を残す",
+        "ファイルかクリップボードを選びます。古い会話は端末で grok sessions list を実行し、grok export に ID と新しい保存先を指定します。",
+        "閲覧用 Markdown です。コードや設定、データベースは別に保管し、共有前にパスとツール出力を確認します。"
+      ],
+      "ko": [
+        "변경 전 대화 기록 보관",
+        "파일이나 클립보드로 내보내세요. 예전 대화는 터미널에서 grok sessions list로 찾고 grok export 뒤에 ID와 새 저장 경로를 적으세요.",
+        "읽기용 Markdown입니다. 코드, 설정, 데이터베이스는 별도 백업하세요. 공유 전 경로와 도구 출력을 확인하세요."
+      ]
+    },
+    {
+      "id": "compact",
+      "kind": "slash",
+      "goal": "context",
+      "surface": "cli",
+      "action": "/context",
+      "sources": [
+        "sessions",
+        "slash"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "上下文 快满了 令牌 压缩 保留重点 /compact /session-info context",
+      "zh": [
+        "先看剩余空间，再指定压缩重点",
+        "查看上下文占用。空间吃紧时，在 /compact 后写清哪些决定、路径和测试结果必须保留。",
+        "压缩会用摘要代替较早内容。重要原文先导出，压缩后要求复述关键约束。/compact-mode 只调整显示密度。"
+      ],
+      "en": [
+        "Check space before compressing a chat",
+        "Inspect context use. When space runs low, add the decisions, paths and tests to preserve after /compact.",
+        "Export critical details before summarization and verify constraints afterward. /compact-mode only changes UI density."
+      ],
+      "ja": [
+        "残り容量を見て要約条件を指定",
+        "容量を確認します。少なければ /compact の後に残す判断、パス、テスト結果を書きます。",
+        "重要な原文は先に出力し、要約後に条件を復唱してもらいます。/compact-mode は表示密度を変えるだけです。"
+      ],
+      "ko": [
+        "공간 확인 후 압축할 핵심 지정",
+        "컨텍스트 사용량을 보세요. 부족하면 /compact 뒤에 유지할 결정, 경로, 검사 결과를 적으세요.",
+        "요약 전 중요한 원문을 내보내고 끝난 뒤 조건을 다시 확인하세요. /compact-mode는 표시 밀도만 바꿉니다."
+      ],
+      "example": {
+        "zh": "/compact 保留误删复现步骤、受保护的文件、已通过与未跑的测试，以及下一步。",
+        "en": "/compact Keep reproduction steps for the deletion bug, protected files, passed and unrun tests and the next step.",
+        "ja": "/compact 誤削除の再現手順、変更禁止のファイル、成功と未実施のテスト、次の作業を残してください。",
+        "ko": "/compact 오삭제 재현 절차, 보호된 파일, 통과한 검사와 미실행 검사, 다음 작업을 남겨 줘."
+      }
+    },
+    {
+      "id": "copy",
+      "kind": "slash",
+      "goal": "input",
+      "surface": "cli",
+      "action": "/copy 2",
+      "sources": [
+        "slash",
+        "term"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "倒数第二条 复制上次 之前的回答 /find 剪贴板 clipboard",
+      "zh": [
+        "复制倒数第二条回复",
+        "只写 /copy 取最后一条，后面加数字从最近一条往前数。两版方案对照时不必翻屏逐段框选。",
+        "先确认至少有两条回复。不记得第几条用 /find 定位。复制不到本机剪贴板时查 /terminal-setup。"
+      ],
+      "en": [
+        "Copy the second-to-last response",
+        "Use /copy for the latest answer. Append a number to count backward from it. Compare two versions without selecting blocks manually.",
+        "Make sure two replies exist. Use /find when unsure of the position. Try /terminal-setup for clipboard problems."
+      ],
+      "ja": [
+        "一つ前の回答をコピー",
+        "/copy は最新の回答です。数字を付けると最新から数えて選べるので、二案を比較しやすくなります。",
+        "二件以上あるか確認します。位置は /find、クリップボードの問題は /terminal-setup で調べます。"
+      ],
+      "ko": [
+        "끝에서 두 번째 답변 복사",
+        "/copy는 최신 답변입니다. 숫자를 붙여 최신 답변부터 거꾸로 세면 두 버전을 쉽게 비교합니다.",
+        "두 개 이상인지 확인하세요. 위치는 /find, 클립보드 문제는 /terminal-setup에서 확인하세요."
+      ]
+    },
+    {
+      "id": "tasks",
+      "kind": "slash",
+      "goal": "automate",
+      "surface": "cli",
+      "action": "/tasks",
+      "sources": [
+        "background",
+        "keys",
+        "sessions"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "后台任务 命令 停止 子代理 任务面板 待办 Ctrl+B Ctrl+G Ctrl+T",
+      "zh": [
+        "分清正在跑的进程和待办清单",
+        "查看后台命令、子代理和计划任务。全屏终端中 Ctrl + G 打开任务面板，Ctrl + T 查看项目待办，Ctrl + B 把前台命令送到后台。",
+        "转到后台仍在执行。要终止某项，先核对命令和写入状态，启用 Vim 导航后在滚动记录里选中后台任务按 x。"
+      ],
+      "en": [
+        "Distinguish running tasks from plans",
+        "Inspect background commands, subagents and scheduled tasks. In fullscreen use Ctrl + G for tasks, Ctrl + T for todos and Ctrl + B to background a command.",
+        "Background commands keep running. To terminate one, check writes first, enable Vim navigation, then select the background task in scrollback and press x."
+      ],
+      "ja": [
+        "実行中の処理と予定を区別",
+        "バックグラウンド処理、子エージェント、予約作業を確認します。全画面で Ctrl + G は処理、Ctrl + T は予定、Ctrl + B は裏で続行します。",
+        "裏でも実行は続きます。停止前に書き込みを確認し、Vim ナビゲーションで履歴から対象を選び x を押します。"
+      ],
+      "ko": [
+        "실행 중인 작업과 할 일 구분",
+        "백그라운드 명령, 하위 에이전트, 예약 작업을 보세요. 전체 화면에서 Ctrl + G는 작업, Ctrl + T는 할 일, Ctrl + B는 백그라운드 전환입니다.",
+        "백그라운드에서도 실행됩니다. 종료 전 쓰기 상태를 확인하고 Vim 탐색 모드에서 기록의 대상 작업을 선택해 x를 누르세요."
+      ],
+      "note": {
+        "zh": "用 /vim-mode nav 开启导航键。按 Tab 把焦点移到记录区，/vim-mode off 关闭。",
+        "en": "Use /vim-mode nav for navigation and Tab to focus scrollback. /vim-mode off disables it.",
+        "ja": "/vim-mode nav で有効にし、Tab で履歴に移ります。/vim-mode off で戻します。",
+        "ko": "/vim-mode nav로 켜고 Tab으로 기록에 초점을 맞추세요. /vim-mode off로 끕니다."
+      }
+    },
+    {
+      "id": "goal",
+      "kind": "slash",
+      "goal": "automate",
+      "surface": "cli",
+      "action": "/goal status",
+      "sources": [
+        "slash",
+        "keys"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "目标模式 长任务 持续工作 /goal pause resume 暂停 已用 费用 时间",
+      "zh": [
+        "给长任务加验收线和停止条件",
+        "先查目标状态、令牌用量和耗时。要启动则在 /goal 后写可验证的目标。它可能反复执行，消耗用量。",
+        "用 /goal pause 停住，/goal resume 继续。该版目标无法移除。多轮没有进展会暂停，先排查阻碍再恢复。"
+      ],
+      "en": [
+        "Give a long task a stop condition",
+        "Check status, token use and elapsed time. Start with /goal followed by a verifiable outcome. Repeated rounds consume usage.",
+        "Pause with /goal pause and continue with /goal resume. Goals cannot currently be removed. If progress stalls, investigate before resuming."
+      ],
+      "ja": [
+        "長い依頼に終了条件を付ける",
+        "状態、トークン利用量、経過時間を確認します。/goal の後に検証可能な目標を書くと開始します。繰り返すと利用量が増えます。",
+        "/goal pause で停止、/goal resume で再開します。現状では削除できません。停滞による停止は原因を調べてから再開します。"
+      ],
+      "ko": [
+        "긴 작업에 종료 조건 붙이기",
+        "상태, 토큰 사용량, 경과 시간을 확인하세요. /goal 뒤에 검증 가능한 목표를 적어 시작하세요. 반복하면 사용량이 늘어납니다.",
+        "/goal pause로 멈추고 /goal resume으로 재개하세요. 현재는 삭제할 수 없습니다. 정체로 멈췄다면 원인을 먼저 확인하세요."
+      ],
+      "nocopy": true,
+      "example": {
+        "zh": "/goal 只读检查列表删除路径。找出一个能误删的最小反例，或给出已查范围与未证实项。最多看三个源文件，不运行命令，不连外部服务。",
+        "en": "/goal Inspect list deletion read-only. Find one minimal counterexample or report coverage and gaps. Read at most three source files. No commands or external services.",
+        "ja": "/goal 一覧の削除を読み取りだけで調べ、最小反例か確認範囲と不明点を示してください。最大三ファイルです。コマンドや外部サービスは使いません。",
+        "ko": "/goal 목록 삭제를 읽기 전용으로 확인해 최소 반례 하나 또는 확인 범위와 미확인 항목을 보고해 줘. 소스 파일 세 개까지만 보고 명령과 외부 서비스는 쓰지 마."
+      }
+    },
+    {
+      "id": "model",
+      "kind": "slash",
+      "goal": "start",
+      "surface": "cli",
+      "action": "/model",
+      "sources": [
+        "version",
+        "cli",
+        "slash"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "第三方模型 换模型 Anthropic Google 切换 大模型 推理强度 /effort grok models",
+      "zh": [
+        "查看能切换的第三方模型",
+        "统一版里从模型列表挑选可用项，或在命令后加准确名称。系统终端可用 grok models 查列表。想只换推理强度就用 /effort。",
+        "可选模型由套餐等条件决定，切换会保留会话。先确认当前上下文允许交给所选模型，再发下一条内容。"
+      ],
+      "en": [
+        "Check which other models are available",
+        "In the unified CLI, choose from the list or append the exact name. Use grok models in the shell. To adjust reasoning alone, use /effort.",
+        "Options depend on your plan. The conversation carries over. Check the selected model is approved for this context before continuing."
+      ],
+      "ja": [
+        "他のモデルに切り替える",
+        "統合版で一覧から選ぶか、正確な名前を続けます。端末では grok models、推論の強度だけなら /effort を使います。",
+        "選択肢はプランなどによります。会話は引き継がれるため、そのモデルに履歴を渡せるか確認します。"
+      ],
+      "ko": [
+        "다른 모델 선택지 확인",
+        "통합판에서 목록을 고르거나 정확한 이름을 붙이세요. 셸에서 grok models를 쓰세요. 추론 강도만 바꾸려면 /effort입니다.",
+        "요금제 등에 따라 다릅니다. 기존 대화가 유지되므로 이 모델에 대화 내용을 제공해도 되는지 확인하세요."
+      ],
+      "example": {
+        "zh": "grok models",
+        "en": "grok models",
+        "ja": "grok models",
+        "ko": "grok models"
+      }
+    },
+    {
+      "id": "terminal-setup",
+      "kind": "slash",
+      "goal": "verify",
+      "surface": "cli",
+      "action": "/terminal-setup",
+      "sources": [
+        "term",
+        "keys"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "SSH 粘贴 没反应 快捷键无效 终端 备用按键 tmux 复制 剪贴板 OSC 52 Kitty",
+      "zh": [
+        "查远程复制和按键为何失灵",
+        "在出问题的终端里查看识别到的终端、剪贴板通道和修复提示。先分清是本机、SSH、容器还是 tmux。",
+        "Apple Terminal 不接收 OSC 52，远程复制可能到不了本机。先试手动框选。改终端配置前备份，切勿随意开放剪贴板权限。"
+      ],
+      "en": [
+        "Diagnose remote copy and key issues",
+        "In the affected session, inspect the detected terminal, clipboard routes and suggested fixes. Distinguish local, SSH, containers and tmux.",
+        "Apple Terminal ignores OSC 52, so remote copy may miss your clipboard. Try manual selection. Back up config before edits and limit clipboard access."
+      ],
+      "ja": [
+        "リモートコピーとキーの問題を調べる",
+        "問題の端末で認識結果、クリップボード経路、修正案を確認します。ローカル、SSH、コンテナー、tmux を区別します。",
+        "Apple Terminal は OSC 52 を受け付けません。手動選択を試します。設定は変更前に控え、クリップボード権限を慎重に扱います。"
+      ],
+      "ko": [
+        "원격 복사와 키 문제 진단",
+        "문제가 있는 터미널에서 감지된 환경, 클립보드 경로, 해결 안내를 확인하세요. 로컬, SSH, 컨테이너, tmux를 구분하세요.",
+        "Apple Terminal은 OSC 52를 무시합니다. 직접 선택을 시도하세요. 설정을 바꾸기 전에 백업하고 클립보드 권한에 주의하세요."
+      ]
+    },
+    {
+      "id": "keymap",
+      "kind": "path",
+      "goal": "input",
+      "surface": "cli",
+      "action": {
+        "zh": "终端配置 → ~/.grok/keybindings.toml",
+        "en": "Terminal config → ~/.grok/keybindings.toml",
+        "ja": "端末の設定 → ~/.grok/keybindings.toml",
+        "ko": "터미널 설정 → ~/.grok/keybindings.toml"
+      },
+      "sources": [
+        "keys"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "自定义 快捷键 配置文件 F7 Alt /doctor 2.0.15 重绑 keyboard shortcuts config",
+      "zh": [
+        "把冲突的恢复键改到 F7",
+        "2.0.15 起默认支持自定义键。先备份文件，按示例在对应区块里合并一项，重启后打开快捷键表核对。",
+        "同一区块只写一次。设了 GROK_HOME 就在该目录改。任何一处配置错误都可能让整份改键失效，用会话内 /doctor 查行号。"
+      ],
+      "en": [
+        "Move the session picker to F7",
+        "Custom keys are on by default from 2.0.15. Back up the file, merge the example into the right section and restart. Verify in shortcut help.",
+        "Use one table per section. Respect GROK_HOME if set. One error can invalidate every remap. Use /doctor inside the session to locate the line."
+      ],
+      "ja": [
+        "履歴のキーを F7 に移す",
+        "2.0.15 以降は既定でキー変更が有効です。ファイルを控え、該当箇所に例をまとめて再起動し、一覧で確認します。",
+        "セクションの重複は避けます。GROK_HOME 設定時はその中を使います。一つの誤りで全設定が無効になるため /doctor で行を確認します。"
+      ],
+      "ko": [
+        "세션 목록 키를 F7로 변경",
+        "2.0.15부터 기본으로 키 변경이 켜집니다. 파일을 백업하고 해당 구역에 예시를 합친 뒤 다시 시작해 키 목록을 확인하세요.",
+        "구역은 중복 작성하지 마세요. GROK_HOME을 지정했으면 그 안에 둡니다. 오류 하나로 전체가 무효일 수 있어 /doctor에서 줄을 찾으세요."
+      ],
+      "example": {
+        "zh": "[agent_screen]\nopen_sessions = \"F7\"",
+        "en": "[agent_screen]\nopen_sessions = \"F7\"",
+        "ja": "[agent_screen]\nopen_sessions = \"F7\"",
+        "ko": "[agent_screen]\nopen_sessions = \"F7\""
+      }
+    },
+    {
+      "id": "cloud",
+      "kind": "key",
+      "goal": "automate",
+      "surface": "cli",
+      "action": "&",
+      "sources": [
+        "cloud",
+        "version"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "发送到云端 云代理 交接 离线 临时分支 远端 Git 未跟踪 cloud send origin",
+      "zh": [
+        "合上电脑前，把任务交给云端",
+        "统一版需已连接代码托管、仓库有提交且有 origin。空输入框按 & 进入发送界面。先检查对话和所有本地差异，确认允许对外传输再按回车。",
+        "云端会收到对话与代码。可能把未推送提交、未提交修改和未跟踪文件推到临时分支。已提交的机密文件也可能传出。"
+      ],
+      "en": [
+        "Hand work to the cloud before closing",
+        "The unified CLI needs source control access, a commit and origin. Type & in an empty prompt. Check the conversation and local changes before authorizing transfer with Enter.",
+        "The cloud receives chat and code. Unpushed commits, local edits and untracked files can be pushed to a temporary branch. Committed secrets can travel too."
+      ],
+      "ja": [
+        "パソコンを閉じる前にクラウドへ渡す",
+        "統合版でリポジトリの接続、コミット、origin が必要です。空欄で & を入力します。会話と全変更を確認し、転送可能な場合だけ Enter を押します。",
+        "会話とコードを送ります。未送信コミット、未確定の変更、未追跡ファイルを一時ブランチに送る場合があります。コミット済みの秘密にも注意します。"
+      ],
+      "ko": [
+        "컴퓨터를 닫기 전 클라우드로 넘기기",
+        "통합판에서 저장소 연결, 커밋, origin이 필요합니다. 빈 입력란에 &를 입력하세요. 대화와 모든 변경을 점검하고 전송 권한이 있을 때만 Enter를 누르세요.",
+        "대화와 코드가 전달됩니다. 미전송 커밋, 미커밋 변경, 미추적 파일이 임시 브랜치로 푸시될 수 있습니다. 커밋된 기밀도 넘어갈 수 있습니다."
+      ],
+      "nocopy": true,
+      "note": {
+        "zh": "先解决合并冲突，等本轮、子代理和侧问结束。发送中可用 Esc 或 Ctrl + C 取消。若已启动，打开返回的链接查看任务，另查远端临时分支。",
+        "en": "Resolve Git conflicts and wait for turns, subagents and side questions to finish. Cancel transfer with Esc or Ctrl + C. If started, inspect the link and temporary branch.",
+        "ja": "競合を解消し、作業、子エージェント、別質問の終了を待ちます。転送中は Esc か Ctrl + C で中止します。開始済みならリンクと一時ブランチを確認します。",
+        "ko": "충돌을 해결하고 현재 작업과 하위 작업, 옆 질문이 끝날 때까지 기다리세요. 전송 중 Esc나 Ctrl + C로 취소하세요. 시작했다면 링크와 임시 브랜치를 확인하세요."
+      }
+    },
+    {
+      "id": "desktop-plan",
+      "kind": "key",
+      "goal": "create",
+      "surface": "desktop",
+      "action": "Shift + Tab",
+      "sources": [
+        "appplan",
+        "appkeys",
+        "lee"
+      ],
+      "gem": false,
+      "origin": "practice",
+      "level": "more",
+      "tags": "Cursor 桌面计划 方案 模式 Save to workspace 设计 存放位置",
+      "zh": [
+        "把桌面方案变成可复用文档",
+        "借鉴 Lee Robinson 的做法，在 Agents Window 输入框切到 Plan。先补清问题，删掉多余步骤，写好验收标准再实施。",
+        "计划默认保存在个人主目录。要放进项目，先去掉私人路径，再用 Save to workspace。检查 Git 差异后再共享。"
+      ],
+      "en": [
+        "Keep a plan as a project document",
+        "Apply Lee Robinson’s advice in Agents Window. Switch to Plan, answer questions, cut unnecessary steps and refine checks before building.",
+        "Plans default to your home directory. Remove private paths before choosing Save to workspace. Check Git changes before sharing."
+      ],
+      "ja": [
+        "デスクトップの計画を文書として残す",
+        "Lee Robinson の方法を応用します。Agents Window で Plan に切り替え、質問に答え、不要な手順を省き、合格条件を整えます。",
+        "初期保存先はホームです。個人のパスを抜き Save to workspace で移します。共有前に Git 差分を確認します。"
+      ],
+      "ko": [
+        "데스크톱 계획을 프로젝트 문서로 보관",
+        "Lee Robinson의 방법을 응용하세요. Agents Window에서 Plan으로 전환하고 질문에 답한 뒤 불필요한 단계는 빼고 합격 조건을 다듬으세요.",
+        "계획은 기본적으로 홈에 저장됩니다. 개인 경로를 지우고 Save to workspace로 옮기세요. 공유 전 Git 차이를 확인하세요."
+      ],
+      "example": {
+        "zh": "先只出一页方案。把筛选行为、同名记录、空列表分别写成能复现的验收步骤。列出还要我决定的问题，等我确认后再实施。",
+        "en": "Draft one page only. Give reproducible checks for filtering, duplicate titles and an empty list. List open decisions and wait for approval.",
+        "ja": "一枚の計画だけを作り、絞り込み、同名の項目、空の一覧を再現可能な手順にします。要確認事項を挙げて承認を待ってください。",
+        "ko": "한 장 계획만 작성해 줘. 필터, 같은 이름의 항목, 빈 목록을 재현 가능한 확인 절차로 정리하고 남은 결정을 적어 내 승인을 기다려 줘."
+      }
+    },
+    {
+      "id": "desktop-queue",
+      "kind": "key",
+      "goal": "steer",
+      "surface": "desktop",
+      "action": "Enter",
+      "sources": [
+        "app",
+        "appkeys"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "Agents Window Cursor 回车 排队 强制发送 Send now Tab Ctrl+Enter 接受全部",
+      "zh": [
+        "分清桌面排队、纠偏与接受改动",
+        "传统输入框按回车排队，可拖动改顺序。打字时 Mac 用 ⌘ + Enter、Windows 用 Ctrl + Enter 立即发出。焦点落在改动建议时，同一组合键可能接受全部。",
+        "新版正分批上线。若界面显示 Send now 和 Tab 排队，按该提示操作。此时双击回车可在下一次工具调用纠偏，来不及阻止正在发生的操作。"
+      ],
+      "en": [
+        "Separate queue, steering and acceptance",
+        "Classic chat queues with Enter. Drag to reorder. While typing, ⌘ + Enter on Mac or Ctrl + Enter on Windows sends immediately. On suggested changes it may accept all.",
+        "In the new rollout, follow the Send now and Tab queue hints. Here Enter twice can steer at the next tool call. It cannot stop an action already under way."
+      ],
+      "ja": [
+        "予約、指示修正、変更承認を区別",
+        "従来の入力欄は Enter で予約、ドラッグで並べ替えます。入力中は Mac の ⌘ + Enter、Windows の Ctrl + Enter で即時送信します。変更提案では同じキーで全件承認する場合があります。",
+        "新しい Send now と Tab 予約の表示があれば画面に従います。Enter 二回で次のツール呼び出し時に修正が届きます。実行中の動作は止まりません。"
+      ],
+      "ko": [
+        "대기, 방향 수정, 변경 승인 구분",
+        "기존 입력란은 Enter로 대기하고 끌어서 정렬합니다. 입력 중 Mac의 ⌘ + Enter, Windows의 Ctrl + Enter는 바로 전송합니다. 변경 제안에 초점이 있으면 모두 수락할 수 있습니다.",
+        "새 Send now와 Tab 대기 안내가 보이면 따르세요. 이때 Enter 두 번은 다음 도구 호출에서 방향을 바꿉니다. 이미 진행 중인 동작은 못 멈춥니다."
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "kind": "path",
+      "goal": "resume",
+      "surface": "desktop",
+      "action": {
+        "zh": "聊天时间线 → 检查点 → 预览",
+        "en": "Chat timeline → checkpoint → preview",
+        "ja": "会話の履歴 → チェックポイント → プレビュー",
+        "ko": "대화 기록 → 체크포인트 → 미리보기"
+      },
+      "sources": [
+        "app",
+        "sessions"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "Cursor 回滚 文件恢复 还原 撤销 Restore Checkpoint /rewind 区别",
+      "zh": [
+        "恢复文件前先预览检查点",
+        "在 Agents Window 的消息时间线选检查点，先预览受影响文件。把自己的修改单独备份，确认整组都要恢复才点 Restore Checkpoint。",
+        "恢复会改回文件，聊天仍在。检查点保存在本机且独立于 Git。终端 /rewind 则只改对话。外部系统里的动作需要另查。"
+      ],
+      "en": [
+        "Preview a checkpoint before restoring files",
+        "In Agents Window, select a timeline checkpoint and preview affected files. Back up your changes separately. Use Restore Checkpoint only after checking the whole set.",
+        "Files are restored and messages remain. Checkpoints are local and separate from Git. Terminal /rewind affects only chat. Check external actions separately."
+      ],
+      "ja": [
+        "復元前にファイルを確認",
+        "Agents Window の履歴でチェックポイントを選び、対象ファイルを確認します。自分の変更は別に保存し、全体を確かめてから Restore Checkpoint を使います。",
+        "ファイルが戻り会話は残ります。Git と別のローカル保存です。端末の /rewind は会話のみです。外部操作は別途確認します。"
+      ],
+      "ko": [
+        "파일 복구 전 체크포인트 미리 보기",
+        "Agents Window 기록에서 체크포인트를 고르고 대상 파일을 확인하세요. 자신의 변경은 따로 보관하고 전체 복구가 필요할 때만 Restore Checkpoint를 누르세요.",
+        "파일은 복구되고 대화는 남습니다. Git과 별도의 로컬 기록입니다. 터미널 /rewind는 대화만 바꿉니다. 외부 동작은 따로 확인하세요."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "desktop-side",
+      "kind": "slash",
+      "goal": "steer",
+      "surface": "desktop",
+      "action": "/side",
+      "sources": [
+        "side",
+        "app"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "Cursor 侧聊 提问 /btw 追问 返回主对话 选中 Shift+Cmd+S @",
+      "zh": [
+        "把侧聊结论带回主任务",
+        "在桌面会话输入 /side 或 /btw。也可选中一段聊天，Mac 按 ⌘ + Shift + S，Windows 按 Ctrl + Shift + S，在侧聊追问。",
+        "侧聊有独立记录，也能参考主对话。回主聊天用 @ 提及侧聊，再说明想采纳哪一条。别把它当成与主对话隔离的隐私空间。"
+      ],
+      "en": [
+        "Bring side findings back to the task",
+        "Use /side or /btw in desktop chat. For a transcript selection use ⌘ + Shift + S on Mac or Ctrl + Shift + S on Windows.",
+        "A durable side chat can reference the parent. In the main thread, @-mention the side chat and state which finding to use. Parent context is still available to the model."
+      ],
+      "ja": [
+        "別の会話の結論を本体に戻す",
+        "デスクトップで /side か /btw を使います。会話の一部を選び Mac は ⌘ + Shift + S、Windows は Ctrl + Shift + S でも質問できます。",
+        "独自の履歴があり、親の履歴も参照できます。本体で @ からサイドチャットを指定し、採用する点を伝えます。機密の分離には使えません。"
+      ],
+      "ko": [
+        "옆 대화 결론을 본 작업으로 옮기기",
+        "데스크톱에서 /side 또는 /btw를 쓰세요. 대화 일부를 선택하고 Mac은 ⌘ + Shift + S, Windows는 Ctrl + Shift + S로도 질문합니다.",
+        "별도 기록이 있지만 본 대화도 참조합니다. 본 작업에서 @로 옆 대화를 지정하고 채택할 점을 적으세요. 비밀을 분리하는 공간으로 쓰지 마세요."
+      ]
+    },
+    {
+      "id": "paste-text",
+      "kind": "key",
+      "goal": "input",
+      "surface": "desktop",
+      "action": "⌘ + Shift + V",
+      "sources": [
+        "appkeys"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "Cursor 贴代码 日志 粘贴纯文本 复制 引用 剪贴板 plain text",
+      "zh": [
+        "把日志粘成可删改的正文",
+        "在桌面聊天输入框里粘贴代码或日志。带 Shift 直接放入输入框，便于先清理无关行。普通粘贴可能把整段作为上下文附上。",
+        "发送前确认没有令牌、用户名和私有网址。只要相关代码时，可直接选择源文件里的几行。"
+      ],
+      "en": [
+        "Paste logs as editable text",
+        "In desktop chat, paste code or logs with Shift to put them in the input box for trimming. An ordinary paste can attach the whole block as context.",
+        "Remove tokens, usernames and private URLs before sending. For code, selecting only the relevant lines can be simpler."
+      ],
+      "ja": [
+        "ログを編集できる本文に貼る",
+        "デスクトップの会話で Shift を付けてコードやログを貼ると入力欄で不要な行を消せます。通常の貼り付けでは全体が添付され得ます。",
+        "送信前に認証情報、ユーザー名、非公開 URL を消します。コードなら必要行だけの選択も便利です。"
+      ],
+      "ko": [
+        "로그를 편집 가능한 본문으로 붙이기",
+        "데스크톱 대화에서 Shift와 함께 코드나 로그를 붙이면 입력란에서 불필요한 줄을 지울 수 있습니다. 일반 붙여넣기는 전체가 첨부될 수 있습니다.",
+        "전송 전 토큰, 사용자명, 비공개 URL을 제거하세요. 코드는 필요한 줄만 선택해도 됩니다."
+      ],
+      "win": "Ctrl + Shift + V"
+    },
+    {
+      "id": "word",
+      "kind": "key",
+      "goal": "input",
+      "surface": "ide",
+      "action": "⌘ + →",
+      "sources": [
+        "tab",
+        "appkeys"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "Cursor Tab 补全 逐字 逐词 下一处 跳转 Snooze autocomplete",
+      "zh": [
+        "只接受补全里有用的下一个词",
+        "在编辑器看到建议时，逐词接受。整段都要才按 Tab，若有下一处位置建议，再按 Tab 可跳过去。",
+        "补全可能涉及多行或其他文件，接受前看预览。右下角 Tab 状态菜单可以暂时休眠或按文件类型关闭。"
+      ],
+      "en": [
+        "Accept just the next useful word",
+        "Use the chord on an editor suggestion to accept word by word. Tab accepts the full suggestion. Another Tab can jump to a predicted editing location.",
+        "Inspect multiline or cross-file suggestions. The bottom-right Tab menu lets you snooze or disable suggestions for specific file types."
+      ],
+      "ja": [
+        "補完から次の一語だけを採用",
+        "エディターで候補を単語ごとに受け入れます。Tab で全体を採用し、次の場所の候補があればもう一度 Tab で移動できます。",
+        "複数行や他ファイルの変更を確認します。右下の Tab メニューで一時停止や種類別の無効化ができます。"
+      ],
+      "ko": [
+        "자동 완성을 한 단어씩 수락",
+        "편집기에서 제안을 단어별로 받으세요. Tab은 전체를 수락하고 다음 위치 제안이 있으면 Tab을 다시 눌러 이동합니다.",
+        "여러 줄이나 다른 파일의 변경도 확인하세요. 오른쪽 아래 Tab 메뉴에서 잠시 끄거나 파일 유형별로 해제할 수 있습니다."
+      ],
+      "win": "Ctrl + →"
+    },
+    {
+      "id": "allow-toggle",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "verify",
+      "action": "Ctrl + O",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "keys",
+        "term"
+      ],
+      "tags": "Ctrl O 危险 全部同意 授权 自动批准 always approve 误触",
+      "nocopy": true,
+      "zh": [
+        "警惕误切到始终批准",
+        "在新版 TUI 的常规界面，这个键可能切换始终批准。想看任务用 /tasks，别照搬别的工具查看记录的按键。",
+        "Apple Terminal 中，忙时输入框或队列有可立即发送的内容时，还可能中断并发送。误触后先看模式与已执行操作。"
+      ],
+      "en": [
+        "Avoid switching to always-approve by mistake",
+        "In the unified TUI this can toggle always-approve. Use /tasks to look at jobs. Do not assume it opens a transcript.",
+        "In Apple Terminal it can also interrupt and send from the prompt or queue during a turn. Check mode and recent actions after an accidental press."
+      ],
+      "ja": [
+        "自動許可への誤切り替えに注意",
+        "統合版 TUI では常に許可へ切り替わる場合があります。作業確認は /tasks。履歴を開くつもりで押さないでください。",
+        "Apple Terminal では実行中に送れる入力があると中断して送信する場合もあります。誤操作後はモードと履歴を確認します。"
+      ],
+      "ko": [
+        "항상 승인으로 잘못 전환하지 않기",
+        "통합 TUI에서 항상 승인을 전환할 수 있습니다. 작업은 /tasks로 확인하세요. 기록을 보려고 누르지 마세요.",
+        "Apple Terminal에서는 작업 중 입력이나 대기 메시지가 있으면 즉시 전송할 수도 있습니다. 잘못 눌렀다면 모드와 실행 기록을 확인하세요."
+      ]
+    },
+    {
+      "id": "recent",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "resume",
+      "action": "Ctrl + R",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "keys",
+        "sessions"
+      ],
+      "tags": "历史 恢复 切换 会话 Ctrl R",
+      "zh": [
+        "从会话列表切回昨天的任务",
+        "在普通输入框打开会话选择器，和 /resume 一样。搜索输入过的请求请用 /history。",
+        "Vim 普通模式可改成重做，焦点在滚动区也可能切换鼠标捕获。拿不准就输入 /resume。"
+      ],
+      "en": [
+        "Switch to yesterday’s session",
+        "In the default prompt, open the session picker as with /resume. Use /history for earlier prompts.",
+        "In Vim normal mode it can redo. In scrollback it may toggle mouse capture. Use /resume when unsure."
+      ],
+      "ja": [
+        "昨日の会話へ移動",
+        "通常の入力欄で /resume と同じ一覧を開きます。入力履歴の検索は /history。",
+        "Vim のノーマルではやり直し、履歴領域ではマウス取得切り替えの場合があります。迷ったら /resume。"
+      ],
+      "ko": [
+        "어제 세션으로 돌아가기",
+        "기본 입력칸에서 /resume과 같은 세션 목록을 엽니다. 과거 입력은 /history로 찾으세요.",
+        "Vim 일반 모드에서는 재실행, 스크롤 영역에서는 마우스 캡처 전환이 될 수 있습니다. 확실하지 않으면 /resume을 쓰세요."
+      ]
+    },
+    {
+      "id": "usage",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/usage",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "slash"
+      ],
+      "tags": "花费 额度 计费 账户 usage credits",
+      "zh": [
+        "查看额度再决定是否继续",
+        "在新版终端查看用量或账单入口。确认当前账号、套餐和剩余额度。",
+        "只查信息无需变更付款设置。对话放不下时用 /context 检查上下文。"
+      ],
+      "en": [
+        "Check credits before continuing",
+        "Open the TUI credit or billing view and check account, plan and available credit.",
+        "You do not need to change billing to inspect usage. Use /context when the thread is too long."
+      ],
+      "ja": [
+        "続ける前に残高を確認",
+        "新しい端末で利用量や請求画面を開き、アカウントとプラン、残量を確認します。",
+        "見るだけなら支払い設定は変更不要。会話が長い場合は /context を確認します。"
+      ],
+      "ko": [
+        "계속하기 전 크레딧 확인",
+        "새 터미널에서 사용량 또는 결제 화면을 열고 계정, 요금제와 잔액을 확인하세요.",
+        "조회하려고 결제 설정을 바꿀 필요는 없습니다. 대화가 너무 길면 /context를 확인하세요."
+      ]
+    },
+    {
+      "id": "release",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/release-notes",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "slash",
+        "version"
+      ],
+      "tags": "更新日志 哪个版本 /changelog 发行说明",
+      "zh": [
+        "核对新版换了哪些操作",
+        "在统一版 grok 里打开当前版本说明，也可输入 /changelog。",
+        "和系统终端的 grok --version 比较。旧 Cursor 的 agent 命令行与当前 TUI 的键位不能直接套用。"
+      ],
+      "en": [
+        "Check changes in the installed version",
+        "Open the current release notes in the unified grok TUI. /changelog also works.",
+        "Compare with grok --version in your shell. Legacy Cursor agent key bindings can differ."
+      ],
+      "ja": [
+        "今の版で変わった操作を確認",
+        "統合版 grok で現在の変更履歴を開きます。/changelog も使えます。",
+        "端末の grok --version と比較。旧 Cursor agent とはキー配置が異なる場合があります。"
+      ],
+      "ko": [
+        "설치한 버전의 변경 사항 확인",
+        "통합 grok에서 현재 버전 내역을 엽니다. /changelog도 가능합니다.",
+        "쉘의 grok --version과 비교하세요. 예전 Cursor agent와 키가 다를 수 있습니다."
+      ]
+    },
+    {
+      "id": "compact-mode",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "input",
+      "action": "/compact-mode",
+      "level": "more",
+      "origin": "official",
+      "gem": true,
+      "sources": [
+        "slash"
+      ],
+      "tags": "紧凑显示 紧凑模式 隐藏输出 display compact UI",
+      "zh": [
+        "只把界面排得紧凑些",
+        "小屏终端滚动太快时切换显示密度，再输一次可还原。",
+        "上下文占用不会因此缩小。要压缩历史，确认保留内容后用 /compact。"
+      ],
+      "en": [
+        "Make the display more compact",
+        "Toggle denser output in a small terminal. Repeat to switch back.",
+        "This does not reduce context usage. To shorten history, decide what must survive, then use /compact."
+      ],
+      "ja": [
+        "表示だけをコンパクトにする",
+        "小さな端末で表示密度を切り替えます。もう一度実行すると戻ります。",
+        "文脈の消費量は変わりません。履歴を圧縮する場合は残す情報を決めて /compact。"
+      ],
+      "ko": [
+        "화면만 조밀하게 표시",
+        "작은 터미널의 표시 밀도를 바꿉니다. 다시 실행하면 돌아옵니다.",
+        "맥락 사용량은 줄지 않습니다. 기록 압축은 남길 내용을 정하고 /compact를 쓰세요."
+      ]
+    },
+    {
+      "id": "desktop-voice",
+      "surface": "desktop",
+      "kind": "key",
+      "goal": "input",
+      "action": "⌘ + Shift + Space",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "appkeys"
+      ],
+      "tags": "语音 听写 桌面 voice dictation",
+      "nocopy": true,
+      "win": "Ctrl + Shift + Space",
+      "zh": [
+        "把口头想法变成输入",
+        "在 Agents Window 切换语音听写，先试用一句话描述页面报错。",
+        "停止听写后校对路径和错误码，再发给助手。注意系统输入法的快捷键冲突。"
+      ],
+      "en": [
+        "Dictate an observation",
+        "Toggle dictation in Agents Window and try describing a UI bug.",
+        "Stop, check paths and error codes before sending. Check for OS shortcut conflicts."
+      ],
+      "ja": [
+        "気づいた点を音声入力",
+        "Agents Window で音声入力し、画面の問題を伝えます。",
+        "停止後にパスとエラー番号を確認。OS の割り当ても確認します。"
+      ],
+      "ko": [
+        "음성으로 문제 설명",
+        "Agents Window에서 받아쓰기를 켜고 화면 오류를 설명하세요.",
+        "끈 뒤 경로와 오류 코드를 확인하세요. 운영체제 단축키 충돌을 살피세요."
+      ]
+    },
+    {
+      "id": "desktop-accept",
+      "surface": "desktop",
+      "kind": "key",
+      "goal": "verify",
+      "action": "⌘ + Enter",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "appkeys"
+      ],
+      "tags": "强制发送 接受全部 建议 审核 快捷键可能覆盖 accept all",
+      "nocopy": true,
+      "win": "Ctrl + Enter",
+      "zh": [
+        "这组键可能一次接受所有建议",
+        "正在输入时会强制发送。焦点在建议变更上时，同一组按键可能接受全部改动。",
+        "逐个看文件并核对焦点。想单独确认一处时先找该处的审阅按钮。"
+      ],
+      "en": [
+        "Watch for accepting all changes",
+        "When typing, this forces a send. With suggested changes focused, the same chord can accept them all.",
+        "Review files and focus. For one change, use the corresponding review controls."
+      ],
+      "ja": [
+        "全変更の一括承認に注意",
+        "入力中は即送信、変更候補にフォーカスすると一括承認になる場合があります。",
+        "ファイルとフォーカスを確認し、個別に承認するなら対象のボタンを使います。"
+      ],
+      "ko": [
+        "전체 변경 승인 주의",
+        "입력 중에는 즉시 전송, 제안에 초점이 있다면 전체 변경을 승인할 수 있습니다.",
+        "파일과 포커스를 확인하세요. 하나만 수락하려면 해당 검토 버튼을 쓰세요."
+      ]
+    },
+    {
+      "id": "desktop-panel",
+      "surface": "desktop",
+      "kind": "key",
+      "goal": "input",
+      "action": "⌘ + K",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "appkeys"
+      ],
+      "tags": "打开边栏 侧栏 带入新会话 Cursor 选中代码 sidepanel",
+      "win": "Ctrl + K",
+      "zh": [
+        "用选中的代码另起一次讨论",
+        "在 Agents Window 有代码选区时，把它带到新会话。发送前核对引用范围。",
+        "无选区时可能切换侧栏，也可能已绑定给特定模式。想加到当前会话用 ⌘ / Ctrl + Shift + L。"
+      ],
+      "en": [
+        "Start a chat from selected code",
+        "With a selection in Agents Window, add it to a new chat and check its scope before sending.",
+        "Without a selection it may toggle the side panel or an assigned mode. Add to the current chat with ⌘ / Ctrl + Shift + L."
+      ],
+      "ja": [
+        "選択コードから新しい会話へ",
+        "Agents Window の選択範囲を新規会話に渡し、送信前に確認します。",
+        "選択なしならパネルや割り当てたモードが切り替わります。今の会話に加えるなら ⌘ / Ctrl + Shift + L。"
+      ],
+      "ko": [
+        "선택한 코드로 새 대화 시작",
+        "Agents Window의 코드 선택을 새 대화에 넣고 범위를 확인하세요.",
+        "선택이 없으면 사이드바나 할당된 모드가 전환될 수 있습니다. 현재 대화에는 ⌘ / Ctrl + Shift + L을 쓰세요."
+      ]
+    }
+  ]
+}

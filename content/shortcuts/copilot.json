@@ -1,0 +1,1621 @@
+{
+  "tool": "copilot",
+  "version": "1.0.129",
+  "reviewed": "2026-12-22",
+  "sources": {
+    "ref": {
+      "title": "GitHub · Copilot CLI commands",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+    },
+    "undo": {
+      "title": "GitHub · Cancel and roll back",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes"
+    },
+    "chronicle": {
+      "title": "GitHub · Copilot CLI session data",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle"
+    },
+    "vs": {
+      "title": "VS Code · AI shortcuts",
+      "url": "https://code.visualstudio.com/docs/agents/reference/ai-features-cheat-sheet"
+    },
+    "release": {
+      "title": "GitHub Copilot CLI 1.0.129",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129"
+    },
+    "fleet": {
+      "title": "GitHub · Parallel work with /fleet",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion"
+    },
+    "limits": {
+      "title": "GitHub · AI credit session limits",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit"
+    },
+    "voice": {
+      "title": "GitHub · CLI voice input",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/voice-input"
+    },
+    "overview": {
+      "title": "GitHub · Using Copilot CLI",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview"
+    },
+    "quick": {
+      "title": "GitHub · CLI quickstart",
+      "url": "https://docs.github.com/en/copilot/get-started/cli-quickstart"
+    },
+    "tips": {
+      "title": "GitHub · Copilot CLI best practices",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices"
+    },
+    "org": {
+      "title": "Brittany Ellich · Planning with Copilot CLI",
+      "url": "https://github.blog/ai-and-ml/github-copilot/build-a-personal-organization-command-center-with-github-copilot-cli/"
+    },
+    "law": {
+      "title": "Ngandu Kasuku · Building a drafting guide",
+      "url": "https://github.blog/ai-and-ml/github-copilot/how-the-github-legal-team-used-copilot-cli-to-streamline-their-workflows/"
+    },
+    "duck": {
+      "title": "GitHub · The rubber duck agent",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion"
+    },
+    "inline": {
+      "title": "VS Code · Inline and Quick Chat",
+      "url": "https://code.visualstudio.com/docs/chat/inline-chat"
+    },
+    "word": {
+      "title": "VS Code · Inline suggestions",
+      "url": "https://code.visualstudio.com/docs/editing/ai-powered-suggestions"
+    }
+  },
+  "items": [
+    {
+      "id": "plan",
+      "kind": "slash",
+      "goal": "steer",
+      "action": "/plan",
+      "sources": [
+        "ref",
+        "tips"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "GitHub Copilot CLI 先规划 只读 模式 方案 plan mode",
+      "surface": "cli",
+      "zh": [
+        "先拿到方案，再决定是否实施",
+        "在 GitHub Copilot CLI 里输入 /plan 加任务。先检查改动范围、风险和验收办法，批准后才进入实施。",
+        "计划模式会挡住直接修改项目的操作，仍可写计划文件。外部工具和部分命令可能有副作用，敏感项目先限制权限。"
+      ],
+      "en": [
+        "Review a plan before implementation",
+        "In GitHub Copilot CLI, add a task after /plan. Check scope, risks and acceptance criteria before approving implementation.",
+        "Plan mode blocks direct project edits and allows private planning files. External tools and some commands can still have side effects. Check permissions first."
+      ],
+      "ja": [
+        "実装前に計画を確認",
+        "GitHub Copilot CLI で /plan に依頼を続けます。範囲、リスク、合格条件を確認してから実装を承認します。",
+        "直接のプロジェクト編集は制限され、計画用ファイルには書き込めます。外部ツールや一部のコマンドは影響を及ぼすので権限も確認します。"
+      ],
+      "ko": [
+        "구현 전 계획부터 확인하기",
+        "GitHub Copilot CLI에서 /plan 뒤에 작업을 적으세요. 범위, 위험, 검증 방법을 확인한 뒤 구현을 승인하세요.",
+        "계획 모드는 프로젝트 직접 수정을 제한하고 계획 파일 기록은 허용합니다. 외부 도구나 일부 명령의 영향이 있으므로 권한도 확인하세요."
+      ],
+      "example": {
+        "zh": "/plan 书单里两本书同名。第二本点了收藏，第一本也亮了。先定位原因，列最小修复和验证步骤，不运行外部工具。",
+        "en": "/plan Two books have the same title. Starring the second highlights both. Locate the cause and propose a minimal fix and checks. No external tools.",
+        "ja": "/plan 同名の本の2冊目に星を付けると両方が光る。原因、最小修正、検証手順を示して。外部ツールは使わないで。",
+        "ko": "/plan 제목이 같은 두 책 중 두 번째에 별표를 붙이면 둘 다 표시돼. 원인과 최소 수정안, 검증 단계를 제시해 줘. 외부 도구는 쓰지 마."
+      }
+    },
+    {
+      "id": "resume",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/resume",
+      "sources": [
+        "ref",
+        "chronicle"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "继续昨天 历史 找回 误关 session 快捷键 copilot --resume --continue",
+      "surface": "cli",
+      "zh": [
+        "找回昨天那段对话",
+        "在 CLI 会话里打开列表，用 / 搜标题或首条消息，按 s 换排序，Enter 打开。还没进会话也可用 copilot --resume。",
+        "先看目录和分支。列表里 x 会删除记录。开工时用 /rename book-stars 命名，下次能按名字直接恢复。"
+      ],
+      "en": [
+        "Find yesterday’s conversation",
+        "Open the CLI picker, press / to search titles or first messages, s to sort and Enter to open. From a shell, use copilot --resume.",
+        "Check folder and branch. In the picker x deletes a session. Name work with /rename book-stars for a direct return."
+      ],
+      "ja": [
+        "昨日の会話を探す",
+        "CLI 内の一覧で / を押して名前や最初の発言を検索し、s で並べ替え、Enter で開きます。端末からは copilot --resume も利用可能。",
+        "フォルダーとブランチを確認。一覧の x は削除です。/rename book-stars で名前を付けると次回は直接開けます。"
+      ],
+      "ko": [
+        "어제 대화 찾기",
+        "CLI 세션 목록에서 /로 이름이나 첫 메시지를 검색하고 s로 정렬한 뒤 Enter로 여세요. 터미널에서는 copilot --resume을 쓸 수 있습니다.",
+        "폴더와 브랜치를 확인하세요. 목록의 x는 삭제입니다. /rename book-stars로 이름을 붙이면 다음에 바로 열 수 있습니다."
+      ],
+      "example": {
+        "zh": "/resume book-stars",
+        "en": "/resume book-stars",
+        "ja": "/resume book-stars",
+        "ko": "/resume book-stars"
+      },
+      "note": {
+        "zh": "copilot --continue 优先恢复当前仓库和分支，找不到时会放宽范围。换项目后先用列表核对。",
+        "en": "copilot --continue favors this repository and branch, then widens the search. Use the picker after switching projects.",
+        "ja": "copilot --continue は現在のリポジトリとブランチを優先し、見つからないと範囲を広げます。プロジェクト変更後は一覧で確認します。",
+        "ko": "copilot --continue는 현재 저장소와 브랜치를 우선한 뒤 범위를 넓힙니다. 프로젝트를 바꿨다면 목록부터 확인하세요."
+      }
+    },
+    {
+      "id": "undo",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/undo",
+      "sources": [
+        "undo",
+        "ref"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "撤销 回滚 回退 撤回 文件恢复 恢复点 双击Esc /rewind",
+      "surface": "cli",
+      "zh": [
+        "回到出错之前的那一步",
+        "先备份文件，需要留聊天记录再用 /fork 复制会话。在要回退的会话选出错的提问。Conversation only 只退对话，Conversation + files 还会预览要恢复的文件。",
+        "确认后从这条提问起的历史永久移除。你后来改过的文件会跳过。检查恢复报告和 /diff，别把远端操作当成已撤回。"
+      ],
+      "en": [
+        "Return to the turn before a mistake",
+        "Back up files and use /fork to preserve the chat. In the session to rewind, select the offending prompt. Conversation only keeps files. Conversation + files previews file restoration.",
+        "Confirmation permanently removes that prompt and later history. Files you edited afterward are skipped. Check the report and /diff. Verify remote actions separately."
+      ],
+      "ja": [
+        "間違えた操作の直前に戻す",
+        "ファイルを保存し、会話を残すなら /fork で複製。戻したい会話で問題の質問を選びます。Conversation only は会話だけ、Conversation + files は復元するファイルをプレビューできます。",
+        "確定するとその質問以降の履歴が消え、元には戻せません。後から自分で変更したファイルは対象外。報告と /diff、外部での操作も確認します。"
+      ],
+      "ko": [
+        "실수 직전으로 되돌리기",
+        "파일을 백업하고 대화도 남기려면 /fork로 복제하세요. 되돌릴 세션에서 문제의 질문을 고르세요. Conversation only는 대화만 되돌리고 Conversation + files는 복원 파일을 미리 보여 줍니다.",
+        "확정하면 해당 질문부터 이후 기록이 영구 삭제됩니다. 이후 직접 수정한 파일은 건너뜁니다. 보고서와 /diff를 확인하고 원격 작업도 따로 살펴보세요."
+      ],
+      "note": {
+        "zh": "文件追踪不依赖 Git。旧会话或无可恢复文件时只显示对话选项。单文件超过 10 MB、单轮超出 500 个文件的部分不会完整恢复。",
+        "en": "Tracking works without Git. Older sessions or turns with no restorable files may offer conversation only. Files over 10 MB and files beyond 500 per turn are outside coverage.",
+        "ja": "Git は不要です。古い会話や対象ファイルがない場合は会話のみ。10 MB 超のファイルや1ターンで500件を超えた分は復元対象外です。",
+        "ko": "Git이 없어도 추적합니다. 오래된 대화나 복원 대상이 없으면 대화만 가능합니다. 10MB 초과 파일과 한 턴에 500개를 넘은 부분은 복원 대상에서 제외됩니다."
+      },
+      "nocopy": true
+    },
+    {
+      "id": "usage",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/usage",
+      "sources": [
+        "ref",
+        "limits"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "账单 额度 用量 AI Credits AIC token 剩余 模型",
+      "surface": "cli",
+      "zh": [
+        "查这轮工作花了多少额度",
+        "在当前会话核对各模型的输入、输出和用量。按量计费看 AI Credits，旧套餐可能显示请求次数。",
+        "若标记 partial 就只统计了部分开销。子代理与压缩也可能增加消耗。账户剩余额度以 GitHub 计费页为准。"
+      ],
+      "en": [
+        "Check the cost of a session",
+        "Compare input, output and usage by model. Usage-based plans show AI credits. Legacy plans can show request counts.",
+        "A partial label means a subtotal. Subagents and compaction can add usage. Check GitHub billing for the account balance."
+      ],
+      "ja": [
+        "この会話の消費量を確認",
+        "モデルごとの入出力と使用量を比較。従量課金は AI Credits、旧プランはリクエスト数が表示される場合があります。",
+        "partial は一部の集計です。サブエージェントや圧縮も消費に含まれます。残高は GitHub の請求画面で確認します。"
+      ],
+      "ko": [
+        "세션에서 사용한 크레딧 확인하기",
+        "모델별 입출력과 사용량을 비교하세요. 종량제는 AI Credits를, 이전 요금제는 요청 수를 표시할 수 있습니다.",
+        "partial은 부분 집계입니다. 하위 에이전트와 압축도 사용량을 늘릴 수 있습니다. 잔액은 GitHub 결제 화면에서 확인하세요."
+      ]
+    },
+    {
+      "id": "ide-chat",
+      "kind": "key",
+      "goal": "start",
+      "action": "⌃ + ⌘ + I",
+      "sources": [
+        "vs"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "start",
+      "tags": "VS Code 聊天 侧边栏 打开 Chat Ctrl Alt I Ctrl N 账户",
+      "surface": "ide",
+      "zh": [
+        "从编辑器打开项目聊天",
+        "在 VS Code 打开 Chat，先核对 GitHub 登录与当前项目。用 Add Context 或 # 选一个文件，再输入问题。",
+        "要新开会话，先点进 Chat，再按 ⌘ + N，Windows 和 Linux 用 Ctrl + N。焦点在编辑器时可能新建文件。"
+      ],
+      "en": [
+        "Open project chat from the editor",
+        "Open Chat in VS Code. Confirm your GitHub sign-in and workspace. Use Add Context or # to select a file, then ask.",
+        "For a new conversation, focus Chat first and press ⌘ + N, or Ctrl + N on Windows and Linux. In the editor that may create a file."
+      ],
+      "ja": [
+        "エディターからプロジェクトの会話へ",
+        "VS Code で Chat を開き、GitHub アカウントと作業フォルダーを確認。Add Context か # でファイルを選び質問します。",
+        "新規会話は Chat にフォーカスして ⌘ + N、Windows・Linux は Ctrl + N。エディター側ではファイル作成になる場合があります。"
+      ],
+      "ko": [
+        "편집기에서 프로젝트 채팅 열기",
+        "VS Code에서 Chat을 열고 GitHub 계정과 작업 공간을 확인하세요. Add Context 또는 #으로 파일 하나를 선택하고 질문하세요.",
+        "새 대화는 Chat을 클릭한 뒤 ⌘ + N, Windows와 Linux에서는 Ctrl + N을 누르세요. 편집기에서는 파일이 만들어질 수 있습니다."
+      ],
+      "win": "Ctrl + Alt + I"
+    },
+    {
+      "id": "help",
+      "kind": "terminal",
+      "goal": "start",
+      "action": "copilot help input",
+      "sources": [
+        "ref",
+        "quick",
+        "release"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "GitHub Copilot CLI 命令 快捷键 快速帮助 问号 copilot --version /help /changelog",
+      "surface": "cli",
+      "zh": [
+        "查安装版本真正支持的按键",
+        "在系统终端运行。查看版本用 copilot --version，查交互命令用 copilot help commands。这里针对 GitHub Copilot CLI 1.0.129。",
+        "已在会话中可在空输入框按 ? 或用 /help。要看这个版本的变化，输入 /changelog 1.0.129。VS Code 的 GitHub Copilot 另有快捷键。"
+      ],
+      "en": [
+        "Find keys for your installed CLI",
+        "Run in your shell. Use copilot --version for the version and copilot help commands for interactive commands. This guide targets GitHub Copilot CLI 1.0.129.",
+        "Inside the CLI, press ? on an empty prompt or enter /help. See /changelog 1.0.129 for changes. GitHub Copilot in VS Code has separate shortcuts."
+      ],
+      "ja": [
+        "手元のバージョンのキーを確認",
+        "シェルで実行。バージョンは copilot --version、対話コマンドは copilot help commands。対象は GitHub Copilot CLI 1.0.129 です。",
+        "会話内は空欄で ? または /help。変更は /changelog 1.0.129 で確認。VS Code の GitHub Copilot は別のキーです。"
+      ],
+      "ko": [
+        "설치된 CLI의 단축키 확인하기",
+        "셸에서 실행하세요. 버전은 copilot --version, 대화형 명령은 copilot help commands로 봅니다. GitHub Copilot CLI 1.0.129 기준입니다.",
+        "CLI 안에서는 빈 입력란에 ? 또는 /help를 쓰세요. 변경점은 /changelog 1.0.129로 확인합니다. VS Code의 GitHub Copilot 단축키는 별도입니다."
+      ]
+    },
+    {
+      "id": "user",
+      "kind": "slash",
+      "goal": "start",
+      "action": "/user show",
+      "sources": [
+        "ref",
+        "overview"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "帐号 账户 切换账号 当前账号 换号 工作 个人 /login /logout /user switch",
+      "surface": "cli",
+      "zh": [
+        "确认登录的是哪个账号",
+        "先查当前 GitHub 身份。用 /user list 看已登录账号，再用 /user switch 按提示切换。还没登录时用 /login。",
+        "切换后再次查看，核对所需仓库的访问权。个人与公司任务分会话处理，别把旧会话里的资料带给另一个账号。"
+      ],
+      "en": [
+        "Check the active GitHub account",
+        "Check your identity, list signed-in accounts with /user list and choose one with /user switch. Use /login if needed.",
+        "Check again and verify repository access. Use separate chats for personal and work tasks to keep old context out of another account."
+      ],
+      "ja": [
+        "現在の GitHub アカウントを確認",
+        "ログイン中の一覧は /user list、切り替えは /user switch。未ログインなら /login を使います。",
+        "変更後に再確認し、リポジトリへのアクセスも確認。仕事と個人の会話を分けて以前の情報の持ち越しを防ぎます。"
+      ],
+      "ko": [
+        "현재 GitHub 계정 확인하기",
+        "/user list로 로그인한 계정을 확인하고 /user switch로 전환하세요. 로그인 전에는 /login을 씁니다.",
+        "바꾼 뒤 다시 확인하고 저장소 접근 권한을 살피세요. 개인과 업무 대화를 분리해 이전 정보가 다른 계정에 넘어가지 않도록 하세요."
+      ]
+    },
+    {
+      "id": "draft-slash",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + X → /",
+      "sources": [
+        "ref",
+        "voice"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "写到一半 插入命令 斜杠 快捷键 保留草稿 切换模型 Ctrl X /",
+      "surface": "cli",
+      "zh": [
+        "保留长草稿，临时跑条命令",
+        "提示词写到一半想看看模型。先按 Ctrl + X，松手迅速按 /，在命令输入区执行 /model。",
+        "查看完退出选择器，确认原文还在再发送。若只是想整理口述内容，在这个命令输入区执行 /refine。"
+      ],
+      "en": [
+        "Run a command mid-draft",
+        "While writing, press Ctrl + X, release and quickly press /. Run /model in the command input to inspect choices.",
+        "Close the picker and check the draft before sending. For a spoken draft use /refine in the same command input."
+      ],
+      "ja": [
+        "下書きを残してコマンドを実行",
+        "入力途中に Ctrl + X を押し、離してすぐ / を押します。コマンド欄で /model を実行して候補を確認。",
+        "選択画面を閉じ、下書きを確認してから送信します。音声入力を整えるには同じ欄で /refine を使います。"
+      ],
+      "ko": [
+        "초안을 유지한 채 명령 실행하기",
+        "글을 쓰던 중 Ctrl + X를 눌렀다 떼고 곧바로 /를 누르세요. 명령 입력란에서 /model로 목록을 확인하세요.",
+        "선택 창을 닫고 원래 초안이 있는지 본 뒤 보내세요. 음성으로 쓴 초안을 다듬으려면 같은 명령란에서 /refine을 쓰세요."
+      ]
+    },
+    {
+      "id": "queue",
+      "kind": "key",
+      "goal": "steer",
+      "action": "Ctrl + Q",
+      "sources": [
+        "ref",
+        "undo"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "排队 消息 待发送 队列 输入 引导 纠正 下一轮 Ctrl Q pending recall",
+      "surface": "cli",
+      "zh": [
+        "把下一件事排到当前任务之后",
+        "本地 CLI 忙时写下新任务，按 Ctrl + Q，确认有 pending。若只想给当前任务补一句，按 Enter 会把消息交给当前轮。",
+        "看到 recall 时，可在空输入框按 ↑ 取回尚未处理的消息再编辑。终端拦截按键时，支持扩展键盘协议的终端也能用 Ctrl + Enter。"
+      ],
+      "en": [
+        "Queue a separate follow-up",
+        "While the local CLI works, type the next task and press Ctrl + Q. Look for pending. To steer the current turn instead, press Enter.",
+        "When recall appears, press ↑ on an empty prompt to edit an unprocessed message. Ctrl + Enter can also queue in terminals with extended key support."
+      ],
+      "ja": [
+        "次のタスクを順番待ちにする",
+        "ローカル CLI が実行中に次の依頼を書き Ctrl + Q。pending を確認します。現在の作業への補足は Enter で送ります。",
+        "recall が出たら空欄で ↑ を押して未処理の内容を取り戻せます。拡張キーボード対応端末なら Ctrl + Enter も使えます。"
+      ],
+      "ko": [
+        "다음 작업을 대기열에 넣기",
+        "로컬 CLI가 작업 중일 때 다음 요청을 쓰고 Ctrl + Q로 pending 표시를 확인하세요. 현재 작업에 보충하려면 Enter를 누릅니다.",
+        "recall이 나타나면 빈 입력란에서 ↑로 미처리 메시지를 회수해 편집할 수 있습니다. 확장 키보드 프로토콜 지원 터미널은 Ctrl + Enter도 가능합니다."
+      ],
+      "example": {
+        "zh": "下一轮只检查空列表和同名书两个边界情况，列出还缺的测试，不修改文件。",
+        "en": "In the next turn check only empty lists and duplicate titles. List missing tests without editing files.",
+        "ja": "次のターンでは空のリストと同名の本だけ検証し、足りないテストを示して。編集は不要。",
+        "ko": "다음 턴에서는 빈 목록과 같은 제목의 책만 확인해 누락된 테스트를 알려 줘. 파일은 수정하지 마."
+      }
+    },
+    {
+      "id": "stop",
+      "kind": "key",
+      "goal": "steer",
+      "action": "Esc × 2",
+      "sources": [
+        "undo",
+        "ref"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "紧急停止 中断 双击Esc 撤回 停止队列 Ctrl C interrupt",
+      "surface": "cli",
+      "zh": [
+        "任务跑偏时中断当前轮",
+        "在本地终端，先按一次 Esc 看提示，需要中断时快速连按两次。权限确认框里按一次就会拒绝。",
+        "本地有排队消息时，双 Esc 可能让队列立即执行。要连同队列一起取消，回到普通输入区按一次 Ctrl + C。已改的文件仍在，另查 /tasks。"
+      ],
+      "en": [
+        "Interrupt a turn that went off track",
+        "In a local terminal, one Esc shows a hint. Double-tap quickly to interrupt. A single Esc rejects a permission dialog.",
+        "Local queued messages can run after a double Esc. To drop the queue too, return to normal input and press Ctrl + C once. Check existing file edits and /tasks."
+      ],
+      "ja": [
+        "進行中の作業を中断",
+        "ローカル端末で Esc を一度押すと案内が出ます。中断するには素早く2回。権限確認では1回で拒否します。",
+        "ローカルで2回押すと待機中の依頼が実行される場合があります。待機分も取り消すなら通常入力で Ctrl + C を1回。変更済みファイルと /tasks を確認します。"
+      ],
+      "ko": [
+        "잘못 진행 중인 작업 멈추기",
+        "로컬 터미널에서 Esc를 한 번 누르면 안내가 나오고 빠르게 두 번 누르면 중단됩니다. 권한 창은 한 번으로 거부됩니다.",
+        "로컬 대기 요청이 있으면 Esc 두 번으로 다음 요청이 실행될 수 있습니다. 대기열도 지우려면 일반 입력란에서 Ctrl + C를 한 번 누르세요. 파일 변경과 /tasks도 확인하세요."
+      ]
+    },
+    {
+      "id": "history",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + R",
+      "sources": [
+        "ref"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "查找输入 旧指令 提示词 历史 回忆 ctrl r command history",
+      "surface": "cli",
+      "zh": [
+        "从历史里找出旧提示再修改",
+        "按下后输入关键词，再按 Ctrl + R 找更早的匹配。选对后用 Esc 留在输入框里修改。",
+        "Enter 会直接执行匹配内容。历史可能来自其他项目，发送前检查路径、命令和目标目录。Vim 编辑模式下组合键可能不同。"
+      ],
+      "en": [
+        "Reuse an older prompt safely",
+        "Enter a search term and press Ctrl + R again to find an older match. Press Esc to keep it in the input for editing.",
+        "Enter executes the match. History can span projects. Check commands, paths and target directory. Key behavior may differ in Vim mode."
+      ],
+      "ja": [
+        "以前の入力を探して書き換える",
+        "検索語を入れてもう一度 Ctrl + R で古い候補へ。Esc で入力欄に残して編集できます。",
+        "Enter は一致した内容を実行します。別プロジェクトの履歴もあるためパスと実行先を確認。Vim モードではキーが異なる場合があります。"
+      ],
+      "ko": [
+        "예전 요청을 찾아 고쳐 쓰기",
+        "검색어를 입력하고 Ctrl + R로 더 오래된 항목을 찾으세요. Esc를 누르면 입력란에 남겨 수정할 수 있습니다.",
+        "Enter는 찾은 내용을 바로 실행합니다. 다른 프로젝트 기록도 있으니 명령과 경로를 확인하세요. Vim 모드에서는 다를 수 있습니다."
+      ],
+      "note": {
+        "zh": "按 1.0.129 内置说明编写。可在系统终端运行 copilot help input，对照 History and stash 一节。",
+        "en": "Based on 1.0.129. Run copilot help input in the shell and check History and stash.",
+        "ja": "1.0.129 の内蔵ヘルプに基づきます。端末で copilot help input を実行し、History and stash を確認します。",
+        "ko": "1.0.129 내장 도움말 기준입니다. 셸에서 copilot help input을 실행하고 History and stash를 확인하세요."
+      }
+    },
+    {
+      "id": "stash",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + S",
+      "sources": [
+        "ref"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "保存草稿 暂存 放一下 取回 输入 Ctrl S stash",
+      "surface": "cli",
+      "zh": [
+        "把半成品提示词暂存一下",
+        "在普通输入框按 Ctrl + S 临时收起文字，插问另一个问题。输入框空白时再按一次取回，本轮结束时也会自动还原。",
+        "只保留一份草稿。含附件或折叠粘贴块时不可暂存。终端若拦截这个键，先在外部编辑器留一份。"
+      ],
+      "en": [
+        "Stash a half-written prompt",
+        "Press Ctrl + S in normal input to put text aside. Ask a side question. Press again on an empty prompt to restore it, or wait for the turn to finish.",
+        "One draft is kept. Attachments and collapsed pastes prevent stashing. Save a separate copy if your terminal captures the key."
+      ],
+      "ja": [
+        "入力途中の下書きを一時保存",
+        "通常の入力欄で Ctrl + S を押して文章を退避し、別の質問をします。空欄でもう一度押すか、ターンが終わると戻ります。",
+        "保存できるのは1件です。添付や折り畳んだ貼り付け内容があると使えません。キーが端末に取られるときは別途控えます。"
+      ],
+      "ko": [
+        "작성하던 초안 잠시 보관하기",
+        "일반 입력란에서 Ctrl + S로 글을 잠시 치우고 다른 질문을 하세요. 빈 입력란에서 다시 누르거나 현재 턴이 끝나면 복구됩니다.",
+        "초안 한 개만 보관합니다. 첨부 파일이나 접힌 붙여넣기 내용이 있으면 쓸 수 없습니다. 터미널에서 키를 가로채면 따로 복사해 두세요."
+      ],
+      "note": {
+        "zh": "按 1.0.129 内置说明编写。可在系统终端运行 copilot help input，对照 History and stash 一节。",
+        "en": "Based on 1.0.129. Run copilot help input in the shell and check History and stash.",
+        "ja": "1.0.129 の内蔵ヘルプに基づきます。端末で copilot help input を実行し、History and stash を確認します。",
+        "ko": "1.0.129 내장 도움말 기준입니다. 셸에서 copilot help input을 실행하고 History and stash를 확인하세요."
+      }
+    },
+    {
+      "id": "voice",
+      "kind": "slash",
+      "goal": "input",
+      "action": "/voice",
+      "sources": [
+        "voice",
+        "ref"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "语音 口述 听写 麦克风 录音 Ctrl Space 多语言 转写 Ctrl X V Foundry Local",
+      "surface": "cli",
+      "zh": [
+        "本地听写，校对后再发",
+        "首次允许下载语音运行环境和多语言模型，检查麦克风。短句按住空格说完松手。长句依次按 Ctrl + X、v 开始，按字母键结束，Esc 取消。",
+        "转写在本机进行。发送后文字仍会交给会话使用的模型。用 /voice devices 切换麦克风，/voice off 关闭。"
+      ],
+      "en": [
+        "Dictate locally and edit before sending",
+        "Allow the first-use runtime and multilingual model downloads. Hold Space for short speech. For longer input press Ctrl + X then v, a letter to finish, or Esc to cancel.",
+        "Transcription is local. Submitted text goes to the session’s model. Switch microphones with /voice devices and disable with /voice off."
+      ],
+      "ja": [
+        "端末内で文字起こしし送信前に確認",
+        "初回は音声ランタイムと多言語モデルをダウンロード。短文はスペースを押しながら話します。長文は Ctrl + X の後 v で開始し、英字キーで終了、Esc で取り消します。",
+        "文字起こしはローカルです。送ったテキストは会話のモデルに渡ります。マイク選択は /voice devices、無効化は /voice off です。"
+      ],
+      "ko": [
+        "로컬에서 받아쓰고 확인 후 보내기",
+        "처음에는 음성 런타임과 다국어 모델을 내려받으세요. 짧으면 스페이스를 누른 채 말하세요. 길면 Ctrl + X 다음 v로 시작하고 문자 키로 끝내거나 Esc로 취소하세요.",
+        "변환은 기기에서 이뤄집니다. 보낸 글은 세션 모델로 전달됩니다. /voice devices로 마이크를 바꾸고 /voice off로 끕니다."
+      ],
+      "note": {
+        "zh": "支持 Windows x64 和 ARM64、Linux x64、Apple 芯片 Mac。Intel Mac 暂不支持。",
+        "en": "Supported on Windows x64 and ARM64, Linux x64 and Apple silicon Macs. Intel Macs are unsupported.",
+        "ja": "Windows x64・ARM64、Linux x64、Apple シリコン Mac に対応。Intel Mac は未対応です。",
+        "ko": "Windows x64와 ARM64, Linux x64, Apple Silicon Mac을 지원합니다. Intel Mac은 지원하지 않습니다."
+      },
+      "nocopy": true
+    },
+    {
+      "id": "refine",
+      "kind": "slash",
+      "goal": "input",
+      "action": {
+        "zh": "/refine 那个书单，收藏第二本，等等，是两本名字一样的时候，第二本加星，第一本不要亮，先讲怎么测。",
+        "en": "/refine The book list, star the second one, wait, I mean two books with the same title. Only the second should light up. Tell me how to test first.",
+        "ja": "/refine 本のリストで2冊目に星、いや同名の本が2冊のとき2冊目だけに付けて。まずテスト方法を教えて。",
+        "ko": "/refine 책 목록에서 두 번째 책을 즐겨찾기, 아니 제목이 같을 때 두 번째 책에만 별표를 표시해. 테스트 방법부터 알려 줘."
+      },
+      "sources": [
+        "voice",
+        "ref"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "口语 整理 错字 转写 清理 重写 提示词 重复 语音润色 refine",
+      "surface": "cli",
+      "zh": [
+        "把口语里的改口整理成需求",
+        "用 /refine 加一段草稿。已有口述文字时，可先按 Ctrl + X 再按 /，执行不带参数的 /refine。",
+        "读完改写稿再发送。检查“同名、只改第二本、先给测试办法”三点是否还在，尤其留意否定词。整理提示也可能消耗模型用量。"
+      ],
+      "en": [
+        "Turn spoken corrections into a brief",
+        "Run /refine with a rough draft. For text already in the input, press Ctrl + X then / and run /refine without arguments.",
+        "Review before sending. Check that duplicate titles, only the second book and tests first all survive. Watch negations. Refinement can use model credits."
+      ],
+      "ja": [
+        "話し直しを明確な依頼に整える",
+        "/refine に下書きを続けます。入力済みの文章なら Ctrl + X の後 / で、引数なしの /refine を実行。",
+        "送る前に、同名、2冊目だけ、テスト方法が先の3点と否定の意味を確認。整形でもモデル使用量が発生することがあります。"
+      ],
+      "ko": [
+        "말을 고친 부분까지 정리해 요청 만들기",
+        "/refine 뒤에 초안을 적습니다. 이미 입력한 내용은 Ctrl + X 다음 /를 누르고 인자 없이 /refine을 실행합니다.",
+        "보내기 전 같은 제목, 두 번째만, 테스트 우선이라는 의미가 남았는지 확인하세요. 부정 표현에 주의하세요. 다듬는 과정도 사용량이 발생할 수 있습니다."
+      ]
+    },
+    {
+      "id": "model",
+      "kind": "slash",
+      "goal": "steer",
+      "action": "/model",
+      "sources": [
+        "ref"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "切换模型 自动 路由 持久 当前 推理 上下文 --session --repo --global Auto",
+      "surface": "cli",
+      "zh": [
+        "只给当前会话切换模型",
+        "默认修改当前会话。在支持长上下文的模型行按 Tab 切换窗口，Shift + Tab 可切换分组。",
+        "生成途中请求切换会等本轮结束。旧对话会带入新模型，核对数据保留提示和费用。--repo 作用于仓库，--global 会影响以后的会话。"
+      ],
+      "en": [
+        "Switch models for this session",
+        "Changes apply to this session by default. On a supported model press Tab for the longer context option. Shift + Tab cycles picker groups.",
+        "A mid-turn switch waits for completion. The new model receives prior context. Check retention notices and cost. --repo changes repository defaults and --global affects future sessions."
+      ],
+      "ja": [
+        "この会話だけモデルを変更",
+        "既定の変更範囲は現在の会話です。長文対応モデルの行で Tab を押すと長いコンテキストに切り替えられます。Shift + Tab は表示グループの変更です。",
+        "実行中の変更はターン終了後です。過去の会話も新モデルに渡るため、データ保持と費用を確認。--repo はリポジトリ、--global は以後の既定値です。"
+      ],
+      "ko": [
+        "현재 세션의 모델만 바꾸기",
+        "기본 변경 범위는 현재 세션입니다. 긴 컨텍스트를 지원하는 모델에서 Tab으로 길이를 전환하세요. Shift + Tab은 목록 분류를 바꿉니다.",
+        "작업 중 변경은 턴이 끝날 때 적용됩니다. 이전 대화도 전달되므로 보관 안내와 비용을 보세요. --repo는 저장소, --global은 이후 세션 기본값을 바꿉니다."
+      ]
+    },
+    {
+      "id": "limits",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/limits",
+      "sources": [
+        "limits",
+        "ref"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "AI Credits 限制 成本 预算 软上限 超额 max-ai-credits",
+      "surface": "cli",
+      "zh": [
+        "给一次会话设用量提醒和上限",
+        "按 AI Credits 计费时，在交互会话查看或调整软上限，最低 30。它按会话累计，子代理也算。",
+        "正在生成的回答可能超出上限。看 /usage 复核，/limits unset 可移除限制。预算严格时预留余量。"
+      ],
+      "en": [
+        "Set a session spending guardrail",
+        "On AI credit billing, inspect or adjust the interactive session’s soft limit. The minimum is 30. Usage accumulates across the session, including subagents.",
+        "An in-flight response can overshoot. Check /usage and use /limits unset to remove the limit. Leave room for overruns."
+      ],
+      "ja": [
+        "会話全体の使用量に目安を設定",
+        "AI Credits 課金で対話セッションのソフト上限を確認・設定します。最小30。サブエージェントを含む会話全体の累計です。",
+        "実行中の返答で超える場合があります。/usage で確認し /limits unset で解除。予算に余裕を持たせます。"
+      ],
+      "ko": [
+        "한 세션의 사용 상한 설정하기",
+        "AI Credits 요금제에서 대화형 세션의 소프트 한도를 확인하거나 조정합니다. 최소 30이고 하위 에이전트를 포함해 세션 전체에서 누적됩니다.",
+        "이미 생성 중인 답변으로 초과할 수 있습니다. /usage로 확인하고 /limits unset으로 해제합니다. 예산에 여유를 두세요."
+      ]
+    },
+    {
+      "id": "list-dirs",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/list-dirs",
+      "sources": [
+        "ref",
+        "release"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "1.0.129 文件夹 保存授权 目录 权限 取消授权 /add-dir --save /remove-dir",
+      "surface": "cli",
+      "zh": [
+        "核对哪些目录已经长期授权",
+        "1.0.129 增加仓库级文件夹授权。先列出工作区和已授权目录，分清当前会话与这个仓库以后都能访问的目录。",
+        "/add-dir 带 --save 会保留权限。撤销已保存的目录时，确认路径后用 /remove-dir 加目录，再查列表。仍在工作区内的文件可能另有访问权。"
+      ],
+      "en": [
+        "Audit saved folder access",
+        "Version 1.0.129 adds saved access per repository. List the workspace and allowed paths. Distinguish session grants from folders available to later sessions.",
+        "/add-dir with --save persists access. Confirm the path, use /remove-dir with that folder and list again. Workspace access can still apply independently."
+      ],
+      "ja": [
+        "保存済みのフォルダー権限を確認",
+        "1.0.129 からリポジトリごとに権限を保存できます。一覧でワークスペース、今回の許可、次回以降も許可される範囲を区別します。",
+        "/add-dir に --save を付けると保存されます。解除はパスを確かめて /remove-dir に続け、再確認。作業領域自体の権限も別途確認します。"
+      ],
+      "ko": [
+        "저장된 폴더 권한 확인하기",
+        "1.0.129에서 저장소 단위의 폴더 권한 저장이 추가됐습니다. 작업 공간과 허용 경로를 보고 이번 세션용과 이후 세션에도 남는 폴더를 구분하세요.",
+        "/add-dir에 --save를 붙이면 유지됩니다. 경로 확인 후 /remove-dir 뒤에 폴더를 적고 목록을 다시 보세요. 작업 공간 권한은 별도로 남을 수 있습니다."
+      ]
+    },
+    {
+      "id": "context",
+      "kind": "slash",
+      "goal": "context",
+      "action": "/context",
+      "sources": [
+        "ref"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "上下文 token 用量 占满 剩余 长会话 工具占用 MCP",
+      "surface": "cli",
+      "zh": [
+        "查清对话为什么快装满了",
+        "查看当前模型的上下文分布。先比较 Messages、Custom Instructions 和 MCP Tools，判断是历史太长还是工具与规则占用多。",
+        "Free Space 是可用空间。Buffer 会给回答和压缩留位置。切换模型后窗口大小可能改变，计费另看 /usage。"
+      ],
+      "en": [
+        "Find what fills the context",
+        "Compare Messages, Custom Instructions and MCP Tools. See whether conversation history or standing tools and rules are taking space.",
+        "Free Space is available room. Buffer reserves room for replies and compaction. Model changes can resize the window. Use /usage for costs."
+      ],
+      "ja": [
+        "会話の容量を占めるものを探す",
+        "Messages、Custom Instructions、MCP Tools を比較し、履歴、指示、ツールのどれが大きいか確認します。",
+        "Free Space は空き、Buffer は返答や圧縮のための予約分です。モデル変更で容量が変わる場合があります。費用は /usage で確認します。"
+      ],
+      "ko": [
+        "컨텍스트가 차는 원인 확인하기",
+        "Messages, Custom Instructions, MCP Tools를 비교해서 대화 기록, 지침, 도구 중 어디가 큰지 살펴보세요.",
+        "Free Space는 여유 공간이고 Buffer는 답변과 압축용 예약 공간입니다. 모델 변경 시 크기가 바뀔 수 있습니다. 비용은 /usage를 보세요."
+      ]
+    },
+    {
+      "id": "compact",
+      "kind": "slash",
+      "goal": "context",
+      "action": {
+        "zh": "/compact 保留同名书错误的复现步骤、涉及的文件、最后的失败结果和下一次测试命令。",
+        "en": "/compact Keep the duplicate-title reproduction, affected files, latest failure and next test command.",
+        "ja": "/compact 同名の本の不具合を再現する手順、関連ファイル、最後の失敗結果、次のテストコマンドを残して。",
+        "ko": "/compact 같은 제목의 책 오류 재현 절차와 관련 파일, 마지막 실패 결과, 다음 테스트 명령을 남겨 줘."
+      },
+      "sources": [
+        "ref",
+        "chronicle"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "压缩 上下文 摘要 检查点 checkpoint /session checkpoints",
+      "surface": "cli",
+      "zh": [
+        "压缩长对话，留下复现线索",
+        "把 /compact 后的文字换成必须保留的信息。先另存关键报错，压缩后让它复述接下来怎么验收。",
+        "压缩会消耗用量。用 /session checkpoints 查看压缩记录。恢复文件请看 /undo 的单独条件。"
+      ],
+      "en": [
+        "Compact without losing the repro",
+        "After /compact, name what must survive. Save essential errors separately. Ask Copilot to restate the next check afterward.",
+        "Compaction can use credits. Use /session checkpoints for summaries. File restoration has separate requirements under /undo."
+      ],
+      "ja": [
+        "再現の手掛かりを残して圧縮",
+        "/compact の後に残す内容を指定。重要なエラーは別に控え、圧縮後は次の確認方法を説明してもらいます。",
+        "圧縮でも使用量が発生します。履歴は /session checkpoints で確認。ファイル復元は /undo の条件を確認します。"
+      ],
+      "ko": [
+        "재현 단서를 남기며 긴 대화 압축하기",
+        "/compact 뒤에 남길 내용을 써 주세요. 핵심 오류는 따로 보관하고 압축 후 다음 검증 방법을 다시 물어보세요.",
+        "압축도 사용량이 발생할 수 있습니다. /session checkpoints로 요약 기록을 봅니다. 파일 복구는 /undo 조건을 따로 확인하세요."
+      ]
+    },
+    {
+      "id": "fork",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/fork book-stars-b",
+      "sources": [
+        "ref",
+        "chronicle"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "复制对话 分支 保留 试另一个方案 /branch fork",
+      "surface": "cli",
+      "zh": [
+        "带着原讨论试另一个方案",
+        "当前会话会复制并切到新会话。把 book-stars-b 换成一个容易搜索的名字。即使当前任务还在运行，也能分出副本。",
+        "原任务可能仍在后台执行并消耗额度。普通 /fork 共享项目文件。需要两边同时改文件，先看 /fork worktree。"
+      ],
+      "en": [
+        "Try another idea with chat history",
+        "Copy the current session and switch to the copy. Replace book-stars-b with a memorable name. This also works while the original is busy.",
+        "The original can keep running and using credits in the background. A plain fork shares project files. For parallel edits, check /fork worktree."
+      ],
+      "ja": [
+        "会話を引き継いで別案を試す",
+        "現在の会話を複製して切り替えます。book-stars-b は検索しやすい名前に変更。元の作業中にも複製できます。",
+        "元の処理はバックグラウンドで続き使用量が発生し得ます。通常の /fork ではファイルを共有します。並行編集は /fork worktree を確認します。"
+      ],
+      "ko": [
+        "대화 기록을 이어 다른 방법 시험하기",
+        "현재 세션을 복사하고 사본으로 전환합니다. book-stars-b를 찾기 쉬운 이름으로 바꾸세요. 원래 세션 실행 중에도 됩니다.",
+        "원래 작업이 백그라운드에서 계속 실행되어 사용량이 발생할 수 있습니다. 일반 /fork는 파일을 공유합니다. 병렬 수정은 /fork worktree를 확인하세요."
+      ]
+    },
+    {
+      "id": "worktree",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/fork worktree",
+      "sources": [
+        "ref",
+        "chronicle"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "git 工作树 隔离 文件 方案对比 parallel /move /new worktree /worktree",
+      "surface": "cli",
+      "zh": [
+        "保留聊天，给方案 B 一份独立文件",
+        "在可信 Git 仓库运行。复制对话，用当前提交 HEAD 建立单独工作树。先核对原窗口和新窗口的路径、分支、文件状态。",
+        "未提交的改动留在原目录。空白会话选 /new worktree。只想把当前会话切过去用 /worktree。需要连未提交修改一起迁移才考虑 /move，先备份。"
+      ],
+      "en": [
+        "Give plan B its own working files",
+        "Run in a trusted Git repository. Copy the chat into a separate worktree at HEAD. Compare paths, branches and file status in both sessions.",
+        "Uncommitted changes stay behind. Use /new worktree for a blank chat or /worktree to move the current session. Back up first if considering /move to carry uncommitted edits."
+      ],
+      "ja": [
+        "会話を残し別案の作業場所を分ける",
+        "信頼できる Git リポジトリで、現在のコミット HEAD から別の作業ツリーを作り会話を複製します。両方のパス、ブランチ、変更を確認。",
+        "未コミットの変更は元に残ります。空の会話は /new worktree、今の会話の移動は /worktree。未コミット分も移す /move は事前にバックアップします。"
+      ],
+      "ko": [
+        "대화는 이어가고 작업 파일은 분리하기",
+        "신뢰하는 Git 저장소에서 현재 커밋 HEAD 기준 별도 워크트리를 만들고 대화를 복사합니다. 두 세션의 경로, 브랜치, 파일 상태를 확인하세요.",
+        "커밋 전 변경은 원래 폴더에 남습니다. 새 대화는 /new worktree, 현재 세션 이동은 /worktree를 씁니다. 미커밋 변경도 옮기는 /move는 먼저 백업하세요."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "fleet",
+      "kind": "slash",
+      "goal": "automate",
+      "action": {
+        "zh": "/fleet 并行做两项只读检查。一路查收藏按钮如何定位图书，另一路查测试是否覆盖同名书。各给文件路径和证据，最后列出一个最小复现。不要改文件或发外部请求。",
+        "en": "/fleet Run two read-only checks in parallel. Trace how the star button identifies a book and separately inspect tests for duplicate titles. Cite files and evidence, then give one minimal repro. No edits or external requests.",
+        "ja": "/fleet 読み取り専用で並行調査。星ボタンで本を特定する仕組みと、同名の本をテストで扱うかを別々に調べ、ファイルと根拠を示して。最後に最小の再現手順を一つ。編集と外部通信は禁止。",
+        "ko": "/fleet 읽기 전용 조사 두 개를 병렬로 해 줘. 즐겨찾기가 책을 식별하는 방식과 같은 제목을 테스트하는지 각각 확인해 줘. 파일과 근거를 제시하고 최소 재현 절차 하나로 정리해 줘. 수정과 외부 요청은 금지야."
+      },
+      "sources": [
+        "fleet",
+        "ref"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "并行 代理团队 子代理 多任务 拆任务 /tasks 同时 检查 fleet",
+      "surface": "cli",
+      "zh": [
+        "把独立的检查交给多个助手",
+        "先用 /plan 理清依赖。退出计划模式时选择暂不实施，再用 /fleet 加两项互不依赖的任务。结果会回到同一个会话。",
+        "多个代理可能增加额度消耗。空参数可能直接执行现有待办。用 /tasks 查看进度，选中活动任务按 x 可停止。核对每条结论的文件证据。"
+      ],
+      "en": [
+        "Split independent checks across agents",
+        "Identify dependencies with /plan. Exit to interactive mode without implementing, then give /fleet two independent tasks. Findings return to one chat.",
+        "Extra agents can cost more. Bare /fleet may act on existing todos. Inspect /tasks and press x on an active task to stop it. Verify each finding in its source file."
+      ],
+      "ja": [
+        "独立した確認を複数の担当に分ける",
+        "/plan で依存関係を整理。実装せず対話モードへ戻り、/fleet に独立した作業を二つ指定します。結果は同じ会話に戻ります。",
+        "使用量が増える場合があります。引数なしだと既存のタスクを進める場合があります。/tasks で進捗を見て、対象を選び x で停止。各根拠を確認します。"
+      ],
+      "ko": [
+        "독립된 점검을 여러 에이전트에 나누기",
+        "/plan으로 의존성을 살펴보세요. 구현하지 않고 대화형 모드로 돌아와 /fleet에 독립된 두 작업을 전달하세요. 결과는 한 대화로 돌아옵니다.",
+        "에이전트 수에 따라 비용이 늘 수 있습니다. 인자가 없으면 기존 할 일을 실행할 수 있습니다. /tasks로 진행을 보고 작업을 골라 x로 멈추세요. 근거 파일도 확인하세요."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "tasks",
+      "kind": "slash",
+      "goal": "automate",
+      "action": "/tasks",
+      "sources": [
+        "ref",
+        "fleet"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "后台 任务 停止 子代理 进度 查看 嵌套 取消 tasks",
+      "surface": "cli",
+      "zh": [
+        "查看进度，单独停掉一项",
+        "在任务列表用方向键选中子代理或后台命令。Enter 看详情，a 展开嵌套任务，f 可切换显示已完成项。",
+        "先核对任务名与状态。x 会结束选中的活动任务，已改的内容不会回退。Esc 返回上一层。"
+      ],
+      "en": [
+        "Inspect or stop just one task",
+        "Select a subagent or background command with the arrows. Enter opens details. Use a for nested tasks and f for completed items.",
+        "Check the task name and state. Press x to stop the selected active task. Existing edits remain. Esc goes back."
+      ],
+      "ja": [
+        "進捗を確認し1件だけ停止",
+        "矢印でサブエージェントやバックグラウンドコマンドを選択。Enter で詳細、a で下位タスク、f で完了項目の表示を切り替えます。",
+        "名前と状態を確かめて x で選んだ処理を停止。既存の編集は残ります。Esc で戻ります。"
+      ],
+      "ko": [
+        "진행 상황을 보고 한 작업만 중지하기",
+        "방향키로 하위 에이전트나 백그라운드 명령을 선택하세요. Enter는 상세 화면, a는 하위 작업, f는 완료 항목 표시를 전환합니다.",
+        "이름과 상태를 확인하고 x로 선택한 작업만 종료하세요. 기존 변경은 남습니다. Esc로 돌아갑니다."
+      ]
+    },
+    {
+      "id": "rubber-duck",
+      "kind": "slash",
+      "goal": "verify",
+      "action": {
+        "zh": "/rubber-duck 只审方案。若两本同名书顺序颠倒，原来按行号保存收藏的方案会怎样？给一个反例和能发现它的测试，不改文件。",
+        "en": "/rubber-duck Review the plan only. If two books with identical titles swap positions, what breaks when stars are saved by row number? Give a counterexample and one test. No edits.",
+        "ja": "/rubber-duck 計画だけ確認。同名の本が入れ替わると、行番号で星を保存する設計で何が壊れる？反例と検出テストを一つ。変更は不要。",
+        "ko": "/rubber-duck 계획만 검토해 줘. 같은 제목의 두 책 순서가 뒤바뀌면 행 번호로 별표를 저장하는 방식에서 무엇이 깨질까? 반례와 테스트 하나만 보여 줘. 수정하지 마."
+      },
+      "sources": [
+        "duck",
+        "ref"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "橡皮鸭 彩蛋 第二意见 独立复核 不同模型 找漏洞 反例 rubber duck",
+      "surface": "cli",
+      "zh": [
+        "请橡皮鸭给方案挑毛病",
+        "有计划、实现或测试后，指定一个最担心出错的假设，让内置只读评审代理独立检查。",
+        "默认需要可用的互补模型，会多一次推理和用量。例子里应检查交换次序后星标是否还跟着原书，拿具体反例复测。"
+      ],
+      "en": [
+        "Ask the rubber duck for a critique",
+        "Once you have a plan, implementation or test, point the built-in read-only critic at one assumption you worry about.",
+        "The default needs a complementary model. It uses extra time and credits. Check whether the star stays with the original book after a reorder. Reproduce the counterexample."
+      ],
+      "ja": [
+        "ラバーダックに弱点を聞く",
+        "計画、実装、テストができたら、最も不安な前提を一つ指定し、読み取り専用のレビュー担当に独立に確認してもらいます。",
+        "標準では別の補完モデルが必要で追加の時間と使用量が発生します。書籍の順序が変わっても星が元の本に付くか反例で確認します。"
+      ],
+      "ko": [
+        "러버덕에게 계획의 약점 묻기",
+        "계획, 구현, 테스트가 있으면 가장 걱정되는 가정 하나를 정해 내장 읽기 전용 검토 에이전트에게 독립 검토를 맡기세요.",
+        "기본 설정에는 보완할 다른 모델이 필요하고 시간과 사용량이 추가됩니다. 순서가 바뀌어도 원래 책에 별표가 남는지 반례로 재현하세요."
+      ]
+    },
+    {
+      "id": "chronicle",
+      "kind": "slash",
+      "goal": "create",
+      "action": "/chronicle standup",
+      "sources": [
+        "chronicle",
+        "ref"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "日报 站会 项目进展 进度汇报 昨天 24小时 standup",
+      "surface": "cli",
+      "zh": [
+        "把过去一天的工作变成站会稿",
+        "从最近 24 小时的会话提取分支、完成情况和提及的工单或拉取请求。可在命令后补充希望突出的问题。",
+        "内容可能跨仓库，生成会消耗用量。逐项核对完成状态和链接，删去私人项目、未公开分支和无关人员后再分享。"
+      ],
+      "en": [
+        "Draft a standup from the last day",
+        "Summarize 24 hours of sessions by branch, status and referenced issues or pull requests. Add a focus after the command.",
+        "Reports can span repositories and use credits. Check status and links. Remove personal projects, unreleased branch names and irrelevant people before sharing."
+      ],
+      "ja": [
+        "直近1日の作業を朝会メモにする",
+        "過去24時間の会話からブランチ、進捗、関連する課題やプルリクエストをまとめます。コマンドの後に重点項目を書けます。",
+        "複数のリポジトリを含む場合があり使用量も発生します。状態とリンクを確認し、共有前に個人作業や未公開の名前を除きます。"
+      ],
+      "ko": [
+        "하루 작업을 스탠드업 초안으로 만들기",
+        "최근 24시간의 세션에서 브랜치별 진행 상태와 관련 이슈, 풀 리퀘스트를 정리합니다. 명령 뒤에 강조할 부분을 추가하세요.",
+        "다른 저장소가 섞이고 사용량이 발생할 수 있습니다. 상태와 링크를 확인하고 공유 전에 개인 프로젝트와 미공개 브랜치, 불필요한 이름을 지우세요."
+      ]
+    },
+    {
+      "id": "tips",
+      "kind": "slash",
+      "goal": "create",
+      "action": "/chronicle tips",
+      "sources": [
+        "chronicle",
+        "ref"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "技巧 个人复盘 推荐 用法 隐藏提示 优化 提示词 提效 tips",
+      "surface": "cli",
+      "zh": [
+        "按自己的使用记录找提效技巧",
+        "用近期提示、工具与实际操作生成 3 到 5 条建议。想改提问习惯，可用下面的写法指定重点。",
+        "先确认允许分析这些历史。挑一条建议，在相同任务上试前后两种问法，对照需要补充几次和测试是否通过。"
+      ],
+      "en": [
+        "Find habits worth improving",
+        "Get three to five recommendations from recent prompts and tool usage. Add a focus to narrow the analysis to prompting.",
+        "Check whether the session history is suitable for analysis. Try one change on the same task. Compare follow-up questions and test results."
+      ],
+      "ja": [
+        "自分の操作履歴から改善点を探す",
+        "最近の依頼やツール利用から3〜5件の提案を得ます。質問の改善だけに絞りたいときは重点項目を指定します。",
+        "履歴を分析してよいか確認。提案を一つ選び同じ課題で比較し、追加質問の回数とテスト結果を確かめます。"
+      ],
+      "ko": [
+        "내 기록으로 개선할 습관 찾기",
+        "최근 요청과 도구 사용에서 3~5가지 제안을 얻습니다. 질문 방식을 다듬으려면 명령 뒤에 주제를 추가하세요.",
+        "분석해도 되는 기록인지 확인하세요. 제안 하나를 골라 같은 작업에서 이전과 이후의 추가 질문 수와 테스트 결과를 비교하세요."
+      ],
+      "example": {
+        "zh": "/chronicle tips 只看我怎样描述错误，找最常遗漏的信息。",
+        "en": "/chronicle tips Find the detail I most often omit when reporting a bug.",
+        "ja": "/chronicle tips バグ報告で最も書き忘れる情報に絞って。",
+        "ko": "/chronicle tips 오류를 설명할 때 가장 자주 빠뜨리는 정보를 찾아 줘."
+      }
+    },
+    {
+      "id": "shell",
+      "kind": "slash",
+      "goal": "input",
+      "action": "$",
+      "sources": [
+        "ref"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "隐藏技巧 本机终端 命令行 真正 Shell 目录 切回 $ !",
+      "surface": "cli",
+      "zh": [
+        "从对话里临时打开完整终端",
+        "在可信的本地空闲会话，单独输入美元符号再按 Enter。会话界面让位给当前目录的交互式 Shell，可用补全或全屏工具。",
+        "输入 exit 回到 Copilot。需要真正的交互终端，管理员可关闭该入口。你执行的是本机命令，先确认目录和内容。"
+      ],
+      "en": [
+        "Open a full shell from chat",
+        "In a trusted, idle local session type the dollar sign alone and press Enter. The CLI hands the terminal to an interactive shell in the session folder, with completion and full-screen tools.",
+        "Enter exit to return to Copilot. Requires an interactive terminal and can be disabled by policy. Check the working folder before running local commands."
+      ],
+      "ja": [
+        "会話から通常のシェルに一時移動",
+        "信頼済みのローカル会話が待機中に、ドル記号だけを入れ Enter。作業フォルダーで補完や全画面ツールが使える対話シェルが開きます。",
+        "exit で Copilot に戻ります。対話端末が必要で組織によっては無効です。実行先は手元の端末なのでディレクトリを確認します。"
+      ],
+      "ko": [
+        "대화에서 실제 셸 열기",
+        "신뢰하는 로컬 세션이 유휴 상태일 때 달러 기호만 입력하고 Enter를 누르세요. 세션 폴더에서 자동 완성과 전체 화면 도구를 쓸 수 있는 대화형 셸이 열립니다.",
+        "exit로 Copilot에 돌아갑니다. 대화형 터미널이 필요하고 조직에서 끌 수 있습니다. 로컬 명령을 실행하기 전에 폴더와 내용을 확인하세요."
+      ]
+    },
+    {
+      "id": "copy",
+      "kind": "slash",
+      "goal": "create",
+      "action": "/copy",
+      "sources": [
+        "ref",
+        "chronicle"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "复制 最后回复 复制表格 Office Word Outlook Teams HTML 富文本 分享",
+      "surface": "cli",
+      "zh": [
+        "把上条回答的表格贴进文档",
+        "本地 CLI 会复制最新回答。1.0.129 的命令帮助说明，本地终端还可同时带上富文本，粘贴到 Word 或 Teams 后先看表格列是否齐全。",
+        "在 SSH 或 tmux 中别依赖富文本。分享前检查是否有私人数据。想导出整段会话，先用 /share 查看选项，确认范围再操作。"
+      ],
+      "en": [
+        "Paste the latest table into a document",
+        "Copy the latest reply. In 1.0.129, local terminal copies can include formatted HTML. Paste into Word or Teams and check the columns.",
+        "Do not rely on rich text over SSH or in tmux. Check for private details before sharing. For a full session, open /share and review the audience before exporting."
+      ],
+      "ja": [
+        "直前の表を文書に貼り付ける",
+        "直前の回答をコピーします。1.0.129 のローカル端末では書式付き HTML も含められます。Word や Teams に貼り、列を確認。",
+        "SSH や tmux では書式が残らない場合があります。個人情報を確認し、会話全体の出力は /share で共有範囲を確かめます。"
+      ],
+      "ko": [
+        "직전 답변의 표를 문서에 붙여넣기",
+        "최근 답변을 복사합니다. 1.0.129의 로컬 터미널에서는 서식이 있는 HTML도 함께 복사할 수 있습니다. Word나 Teams에 붙여넣고 열을 확인하세요.",
+        "SSH나 tmux에서는 서식이 사라질 수 있습니다. 공유 전에 개인 정보를 확인하세요. 전체 대화는 /share에서 공유 범위를 살펴본 뒤 내보내세요."
+      ],
+      "note": {
+        "zh": "本机核对命令是 copilot help commands，查看 /copy 那一行。",
+        "en": "Run copilot help commands and find /copy.",
+        "ja": "端末で copilot help commands を実行し /copy の行を確認できます。",
+        "ko": "셸에서 copilot help commands를 실행하고 /copy 항목을 확인하세요."
+      }
+    },
+    {
+      "id": "diff",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/diff",
+      "sources": [
+        "ref",
+        "undo"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "变更 差异 改了什么 文件 审查 diff branch",
+      "surface": "cli",
+      "zh": [
+        "看清这次究竟动了哪些文件",
+        "先用差异视图看当前目录都改了什么。把预期清单与文件列表逐一对照，再看关键几行。",
+        "工作区干净时，部分版本会自动切到分支差异。看清比较范围，别把先前提交或自己的修改都算在这一轮。"
+      ],
+      "en": [
+        "See exactly which files changed",
+        "Inspect the current folder’s diff. Compare the file list against your intended scope, then check the key lines.",
+        "A clean working tree may switch to a branch comparison. Check the base so earlier commits or your own edits are not attributed to the last turn."
+      ],
+      "ja": [
+        "変更されたファイルを確認",
+        "現在のディレクトリの差分を開き、予定していたファイルと照合してから重要な行を確認します。",
+        "未コミットの差分がないとブランチ比較に切り替わる場合があります。比較対象を確認し、過去のコミットや自分の変更と区別します。"
+      ],
+      "ko": [
+        "바뀐 파일과 내용을 직접 확인하기",
+        "현재 폴더의 변경점을 보고 예상 파일 목록과 대조한 다음 주요 줄을 확인하세요.",
+        "작업 트리가 깨끗하면 브랜치 비교로 바뀔 수 있습니다. 기준을 확인해 이전 커밋이나 직접 수정한 내용을 이번 작업으로 오해하지 않도록 하세요."
+      ]
+    },
+    {
+      "id": "review",
+      "kind": "slash",
+      "goal": "verify",
+      "action": {
+        "zh": "/review 只审这次收藏功能的变更。按影响列出会让错误的书被收藏的操作、对应位置和能复现的输入。不要改文件或发评论。",
+        "en": "/review Check only the star feature changes. Rank ways the wrong book could be starred by impact. Cite locations and a reproducible input. No edits or external comments.",
+        "ja": "/review 今回の星機能の変更だけ確認。別の本に星が付く操作、該当箇所、再現用入力を影響順に示して。ファイル変更や外部コメントは禁止。",
+        "ko": "/review 이번 즐겨찾기 변경만 검토해 줘. 잘못된 책이 선택되는 동작을 영향순으로 정리하고 위치와 재현 입력을 제시해 줘. 파일을 수정하거나 댓글을 작성하지 마."
+      },
+      "sources": [
+        "ref",
+        "tips"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "审查 代码审核 评审 验收 复现 改动 review",
+      "surface": "cli",
+      "zh": [
+        "让评审只找会影响用户的问题",
+        "用 /diff 看完范围后，再让评审代理带着一个具体问题检查改动。它会使用模型额度。",
+        "逐条验证文件位置和复现输入。即使没报问题，也要用两本同名书手动点一次收藏，确认只亮一本。"
+      ],
+      "en": [
+        "Focus review on user-visible bugs",
+        "Check /diff first. Give the review agent one concrete risk to look for in the changes. The review uses model allowance.",
+        "Verify each location and reproduction. Even with no findings, try two books with the same title and confirm only one becomes starred."
+      ],
+      "ja": [
+        "利用者に影響する不具合を優先して確認",
+        "/diff で範囲を把握し、レビュー担当に具体的な心配を一つ渡します。レビューでモデル使用量が発生します。",
+        "該当箇所と再現入力を検証。指摘がなくても同名の本2冊で星を付け、1冊だけ光ることを確認します。"
+      ],
+      "ko": [
+        "사용자에게 영향이 있는 문제 검토하기",
+        "/diff로 범위를 확인한 뒤 검토 에이전트에게 구체적인 위험 한 가지를 전달하세요. 검토도 모델 사용량이 발생합니다.",
+        "위치와 재현 입력을 직접 검증하세요. 지적이 없어도 같은 제목의 두 책 중 하나만 즐겨찾기로 표시되는지 확인하세요."
+      ]
+    },
+    {
+      "id": "ide-inline",
+      "kind": "key",
+      "goal": "input",
+      "action": "⌘ + I",
+      "sources": [
+        "inline",
+        "vs"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "VS Code 编辑器 终端 焦点 行内聊天 生成命令 Inline Chat Ask in Chat Ctrl I",
+      "surface": "ide",
+      "zh": [
+        "对着选区改，或在终端拟命令",
+        "焦点在 VS Code 编辑器时，先选中函数再按键，检查差异后选 Keep 或 Undo。若文件已有活跃编辑会话，可能跳到 Ask in Chat。",
+        "焦点在内置终端则生成命令。先用 Option + Enter 插入修改，Windows 和 Linux 用 Alt + Enter。Run 会直接执行。"
+      ],
+      "en": [
+        "Edit a selection or draft a command",
+        "Focus the VS Code editor and select a function. Review the diff and choose Keep or Undo. A file under active chat editing can route to Ask in Chat.",
+        "With the terminal focused this drafts commands. Choose Insert with Option + Enter or Alt + Enter on Windows and Linux to edit first. Run executes immediately."
+      ],
+      "ja": [
+        "選択範囲を直すかコマンド案を作る",
+        "VS Code のエディターで関数を選び実行。差分を確認し Keep か Undo。編集中の会話があると Ask in Chat に移ることがあります。",
+        "ターミナル側ではコマンドの提案です。Option + Enter、Windows・Linux は Alt + Enter で挿入して編集できます。Run はそのまま実行します。"
+      ],
+      "ko": [
+        "선택 영역 수정 또는 명령 초안 만들기",
+        "VS Code 편집기에서 함수를 선택해 실행하고 차이를 본 뒤 Keep 또는 Undo를 고르세요. 현재 채팅에서 수정 중인 파일은 Ask in Chat으로 연결될 수 있습니다.",
+        "터미널을 선택하면 명령을 제안합니다. Option + Enter, Windows와 Linux는 Alt + Enter로 먼저 삽입하고 고치세요. Run은 바로 실행합니다."
+      ],
+      "example": {
+        "zh": "只改选中的函数，让它用书的唯一编号定位记录。保持函数名和返回格式。",
+        "en": "Edit only the selected function to look up a book by unique ID. Keep the function name and return shape.",
+        "ja": "選択した関数だけ変更し、本の一意の ID で探して。関数名と返却形式は維持して。",
+        "ko": "선택한 함수만 수정해 책의 고유 ID로 레코드를 찾게 해 줘. 함수 이름과 반환 형식은 유지해."
+      },
+      "win": "Ctrl + I"
+    },
+    {
+      "id": "ide-word",
+      "kind": "key",
+      "goal": "input",
+      "action": "⌘ + →",
+      "sources": [
+        "word",
+        "vs"
+      ],
+      "gem": true,
+      "origin": "official",
+      "level": "more",
+      "tags": "VS Code 编辑器 行内补全 建议 灰字 逐词接受 Tab Esc Ctrl Right",
+      "surface": "ide",
+      "zh": [
+        "只接受补全建议里的下一个词",
+        "在 VS Code 看见灰色行内建议时，按一次只取下一个词。整段满意再用 Tab，剩下的用 Esc 放弃。",
+        "没有建议时，打开命令面板搜索 Trigger Inline Suggestion。想只收一行，可执行 Accept Next Line Of Inline Suggestion。"
+      ],
+      "en": [
+        "Accept just the next suggested word",
+        "With gray inline text visible in VS Code, accept one word at a time. Tab takes the full suggestion. Esc dismisses what remains.",
+        "No suggestion? Run Trigger Inline Suggestion in the Command Palette. For one line, run Accept Next Line Of Inline Suggestion."
+      ],
+      "ja": [
+        "補完候補を1語だけ採用",
+        "VS Code に灰色の候補が出たら1語ずつ採用できます。全部採用は Tab、残りを消すには Esc を押します。",
+        "候補が出なければコマンドパレットで Trigger Inline Suggestion。1行なら Accept Next Line Of Inline Suggestion を使います。"
+      ],
+      "ko": [
+        "자동 완성 제안에서 한 단어만 받기",
+        "VS Code에서 회색 제안이 보일 때 한 단어씩 받으세요. Tab은 전체 수락, Esc는 나머지 제안을 닫습니다.",
+        "제안이 없으면 명령 팔레트에서 Trigger Inline Suggestion을 실행하세요. 한 줄만 받으려면 Accept Next Line Of Inline Suggestion을 쓰세요."
+      ],
+      "win": "Ctrl + →"
+    },
+    {
+      "id": "ide-quick",
+      "kind": "key",
+      "goal": "steer",
+      "action": "⇧ + ⌥ + ⌘ + L",
+      "sources": [
+        "inline",
+        "vs"
+      ],
+      "gem": false,
+      "origin": "official",
+      "level": "more",
+      "tags": "VS Code 轻量 问个问题 快速聊天 Quick Chat Ctrl Shift Alt L",
+      "surface": "ide",
+      "zh": [
+        "不离开编辑器，快速问个问题",
+        "在 VS Code 编辑器窗口调出顶部的 Quick Chat。用 # 精确补上要解释的文件或符号，再问一个具体问题。",
+        "需要继续讨论时点 Open in Chat view，把这段对话带进完整聊天面板。Agents 窗口的快速聊天有不同的工作区行为。"
+      ],
+      "en": [
+        "Ask a quick question in place",
+        "Open Quick Chat at the top of the VS Code editor window. Add a file or symbol with # and ask a specific question.",
+        "Choose Open in Chat view to keep going in full chat. Quick chats in the Agents window have different workspace behavior."
+      ],
+      "ja": [
+        "エディターを離れずに質問",
+        "VS Code のエディターウィンドウ上部に Quick Chat を開きます。# でファイルやシンボルを追加し、要点を一つ聞きます。",
+        "続けるなら Open in Chat view で通常の会話へ移れます。Agents ウィンドウの簡易チャットはワークスペースの扱いが異なります。"
+      ],
+      "ko": [
+        "편집기를 떠나지 않고 빠르게 질문하기",
+        "VS Code 편집기 창 상단에 Quick Chat을 여세요. #으로 파일이나 기호를 추가해 구체적으로 하나만 물어보세요.",
+        "계속하려면 Open in Chat view로 대화를 전체 채팅 패널에 옮기세요. Agents 창의 빠른 채팅은 작업 공간 동작이 다릅니다."
+      ],
+      "win": "Ctrl + Shift + Alt + L"
+    },
+    {
+      "id": "interview",
+      "kind": "prompt",
+      "goal": "start",
+      "action": {
+        "zh": "我想做一个每天打开就知道先做什么的工作页。先访谈我，每次只问一个会影响设计的问题。了解信息来源、优先规则和不能公开的内容后，给一版最小方案和三项验收。只讨论。",
+        "en": "I want one page showing what to do first each morning. Interview me one design decision at a time. Learn the inputs, priorities and privacy boundaries, then propose a minimal plan with three checks. Discussion only.",
+        "ja": "毎朝最初にすることが分かる画面を作りたい。設計に響く質問を一つずつして。情報源、優先順位、非公開項目が分かったら、最小の案と確認項目を三つ。相談だけにして。",
+        "ko": "매일 아침 무엇부터 할지 보여 주는 페이지를 만들고 싶어. 설계에 영향을 주는 질문을 하나씩 해 줘. 정보 출처, 우선순위, 비공개 범위를 파악한 뒤 최소 계획과 검증 세 가지를 제시해 줘. 논의만 해 줘."
+      },
+      "sources": [
+        "org",
+        "tips"
+      ],
+      "gem": false,
+      "origin": "practice",
+      "level": "more",
+      "tags": "高手实践 访谈 追问 需求 产品 个人效率 看板 Brittany Ellich interview",
+      "surface": "cli",
+      "zh": [
+        "需求还很模糊，先让它采访你",
+        "借鉴 GitHub 工程师 Brittany Ellich 的计划方式。先让 Copilot 逐个问清取舍，答完再审方案。",
+        "拿两个冲突任务试排顺序。若排错，补一条优先规则。等它能解释取舍，再决定是否进入实现。"
+      ],
+      "en": [
+        "Turn an idea into an interview",
+        "Adapt GitHub engineer Brittany Ellich’s planning technique. Ask Copilot to uncover one decision at a time, then review the plan.",
+        "Test two competing tasks. If their order is wrong, add a priority rule. Check the explanation before choosing to build."
+      ],
+      "ja": [
+        "曖昧な要望を質問で具体化",
+        "GitHub のエンジニア Brittany Ellich の方法を応用。判断を一つずつ聞いてもらい、答えた後に計画を確認します。",
+        "競合する作業を二つ並べ、順番が違えば優先ルールを追加。判断を説明できるか確かめてから実装を決めます。"
+      ],
+      "ko": [
+        "모호한 요구를 인터뷰로 구체화하기",
+        "GitHub 엔지니어 Brittany Ellich의 방식을 응용합니다. 판단할 사항을 한 가지씩 질문받은 뒤 계획을 검토하세요.",
+        "우선순위가 충돌하는 두 일을 정렬해 보세요. 순서가 틀리면 규칙 하나를 추가하세요. 판단 이유를 설명할 수 있을 때 구현을 결정하세요."
+      ]
+    },
+    {
+      "id": "style-guide",
+      "kind": "prompt",
+      "goal": "create",
+      "action": {
+        "zh": "根据两个例句总结三条通知写作规则。“请于周五前完成提交”改成“周五前交表”，“如有疑问可联系小何”改成“有问题请找小何”。再改写“请于周三前完成登记，如有问题联系小何”。保留日期和联系人，只输出草稿。",
+        "en": "Infer three notice-writing rules. “Please complete your submission by Friday” became “Send the form by Friday.” “For questions, contact Lee” became “Ask Lee.” Rewrite “Please complete registration by Wednesday. Contact Lee with questions.” Preserve the date and name. Draft only.",
+        "ja": "「金曜までにご提出をお願いします」を「金曜までに提出してください」、「ご質問は林までご連絡ください」を「質問は林まで」にした例から告知ルールを三つ作って。「水曜までにご登録をお願いします。ご質問は林までご連絡ください」を日付と担当者を残して書き換えて。下書きだけ。",
+        "ko": "“금요일까지 제출을 완료해 주십시오”를 “금요일까지 제출하세요”, “질문 사항은 김 대리에게 연락 바랍니다”를 “문의는 김 대리에게”로 바꾼 예에서 공지 규칙 세 가지를 도출해 줘. “수요일까지 등록을 완료해 주십시오. 질문 사항은 김 대리에게 연락 바랍니다”를 날짜와 담당자를 유지해 고쳐 줘. 초안만 써 줘."
+      },
+      "sources": [
+        "law"
+      ],
+      "gem": false,
+      "origin": "practice",
+      "level": "more",
+      "tags": "高手实践 风格指南 办公 通知 语气 一致 写作 样例 Ngandu Kasuku style guide",
+      "surface": "cli",
+      "zh": [
+        "把反复改稿的习惯变成写作规则",
+        "借鉴 GitHub 的 Ngandu Kasuku 把个人写作标准和参考样例分开维护的做法。先用虚构通知练习，再换成获准使用的例子。",
+        "新稿应保留周三、登记和小何。若丢了事实，把它补成一条核对规则。共享时只分享通用规则，内部原件留在受控位置。"
+      ],
+      "en": [
+        "Turn recurring edits into writing rules",
+        "Adapt Ngandu Kasuku’s GitHub workflow. Keep writing standards separate from approved examples. Try these fictional notices first.",
+        "The rewrite should retain Wednesday, registration and Lee. Turn missing facts into a check. Share general rules and keep private originals in controlled storage."
+      ],
+      "ja": [
+        "繰り返す修正を文章ルールにする",
+        "GitHub の Ngandu Kasuku が文体基準と参考例を分けた方法を応用。まず架空の告知で試し、許可された例で調整します。",
+        "水曜、登録、林が残るか確認。抜けた事実は確認項目に加え、一般的なルールだけ共有し、内部資料は管理された場所に保ちます。"
+      ],
+      "ko": [
+        "반복 수정 습관을 작성 규칙으로 만들기",
+        "GitHub의 Ngandu Kasuku가 작성 기준과 참고 예시를 분리한 방식을 응용합니다. 가상 공지로 먼저 연습한 뒤 허용된 예시를 쓰세요.",
+        "수요일, 등록, 김 대리가 남아야 합니다. 누락된 사실은 점검 규칙에 추가하세요. 공통 규칙만 공유하고 원문은 통제된 곳에 두세요."
+      ]
+    },
+    {
+      "id": "session-help",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "start",
+      "action": "/help",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "ref"
+      ],
+      "tags": "帮助 命令列表 支持 查命令",
+      "zh": [
+        "查交互会话里可用的指令",
+        "在本机 Copilot CLI 会话里输入。用列表确认你看到的命令和参数是否适用。",
+        "系统终端看 copilot help input。编辑器面板里的斜杠菜单是另一套。"
+      ],
+      "en": [
+        "Look up supported session commands",
+        "Use this in a local Copilot CLI session. Check the available names and arguments.",
+        "Use copilot help input in the shell. The editor has a separate slash menu."
+      ],
+      "ja": [
+        "会話で使えるコマンドを確認",
+        "ローカルの Copilot CLI 内でコマンドと引数を確認します。",
+        "端末なら copilot help input。エディターのメニューは別です。"
+      ],
+      "ko": [
+        "세션에서 지원하는 명령 확인",
+        "로컬 Copilot CLI 세션에서 지원 명령과 인자를 확인하세요.",
+        "쉘에서는 copilot help input을 씁니다. 편집기의 슬래시 메뉴는 별도입니다."
+      ]
+    },
+    {
+      "id": "timeline",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "verify",
+      "action": "Ctrl + O",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "ref"
+      ],
+      "tags": "执行时间线 timeline 查看详情 运行记录",
+      "zh": [
+        "只展开最近几步的细节",
+        "清空输入框再按键，检查最近做了哪些动作。找到失败的步骤后核对输出。",
+        "这里只改变显示。工具输出可能有本地路径和敏感信息，截图前先看一遍。"
+      ],
+      "en": [
+        "Inspect recent timeline entries",
+        "With the prompt empty, expand recent activity and inspect the output of a failed step.",
+        "This affects display only. Check for private values and paths before a screenshot."
+      ],
+      "ja": [
+        "最近の処理だけを展開",
+        "空欄で直近の操作を展開し、失敗した処理の出力を調べます。",
+        "表示だけ変わります。スクリーンショットの前に機密やパスを確認します。"
+      ],
+      "ko": [
+        "최근 실행 단계 펼치기",
+        "빈 입력칸에서 최근 작업을 펼치고 실패 단계의 출력을 확인하세요.",
+        "표시만 바뀝니다. 스크린샷 전 민감한 값과 경로를 확인하세요."
+      ]
+    },
+    {
+      "id": "newline",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "input",
+      "action": "Option + Enter",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "ref"
+      ],
+      "tags": "换行 Shift Enter 多行 回车",
+      "win": "Alt + Enter",
+      "zh": [
+        "把验收条件换行写清楚",
+        "在 CLI 输入框换行。也可以试 Shift + Enter。先确认终端能传递按键。",
+        "忙时 Ctrl + Enter 可能改成排队。发送前看当前状态，先用无关紧要的草稿试。"
+      ],
+      "en": [
+        "Insert a newline without sending",
+        "Insert a line in the CLI prompt. Shift + Enter may also work. Check what your terminal sends.",
+        "While busy, Ctrl + Enter may queue a message. Test with harmless text first."
+      ],
+      "ja": [
+        "送信せず改行",
+        "入力欄で改行。Shift + Enter も候補です。端末で確認します。",
+        "処理中の Ctrl + Enter は送信待ちになることがあります。練習用の文章で試します。"
+      ],
+      "ko": [
+        "전송하지 않고 줄바꿈",
+        "CLI 입력란에서 줄을 바꿉니다. Shift + Enter도 가능합니다. 터미널 지원을 확인하세요.",
+        "작업 중 Ctrl + Enter는 대기열에 넣을 수 있습니다. 연습 문장으로 먼저 확인하세요."
+      ]
+    },
+    {
+      "id": "new-worktree",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/new worktree",
+      "level": "more",
+      "origin": "official",
+      "gem": true,
+      "sources": [
+        "ref"
+      ],
+      "tags": "新项目 空白工作树 新建会话 /worktree new /new /clear /reset",
+      "nocopy": true,
+      "zh": [
+        "新开一份不带旧聊天的工作树",
+        "在 Git 项目启动空白对话并新建工作树。旧命令 /worktree new 已弃用。",
+        "需要带上讨论时用 /fork worktree。两边都先确认分支、目录和服务端口。"
+      ],
+      "en": [
+        "Open a worktree without the old chat",
+        "This creates a worktree and a blank chat in a Git project. The old /worktree new is deprecated.",
+        "Use /fork worktree to bring the chat. Check branch, directory and service ports on both sides."
+      ],
+      "ja": [
+        "履歴なしの別作業ツリーを作る",
+        "Git で作業ツリーと空の会話を作ります。旧 /worktree new は非推奨です。",
+        "履歴を残す場合は /fork worktree。両方のブランチ、場所、ポートを確認します。"
+      ],
+      "ko": [
+        "기존 대화 없이 새 작업 트리 생성",
+        "Git 프로젝트에서 작업 트리와 새 대화를 만듭니다. 기존 /worktree new는 지원 중단 예정입니다.",
+        "대화도 복사하려면 /fork worktree입니다. 양쪽 브랜치와 경로, 포트를 확인하세요."
+      ]
+    },
+    {
+      "id": "notes",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "/changelog",
+      "level": "more",
+      "origin": "official",
+      "gem": true,
+      "sources": [
+        "ref"
+      ],
+      "tags": "发行说明 更新日志 新版本 /release-notes",
+      "example": {
+        "zh": "/changelog last 2",
+        "en": "/changelog last 2",
+        "ja": "/changelog last 2",
+        "ko": "/changelog last 2"
+      },
+      "zh": [
+        "只看最近几次更新",
+        "先打开 CLI 版本记录。想缩小范围，试下面只列两版的例子。",
+        "也可以用 /release-notes。把版本与本机安装比较，再用 /help 确认是否开放。"
+      ],
+      "en": [
+        "Read just the last few releases",
+        "Open release notes. Use the example for just two recent releases.",
+        "Also /release-notes. Compare with your local version, then check /help for availability."
+      ],
+      "ja": [
+        "直近の更新だけ読む",
+        "リリース履歴を開きます。例では最近の2版に絞ります。",
+        "/release-notes も使えます。手元の版と比べて /help で再確認します。"
+      ],
+      "ko": [
+        "최근 변경 기록만 보기",
+        "릴리스 기록을 엽니다. 아래 예시는 최근 2개로 범위를 좁힙니다.",
+        "/release-notes도 같습니다. 설치 버전과 비교한 뒤 /help로 확인하세요."
+      ]
+    },
+    {
+      "id": "suspend",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "resume",
+      "action": "Ctrl + Z",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "ref",
+        "undo"
+      ],
+      "tags": "Ctrl Z 突然退出 挂起 没反应 终端消失 卡住 fg jobs suspend resume shell",
+      "nocopy": true,
+      "zh": [
+        "Ctrl + Z 后回到终端（Mac / Linux）",
+        "在支持作业控制的 macOS 或 Linux 终端，这个键会挂起前台程序。回到同一个 Shell，运行 jobs 看暂停项。仅有这一项时用 fg 返回。",
+        "只想中断当前回合请查看 Esc 提示。想回退对话或文件先备份，再查看 /undo 的恢复范围。"
+      ],
+      "en": [
+        "Return after suspending the CLI (Mac / Linux)",
+        "In a job-control shell on Mac or Linux, this suspends the foreground program. Run jobs in the same shell and use fg if this is the only job.",
+        "For interruption check the Esc hint. Back up before inspecting the restore scope with /undo."
+      ],
+      "ja": [
+        "一時停止から復帰（Mac / Linux）",
+        "Mac や Linux のジョブ制御対応端末ではプログラムが一時停止します。同じシェルで jobs を確認し、対象が1つなら fg で戻ります。",
+        "中断なら Esc の案内を確認。復元は退避してから /undo で対象を選びます。"
+      ],
+      "ko": [
+        "일시 중지 후 복귀 (Mac / Linux)",
+        "작업 제어가 가능한 Mac/Linux 터미널에서는 전경 프로그램을 일시 중지합니다. 같은 쉘에서 jobs를 확인하고 해당 작업만 있다면 fg로 돌아가세요.",
+        "중단은 Esc 안내를 보세요. 복원하려면 백업을 만든 후 /undo 범위를 살피세요."
+      ],
+      "note": {
+        "zh": "有多个作业时，核对编号后用 fg %编号 恢复指定项。Windows 原生终端不要照搬。",
+        "en": "With multiple jobs, check the number before running fg %N for the intended one. Native Windows terminals differ.",
+        "ja": "複数の場合は番号を確認して fg %番号 で指定します。Windows ネイティブ端末では異なります。",
+        "ko": "작업이 여러 개라면 번호를 확인하고 fg %번호로 지정하세요. 기본 Windows 터미널과는 다릅니다."
+      }
+    }
+  ]
+}

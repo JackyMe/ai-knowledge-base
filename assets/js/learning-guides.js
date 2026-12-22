@@ -43,6 +43,28 @@
     }
   });
 
+  // A direct command or key search should also find the matching quick action.
+  // Each course contains only its own action index. There is no extra HTTP request.
+  const actionData=document.getElementById('course-actions');
+  const actions=actionData&&window.ShortcutSearch?
+    JSON.parse(actionData.textContent).map(fields=>ShortcutSearch.prepare(course,fields)):[];
+  function deskLinks(query,lessons){
+    if(!actions.length)return lessons;
+    const parsed=ShortcutSearch.parse(query);
+    if(parsed.tool&&parsed.tool!==course)return lessons;
+    const scoped=parsed.tool?query:topic.title+' '+query;
+    const hits=ShortcutSearch.home(actions,scoped);
+    const extra=hits.results.map(r=>{
+      let label=r.title, raw=r.how;
+      if(r.overview){
+        label=r.id==='gems'?'彩蛋与妙用':'命令与快捷键';
+        raw='按终端、桌面应用和编辑器筛选，查看操作方法和适用条件。';
+      }else if(r.kind!=='prompt'&&r.action.length<48)label=r.action+' · '+label;
+      return {url:'shortcuts.html'+(r.queryPart||'')+'#'+r.id,label:'速查 · '+label,raw};
+    });
+    if(hits.priority)return extra.slice(0,5).concat(lessons);
+    return lessons.concat(extra.slice(0,3));
+  }
   function runSearch() {
     const query = search.value.trim().toLowerCase();
     results.replaceChildren();
@@ -57,13 +79,13 @@
       if(!best.has(record.target))best.set(record.target,record);
     }
     // Prefer the actual section over the course map when the same words occur in both.
-    const matches=[...best.values()];
+    const matches=deskLinks(query,[...best.values()]);
     status.textContent = matches.length ? `找到 ${matches.length} 处内容` : '没有找到。试试模型名、错误码或配置字段。';
     function append(start) {
       const batch = matches.slice(start, start + 10);
       for (const record of batch) {
         const link = document.createElement('a');
-        link.href = '#' + record.target;
+        link.href = record.url || '#' + record.target;
         const title = document.createElement('strong');
         title.textContent = [record.label,record.originalHeading].filter(Boolean).join(' › ');
         const snippet = document.createElement('span');

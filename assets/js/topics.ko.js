@@ -315,6 +315,49 @@ const PATHS = [
 ];
 
 const TOPICS = [
+  /* shortcuts:start */
+  {
+    "href": "topics/shortcuts.ko.html",
+    "title": "AI 코딩 빠른 참조",
+    "desc": "Codex, Claude Code, Antigravity 등 코딩 도구 8종의 명령, 단축키와 숨은 기능을 찾아보세요. 실행 취소, 대기열, 세션 복원을 비교하고 같은 제목의 책으로 실습합니다.",
+    "tag": "코딩 도구와 모델",
+    "keywords": "命令速查 常用命令 快捷键 隐藏彩蛋 编程助手 keyboard shortcuts commands キーバインド コマンド 단축키 명령어",
+    "sections": [
+      {
+        "id": "codex",
+        "label": "Codex"
+      },
+      {
+        "id": "claude-code",
+        "label": "Claude Code"
+      },
+      {
+        "id": "antigravity",
+        "label": "Antigravity"
+      },
+      {
+        "id": "copilot",
+        "label": "GitHub Copilot"
+      },
+      {
+        "id": "grok-build",
+        "label": "Grok Build"
+      },
+      {
+        "id": "opencode",
+        "label": "OpenCode"
+      },
+      {
+        "id": "kimi",
+        "label": "Kimi Code"
+      },
+      {
+        "id": "trae",
+        "label": "TRAE"
+      }
+    ]
+  },
+  /* shortcuts:end */
   /* field-guide:start */
   {
     "href": "topics/field-guide.ko.html",

@@ -6,6 +6,9 @@ import html
 import json
 import re
 from pathlib import Path
+import sys
+sys.dont_write_bytecode = True
+from shortcut_data import index_records
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS_DIR = ROOT / "topics"
@@ -98,7 +101,9 @@ def build_index(lang: str):
             continue
             
         href = f"topics/{f.name}"
-        for sec in extract_sections(f):
+        # Keep the high-frequency finder separate from lesson prose.
+        sections = index_records(lang) if f.name.startswith('shortcuts.') else extract_sections(f)
+        for sec in sections:
             if not sec["text"] and not sec.get("parts"):
                 continue
             entries.append({"href": href, **sec})

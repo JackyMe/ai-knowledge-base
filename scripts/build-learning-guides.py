@@ -71,7 +71,7 @@ for slug in ('codex','claude-code'):
              else [('existing-code-lab','下载实战项目'),('project-rules','CLAUDE.md'),('voice-dictation','语音听写'),('model-cost','模型选择')])
  if slug=='codex':featured.append(('config-reference','字段速查'))
  featured.append(('whats-new','版本变化'))
- topic_links = ''.join(f'<a href="#{target}">{label}</a>' for target,label in featured)
+ topic_links = f'<a href="shortcuts.html#{slug}">命令与快捷键 ↗</a>' + ''.join(f'<a href="#{target}">{label}</a>' for target,label in featured)
  config_name = 'config.toml' if slug == 'codex' else 'settings.json'
  tasks=[('第一次使用','setup','安装 → 第一个完整任务'),('提高使用效果','official-practice','官方方法 → 社区经验 → 上下文'),('配置、登录与换号','config-auth','配置文件 → 完整示例 → 账号切换'),('切换第三方模型','third-party-models','DeepSeek 实例 → Kimi / OpenRouter 等'),('解决当前报错','troubleshooting','按现象定位 → 检查配置 → 恢复'),('结合设计与其他工具','design-workflow','Figma → Pencil / pen.dev → 工具组合')]
  task_links=''.join(f'<a href="#{target}"><strong>{label}<span aria-hidden="true"> ↗</span></strong><small>{hint}</small></a>' for label,target,hint in tasks)

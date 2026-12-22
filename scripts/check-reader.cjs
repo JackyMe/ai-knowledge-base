@@ -237,7 +237,7 @@ async function networkFailures(browser) {
       await p.goto(start()+'?q=Skydive');
       assert.equal(await p.locator('.res').first().getAttribute('href'),'topics/codex-guide.html#skydive',file);
       await p.locator('#clearSearch').click();
-      assert.equal(await p.locator('#grid article').count(),20);
+      assert.equal(await p.locator('#grid article').count(),21);
       assert(await p.locator('#paths a').count()>0);
       assert(await p.locator('#learnGrid article').count()>0);
       await p.goto(base+'/topics/codex-guide.html#skydive');
@@ -420,7 +420,7 @@ async function main(){
        const guides=await doc.locator('#reference a').evaluateAll(items=>items.map(a=>a.href));
        assert.equal(guides.length,8);
        assert.equal(await doc.locator('nav.static-languages a:visible').count(),3);
-       assert.equal(await doc.locator('#grid article').count(),20);
+       assert.equal(await doc.locator('#grid article').count(),21);
        assert(await doc.locator('#learnGrid a:visible').count()>0);
        await doc.goto(base+'/topics/field-guide'+suffix+'.html#grade');
        assert(await doc.locator('.grade-lab [type=submit]').isDisabled());

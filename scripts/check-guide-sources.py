@@ -8,6 +8,7 @@ sys.dont_write_bytecode=True
 from html.parser import HTMLParser
 from pathlib import Path
 from codex_fields import SPEC, official_fields
+from shortcut_data import records, permalink
 ROOT=Path(__file__).resolve().parent.parent
 CONTENT=ROOT/'content/learning-guides'
 def trust_store():
@@ -93,12 +94,28 @@ def model_record(data, slug):
             'expiration_date':record.get('expiration_date')}
 
 
+def package_version(payload, kind):
+    """Extract the published build ID, ignoring CDN links and signature metadata."""
+    if kind=='text':
+        tag=payload.decode('ascii').strip()
+    elif kind=='manifest':
+        record=json.loads(payload)
+        if record.get('release_channel','stable')!='stable':
+            raise ValueError('Not a stable build manifest')
+        tag=record.get('version')
+    else:
+        raise ValueError('Unknown version source')
+    if not isinstance(tag,str) or not re.fullmatch(r'[0-9]+(?:\.[0-9]+){2}',tag):
+        raise ValueError('Expected a version number')
+    return tag
+
+
 def fetch(item, context=None):
     key,source=item;url=source.get('monitor_url',source['url'])
     result={'id':key,'title':source['title'],'url':source['url'],'fetched_url':url}
     try:
         request=urllib.request.Request(url,headers={'User-Agent':'LearningGuideSourceCheck/1.0 (+public documentation change detection)'})
-        with urllib.request.urlopen(request,timeout=15,context=context) as response:
+        with urllib.request.urlopen(request,timeout=30,context=context) as response:
             payload=response.read(8_000_001)
             if len(payload)>8_000_000:raise ValueError('Source exceeds 8 MB limit')
             content_type = response.headers.get_content_type()
@@ -107,7 +124,10 @@ def fetch(item, context=None):
                     raise ValueError('Invalid or incomplete PDF')
                 result.update(sha256=hashlib.sha256(payload).hexdigest(), bytes=len(payload), resolved_url=response.url)
                 return result
-            if source.get('track_catalog'):
+            if source.get('track_version'):
+                body=package_version(payload,source['track_version'])
+                result.update(stable_tag=body,release_url=source['url'])
+            elif source.get('track_catalog'):
                 models=json.loads(payload).get('data')
                 if not models or not isinstance(models,list):
                     raise ValueError('Missing model catalog')
@@ -131,7 +151,7 @@ def fetch(item, context=None):
                 if key=='cx-reference-live':
                     result['field_changes']=field_changes(raw)
                 body=normalized(raw,content_type)
-            if len(body)<80 and 'model' not in result:raise ValueError('Empty or unexpectedly short source')
+            if len(body)<80 and 'model' not in result and 'stable_tag' not in result:raise ValueError('Empty or unexpectedly short source')
             if any(x in body[:500].lower() for x in ('just a moment...','verify you are human','checking your browser')):raise ValueError('Access challenge instead of article')
             result.update(sha256=hashlib.sha256(body.encode()).hexdigest(),characters=len(body),resolved_url=response.url)
     except Exception as exc:result['error']=str(exc)
@@ -162,6 +182,25 @@ def main():
             for key in chapter['sources']:
                 if key not in mapping:continue
                 mapping[key].append(f'topics/{slug}-guide.html#{chapter["id"]}')
+    # Reuse the reviewed source catalog; exact per-operation links remain in JSON.
+    # Keep the human report compact when one command table has dozens of dependents.
+    by_url={source['url']:key for key,source in sources.items()}
+    shortcuts={}
+    for data in records():
+        tool=data['tool']
+        for item in data['items']:
+            target='topics/shortcuts.html#'+permalink(tool,item)
+            shortcuts[target]='topics/shortcuts.html#'+tool
+            for ref in item['sources']:
+                source_id=by_url.get(data['sources'][ref]['url'])
+                if source_id:
+                    mapping[source_id].append(target)
+        release_key={'codex':'cx-releases-all','claude-code':'cc-releases-all',
+                     'copilot':'desk-copilot-stable','opencode':'desk-opencode-stable',
+                     'kimi':'desk-kimi-releases','antigravity':'desk-antigravity-changelog'}.get(tool)
+        for key in (release_key,'desk-'+tool+'-manifest'):
+            if key in mapping and (key==release_key or not mapping[key]):
+                mapping[key].append('topics/shortcuts.html#'+tool)
     today=datetime.date.fromisoformat(stamp[:10])
     for item in results:
         item['state']=compare(item,baseline)
@@ -178,7 +217,7 @@ def main():
     if args.accept_reviewed:baseline_path.write_text(json.dumps(baseline,ensure_ascii=False,indent=2)+'\n')
     labels={'changed':'内容有变化，待复核','unreviewed':'尚无已确认指纹','unchanged':'指纹未变化','unavailable':'获取失败，状态未知'}
     md=['# 学习指南来源检测',f'检查时间：{stamp}（北京时间）','这里只检测内容变化，不证明教程已经同步或事实未变化。','','| 来源 | 状态 | 受影响章节数 |','| --- | --- | --- |']
-    releases=[x for x in results if x.get('stable_tag') and x['fetched_url'].endswith('/latest')]
+    releases=[x for x in results if x.get('stable_tag') and (x['fetched_url'].endswith('/latest') or sources[x['id']].get('track_version'))]
     if releases:
         md.insert(4,' · '.join(f"[{item['title']} · {item['stable_tag']}]({item['release_url']})" for item in releases))
         md.insert(5,'')
@@ -188,7 +227,12 @@ def main():
                '核查桌面与移动端的新入口、套餐、地区和分批开放条件。比较稳定版和预览版，确认后同步课程、独立速查、首页与迁移说明。','']
         for item in priority:
             flag=' · '.join(filter(None,[labels[item['state']],item['review_window']]))
-            links='、'.join(f"[{ref.split('/')[1].replace('-guide.html#',' / ')}](https://jackyme.github.io/ai-knowledge-base/{ref})" for ref in item['affected_chapters'])
+            affected=item['affected_chapters']
+            guides=[r for r in affected if not r.startswith('topics/shortcuts.html#')]
+            desk=[r for r in affected if r.startswith('topics/shortcuts.html#')]
+            if len(desk)>4:
+                desk=list(dict.fromkeys(shortcuts.get(r,r) for r in desk))
+            links='、'.join(f"[{ref.split('/')[1].replace('-guide.html#',' / ').replace('shortcuts.html#','速查 / ')}](https://jackyme.github.io/ai-knowledge-base/{ref})" for ref in guides+desk)
             notes.append(f"- [{item['title']}]({item['url']}) · {flag}　{links}")
             if item.get('model'):
                 model=item['model']

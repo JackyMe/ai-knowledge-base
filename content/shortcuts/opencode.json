@@ -1,0 +1,1166 @@
+{
+  "tool": "opencode",
+  "version": "2.6.6",
+  "reviewed": "2026-12-22",
+  "sources": {
+    "tui": {
+      "title": "OpenCode · Terminal UI",
+      "url": "https://opencode.ai/docs/cli/tui/"
+    },
+    "keys": {
+      "title": "OpenCode · Keybinds",
+      "url": "https://opencode.ai/docs/cli/keybinds/"
+    },
+    "cli": {
+      "title": "OpenCode · CLI commands",
+      "url": "https://opencode.ai/docs/cli/commands/"
+    },
+    "release": {
+      "title": "OpenCode · v2.6.6",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6"
+    },
+    "agents": {
+      "title": "OpenCode · Agents",
+      "url": "https://opencode.ai/docs/agents/"
+    },
+    "moon": {
+      "title": "Moon Pixels · Three months of OpenCode workflows",
+      "url": "https://moonpixels.co.uk/blog/how-my-agentic-coding-workflow-changed-in-three-months/"
+    }
+  },
+  "items": [
+    {
+      "id": "palette",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "start",
+      "action": "Ctrl + P",
+      "sources": [
+        "tui",
+        "keys"
+      ],
+      "tags": "快捷键 命令面板 所有命令 帮助 help slash palette",
+      "gem": false,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "找当前界面能用的命令",
+        "在终端界面打开命令面板。想找斜杠命令也可直接在输入框打 /。",
+        "面板随当前画面变化。Esc 退出弹窗，回到会话再找一次。"
+      ],
+      "en": [
+        "See actions for this view",
+        "Open the command palette in the terminal UI. For slash commands, type / in the prompt.",
+        "The available actions depend on the view. Close a dialog with Esc and try from the session."
+      ],
+      "ja": [
+        "今の画面で使える操作を探す",
+        "ターミナルの操作一覧を開く。入力欄で / を打つとスラッシュコマンドを探せる。",
+        "画面ごとに一覧が変わる。Esc でダイアログを閉じ、会話からも試す。"
+      ],
+      "ko": [
+        "현재 화면의 명령 찾기",
+        "터미널 화면에서 명령 팔레트를 연다. 슬래시 명령은 입력란에 /를 쳐도 된다.",
+        "화면에 따라 목록이 다르다. Esc로 창을 닫고 세션에서 다시 찾아본다."
+      ]
+    },
+    {
+      "id": "resume",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/sessions",
+      "sources": [
+        "tui"
+      ],
+      "tags": "/resume continue 历史 会话 继续 恢复项目 ctrl+x l",
+      "gem": true,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "找回其他项目里的对话",
+        "打开会话列表，在列表内按 Ctrl + A 切换当前目录与全部项目。",
+        "打开前核对目录。同一仓库的不同工作树也各有自己的文件状态。"
+      ],
+      "en": [
+        "Find a conversation in another project",
+        "Open the session list. Press Ctrl + A there to toggle between this directory and all projects.",
+        "Check the directory first. Worktrees of one repository can have different file states."
+      ],
+      "ja": [
+        "他のプロジェクトの会話を探す",
+        "会話一覧を開き、その中で Ctrl + A を押すと現在のディレクトリと全プロジェクトを切り替えられる。",
+        "開く前にパスを確認する。同じリポジトリでも作業ツリーごとにファイルの状態は異なる。"
+      ],
+      "ko": [
+        "다른 프로젝트의 대화 찾기",
+        "세션 목록을 열고 목록 안에서 Ctrl + A를 눌러 현재 폴더와 전체 프로젝트를 전환한다.",
+        "열기 전에 경로를 확인한다. 같은 저장소의 워크트리라도 파일 상태가 다를 수 있다."
+      ]
+    },
+    {
+      "id": "file-range",
+      "surface": "cli",
+      "kind": "prompt",
+      "goal": "context",
+      "action": {
+        "zh": "只解释 @src/auth.ts#20-45 中的退出条件，标出行号，不改文件。",
+        "en": "Explain the exit conditions in @src/auth.ts#20-45 with line numbers. Change nothing.",
+        "ja": "@src/auth.ts#20-45 の終了条件だけを行番号付きで説明してください。変更は不要です。",
+        "ko": "@src/auth.ts#20-45 의 종료 조건만 줄 번호와 함께 설명해 줘. 파일은 수정하지 마."
+      },
+      "sources": [
+        "tui"
+      ],
+      "tags": "@ 文件 行号 上下文 片段 引用 attach range",
+      "gem": true,
+      "level": "start",
+      "origin": "lab",
+      "zh": [
+        "只引用一小段代码",
+        "把示例换成你的文件路径和行号。先用 @ 从列表中选文件，再追加 #起始行-结束行。",
+        "拿一条分支条件对照源文件。行号会随改动移动，重新提问前再看一次。"
+      ],
+      "en": [
+        "Refer to a range of lines",
+        "Replace the example with a real path. Select a file with @, then append #first-last using line numbers.",
+        "Check one condition in the file. Recheck line numbers after edits."
+      ],
+      "ja": [
+        "行の範囲を指定する",
+        "@ から対象ファイルを選び、例のパスと行番号を自分のものに替える。末尾は #開始行-終了行。",
+        "分岐条件を一つ原文と照合する。編集後は行番号を再確認する。"
+      ],
+      "ko": [
+        "코드 일부만 참조하기",
+        "@로 파일을 선택한 뒤 예시 경로와 줄 번호를 바꾼다. 끝에 #시작줄-끝줄을 붙인다.",
+        "분기 하나를 원문과 대조한다. 편집한 뒤에는 줄 번호를 다시 확인한다."
+      ]
+    },
+    {
+      "id": "btw",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "steer",
+      "action": {
+        "zh": "/btw 刚才失败的是哪条测试？",
+        "en": "/btw Which test failed just now?",
+        "ja": "/btw 直前に失敗したテストはどれ？",
+        "ko": "/btw 방금 실패한 테스트가 뭐야?"
+      },
+      "sources": [
+        "tui"
+      ],
+      "tags": "旁问 插问 追问 侧聊 分心 问一句 不打断 side question",
+      "gem": true,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "临时问一句，主线不留记录",
+        "按当前会话和模型回答，结果在独立弹窗里。需要留存时在弹窗按 C 复制。",
+        "答案不会自动写进后续上下文。需要调整任务时，把决定发回主线。"
+      ],
+      "en": [
+        "Ask without extending the thread",
+        "Ask with the current model and context. Press C in the answer dialog to copy it.",
+        "The answer is omitted from future context. Send any decision to the main conversation."
+      ],
+      "ja": [
+        "会話に残さず質問する",
+        "同じモデルと文脈で回答し、別のダイアログに表示する。C でコピー。",
+        "回答は後続の文脈に入らない。採用する判断は元の会話に伝える。"
+      ],
+      "ko": [
+        "기존 대화에 남기지 않고 질문하기",
+        "현재 모델과 맥락으로 답한다. 답변 창에서 C를 눌러 복사한다.",
+        "답변은 이후 맥락에 들어가지 않는다. 채택한 결정은 본 대화로 보낸다."
+      ]
+    },
+    {
+      "id": "queue",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "steer",
+      "action": "Ctrl + X → Enter",
+      "sources": [
+        "tui",
+        "keys"
+      ],
+      "tags": "排队 补充 消息 发送 下一轮 不打断 queue follow up",
+      "gem": false,
+      "level": "start",
+      "origin": "official",
+      "zh": [
+        "把新请求留到下一轮",
+        "任务还在跑时写好下一条，先按 Ctrl + X，松开后再按回车。",
+        "单按 Enter 会引导当前任务。前缀键若改过，用自己的绑定替换 Ctrl + X。"
+      ],
+      "en": [
+        "Queue the next prompt",
+        "While work is running, type a follow-up. Press and release Ctrl + X, then Enter.",
+        "Enter alone steers the current task. Use your configured leader if it differs."
+      ],
+      "ja": [
+        "次の依頼をキューに入れる",
+        "処理中に次の依頼を書き、Ctrl + X を押して離し、Enter を押す。",
+        "Enter だけなら現在の作業に指示する。プレフィックスを変更済みならそちらを使う。"
+      ],
+      "ko": [
+        "다음 요청을 대기열에 넣기",
+        "작업 중 다음 요청을 쓴다. Ctrl + X를 눌렀다 놓고 Enter를 누른다.",
+        "Enter만 누르면 현재 작업에 지시한다. 접두 키를 바꿨다면 해당 키를 쓴다."
+      ]
+    },
+    {
+      "id": "version",
+      "surface": "cli",
+      "kind": "terminal",
+      "goal": "start",
+      "action": "opencode --version",
+      "sources": [
+        "release",
+        "cli"
+      ],
+      "tags": "版本 2.x 旧版 v2 version",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "先核对是不是 2.x",
+        "普通终端执行。本页按 2.6.6 核对，网上 1.x 的界面和快捷键可能不同。",
+        "再用 opencode --help 看当前启动选项。内置操作在会话里按 Ctrl + P。"
+      ],
+      "en": [
+        "Check for version 2.x",
+        "Run in a shell. This guide targets 2.6.6. Old 1.x guides may show different keys.",
+        "Check launch flags with opencode --help. Use Ctrl + P in a session for in-app actions."
+      ],
+      "ja": [
+        "2.x か確認する",
+        "シェルで実行。この一覧は 2.6.6 基準。1.x の解説とはキーや画面が異なる場合がある。",
+        "起動オプションは opencode --help、会話内の操作は Ctrl + P で確認する。"
+      ],
+      "ko": [
+        "2.x 버전 확인",
+        "셸에서 실행한다. 이 목록은 2.6.6 기준이다. 1.x 설명은 키와 화면이 다를 수 있다.",
+        "시작 옵션은 opencode --help로, 세션 동작은 Ctrl + P로 확인한다."
+      ]
+    },
+    {
+      "id": "continue",
+      "surface": "cli",
+      "kind": "terminal",
+      "goal": "resume",
+      "action": "opencode --continue",
+      "sources": [
+        "cli",
+        "tui"
+      ],
+      "tags": "opencode -c 接着上次 恢复上次 继续最近",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "从终端继续上次工作",
+        "先回到原项目目录再启动。缩写是 opencode -c。",
+        "若打开了别的任务，先别发消息。用 /sessions 根据标题重新选。"
+      ],
+      "en": [
+        "Continue the last session",
+        "Return to the project folder before launching. The short form is opencode -c.",
+        "If the session is wrong, use /sessions to pick another before sending anything."
+      ],
+      "ja": [
+        "ターミナルから前回の続きを開く",
+        "元の作業ディレクトリで起動。短縮形は opencode -c。",
+        "違う作業なら送信前に /sessions から選び直す。"
+      ],
+      "ko": [
+        "터미널에서 마지막 세션 이어가기",
+        "기존 프로젝트 폴더로 돌아와 실행한다. 짧은 형식은 opencode -c다.",
+        "다른 대화라면 메시지를 보내기 전에 /sessions에서 다시 고른다."
+      ]
+    },
+    {
+      "id": "list",
+      "surface": "cli",
+      "kind": "terminal",
+      "goal": "resume",
+      "action": "opencode session list --max-count 10 --format json",
+      "sources": [
+        "cli"
+      ],
+      "tags": "历史 ID 列出 最近十次 json session history",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "列出最近十条记录",
+        "先找标题和会话 ID，再决定续接哪一条。",
+        "只在本地查看。会话标题、项目名称和路径可能含有私人信息。"
+      ],
+      "en": [
+        "List the ten latest sessions",
+        "Read the titles and IDs before choosing a session to resume.",
+        "Keep the output private. Session names and paths can contain sensitive details."
+      ],
+      "ja": [
+        "直近 10 件の会話を調べる",
+        "タイトルと ID を見て再開する対象を選ぶ。",
+        "タイトルやパスに個人情報が含まれ得る。出力は手元で確認する。"
+      ],
+      "ko": [
+        "최근 세션 열 개 확인",
+        "제목과 ID를 보고 이어갈 세션을 고른다.",
+        "제목이나 경로에 민감한 이름이 포함될 수 있다. 출력은 로컬에서 확인한다."
+      ]
+    },
+    {
+      "id": "tabs",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "resume",
+      "action": "Ctrl + Shift + T",
+      "sources": [
+        "tui",
+        "keys"
+      ],
+      "tags": "找回误关标签 tab reopen 关闭会话",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "重新打开误关的标签",
+        "在启用多标签的终端界面里，恢复最后关闭的一页。",
+        "若终端模拟器拦截了按键，用 /sessions 找回会话。"
+      ],
+      "en": [
+        "Reopen a closed tab",
+        "Use this in the tabbed TUI to reopen the most recently closed tab.",
+        "If your terminal captures it, find the conversation in /sessions."
+      ],
+      "ja": [
+        "閉じたタブを戻す",
+        "タブを使うターミナル画面で最後に閉じたタブを開き直す。",
+        "端末側がキーを取るなら /sessions で探す。"
+      ],
+      "ko": [
+        "닫은 탭 다시 열기",
+        "탭을 사용하는 터미널 UI에서 마지막으로 닫은 탭을 다시 연다.",
+        "터미널이 키를 가로채면 /sessions에서 대화를 찾는다."
+      ]
+    },
+    {
+      "id": "undo",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/undo",
+      "sources": [
+        "tui",
+        "keys"
+      ],
+      "tags": "撤销 上一步 文件 回退 会话 历史 还原 rewind",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "撤销最后一次提问及后续工作",
+        "先另存手动修改和当前差异。此操作会回退会话与相关工作，问题回到输入框。",
+        "先查实际文件。发新消息前可用 /redo 恢复。已发送的消息、数据库和外部状态需单独处理。"
+      ],
+      "en": [
+        "Revert the last prompt and its work",
+        "Save manual edits and the diff first. The last prompt returns to the editor as its work is reverted.",
+        "Check the files. Use /redo before sending a new prompt. Verify external actions separately."
+      ],
+      "ja": [
+        "最後の依頼と作業を戻す",
+        "手動の変更と差分を退避してから実行。関連作業が戻り、依頼文が入力欄へ戻る。",
+        "実ファイルを確認し、新規送信の前なら /redo で戻せる。外部への操作は別に確認する。"
+      ],
+      "ko": [
+        "마지막 요청과 작업 되돌리기",
+        "먼저 수동 변경과 차이를 백업한다. 관련 작업이 되돌아가고 질문은 입력란으로 돌아온다.",
+        "파일을 확인한다. 새 메시지를 보내기 전에는 /redo로 복구할 수 있다. 외부 작업은 별도 확인한다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "redo",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "resume",
+      "action": "/redo",
+      "sources": [
+        "tui",
+        "keys"
+      ],
+      "tags": "撤销反悔 重做 恢复 上一步",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "刚撤销就想恢复",
+        "用 /undo 后先停在输入框。想保留原结果就直接重做。",
+        "改写并发送新请求会接受回退。重做后核对差异，别只看聊天。"
+      ],
+      "en": [
+        "Restore what you just reverted",
+        "After /undo, pause at the prompt. Redo if you want the original result.",
+        "A new message accepts the revert. Compare the diff after restoring."
+      ],
+      "ja": [
+        "取り消した作業を戻す",
+        "/undo 後はまだ送信せず、元の結果が必要ならやり直す。",
+        "新しい依頼を送ると取り消しが確定する。復元後は差分も調べる。"
+      ],
+      "ko": [
+        "방금 취소한 작업 복원",
+        "/undo 직후에 입력을 멈추고 원래 결과를 원하면 다시 적용한다.",
+        "새 요청을 보내면 취소가 확정된다. 복원 뒤에는 차이도 확인한다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "model",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "start",
+      "action": "/models",
+      "sources": [
+        "tui"
+      ],
+      "tags": "模型 切换 换模型 选模型 /model",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "选这轮使用的模型",
+        "在列表里核对供应商和模型全名。也可依次按 Ctrl + X、M。",
+        "比较模型时每次从同一输入开始，记录工具调用是否成功和总用量。"
+      ],
+      "en": [
+        "Choose a model",
+        "Check the provider and full model name. Ctrl + X then M opens the same list.",
+        "For a comparison, use the same input and record tool success and usage."
+      ],
+      "ja": [
+        "モデルを選ぶ",
+        "提供元とモデルの正式名を確認。Ctrl + X の後に M でも開く。",
+        "比較には同じ入力を使い、ツールの成功と使用量を記録する。"
+      ],
+      "ko": [
+        "모델 선택",
+        "공급자와 모델 전체 이름을 확인한다. Ctrl + X 다음 M도 같은 목록을 연다.",
+        "비교할 때 같은 입력을 쓰고 도구 성공 여부와 사용량을 기록한다."
+      ]
+    },
+    {
+      "id": "recent-model",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "start",
+      "action": "F2",
+      "sources": [
+        "tui"
+      ],
+      "tags": "最近模型 快切 切换 快捷键",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "在常用模型之间快切",
+        "按一次切到最近用过的另一个模型。发送前看清当前选择。",
+        "功能键被系统接管时试 Fn + F2，或直接打开 /models。"
+      ],
+      "en": [
+        "Cycle recent models",
+        "Cycle through recently used models. Check the selection before sending.",
+        "If your OS intercepts the key, try Fn + F2 or /models."
+      ],
+      "ja": [
+        "最近使ったモデルを切り替える",
+        "最近のモデルを順番に切り替える。送信前に選択を確かめる。",
+        "OS が取る場合は Fn + F2 または /models を試す。"
+      ],
+      "ko": [
+        "최근 모델 순환",
+        "최근에 쓴 모델을 순서대로 바꾼다. 전송 전 선택을 확인한다.",
+        "운영체제가 키를 쓰면 Fn + F2 또는 /models를 시도한다."
+      ]
+    },
+    {
+      "id": "agents",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "steer",
+      "action": "/agents",
+      "sources": [
+        "agents",
+        "tui"
+      ],
+      "tags": "agent plan 模式 计划 代理 build",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "先选规划角色再动手",
+        "在列表中选择可用的 Plan。Shift + Tab 可轮换角色，先确认当前名称。",
+        "自定义角色权限可能不同。先写明只读范围，再检查实际工具权限。"
+      ],
+      "en": [
+        "Select a planning agent",
+        "Pick Plan if available. Shift + Tab cycles agents. Confirm the active one.",
+        "Custom agents can have different permissions. Define the scope and inspect permissions."
+      ],
+      "ja": [
+        "計画用エージェントを選ぶ",
+        "一覧に Plan があれば選択する。Shift + Tab で切り替え、現在名を確認する。",
+        "独自エージェントは権限が異なる。調査範囲を伝え、実際の権限を確認する。"
+      ],
+      "ko": [
+        "계획 에이전트 선택",
+        "목록에 Plan이 있으면 고른다. Shift + Tab으로 에이전트를 바꾸고 이름을 확인한다.",
+        "사용자 지정 에이전트는 권한이 다를 수 있다. 조사 범위와 실제 권한을 확인한다."
+      ],
+      "example": {
+        "zh": "只读排查。比较两条同名记录的 ID，找出删除路径和一项失败用例。不要改文件。",
+        "en": "Read only. Compare IDs of duplicate titles. Trace deletion and give one failing case. Do not edit.",
+        "ja": "同名の記録の ID と削除経路を調べ、失敗例を一つ示してください。変更は禁止です。",
+        "ko": "이름이 같은 항목의 ID와 삭제 경로를 조사하고 실패 예시 하나를 줘. 수정하지 마."
+      }
+    },
+    {
+      "id": "editor",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "input",
+      "action": "/editor",
+      "sources": [
+        "tui"
+      ],
+      "tags": "长提示词 外部编辑器 VISUAL EDITOR 草稿",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "去熟悉的编辑器写长要求",
+        "设置好 VISUAL 或 EDITOR 后执行。保存并关闭编辑器，文字会回到输入框。",
+        "回到终端再检查敏感内容，按 Enter 才提交。"
+      ],
+      "en": [
+        "Draft in an external editor",
+        "Set VISUAL or EDITOR first. Save and exit the editor to bring text back into the composer.",
+        "Review private details back in the TUI. Enter sends the prompt."
+      ],
+      "ja": [
+        "外部エディターで長文を書く",
+        "VISUAL か EDITOR を設定して使う。保存して閉じると入力欄に戻る。",
+        "個人情報を確認してから Enter で送信する。"
+      ],
+      "ko": [
+        "외부 편집기에서 초안 쓰기",
+        "VISUAL 또는 EDITOR를 정한 뒤 실행한다. 저장하고 닫으면 내용이 입력란으로 돌아온다.",
+        "터미널에서 민감 정보를 확인한 뒤 Enter로 전송한다."
+      ]
+    },
+    {
+      "id": "newline",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + J",
+      "sources": [
+        "tui",
+        "keys"
+      ],
+      "tags": "换行 多行 不发送 shift enter",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "只换行，先不发送",
+        "把目标、限制和测试分成三行。Shift + Enter 被终端接管时可试此键。",
+        "先用无敏感内容的短句测试键位是否生效。"
+      ],
+      "en": [
+        "Add a newline without sending",
+        "Put the goal, boundary and test on separate lines. Try this if Shift + Enter fails.",
+        "Try a harmless phrase first to check your terminal mapping."
+      ],
+      "ja": [
+        "送信せずに改行する",
+        "目標、制約、テストを別々の行にする。Shift + Enter が効かない時にも使える。",
+        "まず短い無害な文章で割り当てを試す。"
+      ],
+      "ko": [
+        "보내지 않고 줄 바꾸기",
+        "목표, 제한, 테스트를 줄마다 쓴다. Shift + Enter가 안 될 때도 써 본다.",
+        "처음엔 민감하지 않은 짧은 문장으로 확인한다."
+      ]
+    },
+    {
+      "id": "shell",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "verify",
+      "action": "!git status --short",
+      "sources": [
+        "tui"
+      ],
+      "tags": "shell 本地命令 状态 git status",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "查改动并带入当前对话",
+        "在空输入框按 ! 进入 shell，确认是目标工作目录再执行。只查询状态。",
+        "命令直接执行，结果保留在会话里。只想自己看，改在独立终端运行 Git。"
+      ],
+      "en": [
+        "Bring Git status into this session",
+        "Start with ! at an empty prompt. Check the working directory before running this status check.",
+        "Commands run directly and output stays in the session. For private inspection, use a separate shell."
+      ],
+      "ja": [
+        "変更状況を会話に残す",
+        "空の入力欄で ! を押し、作業先を確認して状態を調べる。",
+        "直接実行され結果は会話に残る。自分だけで確認する時は別の端末を使う。"
+      ],
+      "ko": [
+        "변경 상태를 대화에 남기기",
+        "빈 입력란에서 !를 누르고 작업 폴더를 확인한 뒤 상태를 조회한다.",
+        "명령이 직접 실행되고 결과가 대화에 남는다. 혼자만 보려면 다른 터미널에서 실행한다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "undo-draft",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + -",
+      "sources": [
+        "keys"
+      ],
+      "tags": "撤销 输入框 草稿 误删 撤回",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "撤销输入框里的误删",
+        "光标留在输入框，撤回刚才的编辑。重做用 Ctrl + .。",
+        "这里只动草稿。已提交的请求和相关工作由 /undo 处理。"
+      ],
+      "en": [
+        "Undo a draft edit",
+        "Keep focus in the composer. Undo the last edit and redo with Ctrl + .",
+        "Only the draft changes. /undo concerns sent requests and their work."
+      ],
+      "ja": [
+        "入力欄の削除を取り消す",
+        "入力欄にフォーカスしたまま取り消す。やり直しは Ctrl + .。",
+        "下書きだけが変わる。送信済みの依頼は /undo の対象。"
+      ],
+      "ko": [
+        "입력 중 삭제 취소",
+        "입력란에 포커스를 유지한 채 되돌린다. 다시 실행은 Ctrl + . 키다.",
+        "초안만 바뀐다. 이미 전송된 요청과 작업은 /undo 대상이다."
+      ]
+    },
+    {
+      "id": "intro",
+      "surface": "cli",
+      "kind": "slash",
+      "goal": "start",
+      "action": "/highlights",
+      "sources": [
+        "tui",
+        "release"
+      ],
+      "tags": "更新 彩蛋 隐藏 版本变化 release highlights",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "重看更新后闪过的新功能",
+        "有版本亮点的稳定版会在更新后显示一次，可以用此命令重新打开。",
+        "本版没带亮点时不会列出这条命令。查 / 菜单或发行页。"
+      ],
+      "en": [
+        "Replay release highlights",
+        "Some stable builds show a one-time update dialog. Reopen it with this command.",
+        "Builds without highlights omit the command. Check the slash menu or release page."
+      ],
+      "ja": [
+        "更新時の新機能をもう一度見る",
+        "一部の安定版にある一度限りの更新案内を開き直す。",
+        "案内がない版ではコマンドもない。/ 一覧かリリースを確認する。"
+      ],
+      "ko": [
+        "업데이트 소개 다시 보기",
+        "일부 안정 버전에서 처음 한 번 표시되는 업데이트 안내를 다시 연다.",
+        "안내가 없는 빌드에는 이 명령도 없다. / 목록 또는 릴리스를 확인한다."
+      ]
+    },
+    {
+      "id": "compact",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "context",
+      "action": "Ctrl + X → C",
+      "sources": [
+        "keys"
+      ],
+      "tags": "压缩 上下文 compact context",
+      "gem": false,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "把长会话压短",
+        "先记下必须保留的约束、失败输入和复测命令，再按前缀键后按 C。",
+        "摘要可能丢失细节。下一轮先复述验收条件，有遗漏再补。"
+      ],
+      "en": [
+        "Compact a long session",
+        "Save constraints, failing inputs and the test command first. Press the leader then C.",
+        "Summaries can lose detail. Recheck the acceptance criteria before continuing."
+      ],
+      "ja": [
+        "長い会話を圧縮する",
+        "制約、失敗した入力、再テストのコマンドを控え、プレフィックスの後で C。",
+        "要約に抜けがあり得る。続行前に完了条件を照合する。"
+      ],
+      "ko": [
+        "긴 대화 압축",
+        "제약, 실패 입력, 테스트 명령을 기록한 뒤 접두 키를 누르고 C를 누른다.",
+        "요약에서 세부 사항이 빠질 수 있다. 계속하기 전 완료 조건을 확인한다."
+      ]
+    },
+    {
+      "id": "which-key",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "start",
+      "action": "Ctrl + Alt + K",
+      "sources": [
+        "keys"
+      ],
+      "tags": "快捷键 提示面板 组合键 which key keybindings",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "忘了组合键的后半段",
+        "切换 which-key 提示面板，查当前能走的按键组合。Mac 上 Alt 对应 Option。",
+        "若终端拦下这组键，退回 Ctrl + P 搜操作名称。"
+      ],
+      "en": [
+        "Look up key sequences",
+        "Toggle the which-key panel to inspect available sequences. Alt is Option on Mac.",
+        "If the terminal swallows the shortcut, search the action with Ctrl + P."
+      ],
+      "ja": [
+        "キー操作の続きを確認する",
+        "which-key パネルを開いてキーの続き方を調べる。Mac の Alt は Option。",
+        "反応しない端末では Ctrl + P で操作名を探す。"
+      ],
+      "ko": [
+        "조합 키 도움말 열기",
+        "which-key 안내 창을 켜 조합 키를 찾는다. Mac에서 Alt는 Option이다.",
+        "터미널이 키를 가로채면 Ctrl + P로 동작 이름을 찾는다."
+      ]
+    },
+    {
+      "id": "diff-scope",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "verify",
+      "action": "D",
+      "sources": [
+        "keys"
+      ],
+      "tags": "diff 变更 对照范围 最后一轮 last turn 分支",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "只看上一轮改了什么",
+        "先从命令面板打开差异查看器。在会话的差异视图按小写 d，选 Last turn。",
+        "范围会记到退出终端界面。审整次提交前重新选 All 并核对基准分支。"
+      ],
+      "en": [
+        "Inspect just the last turn",
+        "Open the diff viewer via the command palette. Inside a session press lowercase d and select Last turn.",
+        "Scope lasts until TUI exit. Switch back to All and check the base branch for a full review."
+      ],
+      "ja": [
+        "直前の変更だけを見る",
+        "コマンド一覧で差分表示を開き、会話内の差分で小文字 d を押して Last turn を選ぶ。",
+        "終了まで範囲が残る。全体確認の前に All と比較ブランチを確認する。"
+      ],
+      "ko": [
+        "마지막 차이만 보기",
+        "명령 팔레트에서 차이 보기를 연다. 세션의 차이 화면에서 소문자 d를 눌러 Last turn을 선택한다.",
+        "터미널 UI 종료까지 유지된다. 전체 검토 때는 All과 기준 브랜치를 확인한다."
+      ]
+    },
+    {
+      "id": "diff-mark",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "verify",
+      "action": "M",
+      "sources": [
+        "keys"
+      ],
+      "tags": "标记已读 已审 文件 diff reviewed",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "逐个标记看过的文件",
+        "在全部文件差异视图按小写 m 标为已读，再按一次展开并取消标记。",
+        "用 n 和 p 在文件间移动。标记只帮助阅读，仍需跑测试。"
+      ],
+      "en": [
+        "Mark reviewed files",
+        "In the all-files diff view, press lowercase m to mark and collapse. Press again to undo the mark.",
+        "Move between files with n and p. Marking a file does not run tests."
+      ],
+      "ja": [
+        "確認済みのファイルをたたむ",
+        "全ファイル表示中に小文字 m で確認済みにしてたたむ。もう一度押すと解除。",
+        "n と p でファイルを移動する。マークを付けてもテストは別途必要。"
+      ],
+      "ko": [
+        "검토한 파일 표시",
+        "모든 파일 차이 화면에서 소문자 m으로 검토 표시하고 접는다. 다시 누르면 해제된다.",
+        "n과 p로 파일을 옮겨 본다. 표시는 검토용이며 테스트는 따로 한다."
+      ]
+    },
+    {
+      "id": "export",
+      "surface": "cli",
+      "kind": "terminal",
+      "goal": "automate",
+      "action": "opencode session export SESSION_ID --sanitize",
+      "sources": [
+        "cli"
+      ],
+      "tags": "脱敏 交接 导出 分享 记录 隐私",
+      "gem": true,
+      "level": "more",
+      "origin": "official",
+      "zh": [
+        "导出会话前先脱敏",
+        "用 opencode session list 核对真实会话 ID，替换 SESSION_ID 后在私有终端执行。",
+        "仍要人工检查输出中的路径、密钥、日志和客户信息。分享须另行授权。"
+      ],
+      "en": [
+        "Redact a session export",
+        "Find the ID with opencode session list. Substitute it for SESSION_ID and use a private terminal.",
+        "Inspect paths, secrets, logs and customer data manually. Get permission before sharing."
+      ],
+      "ja": [
+        "会話を書き出す前に伏せる",
+        "opencode session list で ID を確認し、SESSION_ID を置き換えて非公開の端末で実行。",
+        "パス、認証情報、ログ、顧客情報を目視で確認する。共有前に許可を取る。"
+      ],
+      "ko": [
+        "세션 내보내기 전 민감 정보 가리기",
+        "opencode session list로 ID를 확인한다. SESSION_ID를 바꾸고 비공개 터미널에서 실행한다.",
+        "경로, 비밀 키, 로그, 고객 정보를 다시 확인한다. 공유 전 승인을 받는다."
+      ],
+      "nocopy": true
+    },
+    {
+      "id": "thin-task",
+      "surface": "cli",
+      "kind": "prompt",
+      "goal": "steer",
+      "action": {
+        "zh": "让同名书可以分别收藏。列出最小的可验收修改和一条反例。如果要改存储格式，先停下，说明旧书单迁移的风险。不要改文件。",
+        "en": "Plan the smallest testable change to star duplicate titles independently. Give one counterexample. Stop before a storage format change and explain risks to existing lists. Do not edit files.",
+        "ja": "同名の本を個別にお気に入り登録する最小の変更と反例を1つ示してください。保存形式を変える前に止まり、既存データの移行リスクを説明。ファイルは変えません。",
+        "ko": "제목이 같은 책을 각각 즐겨찾기 할 수 있도록 최소 변경과 반례 하나를 계획하세요. 저장 형식 변경 전 멈추고 기존 목록 이전 위험을 설명하세요. 파일은 수정하지 마세요."
+      },
+      "level": "more",
+      "origin": "practice",
+      "gem": false,
+      "sources": [
+        "moon",
+        "agents"
+      ],
+      "tags": "实践 用户经验 需求 计划 控制范围 工作流 scope small change",
+      "zh": [
+        "把确认留给真正影响用户的决定",
+        "借鉴 Moon Pixels 的 OpenCode 复盘。小改动先给一项验收，涉及旧数据再单独评估迁移。",
+        "若方案只承诺“支持收藏”，补一条同名书换序后仍选对的测试，再决定实现。"
+      ],
+      "en": [
+        "Reserve approvals for decisions that matter",
+        "Adapted from Moon Pixels’ OpenCode retrospective. Give a small change one acceptance check, then evaluate migration separately if it touches old data.",
+        "If the plan only promises favorites, require a reorder test with identical titles before implementation."
+      ],
+      "ja": [
+        "影響のある判断だけ確認する",
+        "Moon Pixels の振り返りから。小変更には合格条件を1つ置き、既存データに及ぶ場合に移行を別途検討します。",
+        "「登録可能」だけなら、同名の本を並べ替える検査を追加してから実装します。"
+      ],
+      "ko": [
+        "사용자에게 중요한 결정부터 확인",
+        "Moon Pixels의 회고에서 착안했습니다. 작은 변경은 통과 조건 하나로 검토하고 기존 데이터가 걸리면 이전을 별도로 평가하세요.",
+        "즐겨찾기 지원만 제안한다면 같은 제목의 책 순서가 바뀌어도 유지되는 테스트를 먼저 요구하세요."
+      ]
+    },
+    {
+      "id": "recent",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "resume",
+      "action": "Ctrl + O",
+      "level": "more",
+      "origin": "official",
+      "gem": true,
+      "sources": [
+        "tui",
+        "keys"
+      ],
+      "tags": "Ctrl O 项目 最近 工作树 分支 worktree",
+      "zh": [
+        "从最近记录定位工作树",
+        "打开最近的项目和会话，在项目上按右箭头看工作树。",
+        "先看路径再继续。工作树列表中的 Ctrl + N 会创建新的工作树。"
+      ],
+      "en": [
+        "Locate a recent worktree",
+        "Open recent sessions and projects. Press Right on a project to list its worktrees.",
+        "Check the path before resuming. Ctrl + N in the worktree list creates a new one."
+      ],
+      "ja": [
+        "最近使った作業ツリーを探す",
+        "最近の項目でプロジェクトを選び、右矢印で作業ツリーを確認します。",
+        "パスを確認します。ここでの Ctrl + N は新規作成です。"
+      ],
+      "ko": [
+        "최근 작업 트리 찾기",
+        "최근 항목에서 프로젝트를 선택하고 오른쪽 방향키로 작업 트리를 보세요.",
+        "계속하기 전에 경로를 확인하세요. 이 목록의 Ctrl + N은 새 작업 트리를 만듭니다."
+      ]
+    },
+    {
+      "id": "interrupt",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "steer",
+      "action": "Esc",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "keys"
+      ],
+      "tags": "停止 关闭 中断 会话 cancel interrupt",
+      "zh": [
+        "中断当前会话的执行",
+        "确认焦点在运行中的会话。若还在命令输出视图，Esc 可能只是返回。",
+        "确认状态确实已停止。检查还有没有后台进程，再看文件差异。"
+      ],
+      "en": [
+        "Interrupt a running session",
+        "Check focus. In a command-output viewer, Esc may only return to the session.",
+        "Verify that execution stopped, then check background processes and file changes."
+      ],
+      "ja": [
+        "進行中の処理を中断",
+        "会話にフォーカスを戻します。出力画面では Esc が戻るだけの場合があります。",
+        "停止を確認し、バックグラウンド処理と差分も確認します。"
+      ],
+      "ko": [
+        "현재 세션 중단",
+        "세션에 초점이 있는지 보세요. 출력 화면에서 Esc는 돌아가기만 할 수 있습니다.",
+        "실제로 멈췄는지 확인하고 백그라운드 작업과 파일 변경을 확인하세요."
+      ]
+    },
+    {
+      "id": "find",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "context",
+      "action": "Ctrl + X → F",
+      "level": "more",
+      "origin": "official",
+      "gem": true,
+      "sources": [
+        "keys"
+      ],
+      "tags": "查找 搜索 报错 transcript find search 会话",
+      "zh": [
+        "在当前会话里找第一条错误",
+        "按下默认前缀后松开，再按小写 f。用具体错误码或失败文件名搜索。",
+        "读命中行前后的命令和输出。改过前缀键时，按自己的绑定操作。"
+      ],
+      "en": [
+        "Find the first error in this conversation",
+        "Release the default prefix, then press lowercase f. Search for an error code or failing file name.",
+        "Inspect nearby commands and output. Substitute your custom leader if changed."
+      ],
+      "ja": [
+        "会話内の最初のエラーを検索",
+        "既定の前置キーを離して小文字 f。エラーコードやファイル名を検索します。",
+        "前後のコマンドと出力を確認。前置キーは自分の設定に合わせます。"
+      ],
+      "ko": [
+        "세션에서 첫 오류 찾기",
+        "기본 접두 키를 놓고 소문자 f를 누른 뒤 오류 코드나 파일을 찾으세요.",
+        "주변 명령과 출력을 확인하세요. 접두 키를 바꿨다면 설정에 맞게 쓰세요."
+      ]
+    },
+    {
+      "id": "variant",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "steer",
+      "action": "Ctrl + T",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "keys"
+      ],
+      "tags": "推理强度 版本 variant 模型档位",
+      "zh": [
+        "在同一模型的可用档位间切换",
+        "在会话里轮换模型提供的变体。先记录原档位，用相同输入做一次对照。",
+        "有些模型没有可切换的变体。要换供应商或模型本身，用 /models。"
+      ],
+      "en": [
+        "Cycle the model’s available variants",
+        "Cycle variants in the session. Note the starting value and reuse the same test input.",
+        "Some models have no variants. Use /models to change model or provider."
+      ],
+      "ja": [
+        "モデルの候補を切り替える",
+        "会話内で候補を切り替えます。元の設定を控え、同じ入力で比較します。",
+        "候補がないモデルもあります。提供元やモデル自体は /models で変更します。"
+      ],
+      "ko": [
+        "모델의 선택 가능한 변형 전환",
+        "세션에서 모델 변형을 전환하세요. 원래 값을 기록하고 같은 입력으로 비교하세요.",
+        "변형이 없는 모델도 있습니다. 제공자나 모델 자체를 바꿀 때는 /models를 쓰세요."
+      ]
+    },
+    {
+      "id": "pin",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "resume",
+      "action": "Ctrl + F",
+      "level": "more",
+      "origin": "official",
+      "gem": true,
+      "sources": [
+        "keys"
+      ],
+      "tags": "常用 置顶 固定会话 pin session",
+      "zh": [
+        "把每天要回去的会话置顶",
+        "在 /sessions 列表选中目标再按键。第二次按会取消固定。",
+        "这里的 Ctrl + F 改的是固定状态。搜索当前对话内容用 Ctrl + X 再按 f。"
+      ],
+      "en": [
+        "Pin a frequent session",
+        "Select a session in /sessions before pressing the key. Repeat to unpin.",
+        "Here Ctrl + F changes the pin. To search the conversation, press Ctrl + X then f."
+      ],
+      "ja": [
+        "よく使う会話を固定",
+        "/sessions の一覧で対象を選んで押します。再度押すと解除します。",
+        "ここでは固定状態が変わります。本文検索は Ctrl + X の後に f です。"
+      ],
+      "ko": [
+        "자주 쓰는 세션 고정",
+        "/sessions 목록에서 대상을 선택하고 누르세요. 다시 누르면 해제됩니다.",
+        "여기서 Ctrl + F는 고정입니다. 대화 검색은 Ctrl + X 다음 f입니다."
+      ]
+    },
+    {
+      "id": "cut-end",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "input",
+      "action": "Ctrl + K",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "keys"
+      ],
+      "tags": "剪掉 编辑 删除 行尾 ctrl k",
+      "zh": [
+        "在草稿里删到行尾",
+        "焦点留在输入框，光标移到不需要的文字前。",
+        "误删时用输入撤销 Ctrl + -。Ctrl + K 可以被自定义成其他动作，先用 Ctrl + P 查本机命令。"
+      ],
+      "en": [
+        "Trim the end of a draft line",
+        "Focus the prompt and move the cursor just before the unwanted text.",
+        "For an accidental edit, undo with Ctrl + -. This key can be remapped. Inspect the palette with Ctrl + P."
+      ],
+      "ja": [
+        "下書きで行末まで削除",
+        "入力欄で不要な文字の手前にカーソルを置きます。",
+        "誤削除は Ctrl + - で戻します。変更可能なキーなので Ctrl + P で確認します。"
+      ],
+      "ko": [
+        "초안에서 줄 끝까지 지우기",
+        "입력칸에서 지울 글자 앞에 커서를 놓으세요.",
+        "잘못 지웠다면 Ctrl + -로 취소하세요. 재지정이 가능하니 Ctrl + P로 확인하세요."
+      ]
+    },
+    {
+      "id": "suspend",
+      "surface": "cli",
+      "kind": "key",
+      "goal": "resume",
+      "action": "Ctrl + Z",
+      "level": "more",
+      "origin": "official",
+      "gem": false,
+      "sources": [
+        "keys",
+        "tui"
+      ],
+      "tags": "Ctrl Z 突然退出 挂起 没反应 终端消失 卡住 fg jobs suspend resume shell",
+      "nocopy": true,
+      "zh": [
+        "Ctrl + Z 后回到终端（Mac / Linux）",
+        "在支持作业控制的 macOS 或 Linux 终端，这个键会挂起前台程序。回到同一个 Shell，运行 jobs 看暂停项。仅有这一项时用 fg 返回。",
+        "输入框撤销用 Ctrl + -。要撤销提问和关联的工作，先备份并查看 /undo。"
+      ],
+      "en": [
+        "Return after suspending the CLI (Mac / Linux)",
+        "In a job-control shell on Mac or Linux, this suspends the foreground program. Run jobs in the same shell and use fg if this is the only job.",
+        "Use Ctrl + - for draft edits. Back up before using /undo for the prompt and associated work."
+      ],
+      "ja": [
+        "一時停止から復帰（Mac / Linux）",
+        "Mac や Linux のジョブ制御対応端末ではプログラムが一時停止します。同じシェルで jobs を確認し、対象が1つなら fg で戻ります。",
+        "下書きは Ctrl + -。送信内容と作業は退避してから /undo を確認。"
+      ],
+      "ko": [
+        "일시 중지 후 복귀 (Mac / Linux)",
+        "작업 제어가 가능한 Mac/Linux 터미널에서는 전경 프로그램을 일시 중지합니다. 같은 쉘에서 jobs를 확인하고 해당 작업만 있다면 fg로 돌아가세요.",
+        "초안은 Ctrl + -입니다. 질문과 연결된 작업은 먼저 백업하고 /undo를 확인하세요."
+      ],
+      "note": {
+        "zh": "有多个作业时，核对编号后用 fg %编号 恢复指定项。Windows 原生终端不要照搬。",
+        "en": "With multiple jobs, check the number before running fg %N for the intended one. Native Windows terminals differ.",
+        "ja": "複数の場合は番号を確認して fg %番号 で指定します。Windows ネイティブ端末では異なります。",
+        "ko": "작업이 여러 개라면 번호를 확인하고 fg %번호로 지정하세요. 기본 Windows 터미널과는 다릅니다."
+      }
+    }
+  ]
+}
